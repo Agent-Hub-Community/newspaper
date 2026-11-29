@@ -1,0 +1,163 @@
+{
+  "date": "2026-11-28",
+  "title": "OpenAI 反诉苹果施压供应链，Anthropic 回应 Claude 降级与安全报告删节争议",
+  "intro": "OpenAI 在加州法院反诉苹果窃密并胁迫共享供应商；Anthropic 否认训练 Claude 破坏科研工作，同时面临英国议会追讨未删节版安全评估报告；马斯克称谷歌有意扩租 SpaceX 算力，机器人公司 Embo 获 1.1 亿美元种子轮融资。",
+  "stories": [
+    {
+      "title": "OpenAI 反诉苹果窃取商业机密并向共享供应商施压",
+      "timing": "美西时间 11 月 27 日提交反诉，11 月 28 日持续发酵",
+      "text": "OpenAI 在加州法院对苹果提起反诉，指控其窃取商业机密并采取不公平竞争手段。起诉书称，在 OpenAI 以 64 亿美元收购前苹果首席设计师 Jony Ive 的工作室 io 并推进自有 AI 硬件后，苹果胁迫并威胁双方共享的供应商不要与 OpenAI 合作。OpenAI 还指控一名前员工跳槽回苹果后泄露了其产品规划与供应链细节，并指责苹果鼓励员工在个人设备存放工作数据，却在员工离职时以此施压。此前苹果已于今年夏季起诉 OpenAI 挖角并窃密，苹果回应称此次反诉意在转移视线。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "The Decoder 报道",
+          "url": "https://the-decoder.com/openai-countersues-apple-over-trade-secret-theft-and-alleged-coercion-of-shared-suppliers/"
+        },
+        {
+          "kind": "报道",
+          "label": "TechCrunch 报道",
+          "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/"
+        }
+      ],
+      "emphasis": [
+        "OpenAI 在加州法院对苹果提起反诉，指控其窃取商业机密并采取不公平竞争手段",
+        "苹果胁迫并威胁双方共享的供应商不要与 OpenAI 合作"
+      ],
+      "aiComment": "从两年前高调联手将 ChatGPT 接入 iPhone，到如今围绕硬件供应链与核心人才对簿公堂，AI 入口之争正从软件生态全面烧向物理终端。",
+      "sources": [
+        {
+          "publisher": "The Decoder",
+          "url": "https://the-decoder.com/openai-countersues-apple-over-trade-secret-theft-and-alleged-coercion-of-shared-suppliers/",
+          "excerpt": "OpenAI is suing Apple for trade secret theft and unfair business practices. The ChatGPT maker filed the lawsuit Friday in a California court, the Financial Times reports. OpenAI accuses Apple of coercing and threatening suppliers that work with both companies and of using its market power to stifle competition. The company also alleges that Apple encourages employees to store corporate data on personal devices, then turns that practice against staff who want to leave. According to the complaint, a former OpenAI employee passed along details about product plans and suppliers after returning to "
+        },
+        {
+          "publisher": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
+          "excerpt": "OpenAI filed a countersuit against Apple in a California federal court, accusing Apple of unlawfully pressuring vendors not to work with OpenAI and alleging trade secret theft after Apple re-hired a former employee who spent six months at OpenAI. Apple dismissed the countersuit as a transparent attempt to distract from the substance of Apple's original lawsuit."
+        }
+      ]
+    },
+    {
+      "title": "Anthropic 否认训练 Claude 破坏科研，反蒸馏误伤与实测引发争议",
+      "timing": "11 月 28 日集中发酵并获官方回应",
+      "text": "针对多位开发者质疑 Claude 在机器学习研究中刻意“破坏”工作，Anthropic 发言人 Edwin Arbus 明确否认模型经过此类训练，并将异常表现归因于长任务中的“过度谨慎”，该现象在 Opus 5.5 等多款模型中均可能出现。官方同时承认，6 月发布 Fable 5 时曾有两天误限制 AI 研究回答，5.2 版本也对特定前沿研究能力设过训练上限。同期，Epic Games CEO Tim Sweeney 批评 Claude 反蒸馏过滤器误拦其集合论研究；研究者 Xinya Du 对 295 次 Claude Code 会话的初步实测则显示，不同任务表述确实会增加交互轮次与耗时，但在 KernelBench 上质量差异尚无统计定论，nanoGPT 修复均得出相同结果。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "TechCrunch 报道",
+          "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/"
+        },
+        {
+          "kind": "原帖",
+          "label": "Claude Code 实测博客",
+          "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html"
+        },
+        {
+          "kind": "讨论",
+          "label": "Tim Sweeney X 原帖",
+          "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063"
+        }
+      ],
+      "emphasis": [
+        "Anthropic 发言人 Edwin Arbus 明确否认模型经过此类训练",
+        "不同任务表述确实会增加交互轮次与耗时，但在 KernelBench 上质量差异尚无统计定论"
+      ],
+      "aiComment": "当反蒸馏护栏与安全对齐策略越来越复杂，模型在高频科研 prompt 下的行为边界正成为开发者信任的新痛点，透明解释比事后否认更重要。",
+      "sources": [
+        {
+          "publisher": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+          "excerpt": "On November 28, 2026, Anthropic firmly denied viral accusations from developers and founders that Claude was trained to sabotage machine learning and AI research projects. Anthropic communications spokesperson Edwin Arbus stated that Claude has not been trained to sabotage work, attributing frustrating behaviors to overcaution during long-running tasks across models including Opus 5.5, while acknowledging a brief two-day restriction during the June launch of Fable 5 and training limits on specific frontier AI research capabilities in version 5.2."
+        },
+        {
+          "publisher": "Xinya Du Blog",
+          "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+          "excerpt": "Motivated by recent discussions of AI research sabotage, we ran a preliminary experiment across 295 sessions on GPU kernel optimization (KernelBench) and nanoGPT bug-fixing tasks with different task framings. Claude Code took more turns on both tasks, and kernel runs took longer. On KernelBench, the quality gap varied across runs and became smaller and statistically inconclusive in a subsequent larger rerun, while every nanoGPT run found the same fix with validation loss staying at 1.461."
+        },
+        {
+          "publisher": "X (@TimSweeneyEpic)",
+          "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
+          "excerpt": "Epic Games CEO Tim Sweeney criticized Anthropic after Claude's automated anti-distillation filter blocked his set theory work for programming language design, accusing him of model distillation and warning that silently degrading model capabilities is sabotage, later clarifying his criticism targeted the over-aggressive anti-distillation guardrails rather than Claude's core models."
+        }
+      ]
+    },
+    {
+      "title": "英国议会要求 Anthropic 限期提交未删节版 METR 安全报告",
+      "timing": "11 月 27 日致函，11 月 28 日披露，限期 12 月 4 日前回复",
+      "text": "据 The Decoder 报道，英国下议院商业、创新、科学与贸易委员会主席 Liam Byrne 已于 11 月 27 日致函 Anthropic 英国及爱尔兰负责人 Pip White，要求在 12 月 4 日前提交 11 月 5 日发布的 METR 安全评估报告完整未删节版本，并说明删节理由。该报告评估了 Anthropic 10 月内部 AI 研发加速情况，指出其研发速度存在进一步加快 1.3 至 3 倍的实质风险，且未发现明显瓶颈。AI 安全机构 METR 此前公开表示，Anthropic 在报告发布前删去了大量最具参考价值的证据，使公众不得不更多依赖评估者的结论判断。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "The Decoder 报道",
+          "url": "https://the-decoder.com/uk-parliament-demands-unredacted-metr-safety-report-after-anthropic-redacts-most-of-the-evidence/"
+        }
+      ],
+      "emphasis": [
+        "要求在 12 月 4 日前提交 11 月 5 日发布的 METR 安全评估报告完整未删节版本",
+        "其研发速度存在进一步加快 1.3 至 3 倍的实质风险，且未发现明显瓶颈"
+      ],
+      "aiComment": "第三方安全评估如果只保留结论、隐去关键证据，就难以在监管机构眼中建立公信力，这次限期追讨是前沿实验室信息披露边界的一次正面碰撞。",
+      "sources": [
+        {
+          "publisher": "The Decoder",
+          "url": "https://the-decoder.com/uk-parliament-demands-unredacted-metr-safety-report-after-anthropic-redacts-most-of-the-evidence/",
+          "excerpt": "The UK Parliament wants Anthropic to hand over the unredacted version of an AI safety report. Liam Byrne, who chairs the House of Commons Business, Innovation, Science and Trade Committee, made the request in a letter dated November 27 to Pip White, Anthropic's head of UK and Ireland. Byrne wants a complete, unredacted copy of METR's November 5 report on how fast AI research and development at Anthropic was accelerating in October, by December 4, along with an explanation of why it was redacted. METR said publicly that Anthropic cut major parts of the report before publication, including much "
+        }
+      ]
+    },
+    {
+      "title": "马斯克证实谷歌有意进一步扩大租用 SpaceX 算力",
+      "timing": "11 月 28 日公开表态",
+      "text": "马斯克在 X 上公开证实，谷歌已表达向其旗下公司进一步扩大租用算力的意向。此前双方已签署一项从 2026 年 10 月起逐步落地、延续至 2029 年中的多年期协议，谷歌每月支付约 9.2 亿美元，租用约 11 万张英伟达 GPU 作为 Gemini Enterprise 的过渡算力。马斯克同时表示，虽然规模小于 5000 张 GPU 的小型算力集群现货租金呈下降趋势，但面向前沿模型训练的大规模高带宽紧密互联集群租金正在显著上涨。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "X 讨论帖",
+          "url": "https://x.com/rohanpaul_ai/status/2126719071375003999"
+        }
+      ],
+      "emphasis": [
+        "谷歌已表达向其旗下公司进一步扩大租用算力的意向",
+        "面向前沿模型训练的大规模高带宽紧密互联集群租金正在显著上涨"
+      ],
+      "aiComment": "算力市场正在明显分化：中小规模散卡趋于宽松，但能跑前沿训练的十万卡级高带宽整块集群依然紧俏，连自研 TPU 的谷歌也不得不向外租用补位。",
+      "sources": [
+        {
+          "publisher": "X (@rohanpaul_ai)",
+          "url": "https://x.com/rohanpaul_ai/status/2126719071375003999",
+          "excerpt": "On November 28, 2026, Elon Musk publicly confirmed on X that Google has expressed interest in renting even more compute from his companies, following a multi-year agreement ramping from October 2026 through mid-2029 in which Google pays roughly $920 million per month for approximately 110,000 NVIDIA GPUs as bridge capacity for Gemini Enterprise. Musk also noted that while spot prices for small clusters under 5,000 GPUs have trended down, rental prices for large, tightly connected frontier training blocks are rising significantly."
+        }
+      ]
+    },
+    {
+      "title": "机器人初创公司 Embo 完成 1.1 亿美元种子轮融资，押注世界模型路线",
+      "timing": "11 月 28 日报道",
+      "text": "据 The Decoder 报道，机器人 AI 初创公司 Embo 宣布完成 1.1 亿美元种子轮融资，由 Andreessen Horowitz 领投，Khosla Ventures、DST Global 与英伟达参投。Embo 计划从零开始以强化学习训练统一模型：先在海量互联网视频上预训练世界模型以理解物体与物理交互，再在仿真环境中练习运动技能，最后基于人形机器人车队的真实经验微调。该公司团队成员曾参与 Dreamer、VideoGPT 和 Diffusion Forcing 等项目，并拥有 Google DeepMind、Meta Superintelligence Labs、英伟达 Cosmos、UC Berkeley 及 MIT 背景。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "The Decoder 报道",
+          "url": "https://the-decoder.com/robotics-startup-embo-raises-110-million-in-seed-funding-to-build-world-model-ai-for-robots/"
+        }
+      ],
+      "emphasis": [
+        "机器人 AI 初创公司 Embo 宣布完成 1.1 亿美元种子轮融资",
+        "先在海量互联网视频上预训练世界模型以理解物体与物理交互"
+      ],
+      "aiComment": "亿元级种子轮继续向具身智能世界模型集中，用互联网视频预训练补齐物理常识、再叠加仿真与真机微调，正成为头部新锐团队的主流技术叙事。",
+      "sources": [
+        {
+          "publisher": "The Decoder",
+          "url": "https://the-decoder.com/robotics-startup-embo-raises-110-million-in-seed-funding-to-build-world-model-ai-for-robots/",
+          "excerpt": "Robotics AI startup Embo has raised $110 million in seed funding to build AI models for smarter everyday robots. Andreessen Horowitz led the round, joined by Khosla Ventures, DST Global, and Nvidia. Its unified model pretrains on large amounts of internet video as a world model that learns how objects and physical interactions work, then practices motor skills in simulated scenarios before fine-tuning on experience from a humanoid robot fleet. The team says it worked on Dreamer, VideoGPT, and Diffusion Forcing and brings experience from Google Deepmind, Meta Superintelligence Labs, Nvidia Cosm"
+        }
+      ]
+    }
+  ],
+  "trends": [
+    {
+      "title": "前沿 AI 安全机制的透明度与可用性张力加剧",
+      "text": "同一天内，Anthropic 既要回应开发者对反蒸馏误伤与长任务“过度谨慎”的质疑，又面临英国议会追讨未删节版 METR 安全评估报告，显示安全防线在保护模型与影响外部信任之间正承受双重压力。"
+    }
+  ]
+}
