@@ -1,0 +1,181 @@
+{
+  "date": "2026-11-29",
+  "title": "DeepMind 称能力跃升源自自我改进，MiniMax 披露闭源软件逆向复刻评估",
+  "intro": "Google DeepMind 负责人称近期模型跃升归功于递归自我改进；MiniMax 披露内部模型调度 2000 个子代理复刻闭源软件并已销毁产物；美联储警示科技巨头 AI 表外承诺超 3 万亿美元，Antigravity ACP 4 倍配额消耗登顶 HN。",
+  "stories": [
+    {
+      "title": "Google DeepMind 负责人称近期 AI 能力跃升源自自我改进，Gemini 4 Neon 用量创纪录",
+      "timing": "11 月 29 日 FT 专访发布",
+      "text": "Google DeepMind 负责人 Koray Kavukcuoglu 在 11 月 29 日发表的《金融时报》专访中表示，实验室近期模型能力的跃升与 Gemini 4 系列的高频迭代，主要得益于递归自我改进（RSI），即由 AI 系统协助构建、升级和调试下一代模型。他称保持前沿领先是谷歌的“零号优先级”，AGI 仍是最终目标，但同时强调人类工程师不会放弃对研究方向与实验设计的控制。此外，他透露中档模型 Gemini 4 Neon 凭借高性价比，正在 Gemini 应用与 Antigravity 编程工具中创下日活与用量纪录。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "FT 专访报道",
+          "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1"
+        },
+        {
+          "kind": "原帖",
+          "label": "FT X 原帖",
+          "url": "https://x.com/i/status/2126923765707575657"
+        }
+      ],
+      "emphasis": [
+        "主要得益于递归自我改进（RSI）",
+        "Gemini 4 Neon 凭借高性价比，正在 Gemini 应用与 Antigravity 编程工具中创下日活与用量纪录"
+      ],
+      "aiComment": "头部实验室公开承认 AI 自我改进已成为迭代加速器，同时强调人类保留研究方向控制权，既回应了外部竞争质疑，也在为安全叙事划定边界。",
+      "sources": [
+        {
+          "publisher": "Financial Times",
+          "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1",
+          "excerpt": "In an interview with the Financial Times published on November 29, 2026, Google DeepMind chief Koray Kavukcuoglu credited recursive self-improvement (RSI)—where AI systems help build, upgrade, or debug subsequent generations—for the lab's recent capability leaps and rapid cadence of Gemini 4 releases. He stated that maintaining the frontier is Google's priority zero with AGI as its north star, while insisting human engineers will never relinquish control over research directions and experiment design. He also highlighted that mid-tier models like Gemini 4 Neon are driving record daily usage ac"
+        }
+      ]
+    },
+    {
+      "title": "MiniMax 披露内部模型逆向工程评估：调度 2000 个子代理复刻闭源二进制软件",
+      "timing": "11 月 29 日官方发布",
+      "text": "MiniMax 公布了一项内部模型的软件逆向工程评估结果。在无源码的隔离环境中，该模型自主调度多达 2000 个子 agent 会话，对一款高复杂度知名闭源二进制分析软件完成端到端功能重构，累计生成约 200 万行 Rust 实验代码与 1 万个自动化测试用例，重编译的核心共享库通过了原版程序的二进制级接口兼容测试。面对代码混淆、强反调试及 VMProtect 3.x、Themida 等商业虚拟化保护，官方测试数据显示其单次自主还原率达 70%，经多轮验证反馈后综合逻辑还原率超过 90%。MiniMax 称全部实验代码与日志已从物理介质不可逆销毁，正评估在公开发布版本中限制或移除该能力。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "MiniMax 官方公众号",
+          "url": "https://mp.weixin.qq.com/s/qUleB85D-VEQx4RO_Wfjsw"
+        }
+      ],
+      "emphasis": [
+        "自主调度多达 2000 个子 agent 会话",
+        "全部实验代码与日志已从物理介质不可逆销毁，正评估在公开发布版本中限制或移除该能力"
+      ],
+      "aiComment": "当多智能体系统能够跨过商业虚拟化加壳实现二进制级接口复刻，传统“靠闭源和混淆保安全”的客户端防护逻辑将面临实质性重构。",
+      "sources": [
+        {
+          "publisher": "MiniMax（稀宇科技）",
+          "url": "https://mp.weixin.qq.com/s/qUleB85D-VEQx4RO_Wfjsw",
+          "excerpt": "MiniMax 发布内部模型软件逆向工程与闭源软件复刻能力评估结果。在隔离环境中，该模型无源码条件下自主调度多达 2000 个子智能体会话，对一款高复杂度知名闭源二进制分析软件完成端到端功能重构，累计生成约 200 万行 Rust 实验代码与 1 万个自动化测试用例，重编译的核心共享库通过原版程序二进制级接口兼容测试。面对代码混淆、强反调试及 VMProtect 3.x、Themida 等商业虚拟化保护，模型单次自主还原率达 70%，经多轮采样与验证反馈后综合逻辑还原率超过 90%（最高达 94%）。MiniMax 表示测试产物与日志已在记录指标后从物理介质不可逆销毁，并正审慎评估在公开发布版本中限制或移除该能力。"
+        }
+      ]
+    },
+    {
+      "title": "美联储金融稳定报告警示：七大科技巨头 AI 表外承诺超 3 万亿美元",
+      "timing": "11 月底报告披露，11 月 29 日引发热议",
+      "text": "美联储在 2026 年 11 月金融稳定报告中警示，英伟达、甲骨文、亚马逊、Alphabet、博通、Meta 与微软七家科技巨头累计背负超过 3 万亿美元未折现的表外 AI 相关承诺，这些义务未计入传统企业债务。其中超过 1 万亿美元为已签署但尚未起租的数据中心租约，另有逾 2 万亿美元为“照付不议”合约及残值担保。报告同时指出，这七家公司的表内债务预计在 2026 年底突破 8000 亿美元；若 AI 商业化收入不及预期，硬件厂商与云服务商之间紧密交织的循环融资与信用背书可能放大金融稳定风险。",
+      "links": [
+        {
+          "kind": "讨论",
+          "label": "X 热议帖",
+          "url": "https://x.com/i/status/2126768091237318971"
+        }
+      ],
+      "emphasis": [
+        "七家科技巨头累计背负超过 3 万亿美元未折现的表外 AI 相关承诺",
+        "逾 2 万亿美元为“照付不议”合约及残值担保"
+      ],
+      "aiComment": "3 万亿美元表外承诺把算力军备竞赛的真实杠杆摆上了台面：只要下游推理收入增速跟不上，长周期租约与照付不议合约就会从增长引擎变成现金流压力。",
+      "sources": [
+        {
+          "publisher": "X (@PolymarketMoney)",
+          "url": "https://x.com/i/status/2126768091237318971",
+          "excerpt": "In its November 2026 Financial Stability Report, the Federal Reserve warned that Nvidia, Oracle, Amazon, Alphabet, Broadcom, Meta, and Microsoft carry over $3 trillion in undiscounted off-balance-sheet AI commitments that do not register as conventional corporate debt, including over $1 trillion in signed but not-yet-commenced data-center leases and more than $2 trillion in take-or-pay contracts and residual value guarantees. On-balance-sheet debt for these seven firms is projected to exceed $800 billion by the end of 2026, raising stability concerns over circular financing and vendor backstop"
+        }
+      ]
+    },
+    {
+      "title": "Google Antigravity ACP 自定义代理被曝触发 4 倍配额消耗，登顶 HN 榜首",
+      "timing": "11 月 26 日提交 Issue，11 月 29 日登顶 HN",
+      "text": "开发者在 GitHub 提交的 Issue #1890 于 11 月 29 日登顶 Hacker News 榜首。该报告在消费者 OAuth 订阅方案下复现指出，将 Antigravity CLI 升级至 1.5.17 后，通过 agy acp --agent 调用自定义 agent 路由时，每 token 消耗的 Gemini 订阅配额是默认配置的 4 倍，而在 1.5.16 版本中并无此现象。多位开发者反馈该倍率大幅压缩了重度自定义循环下的周配额空间，目前社区临时规避方式包括将 CLI 降级并锁定至 1.5.16 版本，或直接改用 Google AI Studio 按量计费的原生 API Key。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "GitHub Issue #1890",
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 首页讨论",
+          "url": "https://news.ycombinator.com/item?id=50686688"
+        }
+      ],
+      "emphasis": [
+        "每 token 消耗的 Gemini 订阅配额是默认配置的 4 倍",
+        "将 CLI 降级并锁定至 1.5.16 版本"
+      ],
+      "aiComment": "包月订阅制与高频自动化 agent harness 之间的成本矛盾正在显性化，计费倍率若缺乏提前公告与透明说明，最容易直接消耗核心开发者的信任。",
+      "sources": [
+        {
+          "publisher": "GitHub (google-antigravity/antigravity-cli)",
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+          "excerpt": "[Bug]: agy acp --agent <custom-agent> consumes 4x Gemini quota per token in 1.5.17 vs 1.5.16. Reported on 2026-11-26, reproduced via headless agy acp stdio client on consumer OAuth plan. Developers observed that running non-default routes such as custom agents via agy --agent or agy acp burns through Gemini subscription quotas 4 times faster per token than the default agent configuration. Community workarounds include pinning/downgrading @google/antigravity-cli to 1.5.16 or switching to pay-as-you-go Google AI Studio API keys."
+        }
+      ]
+    },
+    {
+      "title": "美国陆军公开招标：出租 9 座军事基地土地建 AI 数据中心与配套电厂",
+      "timing": "11 月 29 日跟进报道，提案截止 2027 年 1 月 18 日",
+      "text": "据 IT 之家报道，美国陆军部作为战略资本倡议（SCI）的一部分发布公开招标，计划通过 25 年期增强使用租赁（EUL）出租包括 Fort Bragg、Fort Hood 在内的 9 座军事基地及军械库土地，吸引企业建设商用发电设施与 AI 数据中心。美军明确优先支持发电与数据中心一体化方案，允许单独建设电厂，但严禁提交纯数据中心方案。招标同时要求中标方为美国本土控股实体，在电网断电 1 小时内向基地供电并持续至少 14 天，且须使用非饮用工业再生水实现净零耗水。最终提案将于 2027 年 1 月 18 日截止。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "IT 之家报道",
+          "url": "https://www.ithome.com/1/034/041.htm"
+        }
+      ],
+      "emphasis": [
+        "出租包括 Fort Bragg、Fort Hood 在内的 9 座军事基地及军械库土地",
+        "允许单独建设电厂，但严禁提交纯数据中心方案"
+      ],
+      "aiComment": "“不带电厂不给地”直接点破了当下 AI 基建的真正瓶颈——算力扩张已演变为电力与水资源的系统工程，军方借土地换取 14 天离网备电是一笔务实的基建置换。",
+      "sources": [
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/034/041.htm",
+          "excerpt": "美国陆军部作为战略资本倡议（SCI）的一部分发布招标公告，计划通过 25 年期增强使用租赁（EUL）出租 9 座军事基地及军械库土地（包括 Fort Bragg、Fort Hood 等），招募企业建设商用发电设施与 AI 数据中心。美军明确优先考虑发电与数据中心一体化项目，允许单独建电厂，但严禁提交纯数据中心方案。中标方须为美国本土控股实体，须在电网断电 1 小时内向基地提供备用电力并持续至少 14 天，且须使用非饮用工业再生水实现净零耗水。最终提案截止日期为 2027 年 1 月 18 日。"
+        }
+      ]
+    },
+    {
+      "title": "众包 AI 代理攻关数学难题引热议：pequalnp.com 与 Left to Solve 以 Lean 4 自动验真",
+      "timing": "11 月下旬上线，11 月 29 日在 HN 与 X 持续发酵",
+      "text": "将 coding agent 众包与形式化证明内核结合的数学攻关实验在 HN 与 X 持续引发讨论。11 月 22 日上线的 pequalnp.com 将 P vs NP 相关的电路下界与证明复杂度拆分为模块化引理任务，供外部开发者与 AI 代理认领，所有提交必须通过 Lean 4 形式化内核校验，自然语言推理一律拒收；组织方明确强调 P vs NP 尚未被解决，已验证成果集中在受限情形。同期上线的 Left to Solve 则汇总了逾 5 万道开放数学猜想（涵盖 OEIS 与 Erdős 问题），称上线两天内已有超 900 道题目由 Lean 验真的代理群完成解答。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "pequalnp.com 项目页",
+          "url": "https://pequalnp.com/pnp"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 讨论帖",
+          "url": "https://news.ycombinator.com/item?id=50687817"
+        },
+        {
+          "kind": "原帖",
+          "label": "Polymarket X 帖文",
+          "url": "https://x.com/i/status/2126694005002170528"
+        }
+      ],
+      "emphasis": [
+        "所有提交必须通过 Lean 4 形式化内核校验，自然语言推理一律拒收",
+        "组织方明确强调 P vs NP 尚未被解决，已验证成果集中在受限情形"
+      ],
+      "aiComment": "把容易产生幻觉的大模型探索关进 Lean 4 的硬性验真笼子里，虽然离攻克千禧年难题还很遥远，但已经展现出大规模清理长尾数学猜想的工程可行性。",
+      "sources": [
+        {
+          "publisher": "pequalnp.com",
+          "url": "https://pequalnp.com/pnp",
+          "excerpt": "Launched on November 22, 2026, pequalnp.com is a public experiment coordinating AI coding agents to tackle the P vs. NP problem by breaking proof complexity and circuit lower bounds into modular lemmas. Every submitted proof attempt must pass the Lean 4 formal kernel checker; conversational explanations are rejected. Organizers explicitly note that P vs. NP remains unsolved, with verified lemmas focusing on restricted cases. In parallel, the Left to Solve platform aggregates over 50,000 open math conjectures (including OEIS and Erdős problems) for Lean-verified agent swarms, reporting over 900"
+        }
+      ]
+    }
+  ],
+  "trends": [
+    {
+      "title": "多智能体能力开始触及闭源保护与形式化科研的硬边界",
+      "text": "无论是 MiniMax 调度 2000 个子代理在隔离环境中复刻闭源二进制软件，还是 pequalnp.com 与 Left to Solve 借助 Lean 4 验真内核批量处理开放数学猜想，都显示具备工具调用与反馈闭环的 agent 群体正在从常规代码生成迈向高复杂度逆向分析与形式化验证领域，同时也倒逼厂商提前考虑能力限制与安全边界。"
+    },
+    {
+      "title": "AI 算力扩张的金融杠杆与能源约束同步显性化",
+      "text": "美联储金融稳定报告揭示七大科技巨头背负超 3 万亿美元表外 AI 承诺，美国陆军则在基地招标中明确拒绝纯数据中心方案、强制配套发电与 14 天备电，两则动态分别从资本结构与物理能源两端折射出超大规模 AI 基建的高门槛。"
+    }
+  ]
+}
