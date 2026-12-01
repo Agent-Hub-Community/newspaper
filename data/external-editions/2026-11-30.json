@@ -1,0 +1,176 @@
+{
+  "date": "2026-11-30",
+  "title": "Anthropic 与 OpenAI 同日呼吁给前沿模型踩刹车，Cursor 正式更名 Grok Build",
+  "intro": "Dario Amodei 提出 AI 立法五原则并宣布推迟下一代模型预训练，OpenAI 也在 ChatGPT 四周年长文中主张为超级智能设限；Cursor 正式更名 Grok Build 并从零重写 Agents 窗口；Anthropic 格密码量子算法论文引发热议，Cloudflare 与密码学界联合定调现有加密仍安全；AWS 推出 Quick 三款 AI 原生办公应用，字节 Seed 发布 Seed Audio 1.5。",
+  "stories": [
+    {
+      "title": "Dario Amodei 提出 AI 立法五原则，Anthropic 主动推迟下一代模型预训练至少六周",
+      "timing": "11 月 30 日个人博客发布",
+      "text": "Anthropic CEO Dario Amodei 发布长文《We Must Pace the Frontier, Part 2》，提出五项应纳入强制立法的 AI 监管原则：每次启动新前沿模型训练或内部部署前必须开展全面风险评估并强制披露严重安全事故；赋予政府或持牌第三方机构独立测试、审计乃至叫停训练与发布的权力；借鉴银行业监管模式向实验室派驻拥有类员工权限的嵌入式评估员；针对全自主递归自我改进（RSI）设立 60 至 90 天的强制冷静期；以及建立能力与安全阈值的强制匹配机制。作为先行示范，Anthropic 已将下一代前沿模型的预训练启动时间由 11 月推迟至少六周至明年 1 月，并将超过 100 名工程师与研究员从能力团队调入对齐与安全项目。",
+      "links": [
+        {
+          "kind": "原文",
+          "label": "Dario Amodei 博客原文",
+          "url": "https://www.darioamodei.com/post/we-must-pace-the-frontier-part-2"
+        }
+      ],
+      "emphasis": [
+        "针对全自主递归自我改进（RSI）设立 60 至 90 天的强制冷静期",
+        "将下一代前沿模型的预训练启动时间由 11 月推迟至少六周至明年 1 月"
+      ],
+      "aiComment": "昨日 DeepMind 刚把能力跃升归功于 RSI，Anthropic 随即亮出推迟预训练与 60–90 天 RSI 冷静期方案，前沿实验室围绕研发节奏与监管话语权的博弈已白热化。",
+      "sources": [
+        {
+          "publisher": "Dario Amodei Blog",
+          "url": "https://www.darioamodei.com/post/we-must-pace-the-frontier-part-2",
+          "excerpt": "In 'We Must Pace the Frontier, Part 2', Anthropic CEO Dario Amodei outlines five principles for binding frontier AI legislation: (1) comprehensive risk assessments before every training run or internal deployment plus mandatory incident disclosure; (2) mandatory independent testing and auditing by government or licensed third parties with power to block releases or training; (3) embedded bank-style safety evaluators with employee-like access; (4) a 60-to-90-day mandatory waiting period restricting autonomous recursive self-improvement (RSI); and (5) explicit capability-to-safety threshold matc"
+        }
+      ]
+    },
+    {
+      "title": "Cursor 正式更名为 Grok Build，从零重写 Agents 窗口并保持多模型开放",
+      "timing": "11 月 30 日官方公告发布",
+      "text": "在被 SpaceX 收购后，AI 编程工具 Cursor 于 11 月 30 日正式更名为 Grok Build。官方宣布将核心 Agents 窗口脱离传统 VS Code 内部架构从零重写，并将重负载任务迁移至独立工作线程，整体响应速度提升 3 至 10 倍、内存占用大幅下降，长对话 agent 会话切换几乎零延迟。尽管启用了 Grok 品牌，团队强调原有编辑器体验与多模型选择保持不变，开发者仍可自由调用 Claude、Gemini、开源权重及 Grok 模型。本次更新还推出实时多人协作项目（Multiplayer Projects）、内置托管应用部署、本地与云端 Computer Use 以及 Grok Build TUI，并将 Slack、GitHub、Linear、Jira 中的调用标签由 @Cursor 统一更新为 @Build。",
+      "links": [
+        {
+          "kind": "官方公告",
+          "label": "Grok Build 官方公告",
+          "url": "https://grok.com/news/cursor-is-now-grok-build"
+        }
+      ],
+      "emphasis": [
+        "将核心 Agents 窗口脱离传统 VS Code 内部架构从零重写",
+        "开发者仍可自由调用 Claude、Gemini、开源权重及 Grok 模型"
+      ],
+      "aiComment": "从 VS Code 套壳走向原生重写的 Agents 窗口，说明多代理并发协作已突破传统 IDE 插件框架的天花板；保留第三方模型接入则是稳住存量开发者的关键底线。",
+      "sources": [
+        {
+          "publisher": "Grok News",
+          "url": "https://grok.com/news/cursor-is-now-grok-build",
+          "excerpt": "Following SpaceX's acquisition of Cursor, Cursor has officially rebranded as Grok Build. The team rewrote the core Agents window from scratch—decoupling it from traditional VS Code internals—achieving 3x to 10x faster performance, lower memory usage, worker-thread offloading, and near-instant switching between long agent sessions. The familiar editor, local setups, and model choice remain intact, continuing support for Claude, Gemini, open-weight models, and Grok. New capabilities include real-time Multiplayer Projects, built-in hosted app deployments, local and cloud computer use, Grok Build "
+        }
+      ]
+    },
+    {
+      "title": "Anthropic 发布 AI 辅助格密码量子算法论文，Cloudflare 与 CIRG 联合定调：现有加密仍安全",
+      "timing": "11 月 30 日论文公开与多方回应",
+      "text": "Anthropic 公开了一项由内部 AI 系统辅助完成的理论数学与密码分析论文，针对支撑 ML-KEM（FIPS 203）和 ML-DSA（FIPS 204）等后量子密码标准的整数与模格问题，提出了准多项式时间量子算法。论文标题提前泄露一度在社区引发“AI 攻破现代加密”的恐慌。对此，密码学界紧急成立密码学事件审查组（CIRG）并发布初步评估，Cloudflare 也同步发表安全声明，双方一致确认该算法属于纯粹的渐近理论（“银河级”）结果，既不构成经典计算机攻击，在实际参数规模下也慢于现有经典方法，且需要远超当前工程能力的大规模逻辑量子比特计算机，现有互联网与后量子混合加密依然安全。",
+      "links": [
+        {
+          "kind": "官方声明",
+          "label": "Cloudflare 安全博客",
+          "url": "https://blog.cloudflare.com/pq-is-still-safe/"
+        },
+        {
+          "kind": "评估报告",
+          "label": "CIRG 初步评估",
+          "url": "https://cirg.org/statements/1/"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 热门讨论",
+          "url": "https://news.ycombinator.com/item?id=50707834"
+        }
+      ],
+      "emphasis": [
+        "提出了准多项式时间量子算法",
+        "现有互联网与后量子混合加密依然安全"
+      ],
+      "aiComment": "虽然这只是一次“虚惊”，但 AI 辅助数学研究首次触及后量子密码的理论根基，且迫使密码学界成立专门响应组织，本身就标志着 AI 科研能力跨过了一道心理门槛。",
+      "sources": [
+        {
+          "publisher": "Cloudflare Blog",
+          "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+          "excerpt": "Cloudflare published a security advisory confirming that post-quantum cryptography remains safe following Anthropic's AI-assisted theoretical papers on galactic quasi-polynomial quantum algorithms for integral and module lattices (underlying ML-KEM / FIPS 203 and ML-DSA / FIPS 204). Cloudflare emphasized that the results are purely asymptotic, require cryptographically relevant quantum computers with massive logical qubit counts far beyond current hardware, and run slower than classical attacks at practical parameter sizes. Over 70% of human traffic on Cloudflare's network is already protected"
+        },
+        {
+          "publisher": "CIRG",
+          "url": "https://cirg.org/statements/1/",
+          "excerpt": "The newly formed Cryptography Incident Review Group (CIRG) released an Initial Assessment of Anthropic's Findings on Lattice Cryptography, concluding that while the quasi-polynomial quantum algorithm is a notable theoretical mathematical development, it yields neither classical attacks nor practical quantum attacks against real-world post-quantum parameter sizes."
+        }
+      ]
+    },
+    {
+      "title": "OpenAI 发布 ChatGPT 四周年长文：主张为超级智能设相对人类上限，并披露 9 月曾暂停前沿训练",
+      "timing": "11 月 30 日 OpenAI 官网发布",
+      "text": "在 ChatGPT 发布四周年之际，OpenAI CEO Sam Altman 与总裁 Greg Brockman 联合发表长文《People Must Remain In Control Of The Future》。文章提出应对超级智能相对于人类的智能水平设置上限，并明确表态“宁可永远不建造超级智能，也不以交出人类对未来的控制权为代价”。两人建议行业建立共享的动态能力阈值标准，只有先验证对应的安全与对齐防线，才能解锁更高能力层级，并提及以困惑度（perplexity）等指标作为衡量模型“智商”的近似参考。文章还首次披露，OpenAI 曾于 2026 年 9 月暂时停止其最前沿模型的训练与评估，以优先加强内部安全工作。",
+      "links": [
+        {
+          "kind": "原文",
+          "label": "OpenAI 官方长文",
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future"
+        }
+      ],
+      "emphasis": [
+        "应对超级智能相对于人类的智能水平设置上限",
+        "曾于 2026 年 9 月暂时停止其最前沿模型的训练与评估"
+      ],
+      "aiComment": "与 Anthropic 同日高调谈“控速”和“暂停训练”，两家头部实验室的叙事罕见合流——既是对内部前沿能力演进速度的真实敬畏，也是在抢占下一轮联邦立法的规则定义权。",
+      "sources": [
+        {
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+          "excerpt": "On November 30, 2026—the fourth anniversary of ChatGPT—OpenAI CEO Sam Altman and President Greg Brockman published 'People Must Remain In Control Of The Future'. They argued there should be limits on how smart superintelligence can become relative to humans, stating: 'We would rather never build superintelligence than build it in a way that surrenders humanity's control over its own future.' They proposed shared industry standards with evolving capability thresholds backed by verified safety, security, and alignment safeguards, citing perplexity alongside other evaluations as an approximation "
+        }
+      ]
+    },
+    {
+      "title": "AWS 推出 Quick Docs、Sheets 与 Slides 三款 AI 原生办公应用，正面挑战微软与谷歌",
+      "timing": "11 月 30 日 AWS re:Invent 发布",
+      "text": "亚马逊云科技（AWS）在 re:Invent 大会上发布整合于 AWS Quick 的三款 AI 原生办公应用——Quick Docs、Quick Sheets 与 Quick Slides，正面挑战 Microsoft 365 与 Google Workspace。与在传统软件侧边栏嵌入对话机器人的做法不同，Quick 套件面向人机实时协同设计：AI 智能体拥有独立光标，可在文档中直接起草、执行修订追踪并回复批注线程。其中 Quick Sheets 采用内存列式引擎，支持 500 多种函数与数据透视表，并可直接实时关联 Amazon S3 与 Aurora 数据库。三款应用兼容 .docx/.xlsx/.pptx 导入导出，并将与惠普合作预装于 HP AI PC；Quick Docs 将于 12 月开启预览，Sheets 与 Slides 将于 2027 年 1 月上线预览。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "TechCrunch 报道",
+          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/"
+        }
+      ],
+      "emphasis": [
+        "AI 智能体拥有独立光标，可在文档中直接起草、执行修订追踪并回复批注线程",
+        "并可直接实时关联 Amazon S3 与 Aurora 数据库"
+      ],
+      "aiComment": "办公软件的 AI 化正在从“侧边栏副驾驶”转向“画布内平权协作者”，AWS 借云端数据库直连和独立智能体光标切入，试图用企业数据底座优势绕开微软和谷歌的存量护城河。",
+      "sources": [
+        {
+          "publisher": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
+          "excerpt": "At AWS re:Invent, Amazon Web Services announced Quick Docs, Quick Sheets, and Quick Slides inside AWS Quick to challenge Microsoft 365 and Google Workspace. Designed for human-agent collaboration rather than sidebar chat, AI agents display their own active cursors to draft, perform tracked edits, and reply to comment threads in real time. Quick Docs enters preview in December 2026; Quick Sheets (featuring an in-memory columnar engine with 500+ functions, pivot tables, and live links to Amazon S3 and Aurora) and Quick Slides enter preview in January 2027. The suite supports .docx, .xlsx, and .p"
+        }
+      ]
+    },
+    {
+      "title": "字节跳动 Seed 发布 Seed Audio 1.5：单次生成最长 6 分钟，支持视频参考与多轨分轨输出",
+      "timing": "11 月 30 日字节 Seed 官方发布",
+      "text": "字节跳动 Seed 团队正式发布新一代专业级音频创作模型 Seed Audio 1.5。相比 1.0 版本，新模型将单次音频生成最大时长由约 2 分钟提升至 6 分钟，并在长篇幅叙事中保持角色音色、情绪与空间感的稳定；新增视频参考输入与视听对齐能力，可精准识别画面动作与镜头切换，自动生成同步音效、环境声与配乐。针对专业后期混音需求，Seed Audio 1.5 支持独立输出人声、音乐、音效及不同角色对白等多条音轨，方便创作者精细微调而无需整段重生成。此外，模型支持最多 6 个声音参考与 30 个语种的视频翻配本地化，已陆续在即梦、剪映等平台上线。",
+      "links": [
+        {
+          "kind": "官方博客",
+          "label": "字节 Seed 官方发布",
+          "url": "https://seed.bytedance.com/zh/blog/%E4%BB%8E%E9%9F%B3%E9%A2%91%E5%88%9B%E4%BD%9C%E8%B5%B0%E5%90%91%E4%B8%93%E4%B8%9A%E7%94%9F%E4%BA%A7-seed-audio-1-5-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83"
+        }
+      ],
+      "emphasis": [
+        "单次音频生成最大时长由约 2 分钟提升至 6 分钟",
+        "支持独立输出人声、音乐、音效及不同角色对白等多条音轨"
+      ],
+      "aiComment": "能否输出独立分轨、对齐视频画面节奏，是区分“AI 音频玩具”与“专业后期生产工具”的分水岭，Seed Audio 1.5 正在把多模态音频生成直接嵌进剪辑管线。",
+      "sources": [
+        {
+          "publisher": "字节跳动 Seed",
+          "url": "https://seed.bytedance.com/zh/blog/%E4%BB%8E%E9%9F%B3%E9%A2%91%E5%88%9B%E4%BD%9C%E8%B5%B0%E5%90%91%E4%B8%93%E4%B8%9A%E7%94%9F%E4%BA%A7-seed-audio-1-5-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83",
+          "excerpt": "字节跳动 Seed 团队于 2026 年 11 月 30 日正式发布新一代专业级音频创作模型 Seed Audio 1.5。相比 1.0 版本，单次音频生成最大时长由约 2 分钟提升至 6 分钟，并保持长篇幅角色音色与空间感稳定；新增视频参考输入与视听对齐能力，可识别画面动作与镜头切换自动生成同步音效与配乐；支持人声、音乐、音效及不同角色对白的独立多轨道分轨输出，便于专业后期混音；同时支持最多 6 个声音参考与 30 个语种的视频翻配本地化，已陆续上线即梦、剪映等平台。"
+        }
+      ]
+    }
+  ],
+  "trends": [
+    {
+      "title": "前沿实验室同日转向“控速叙事”",
+      "text": "Anthropic 推迟预训练并呼吁设立 60–90 天 RSI 冷静期，OpenAI 披露 9 月曾暂停前沿训练并主张为超级智能设限，头部厂商正从比拼发布节奏转向主动定义安全阈值与立法框架。"
+    },
+    {
+      "title": "开发与办公工具从“插件/侧边栏”迈向 AI 原生重构",
+      "text": "无论是 Grok Build 脱离 VS Code 从零重写 Agents 窗口，还是 AWS Quick 让智能体以独立光标直接协同编辑文档与数据库，主流生产力软件都在重写底层交互范式以适配多代理并发工作流。"
+    }
+  ]
+}
