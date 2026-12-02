@@ -1,0 +1,328 @@
+{
+  "date": "2026-12-01",
+  "title": "Amazon 祭出 1.1T 开源权重模型 Ergo，英伟达把 Rubin 搬上近地轨道",
+  "intro": "大厂把开源和算力卷出了新维度：Amazon 放出 1.1T 开源权重模型 Ergo 却给大云商转售画线，英伟达和 SpaceX 宣布把 72 颗 Rubin GPU 送进轨道，国内 DeepSeek 则直接晒出昇腾线上创收账本。",
+  "stories": [
+    {
+      "title": "Amazon 发布 1.1T 开源权重模型 Ergo，却给年营收超 2000 万美元的 MaaS 转售商画线",
+      "timing": "12 月 1 日发布（北京时间 12 月 2 日 02:12 官宣）",
+      "tldr": "Amazon 开源 1.1T/55B 激活的 Ergo，Bedrock 定价 $1/$3，但要求年营收超 2000 万美元的 MaaS 另签授权。",
+      "points": [
+        {
+          "text": "MoE 架构 1.1T 总参数、55B 激活、1M 上下文（最大输出 128K），提供 BF16/MXFP8/MXFP4 权重并原生支持 vLLM 与 SGLang。"
+        },
+        {
+          "text": "Bedrock 基于 Trainium3 输出超 400 token/s，输入 $1 / 输出 $3 每百万 token；预告 Trainium3SR Turbo 模式可达 2200 token/s。"
+        },
+        {
+          "text": "Artificial Analysis 综合智能指数 38 分居美国开源权重首位，但单任务平均输出约 139K token。"
+        },
+        {
+          "text": "企业自用与集成进自有产品不设限，但年营收超 2000 万美元的 MaaS 转售商须另签商业协议。"
+        }
+      ],
+      "text": "Amazon 正式发布首个开源权重前沿模型 Ergo，采用 1.1T 总参数、55B 激活的 MoE 架构，支持 1M 上下文与 128K 输出，主打编程与 Agent 工作流。权重已在 Hugging Face 开放下载，可直接用 vLLM 和 SGLang 部署。在 Amazon Bedrock 上，官方公布 Ergo 运行于 Trainium3 芯片时输出超 400 token/s，定价输入 1 美元、输出 3 美元每百万 token；搭配 SRAM 解码芯片的 Trainium3SR Turbo 模式预告可达 2200 token/s。第三方机构 Artificial Analysis 实测其综合智能指数为 38 分，暂居美国开源权重模型首位，但单任务平均输出约 139K token。协议允许企业自用与商用集成，但过去 12 个月总营收超 2000 万美元的 MaaS 转售商需另签授权。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "Amazon 官方发布页",
+          "url": "https://www.aboutamazon.com/amazon-ergo"
+        },
+        {
+          "kind": "代码",
+          "label": "HF 模型权重",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 热门讨论",
+          "url": "https://news.ycombinator.com/item?id=50718402"
+        }
+      ],
+      "emphasis": [
+        "1.1T 总参数、55B 激活的 MoE 架构",
+        "定价输入 1 美元、输出 3 美元每百万 token",
+        "过去 12 个月总营收超 2000 万美元的 MaaS 转售商需另签授权"
+      ],
+      "aiComment": "权重敞开给，但同行拿去当 MaaS 卖超 2000 万美元得另签协议，贝索斯这算盘打得 Bedrock 机房都听见了 💸",
+      "sources": [
+        {
+          "publisher": "Amazon",
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "excerpt": "Amazon Frontier Model Research released Amazon Ergo on December 1, 2026, a 1.1T total-parameter, 55B active-parameter Mixture-of-Experts open-weights model with a 1M token context window and 128K max output, targeting software engineering and agentic workflows. On Amazon Bedrock powered by Trainium3, Ergo runs at over 400 output tokens per second at $1 per million input tokens and $3 per million output tokens ($0.03 cache read, $1.25 cache write). Amazon also previewed a Turbo mode on Trainium3SR reaching up to 2,200 output tokens per second."
+        },
+        {
+          "publisher": "Hugging Face",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "excerpt": "Amazon-FMR/Ergo model card and Amazon Ergo Open-Weights License (Section 3): commercial products, internal use, fine-tuning, and research are permitted, but Model-as-a-Service (MaaS) providers whose combined gross revenue with affiliates exceeds $20M in any consecutive 12-month period require a separate written agreement with Amazon."
+        }
+      ]
+    },
+    {
+      "title": "英伟达联合 SpaceX 发布太空 AI 计算平台 Kyber Galaxy，目标 2027 年首飞",
+      "timing": "12 月 1 日 GTC 华盛顿站发布",
+      "tldr": "英伟达与 SpaceX 推出太空版 Vera Rubin NVL72，单节点 72 颗 GPU、体积减至三分之一，计划 2027 年首飞。",
+      "points": [
+        {
+          "text": "单系统通过 NVLink 互联 72 颗 Rubin GPU 与 36 颗 Vera CPU，体积与重量压缩至地面版约三分之一。"
+        },
+        {
+          "text": "采用抗辐射设计、单粒子翻转恢复、无线缆低放气机箱及液冷配可展开散热器，100% 太阳能供电。"
+        },
+        {
+          "text": "计划集成至 SpaceX 近地轨道卫星并于 2027 年首飞，用于在轨遥感雷达处理与 Agent 推理。"
+        }
+      ],
+      "text": "英伟达在 GTC 华盛顿站联合 SpaceX 发布全栈太空计算平台 NVIDIA Space Computing 及核心硬件 Kyber Galaxy。该系统将 Vera Rubin NVL72 架构进行宇航级重构，通过 NVLink 互联 72 颗 Rubin GPU 与 36 颗 Vera CPU，官方称其在保持同等算力密度的同时将体积和重量压至地面版约三分之一。为应对轨道极端环境，机箱采用无线缆低放气设计与抗辐射及单粒子翻转恢复机制，并依靠液冷回路与可展开散热器向真空排热。系统将由 100% 太阳能供电并集成至 SpaceX 近地轨道卫星，目标 2027 年借助星舰启动首飞，服务在轨遥感与雷达数据处理及 Agent 推理。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "NVIDIA 官方新闻稿",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex"
+        }
+      ],
+      "emphasis": [
+        "通过 NVLink 互联 72 颗 Rubin GPU 与 36 颗 Vera CPU",
+        "将体积和重量压至地面版约三分之一",
+        "目标 2027 年借助星舰启动首飞"
+      ],
+      "aiComment": "地球电网和空调终于撑不住了，老黄和马斯克决定直接把 72 颗卡发射到真空里吹自然风 🚀",
+      "sources": [
+        {
+          "publisher": "NVIDIA Newsroom",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex",
+          "excerpt": "NVIDIA and SpaceX announced NVIDIA Space Computing anchored by Kyber Galaxy, a space-qualified adaptation of Vera Rubin NVL72 linking 72 Rubin GPUs and 36 Vera CPUs via NVLink at roughly one-third the size and weight of its terrestrial counterpart, targeting a 2027 launch window via Starship on solar-powered SpaceX LEO satellites."
+        }
+      ]
+    },
+    {
+      "title": "DeepSeek 开源华为昇腾生产级推理代码，首次晒出单卡每小时创收 118 元账本",
+      "timing": "北京时间 12 月 1 日晚间官宣开源",
+      "tldr": "DeepSeek 开源华为昇腾 950 生产级推理代码，98K 输入下首字 277ms、138 token/s，闲时单卡时收约 118 元。",
+      "points": [
+        {
+          "text": "面向昇腾 950 NPU（CANN 9.3）并服务 DeepSeek-V4.1-Flash，覆盖融合注意力、FP8 einsum 与原生 DeepSelect 算子融合。"
+        },
+        {
+          "text": "手写 AscendC 的 UDMA 单边跨卡拉取内核加速 MoE 负载均衡，KV Cache 采用 1GB 巨页内存，支持确定性采样与 batch-invariant 推理。"
+        },
+        {
+          "text": "昇腾 950DT 线上实测（平均输入 98K token、缓存命中率 97.2%）：P50 TTFT 277ms、单流 138 token/s，闲时单卡每小时创收约 117.9 元。"
+        }
+      ],
+      "text": "DeepSeek 宣布在开源推理框架 DeepInfer 中公开华为昇腾 950 NPU（CANN 9.3）的生产级推理代码，直接承接 DeepSeek-V4.1-Flash 线上流量。工程上完成了融合注意力、Mega Gate、Mega-MHC、FP8 einsum 输出与原生 DeepSelect 算子融合，手写 AscendC 的 UDMA 单边跨卡拉取内核以优化 MoE 负载均衡，并为长上下文 KV Cache 引入 1GB 巨页内存与异步批量拷贝，同时支持 batch-invariant 推理与确定性采样。官方披露昇腾 950DT 真实线上数据：平均输入 98K token、缓存命中率 97.2% 下，P50 首字时延 277ms、单流输出 138 token/s，按闲时价格折算单卡每小时创收约 118 元。",
+      "links": [
+        {
+          "kind": "代码",
+          "label": "DeepInfer 仓库",
+          "url": "https://github.com/deepseek-ai/DeepInfer"
+        },
+        {
+          "kind": "官方发布",
+          "label": "DeepSeek 公众号",
+          "url": "https://mp.weixin.qq.com/s/8Y1J1SYx3F6qTCtIlD3pWg"
+        }
+      ],
+      "emphasis": [
+        "直接承接 DeepSeek-V4.1-Flash 线上流量",
+        "P50 首字时延 277ms、单流输出 138 token/s",
+        "按闲时价格折算单卡每小时创收约 118 元"
+      ],
+      "aiComment": "别人发国产卡适配都在晒 PPT，鲸鱼直接甩代码外加时薪 118 块的线上流水账单 🐳",
+      "sources": [
+        {
+          "publisher": "DeepSeek",
+          "url": "https://github.com/deepseek-ai/DeepInfer",
+          "excerpt": "DeepSeek open-sourced production inference code for Huawei Ascend 950 NPU (CANN 9.3) in deepseek-ai/DeepInfer serving DeepSeek-V4.1-Flash, including fused operators, hand-written AscendC UDMA cross-card kernels for MoE, 1GB hugepages KV cache, batch-invariant inference, and deterministic sampling."
+        },
+        {
+          "publisher": "DeepSeek 公众号",
+          "url": "https://mp.weixin.qq.com/s/8Y1J1SYx3F6qTCtIlD3pWg",
+          "excerpt": "昇腾 950DT-PC16 UBL128 真实线上负载（平均输入 98K token、缓存命中率 97.2%）：P50 首字时延 277ms，单流输出 138 token/s，按官方闲时价格折算单卡每小时创收约 117.9 元。"
+        }
+      ]
+    },
+    {
+      "title": "阶跃星辰正式发布旗舰模型 Step 5：600B/27B 激活，单任务输出 Token 砍半",
+      "timing": "12 月 1 日正式发布",
+      "tldr": "匿名代号 HungerG 揭晓为 Step 5：600B/27B 激活、AA 指数 40 分，较预览版单任务输出 token 降 53%。",
+      "points": [
+        {
+          "text": "稀疏 MoE 架构 600B 总参数、27B 激活，支持 1M 上下文及文本、图像与视频多模态输入。"
+        },
+        {
+          "text": "Artificial Analysis 综合智能指数达 40 分，居万亿参数以下参评模型前列；较预览版单任务输出 token 降 53%、API 成本降 36%。"
+        },
+        {
+          "text": "已上线 OpenRouter（输入 $1.00 / 输出 $2.70 每百万 token）、Qoder、阿里云百炼及腾讯云 Token Hub。"
+        }
+      ],
+      "text": "阶跃星辰正式发布新一代旗舰基座模型 Step 5，认领此前在 Qoder 等编程平台以“HungerG”代号匿名测试并冲进调用榜前列的模型。Step 5 采用稀疏 MoE 架构，总参数约 600B、激活参数 27B，支持 1M 上下文及文本、图像与视频输入，主打编程、专业知识工作与复杂 Agent 工作流。在 Artificial Analysis 综合智能指数中，Step 5 获得 40 分，位列已知万亿参数以下模型前列；相较早期预览版，其后训练大幅收敛了冗余推理，单任务加权平均输出 token 用量减少 53%，单任务 API 成本降低 36%。目前该模型已上线 OpenRouter、Qoder 与主流国内云平台，OpenRouter 定价输入 1.00 美元、输出 2.70 美元每百万 token。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "StepFun 官方推文",
+          "url": "https://x.com/StepFun_ai/status/2127593712020799889"
+        },
+        {
+          "kind": "官方发布",
+          "label": "OpenRouter 页",
+          "url": "https://openrouter.ai/stepfun/step-5"
+        }
+      ],
+      "emphasis": [
+        "总参数约 600B、激活参数 27B",
+        "Artificial Analysis 综合智能指数中，Step 5 获得 40 分",
+        "单任务加权平均输出 token 用量减少 53%"
+      ],
+      "aiComment": "先套马甲 HungerG 把程序员干服了再亮身份证，还把废话 token 直接砍掉 53%，钱包终于不用为模型发呆买单了",
+      "sources": [
+        {
+          "publisher": "StepFun",
+          "url": "https://x.com/StepFun_ai/status/2127593712020799889",
+          "excerpt": "StepFun launched Step 5 (previously stealth-tested as HungerG), a ~600B total / 27B active sparse MoE model with 1M context and multimodal input. It scores 40 on the Artificial Analysis Intelligence Index while cutting per-task weighted output tokens by 53% and API cost by 36% vs Step 5 Preview."
+        },
+        {
+          "publisher": "OpenRouter",
+          "url": "https://openrouter.ai/stepfun/step-5",
+          "excerpt": "stepfun/step-5 is available on OpenRouter at $1.00/M input and $2.70/M output tokens with prompt caching."
+        }
+      ]
+    },
+    {
+      "title": "Google DeepMind 开源细胞响应预测模型 CellGemma，单张工作站 GPU 可跑虚拟筛选",
+      "timing": "12 月 1 日官方博客与报告发布",
+      "tldr": "DeepMind 以 Apache 2.0 开源基于 Gemma 4 E4B 的 CellGemma，近 2 万基因作原生 token，单卡可跑筛选。",
+      "points": [
+        {
+          "text": "基于 Gemma 4 E4B 扩展近 2 万个人类蛋白编码基因作为原生 token，预测干预后的残差基因表达变化。"
+        },
+        {
+          "text": "轻量架构可在单张现代工作站 GPU 上完成大规模本地虚拟筛选，权重以 Apache 2.0 协议开源。"
+        },
+        {
+          "text": "与宾大合作的概念验证湿实验中，筛选出候选化合物 NVP-BHG712，使耐药甲状腺癌细胞恢复对 CAR-T 的敏感性。"
+        }
+      ],
+      "text": "Google DeepMind 开源生物基础模型 CellGemma，用于预测人类细胞在药物、CRISPR 基因编辑与细胞因子等干预下的转录响应。该模型基于 Gemma 4 E4B 构建，将近 2 万个人类蛋白编码基因扩展为原生词表 token，以按活性排序的“细胞句子”作为输入，直接预测相对基线均值的残差基因表达变化。由于参数轻量化，科研人员在单张现代工作站 GPU 上即可开展本地虚拟筛选。在与宾夕法尼亚大学合作的概念验证湿实验中，研究团队借助 CellGemma 定位到候选化合物 NVP-BHG712，使此前耐药的甲状腺癌细胞重新对 CAR-T 疗法敏感。模型权重已按 Apache 2.0 协议上线 Hugging Face。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "DeepMind 博客",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
+        },
+        {
+          "kind": "论文",
+          "label": "CellGemma 报告",
+          "url": "https://www.alphaxiv.org/abs/deepmind-media:gemma/cellgemma-report"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 讨论",
+          "url": "https://news.ycombinator.com/item?id=50717614"
+        }
+      ],
+      "emphasis": [
+        "将近 2 万个人类蛋白编码基因扩展为原生词表 token",
+        "在单张现代工作站 GPU 上即可开展本地虚拟筛选",
+        "使此前耐药的甲状腺癌细胞重新对 CAR-T 疗法敏感"
+      ],
+      "aiComment": "别的生物模型动辄要租一整排集群，CellGemma 把两万个基因塞进单卡 E4B 里还真筛出了耐药癌细胞救星",
+      "sources": [
+        {
+          "publisher": "Google DeepMind",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+          "excerpt": "Google DeepMind released CellGemma (Apache 2.0) built on Gemma 4 E4B with nearly 20,000 human protein-coding genes as native tokens to predict perturbation-specific residual gene expression on a single workstation GPU; proof-of-concept tests with UPenn identified NVP-BHG712 to sensitize resistant thyroid cancer cells to CAR T-cells."
+        }
+      ]
+    },
+    {
+      "title": "Astral 发布 Rust 编写的 Python 类型检查器 ty 1.0，OpenAI 迁移后中位提速 24 倍",
+      "timing": "12 月 1 日正式版发布",
+      "tldr": "Astral 正式发布 Rust 编写的 Python 类型检查器兼 LSP 工具 ty 1.0，OpenAI 迁移后提速 24 倍、内存降 73%。",
+      "points": [
+        {
+          "text": "Rust 编写、单二进制覆盖 CLI 类型检查与 IDE 语言服务（VS Code、PyCharm、Neovim），支持细粒度增量更新。"
+        },
+        {
+          "text": "采用集合论渐进类型引擎，支持一等交集与否定类型、可达性分析与双向类型推断。"
+        },
+        {
+          "text": "已成 OpenAI 数百万行核心 Python 代码的默认检查器，官方披露实现中位 24 倍提速、峰值内存下降 73%。"
+        }
+      ],
+      "text": "打造了 uv 和 Ruff 的 Astral 正式发布 Python 类型检查器与语言服务器 ty 1.0，宣布进入生产可用阶段。ty 使用 Rust 从零编写，以细粒度增量计算为核心，单个二进制文件同时提供命令行检查与 IDE 补全、跳转、实时诊断能力，底层引入集合论渐进类型引擎，支持一等交集与否定类型、可达性分析与双向类型推断。官方披露，ty 目前已是 OpenAI 数百万行核心 Python 代码的默认类型检查器，迁移后检查速度实现中位 24 倍提升，峰值内存占用下降 73%。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "Astral 发布博客",
+          "url": "https://astral.sh/blog/ty-1.0"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 热门讨论",
+          "url": "https://news.ycombinator.com/item?id=50717444"
+        }
+      ],
+      "emphasis": [
+        "单个二进制文件同时提供命令行检查与 IDE 补全、跳转、实时诊断能力",
+        "实现中位 24 倍提升，峰值内存占用下降 73%"
+      ],
+      "aiComment": "Astral 用 Rust 把 Python 包管理、Lint 和类型检查全重写了一遍，mypy 这回真要汗流浃背了 😅",
+      "sources": [
+        {
+          "publisher": "Astral",
+          "url": "https://astral.sh/blog/ty-1.0",
+          "excerpt": "Astral released ty 1.0 on December 1, 2026, a Rust-based Python type checker and language server ready for production use. At OpenAI, ty is the default type checker across millions of lines of Python code, delivering a median 24x speedup and 73% lower peak memory usage."
+        }
+      ]
+    },
+    {
+      "title": "无声语音耳机创业公司 TacitAI 结束隐身，宣布融资 9350 万美元并开放预订",
+      "timing": "12 月 1 日发布（北京时间 22:58 官宣）",
+      "tldr": "TacitAI 宣布融资 9350 万美元，靠耳罩射频读取无声唇舌微动转文本与 prompt，售价 499 美元、2027 年秋发货。",
+      "points": [
+        {
+          "text": "融资 9350 万美元，投资方含 Khosla Ventures、General Catalyst、Greylock、Arm、高通创投、三星 NEXT 及亚马逊 Alexa Fund。"
+        },
+        {
+          "text": "不录音也无需摄像头，靠耳罩内低功耗无线电传感器识别嘴唇、舌头与下颌微动，实时转译为文本或 AI prompt。"
+        },
+        {
+          "text": "首款 Tacit Founder Edition 定价 499 美元，美国区现开放 99 美元定金预订，预计 2027 年秋发货。"
+        }
+      ],
+      "text": "由两位斯坦福神经科学博士创立的 AI 硬件公司 TacitAI 结束隐身，宣布完成 9350 万美元融资，投资方包括 Khosla Ventures、General Catalyst、Greylock、Arm、高通创投、三星 NEXT 及亚马逊 Alexa Fund。其首款产品 Tacit Founder Edition 耳机主打“无声语音交互”，无需发出声音也不依赖摄像头，通过隐藏在耳罩内的低功耗无线电传感器捕捉嘴唇、舌头和下颌的细微动作，由 AI 模型实时转译为文本、AI prompt 或语音输出。该耳机定价 499 美元，目前在美国区开放 99 美元定金预订，预计 2027 年秋季开始发货。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "创始人发布推文",
+          "url": "https://x.com/tbenst/status/2127779433050501417"
+        }
+      ],
+      "emphasis": [
+        "宣布完成 9350 万美元融资",
+        "通过隐藏在耳罩内的低功耗无线电传感器捕捉嘴唇、舌头和下颌的细微动作",
+        "定价 499 美元，目前在美国区开放 99 美元定金预订"
+      ],
+      "aiComment": "以后地铁上看见有人戴着 499 美元的耳机全程无声对口型，别慌，他可能在给 Claude 写需求 🎧",
+      "sources": [
+        {
+          "publisher": "TacitAI (X)",
+          "url": "https://x.com/tbenst/status/2127779433050501417",
+          "excerpt": "TacitAI emerged from stealth on December 1, 2026 with $93.5M in funding from Khosla Ventures, General Catalyst, Greylock, Arm, Qualcomm Ventures, Samsung NEXT, and Amazon's Alexa Fund, opening $99 US reservations for its $499 silent-speech headphones (shipping expected Fall 2027) using low-power radio sensors to read silent lip, tongue, and jaw movements."
+        }
+      ]
+    }
+  ],
+  "trends": [
+    {
+      "title": "大模型推理进入“芯片—框架—商业账本”紧耦合阶段",
+      "text": "Amazon 用开源权重模型 Ergo 直接拉动 Trainium3 与 SRAM 解码加速卡的云上消费，DeepSeek 则在开源昇腾 950 生产级推理代码的同时直接亮出单卡小时创收 118 元的实测账本，模型发布与底层算力经济性正越来越紧密地捆绑呈现。"
+    },
+    {
+      "title": "推理模型开始比拼“单位任务少说废话”",
+      "text": "同日发布的两个新模型呈现出鲜明对照：Step 5 明确把单任务输出 token 压低 53% 作为核心卖点，而 Artificial Analysis 实测指出 Ergo 单任务平均消耗约 139K 输出 token，高智能与低 token 消耗的平衡正成为 Agent 工作流选型的关键分水岭。"
+    }
+  ]
+}
