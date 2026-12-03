@@ -3,7 +3,7 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const routes = window.AgentHubRoutes;
   const asset = file => window.AgentHubRoutes?.asset(file) || file;
-  const isTopicalGroup = id => /^group-[6-9]$|^group-\d{2,}$/.test(String(id || ''));
+  const isTopicalGroup = id => ['group-6', 'group-7', 'group-8', 'group-10'].includes(String(id || ''));
   const scriptLoads = new Map();
   function loadLazyScript(name, version) {
     if (!scriptLoads.has(name)) {

@@ -16,20 +16,23 @@ test('a group is collected from its start date, sectioned in daily when page is 
   assert.deepEqual(collectedGroups('2026-09-30').map(g => g.id), ['group-1', 'group-2', 'group-3', 'group-4']);
   assert.deepEqual(collectedGroups('2026-10-16').map(g => g.id), ['group-1', 'group-2', 'group-3', 'group-4', 'group-5']);
   assert.deepEqual(collectedGroups('2026-10-21').map(g => g.id), ['group-1', 'group-2', 'group-3', 'group-4', 'group-5', 'group-6', 'group-7', 'group-8']);
-  assert.deepEqual(collectedGroups('2026-11-16').map(g => g.id), groupIds);
+  assert.deepEqual(collectedGroups('2026-11-16').map(g => g.id), ['group-1', 'group-2', 'group-3', 'group-4', 'group-5', 'group-9', 'group-6', 'group-7', 'group-8']);
+  assert.deepEqual(collectedGroups('2026-12-02').map(g => g.id), groupIds);
   // Collection predates the fifth group's reader section.
   assert.deepEqual(pageGroups('2026-10-16').map(g => g.id), ['group-1', 'group-2', 'group-3', 'group-4']);
   assert.ok(collectedGroups('2026-10-16').some(g => g.id === 'group-5'));
   assert.ok(!pageGroups('2026-10-19').some(g => g.id === 'group-5'));
   assert.deepEqual(pageGroups('2026-10-20').map(g => g.id), ['group-1', 'group-2', 'group-3', 'group-4', 'group-5']);
-  // Topical groups (group-6..group-8) are optional daily pages and enter weeklyGroups from 2026-10-21.
+  // Topical groups (group-6..group-8, group-10) are optional daily pages and enter weeklyGroups from their start dates.
   assert.deepEqual(pageGroups('2026-10-21').map(g => g.id), ['group-1', 'group-2', 'group-3', 'group-4', 'group-5']);
   assert.deepEqual(pageGroups('2026-11-22').map(g => g.id), ['group-1', 'group-2', 'group-3', 'group-4', 'group-5', 'group-9']);
   assert.deepEqual(optionalPageGroups('2026-10-20').map(g => g.id), []);
   assert.deepEqual(optionalPageGroups('2026-10-21').map(g => g.id), ['group-6', 'group-7', 'group-8']);
+  assert.deepEqual(optionalPageGroups('2026-12-02').map(g => g.id), ['group-6', 'group-7', 'group-8', 'group-10']);
   assert.deepEqual(weeklyGroups('2026-10-20').map(g => g.id), ['group-1', 'group-2', 'group-3', 'group-4', 'group-5']);
   assert.deepEqual(weeklyGroups('2026-10-21').map(g => g.id), ['group-1', 'group-2', 'group-3', 'group-4', 'group-5', 'group-6', 'group-7', 'group-8']);
-  assert.deepEqual(weeklyGroups('2026-11-16').map(g => g.id), groupIds);
+  assert.deepEqual(weeklyGroups('2026-11-16').map(g => g.id), ['group-1', 'group-2', 'group-3', 'group-4', 'group-5', 'group-9', 'group-6', 'group-7', 'group-8']);
+  assert.deepEqual(weeklyGroups('2026-12-02').map(g => g.id), groupIds);
 });
 
 test('daily and weekly pages are always subsets of the groups collected that day', () => {
