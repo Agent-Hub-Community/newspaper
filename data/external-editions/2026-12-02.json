@@ -1,0 +1,364 @@
+{
+  "date": "2026-12-02",
+  "title": "八大巨头响应 NSA 急推后量子迁移，Jeff Dean 种子轮狂揽 12 亿美元",
+  "intro": "AI 密码学新线索把八大科技巨头拉上同一张声明桌；产品侧 Google 实时语音压进 0.39 秒、OpenAI 向 Plus 放开 Dots，Jeff Dean 新公司则一口气拿下 12 亿美元种子轮。",
+  "stories": [
+    {
+      "title": "NSA 急催加速迁移后量子密码，八大科技与 AI 巨头罕见联合响应",
+      "timing": "12 月 2 日发布（NSA 通告与八家公司联合声明同步上线）",
+      "tldr": "前沿 AI 披露密码学新发现后，NSA 敦促立即加速迁移后量子密码，八大巨头联合响应，Cloudflare 澄清现有 PQC 仍安全。",
+      "points": [
+        {
+          "text": "NSA 称前沿 AI 公司已向美政府负责任披露影响部分现行加密体系的新发现，叠加“先窃取、后解密”威胁，呼吁国家安全系统立即加速迁移。"
+        },
+        {
+          "text": "Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 与 Oracle 联合表态，支持尽快切换至 NIST 后量子密码标准。"
+        },
+        {
+          "text": "此前 Anthropic 于 11 月 30 日发布四篇格密码论文引发恐慌；Cloudflare 回应称研究纯属理论，ML-KEM 与 ML-DSA 依然安全，其 73% 人类流量已启用后量子加密。"
+        }
+      ],
+      "text": "美国国家安全局（NSA）12 月 2 日发布紧急通告，敦促国家安全系统所有者、运营商与供应商立即加速向后量子密码（PQC）迁移。NSA 透露，前沿 AI 公司近期向美国政府负责任披露了影响部分现行加密体系安全的新发现，加上攻击者已在囤积密文准备日后解密，继续拖延将直接暴露敏感数据。同日，Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 与 Oracle 八家公司发表联合声明，支持美国政府指导意见并推动全网尽快落地 NIST 后量子标准。此前 Anthropic 于 11 月 30 日公布四篇格密码量子算法论文及 Lean 证明曾引发加密恐慌，Cloudflare 随后发文澄清，该工作纯属理论探索，不撼动已部署的 ML-KEM 与 ML-DSA 安全性，目前 Cloudflare 上 73% 的人类流量已启用后量子加密，亟待淘汰的是传统 RSA 与椭圆曲线密码。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "NSA 紧急建议",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+        },
+        {
+          "kind": "官方发布",
+          "label": "八巨头联合声明",
+          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 热门讨论",
+          "url": "https://news.ycombinator.com/item?id=50730738"
+        }
+      ],
+      "emphasis": [
+        "前沿 AI 公司近期向美国政府负责任披露了影响部分现行加密体系安全的新发现",
+        "八家公司发表联合声明，支持美国政府指导意见并推动全网尽快落地 NIST 后量子标准",
+        "该工作纯属理论探索，不撼动已部署的 ML-KEM 与 ML-DSA 安全性"
+      ],
+      "aiComment": "能让八家天天互掐的科技巨头排排坐发同一份声明，比任何量子算力新闻都更让人汗流浃背 🫠",
+      "sources": [
+        {
+          "publisher": "NSA",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+          "excerpt": "Dec. 2, 2026: NSA advises National Security Systems owners, operators, and vendors to immediately accelerate the transition to post-quantum cryptography (PQC) after frontier AI companies responsibly disclosed recent discoveries impacting the security of some cryptographic systems currently in use."
+        },
+        {
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+          "excerpt": "Joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle supporting U.S. government guidance to accelerate migration to NIST Post-Quantum Cryptography standards across the internet."
+        },
+        {
+          "publisher": "Cloudflare",
+          "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+          "excerpt": "Cloudflare clarified that Anthropic's November 30 lattice-cryptography papers are purely theoretical and do not impact deployed ML-KEM and ML-DSA systems; 73% of human traffic to Cloudflare is already post-quantum encrypted."
+        }
+      ]
+    },
+    {
+      "title": "Google 发布 Gemini 4 Live 与实时翻译模型，首字语音延迟压至 0.39 秒",
+      "timing": "12 月 2 日发布（北京时间 12 月 3 日 01:16 官宣）",
+      "tldr": "Google 推出 Gemini 4 Live 与 Live Translate，首字延迟降至 0.39 秒、新增主动视频，并覆盖 70+ 语言互译。",
+      "points": [
+        {
+          "text": "官方公布 Gemini 4 Live 首字语音响应延迟降至 0.39 秒，较上代 Gemini 3.8 Live 提速超 3 倍，并支持动态调节 thinking 档位。"
+        },
+        {
+          "text": "调用多工具或复杂任务时会先即时口头应答、后台并行处理；新增“主动视频”模式，可在实时画面变化时主动开口提醒。"
+        },
+        {
+          "text": "Gemini 4 Live Translate 覆盖 70 多种语言，官方称启动延迟接近减半并内置自动回声消除，适配外放与穿戴设备。"
+        },
+        {
+          "text": "已通过 Google AI Studio 与 Gemini Live API 开放预览（超 2000 种预设音色），并陆续推送至 Gemini、翻译、Meet 及即将发售的智能眼镜。"
+        }
+      ],
+      "text": "Google 宣布推出新一代实时音频模型 Gemini 4 Live 与 Gemini 4 Live Translate，分别取代 Gemini 3.8 Live 和 Gemini 3.5 Live Translate。官方公布，Gemini 4 Live 将首字语音延迟压至 0.39 秒，较上代提速超 3 倍；遇到复杂请求或工具调用时，模型会先即时口头确认再于后台并行处理，开发者可按需动态切换 thinking 档位。视觉上新增“主动视频”能力，可在监控实时镜头画面变化时主动开口提示。同批发布的 Gemini 4 Live Translate 支持 70 多种语言实时语音互译，官方称首次响应速度接近翻倍，并加入自动回声消除以改善扬声器与穿戴设备体验。两款模型现已在 Google AI Studio 和 Gemini Live API 开放预览，提供超 2000 种预设音色，并正陆续推送至 Gemini 应用、Search Live、Google 翻译、Google Meet 及智能眼镜。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "Google AI 官宣",
+          "url": "https://x.com/GoogleAI/status/2128176366466093527"
+        },
+        {
+          "kind": "报道",
+          "label": "Ars 原文报道",
+          "url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/"
+        },
+        {
+          "kind": "报道",
+          "label": "The Verge 报道",
+          "url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch"
+        }
+      ],
+      "emphasis": [
+        "将首字语音延迟压至 0.39 秒，较上代提速超 3 倍",
+        "新增“主动视频”能力，可在监控实时镜头画面变化时主动开口提示",
+        "支持 70 多种语言实时语音互译，官方称首次响应速度接近翻倍"
+      ],
+      "aiComment": "0.39 秒就能抢答还带“主动视频”自己先开口，以后戴着智能眼镜走神怕是要被 AI 当场点名 🎙️",
+      "sources": [
+        {
+          "publisher": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/",
+          "excerpt": "Google announced Gemini 4 Live (0.39s time-to-first-audio, >3x faster than Gemini 3.8 Live, parallel tool acknowledgement, adjustable thinking levels, proactive video) and Gemini 4 Live Translate (70+ languages, nearly 2x faster startup, automatic echo reduction)."
+        },
+        {
+          "publisher": "The Verge",
+          "url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
+          "excerpt": "Gemini 4 Live and Live Translate are rolling out across the Gemini app, Search Live, Google Translate, Google Meet, Google AI Studio, and the Gemini Live API with over 2,000 preset voices."
+        }
+      ]
+    },
+    {
+      "title": "OpenAI 将常驻 Agent 助手 Dots 放开至全球 ChatGPT Plus，首次覆盖欧洲",
+      "timing": "12 月 2 日发布（北京时间 22:39 官宣）",
+      "tldr": "OpenAI 将常驻后台助手 Dots 下放至全球 $20/月 Plus 与企业计划并首进欧洲，同步带来 Activity View 与钱包支付。",
+      "points": [
+        {
+          "text": "Dots 从高价 Pro 档位扩展至全球 ChatGPT Plus（$20/月）、Pro、Business Standard/Premium，并在 Enterprise 默认启用。"
+        },
+        {
+          "text": "地理范围首次覆盖欧洲经济区（EEA）、英国与瑞士，在欧洲常驻个人助手赛道抢先落地。"
+        },
+        {
+          "text": "定位 24/7 主动云端助手，可监控账单涨价与商品保价、跟踪房源、夜间筛销售线索或提前拦截发布前 bug。"
+        },
+        {
+          "text": "配套推出专属 Activity View 以便随时查看或叫停任务，并新增密码管理器登录及美国区 ChatGPT Wallet 授权支付。"
+        }
+      ],
+      "text": "OpenAI 宣布将常驻个人 Agent 助手 Dots 扩展至全球 ChatGPT Plus、Pro、Business Standard 与 Business Premium 付费计划，并在 ChatGPT Enterprise 中默认开启；同时首次向欧洲经济区（EEA）、英国和瑞士开放。Dots 此前主要面向每月 100 美元的 Pro 订阅开放，此次下放至每月 20 美元的 Plus 档位大幅降低了使用门槛。OpenAI 介绍，Dots 在后台持续运行，可在用户提问前主动处理日常与工作事项，例如盯守宽带账单涨价和商品降价保价、跨网站追踪房源、协调日程，或在夜间寻找销售线索、发现产品发布前 bug 并协助修复。配合此次放量，ChatGPT 移动端与桌面端新增 Activity View 方便用户随时追踪和中止任务，并上线密码管理器登录及面向美国区 Plus/Pro 用户的 ChatGPT Wallet 授权支付功能。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "OpenAI 官方博客",
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
+        },
+        {
+          "kind": "报道",
+          "label": "TC 报道",
+          "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/"
+        }
+      ],
+      "emphasis": [
+        "扩展至全球 ChatGPT Plus、Pro、Business Standard 与 Business Premium 付费计划",
+        "首次向欧洲经济区（EEA）、英国和瑞士开放",
+        "新增 Activity View 方便用户随时追踪和中止任务"
+      ],
+      "aiComment": "月费 20 刀雇个 24 小时盯降价保价的云端打工人，顺便还配了钱包，就怕它帮我省三百块转头自己花掉五百 💸",
+      "sources": [
+        {
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+          "excerpt": "OpenAI brought Dots to ChatGPT Plus worldwide and expanded availability to the EEA, UK, and Switzerland, covering Plus, Pro, Business Standard, Business Premium, and default-on for ChatGPT Enterprise."
+        },
+        {
+          "publisher": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
+          "excerpt": "The rollout adds a dedicated Activity View to monitor or stop background tasks, password manager sign-ins, and ChatGPT Wallet for US Plus/Pro users."
+        }
+      ]
+    },
+    {
+      "title": "Jeff Dean 创业公司 Discovery Loop 完成 12 亿美元种子轮，43 人冲刺自动化科研",
+      "timing": "12 月 2 日发布（北京时间 23:00 官宣）",
+      "tldr": "Jeff Dean 等四人创立的 Discovery Loop 获 12 亿美元种子轮，Alphabet 及 200+ 学者参投。",
+      "points": [
+        {
+          "text": "由 Jeff Dean、Sanjay Ghemawat、Oriol Vinyals 与 Quoc Le 于 2026 年 8 月创立，注册为公益公司（PBC）。"
+        },
+        {
+          "text": "超额认购的 12 亿美元种子轮由 Radical Ventures 与 Khosla Ventures 领投，Lightspeed、Kleiner Perkins、Doerr Capital 与 Alphabet 参投。"
+        },
+        {
+          "text": "个人天使超 200 位，包含 Geoffrey Hinton、Yann LeCun、李飞飞、Jennifer Doudna、John Hennessy 与 Vint Cerf。"
+        },
+        {
+          "text": "创始团队目前 43 人（含 3 位 ACM Prize in Computing 得主），主攻面向机器学习、科学与工程的自动化科研系统。"
+        }
+      ],
+      "text": "由前 Google 首席科学家 Jeff Dean 联合 Sanjay Ghemawat、Oriol Vinyals 和 Quoc Le 创立的 AI 公司 Discovery Loop 宣布完成超额认购的 12 亿美元种子轮融资。公司成立于今年 8 月并采用公益公司（PBC）架构，本轮由 Radical Ventures 与 Khosla Ventures 联合领投，Lightspeed、Kleiner Perkins、Doerr Capital 及 Alphabet 跟投；另有 200 余位个人天使入局，名单包括 Geoffrey Hinton、Yann LeCun、李飞飞、Jennifer Doudna、John Hennessy 与 Vint Cerf。Jeff Dean 在博客中表示，团队创立之初 24 小时内收到数千份求职申请，在没有办公室时便在咖啡馆完成了 400 余场线下面试，目前已组建起 43 人创始团队（含 3 位 ACM Prize in Computing 获奖者），聚焦打造帮助科研与工程人员加速攻克复杂难题的 AI 系统。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "官方融资博客",
+          "url": "https://www.discoveryloop.com/blog/our-seed-round/"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 讨论",
+          "url": "https://news.ycombinator.com/item?id=50740755"
+        }
+      ],
+      "emphasis": [
+        "宣布完成超额认购的 12 亿美元种子轮融资",
+        "另有 200 余位个人天使入局，名单包括 Geoffrey Hinton、Yann LeCun、李飞飞",
+        "目前已组建起 43 人创始团队（含 3 位 ACM Prize in Computing 获奖者）"
+      ],
+      "aiComment": "43 个人人均两千八百万美元种子轮，连办公室都没租先在咖啡馆面完四百场，这就是顶级大牛刷脸的汇率吗 🤡",
+      "sources": [
+        {
+          "publisher": "Discovery Loop",
+          "url": "https://www.discoveryloop.com/blog/our-seed-round/",
+          "excerpt": "Founded in August 2026 by Jeff Dean, Sanjay Ghemawat, Oriol Vinyals, and Quoc Le, Discovery Loop closed an oversubscribed $1.2B seed round led by Radical Ventures and Khosla Ventures with Alphabet and 200+ individual angels; founding team is 43 people including three ACM Prize in Computing winners."
+        }
+      ]
+    },
+    {
+      "title": "OpenAI 撤回对原 Cursor 的断供决定，与 SpaceX 签约继续供应 GPT-6 系列",
+      "timing": "12 月 2 日发布（北京时间 12 月 3 日 07:49 官宣）",
+      "tldr": "OpenAI 撤回对 Grok Build（原 Cursor）的断供通知，与 SpaceX 签下含更严使用保护的新协议并扩大 Astra 供应。",
+      "points": [
+        {
+          "text": "OpenAI 宣布与 SpaceX 达成新协议，旗下模型继续在 Grok Build（原 Cursor）内可用，并向更多开发者与企业扩大 Astra 接入。"
+        },
+        {
+          "text": "SpaceX 收购 Cursor 后，OpenAI 曾于今年 8 月发出原定 11 月 12 日生效的断供通知，到期后一度延期。"
+        },
+        {
+          "text": "OpenAI 称新协议对模型及输出的使用方式增加了更强保护条款，同时结合了自身安全护栏的持续升级。"
+        }
+      ],
+      "text": "OpenAI 与 SpaceX 宣布达成新协议，正式撤回此前切断 Grok Build（原 Cursor）模型供应的决定。OpenAI 表示，旗下模型将继续在 Grok Build 中提供，并面向更多开发者与企业扩大 Astra 模型的接入范围。此前在 SpaceX 收购 Cursor 后，OpenAI 曾于今年 8 月宣布将于 11 月 12 日终止向该编程工具供货，到期时又临时延长了截止日期。按 OpenAI 披露，本次新协议围绕模型及其输出的使用方式引入了更严格的保护机制，并配合 OpenAI 自身安全护栏的持续投入，由此结束了双方持续数月的 API 断供僵局。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "OpenAI 官方推文",
+          "url": "https://x.com/OpenAI/status/2128275305320399293"
+        },
+        {
+          "kind": "报道",
+          "label": "TC 报道",
+          "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/"
+        }
+      ],
+      "emphasis": [
+        "正式撤回此前切断 Grok Build（原 Cursor）模型供应的决定",
+        "面向更多开发者与企业扩大 Astra 模型的接入范围",
+        "围绕模型及其输出的使用方式引入了更严格的保护机制"
+      ],
+      "aiComment": "8 月放话断供、11 月先延期、12 月握手签约，两家老板法庭上吵归吵，真到代码编辑器流量面前谁都舍不得掀桌子 🍿",
+      "sources": [
+        {
+          "publisher": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
+          "excerpt": "OpenAI reversed its August cutoff notice to Cursor (now Grok Build under SpaceX) after reaching a new deal keeping OpenAI models available and expanding Astra access with stronger usage and output protections."
+        }
+      ]
+    },
+    {
+      "title": "Meta 299 美元口袋 AI 挂件 Muse Charm 在美国开售，首批须找 AI 助手下单",
+      "timing": "12 月 1 日美西官宣（北京时间 12 月 2 日 01:30 发布，本周进店）",
+      "tldr": "Meta 推出 299 美元口袋 AI 挂件 Muse Charm，配 2 英寸 OLED 屏与一年 5G，首批须找 AI 助手下单。",
+      "points": [
+        {
+          "text": "定价 299 美元并在美国开售，本周四起登陆 Meta 线下门店，欧盟暂不可用。"
+        },
+        {
+          "text": "外形接近秒表与电子宠物机，配备 2 英寸 OLED 触摸屏、指纹传感器、摄像头、麦克风与扬声器，含 12 个月免费 Verizon 5G 流量。"
+        },
+        {
+          "text": "定位个人 AI 助手 Muse 的随身独立终端，首批订购需在 Muse 应用中直接向 AI 助手下达购买指令。"
+        }
+      ],
+      "text": "Meta CEO 扎克伯格宣布，随身 AI 硬件 Muse Charm 正式开放订购，定价 299 美元，并将于本周四起进驻美国 Meta 线下门店。Muse Charm 体积接近一枚秒表，外形神似电子宠物机，配备 2 英寸 OLED 触摸屏、指纹传感器、摄像头、麦克风与扬声器，定位为 Meta 个人 AI 助手 Muse 的独立便携终端；设备支持 Wi-Fi 与蜂窝独立联网，299 美元售价包含 12 个月免费美国 Verizon 5G 流量，目前暂未在欧盟发售。与常规电商流程不同，Meta 将首批购买入口直接放进 Muse 应用，用户只需开口或发消息让自己的 Muse 助手代为下单即可购买。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "扎克伯格官宣",
+          "url": "https://x.com/finkd/status/2127817557554143561"
+        },
+        {
+          "kind": "报道",
+          "label": "TC 报道",
+          "url": "https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/"
+        },
+        {
+          "kind": "报道",
+          "label": "The Verge 报道",
+          "url": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date"
+        }
+      ],
+      "emphasis": [
+        "定价 299 美元，并将于本周四起进驻美国 Meta 线下门店",
+        "299 美元售价包含 12 个月免费美国 Verizon 5G 流量"
+      ],
+      "aiComment": "买个 299 美元的电子宠物机还得先求 AI 助手帮自己下单，AI 硬件先烈们在天之灵都看傻了 📟",
+      "sources": [
+        {
+          "publisher": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/",
+          "excerpt": "Mark Zuckerberg announced Meta's $299 stopwatch-sized Muse Charm AI device goes on sale this week and hits Meta retail stores Thursday; users can order directly inside the Muse app by asking the assistant."
+        },
+        {
+          "publisher": "The Verge",
+          "url": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date",
+          "excerpt": "Muse Charm includes a 2-inch OLED touchscreen, fingerprint sensor, cameras, mics, speakers, and 12 months of free Verizon 5G cellular service in the US."
+        }
+      ]
+    },
+    {
+      "title": "双榜论文《Video Models as Generative Renderers》梳理 340+ 项工作，定义视频渲染四级规范",
+      "timing": "12 月 1 日提交 arXiv，12 月 2 日登 HF 与 alphaXiv 双榜前五",
+      "tldr": "综述 340+ 项工作与 72 个系统，提出视频模型正从端到端“黑盒发明”回归上游可控的“生成式渲染器”，并给出四级规范阶梯。",
+      "points": [
+        {
+          "text": "arXiv:2612.02428 由 Xinye Li 等 42 位作者发表，12 月 2 日同步进入 HF Daily Papers 与 alphaXiv 热门榜前五。"
+        },
+        {
+          "text": "指出视频生成正回归图形学的“建场景—渲染像素”解耦：上游管结构与规则，视频模型负责忠实条件渲染与细节补全。"
+        },
+        {
+          "text": "梳理 340 余篇研究并对比 72 个代表系统，按上游约束精细度划分 Tier 0 至 Tier 3b 四级规范阶梯。"
+        }
+      ],
+      "text": "由 Xinye Li 等 42 位作者提交的综述论文《Video Models as Generative Renderers》（arXiv:2612.02428）于 12 月 1 日上线 arXiv，并在 12 月 2 日同步跻身 Hugging Face Daily Papers 与 alphaXiv 热门榜前五。作者指出，传统计算机图形学将“构建场景”与“像素渲染”严格解耦，而早期文生视频把两件事揉进同一个黑盒生成器；新近系统正在重新解耦，把内容与运动交由上游提示词、参考素材、程序、游戏引擎或仿真器明确约束，视频模型则退居“生成式渲染器”角色，负责忠实保留上游指定内容并补全视觉细节。论文综合 340 余篇工作并横向对比 72 个代表系统，提出从粗到细的四级条件规范阶梯：Tier 0 文本、Tier 1 主体外观参考、Tier 2 多模态组合、以及由上游空间代理驱动的 Tier 3a（预固定片段）与 Tier 3b（实时演进状态流）。",
+      "links": [
+        {
+          "kind": "论文",
+          "label": "arXiv 论文页",
+          "url": "https://arxiv.org/abs/2612.02428"
+        },
+        {
+          "kind": "讨论",
+          "label": "HF 论文页",
+          "url": "https://huggingface.co/papers/2612.02428"
+        },
+        {
+          "kind": "讨论",
+          "label": "alphaXiv 论文页",
+          "url": "https://www.alphaxiv.org/abs/2612.02428"
+        }
+      ],
+      "emphasis": [
+        "同步跻身 Hugging Face Daily Papers 与 alphaXiv 热门榜前五",
+        "视频模型则退居“生成式渲染器”角色，负责忠实保留上游指定内容并补全视觉细节",
+        "综合 340 余篇工作并横向对比 72 个代表系统，提出从粗到细的四级条件规范阶梯"
+      ],
+      "aiComment": "折腾一圈文生视频，大家终于发现让模型自己编剧本太容易放飞，还是老老实实听游戏引擎指挥当渲染器最靠谱 🎬",
+      "sources": [
+        {
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/abs/2612.02428",
+          "excerpt": "Synthesizes 340+ works and compares 72 representative systems, framing modern controllable video models as generative renderers across a four-tier specification ladder (Tier 0 text through Tier 3a/3b spatial proxies and live-streamed states)."
+        }
+      ]
+    }
+  ],
+  "trends": [
+    {
+      "title": "常驻型个人 AI 助手同步向大众价格带与随身硬件下沉",
+      "text": "同一天内，OpenAI 把原本仅限 100 美元 Pro 的常驻云端助手 Dots 下放到 20 美元 Plus 并率先进入欧洲，Meta 则直接推出 299 美元自带 5G 流量的 Muse Charm 随身终端，Google 也把 0.39 秒延迟的 Gemini 4 Live 铺向手机与智能眼镜，主动式个人助手正从极客尝鲜转向多端大众化竞争。"
+    },
+    {
+      "title": "前沿 AI 研究开始直接触发国家级基础设施安全响应",
+      "text": "从 Anthropic 发布格密码理论论文到前沿 AI 公司向美政府负责任披露新发现，再到 NSA 紧急发声与八家科技巨头联合表态，AI 辅助数学与安全研究已不再停留在学术圈讨论，正直接倒逼互联网底层加密标准的迁移节奏。"
+    }
+  ]
+}
