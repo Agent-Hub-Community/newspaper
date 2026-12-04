@@ -1,0 +1,392 @@
+{
+  "date": "2026-12-03",
+  "title": "MiniMax 发布 2.74T 旗舰 M4，Cognition 估值冲上 780 亿美元",
+  "intro": "算力约束下模型与资本都在走极端：MiniMax 把 2.74T 多模态 MoE 搬上 SSD 卸载与昇腾集群，Cognition 估值七个月翻三倍；参议院质询黄仁勋芯片走私，DeepSeek 则首次给 L3 前沿模型划下开源红线。",
+  "stories": [
+    {
+      "title": "MiniMax 发布 2.74T 原生多模态模型 M4，用 SSD 卸载 KV 缓存硬刚算力瓶颈",
+      "timing": "12 月 3 日发布（GitHub 仓库北京时间 15:05 上线）",
+      "tldr": "MiniMax 推出 2.74T 总参数、66B 激活的原生多模态 MoE 模型 M4，支持 1M 上下文与 SSD KV 卸载，API 首发且权重待开源。",
+      "points": [
+        {
+          "text": "总参数 2.74T（社区常称近 3T）、单 token 激活 66B，原生多模态 MoE 架构，上下文窗口 1M token。"
+        },
+        {
+          "text": "引入 MiniMax Sparse Attention 2（MSA2）与 MFlashKV，将运行时 KV 缓存直接卸载至 SSD 以缓解异构硬件的 HBM 瓶颈。"
+        },
+        {
+          "text": "采用先多集群并行训练垂类专家、再经多教师在线策略蒸馏（MOPD）统一收敛的 RL 扩展方案。"
+        },
+        {
+          "text": "官方公布在昇腾 950DT 上的吞吐高于多款跑在 GB300 上的更小开源模型；API 已上线（输入 $0.80 / 输出 $3.10 每百万 token），开源权重注明即将发布。"
+        }
+      ],
+      "text": "MiniMax 在 GitHub 发布旗舰级原生多模态 MoE 模型 MiniMax M4，总参数 2.74T、单 token 激活 66B，支持 1M token 上下文。面对显存与算力约束，团队以模型与系统协同设计应对：通过 MiniMax Sparse Attention 2（MSA2）搭配 MFlashKV，把运行时 KV 缓存直接卸载到 SSD，在多类加速卡上缓解 HBM 容量瓶颈；强化学习阶段则先在多集群并行训练垂类专家，再经多教师在线策略蒸馏（MOPD）融合为统一模型。官方公布，M4 在长程编程与 agent 任务上推进了开源权重前沿，在昇腾 950DT 上的吞吐与延迟表现优于多款运行在 GB300 上的更小开源模型。M4 现已通过 API 与编程订阅上线（标准定价输入 0.80 美元、输出 3.10 美元每百万 token），仓库注明模型权重将在后续开放下载。",
+      "links": [
+        {
+          "kind": "代码",
+          "label": "M4 GitHub 仓库",
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 热门讨论",
+          "url": "https://news.ycombinator.com/item?id=50747624"
+        }
+      ],
+      "emphasis": [
+        "总参数 2.74T、单 token 激活 66B，支持 1M token 上下文",
+        "把运行时 KV 缓存直接卸载到 SSD",
+        "在昇腾 950DT 上的吞吐与延迟表现优于多款运行在 GB300 上的更小开源模型"
+      ],
+      "aiComment": "HBM 不够就拿 SSD 顶上，2.74T 参数跑出每百万输入 0.8 刀，硬盘厂商今晚怕是要笑着加单了 💾",
+      "sources": [
+        {
+          "publisher": "MiniMax GitHub",
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "excerpt": "MiniMax-M4 is an open-weight, natively multimodal MoE model with 2.74T total parameters, 66B active parameters per token, and a 1M-token context window, using MSA2 + MFlashKV for SSD KV offloading and MOPD for RL consolidation."
+        }
+      ]
+    },
+    {
+      "title": "Cognition 融资超 30 亿美元估值冲至 780 亿美元，Devin 年化营收突破 14 亿美元",
+      "timing": "12 月 3 日发布（官方博客 2026.12.03 官宣）",
+      "tldr": "Devin 母公司 Cognition 获超 30 亿美元新融资、估值七个月翻三倍至 780 亿美元，年化营收从近 9 亿涨破 14 亿美元。",
+      "points": [
+        {
+          "text": "本轮由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 与 Avenir 领投，年内估值从 5 月 260 亿、9 月 480 亿连跳至 780 亿美元。"
+        },
+        {
+          "text": "自 9 月以来，Devin 日均合并 PR 增长 95%，年化营收从近 9 亿美元增至超 14 亿美元，单次会话成本最高降低 40%。"
+        },
+        {
+          "text": "新资金主投“同事团队式”常驻 Devin Bots 与软件安全能力 Devin Security 2.0，目前约 20% 会话涉及安全工作，安全扫描量两月涨 5 倍。"
+        },
+        {
+          "text": "官方披露客户含 NVIDIA、高盛、奔驰、NASA 与美海军，花旗已在 1.4 万名工程师中部署并节省 30% 技术外包支出。"
+        }
+      ],
+      "text": "AI 编程公司 Cognition 宣布完成超 30 亿美元融资，投后估值达到 780 亿美元，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures 与 Avenir 领投。这是其今年第三次大额融资，估值在七个月内从 5 月的 260 亿美元、9 月的 480 亿美元翻了三倍。Cognition 披露，自 9 月上轮融资以来，Devin 日均合并 PR 数增长 95%，年化营收从近 9 亿美元跃升至超过 14 亿美元，同时单次会话成本最高压降 40%。公司计划将新资金投向两大方向：一是可长期接管整块业务模块的 Devin Bots，二是应对 AI 挖洞浪潮的 Devin Security 2.0——目前约 20% 的 Devin 会话与安全相关，安全扫描量过去两个月增长 5 倍。客户名单已涵盖花旗（1.4 万名工程师部署）、高盛、NVIDIA、NASA 与美国海军。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "Cognition 官博",
+          "url": "https://cognition.com/blog/cognition-at-78b"
+        }
+      ],
+      "emphasis": [
+        "完成超 30 亿美元融资，投后估值达到 780 亿美元",
+        "年化营收从近 9 亿美元跃升至超过 14 亿美元",
+        "约 20% 的 Devin 会话与安全相关，安全扫描量过去两个月增长 5 倍"
+      ],
+      "aiComment": "七个月估值从 260 亿一路干到 780 亿，以后程序员招人面试怕是要先问你带过几个 Devin Bot 💸",
+      "sources": [
+        {
+          "publisher": "Cognition",
+          "url": "https://cognition.com/blog/cognition-at-78b",
+          "excerpt": "Cognition raised over $3 billion at a $78 billion valuation; since September, daily merged Devin PRs rose 95%, revenue run-rate grew from nearly $900M to over $1.4B, and security scans grew 5x in two months."
+        }
+      ]
+    },
+    {
+      "title": "黄仁勋复任 NVIDIA CEO 后赴美参议院作证，首次承认芯片走私中国确实存在",
+      "timing": "12 月 3 日公开听证（美国参议院银行委员会）",
+      "tldr": "黄仁勋复任 CEO 后首登国会公开听证，面对 Megaspeed 与两党质询首次承认受限芯片存在走私流入中国，但否认公司违规。",
+      "points": [
+        {
+          "text": "继本周接受众议院 11 小时闭门问询后，黄仁勋在短暂辞职并复任 CEO 后首次公开出席参议院银行委员会近 4 小时听证。"
+        },
+        {
+          "text": "一改此前口径，黄仁勋在两党追问下承认高端芯片确经第三国中间商与走私渠道流入中国，称“直到近期才看清 NVIDIA 在地缘政治中的位置”。"
+        },
+        {
+          "text": "围绕新加坡云商 Megaspeed 及前高管 Alice Huang 关联争议，黄仁勋否认预先知情芯片违规转运，坚持公司严格遵守出口管制。"
+        },
+        {
+          "text": "两党参议员普遍表示不满，委员会主席 Tim Scott 质疑其将商业利润置于国家安全之上，多名议员暗示将推进进一步调查。"
+        }
+      ],
+      "text": "据 Politico 报道，NVIDIA CEO 黄仁勋 12 月 3 日出席美国参议院银行委员会公开听证会，这是其短暂辞职并复任 CEO 后首次公开接受国会质询，此前他刚经历众议院 11 小时闭门问询。面对两党议员长达近四小时的密集追问，黄仁勋一改过往否认存在大规模违规流向的说法，首次公开承认受限的高端 NVIDIA 芯片确实存在经由第三国中间商与走私渠道流入中国的情况，并坦言自己与公司“直到近期才看清 NVIDIA 在地缘政治中的位置”。听证焦点高度集中在新加坡云厂商 Megaspeed 及相关人员争议上，黄仁勋坚持公司严格遵守美国出口法规、并不知情对方将受限芯片转运中国；但包括委员会主席 Tim Scott 与参议员 Elizabeth Warren、Pete Ricketts 在内的两党议员均对其证词与合规监管提出严厉质疑。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "Politico 报道",
+          "url": "https://www.politico.com/news/2026/12/03/jensen-huang-senate-testimony-01192031"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 热议",
+          "url": "https://news.ycombinator.com/item?id=50753804"
+        }
+      ],
+      "emphasis": [
+        "首次公开承认受限的高端 NVIDIA 芯片确实存在经由第三国中间商与走私渠道流入中国的情况",
+        "坚持公司严格遵守美国出口法规、并不知情对方将受限芯片转运中国"
+      ],
+      "aiComment": "刚复任 CEO 先挨众议院 11 小时闭门拷打，转头又上参议院硬扛 4 小时，皮衣再厚也架不住两党混合双打 🫠",
+      "sources": [
+        {
+          "publisher": "Politico",
+          "url": "https://www.politico.com/news/2026/12/03/jensen-huang-senate-testimony-01192031",
+          "excerpt": "Nvidia CEO Jensen Huang testified before the Senate Banking Committee on Dec. 3, 2026, acknowledging restricted chips have been smuggled to China while maintaining Nvidia complies with U.S. export laws amid bipartisan criticism."
+        }
+      ]
+    },
+    {
+      "title": "DeepSeek 发布 AI 系统性风险管理政策，为 L3 前沿模型划定开源权重红线",
+      "timing": "12 月 3 日公布（官网透明度中心上线，21:47 媒体报道）",
+      "tldr": "DeepSeek 在透明度中心公布三级前沿风险治理框架，明确 L3 级全球前沿模型若无法证明充分安全裕度，将不得公开权重。",
+      "points": [
+        {
+          "text": "聚焦网络攻击、生化风险、有害操纵与失控四大高影响双用途系统性风险，是中国头部 AI 实验室首份详尽前沿安全治理框架。"
+        },
+        {
+          "text": "区分“权重发布”与“托管服务”双通道：前者因脱离服务层护栏而倚重内生安全，后者叠加应用层多层防护。"
+        },
+        {
+          "text": "L1（低于最强开源）常规放行；L2（达或超最强开源但低于全球前沿）须红线分析、严格缓解与明确批准，开源权重前须做无护栏评测。"
+        },
+        {
+          "text": "L3（达或超全球前沿）必须通过红线分析并内部记录充分安全裕度，否则不得公开模型权重，但文件仍重申对开源权重范式的长期承诺。"
+        }
+      ],
+      "text": "DeepSeek 在官网透明度中心发布《DeepSeek AI 系统性风险管理政策摘要》，首次系统披露面向前沿模型的风险评估与发布门槛。政策围绕网络攻击、生化武器门槛、大规模有害操纵及模型失控四类高影响双用途风险展开，并将分发拆分为“公开权重”与“托管服务”双通道管理——前者因用户本地运行会剥离服务侧护栏而重点考核内生安全。按基准能力划分为三级标准：L1 级（低于当前最强开源模型）可常规上线并开源；L2 级（达到或超过最强开源但低于全球前沿）须经红线分析、严格缓解并获明确批准，开源前须完成无护栏评测；L3 级（达到或超过全球前沿）除非能证明剩余风险与安全红线间存在充分安全裕度并完成内部留档，否则不得公开模型权重。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "DeepSeek 透明度",
+          "url": "https://www.deepseek.com/transparency/"
+        },
+        {
+          "kind": "报道",
+          "label": "IT之家报道",
+          "url": "https://www.ithome.com/1/036/622.htm"
+        }
+      ],
+      "emphasis": [
+        "围绕网络攻击、生化武器门槛、大规模有害操纵及模型失控四类高影响双用途风险展开",
+        "除非能证明剩余风险与安全红线间存在充分安全裕度并完成内部留档，否则不得公开模型权重"
+      ],
+      "aiComment": "连最爱 MIT 开源的 DeepSeek 都提前写好了 L3 不开源权重条款，看来下一代模型自己都有点怕 🐳",
+      "sources": [
+        {
+          "publisher": "DeepSeek 透明度中心",
+          "url": "https://www.deepseek.com/transparency/",
+          "excerpt": "DeepSeek published its AI Systemic Risk Management Policy Summary establishing four risk pillars, two release channels, and L1-L3 capability thresholds."
+        },
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/036/622.htm",
+          "excerpt": "L3 级要求模型能力达到或超过全球前沿水平时必须进行红线分析，除非能够证明剩余风险与安全红线之间存在充分的安全裕度并完成内部记录，否则不得公开模型权重。"
+        }
+      ]
+    },
+    {
+      "title": "Cloudflare 将全网后量子迁移提前两年至 2027 年底，Tailscale v1.106 同步上线后量子握手",
+      "timing": "12 月 3 日发布（接续前一日 NSA 紧急通告的工程落地）",
+      "tldr": "受 AI 密码学进展与 NSA 通告推动，Cloudflare 宣布 2027 年底全面后量子化，Tailscale v1.106 同步默认启用 ML-KEM-768 混合握手。",
+      "points": [
+        {
+          "text": "Cloudflare 启动 Project Quantum Leap，将全网与内部设施全面迁移至后量子密码的时间表从 2029 年大幅提前两年至 2027 年底。"
+        },
+        {
+          "text": "路线图明确 2027 年 Q1 就绪后量子 Merkle Tree 证书，Q2 支持后量子 JWT、TLS 与 SSH，年底覆盖全部产品并要求关键供应商达标。"
+        },
+        {
+          "text": "同日 Tailscale 发布 v1.106 客户端，两台 v1.106 及以上设备建立隧道时自动采用 WireGuard 叠加临时 ML-KEM-768 的混合握手。"
+        },
+        {
+          "text": "混合方案可抵御“先窃取、后解密”攻击，只要 WireGuard 或 ML-KEM-768 任一算法安全即保密钥不失，旧客户端自动平滑回退。"
+        }
+      ],
+      "text": "继前一日美国 NSA 紧急敦促加速后量子迁移后，互联网基础设施厂商 12 月 3 日迅速给出工程落地方案。Cloudflare 宣布启动 Project Quantum Leap，明确点出 AI 加速密码学研究是量子计算机之外的第二重推力，决定将全网、产品与内部基础设施全面后量子化的目标从 2029 年提前两年至 2027 年底：2027 年第一季度就绪后量子 Merkle Tree 证书，第二季度覆盖后量子 JWT、TLS 与 SSH，年底前要求关键供应商同步达标。同日，Tailscale 在 v1.106 版本中落地第一步后量子升级，两台已更新设备建连时会自动在标准 WireGuard 握手之上叠加临时 ML-KEM-768 密钥交换，以抵御“先窃取、后解密”威胁，遇到旧版客户端则无感回退。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "CF 官方博客",
+          "url": "https://blog.cloudflare.com/project-quantum-leap/"
+        },
+        {
+          "kind": "官方发布",
+          "label": "Tailscale 博客",
+          "url": "https://tailscale.com/blog/pqc-key-exchange"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 讨论",
+          "url": "https://news.ycombinator.com/item?id=50744609"
+        }
+      ],
+      "emphasis": [
+        "将全网、产品与内部基础设施全面后量子化的目标从 2029 年提前两年至 2027 年底",
+        "自动在标准 WireGuard 握手之上叠加临时 ML-KEM-768 密钥交换"
+      ],
+      "aiComment": "昨天 NSA 刚发急件，今天 Cloudflare 把 2029 DDL 砍到 2027，安全团队年假彻底泡汤 🚑",
+      "sources": [
+        {
+          "publisher": "Cloudflare",
+          "url": "https://blog.cloudflare.com/project-quantum-leap/",
+          "excerpt": "Cloudflare accelerated its full post-quantum roadmap by two years from 2029 to the end of 2027 under Project Quantum Leap, citing AI-accelerated cryptography research and the Dec. 2 NSA/CISA/ONCD statement."
+        },
+        {
+          "publisher": "Tailscale",
+          "url": "https://tailscale.com/blog/pqc-key-exchange",
+          "excerpt": "Tailscale v1.106 introduces an automatic hybrid WireGuard + ephemeral ML-KEM-768 handshake between updated devices to protect against harvest-now-decrypt-later attacks."
+        }
+      ]
+    },
+    {
+      "title": "Black Forest Labs 发布 FLUX 3.1 Image：3 秒出图，新增画笔蒙版与 10 图多参考编辑",
+      "timing": "12 月 3 日发布（官方博客与 API 同步上线）",
+      "tldr": "BFL 推出 FLUX 3.1 Image，1 MP 出图约 3 秒，新增画笔蒙版与最多 10 张参考图控制，API 定价 $0.015/$0.030。",
+      "points": [
+        {
+          "text": "官方公布 1 MP 图像生成与编辑耗时约 3 秒，最高 16 MP（4K）低于 15 秒；第三方 Elo 排名较 FLUX 3 Image 上升 14 位并高于 Nano Banana 2.1。"
+        },
+        {
+          "text": "新增画笔蒙版局部改图，仅重绘涂抹区域而锁定其余像素，支持十六进制精确改色与单次最多 32 个边界框定位。"
+        },
+        {
+          "text": "支持单次输入最多 10 张参考图保持角色、商品与风格一致，并可在图中替换或翻译文字且匹配原有字体与光照。"
+        },
+        {
+          "text": "API 提供 Fast（$0.015/张 1 MP）与 Quality（$0.030/张 1 MP）两档定价（均含输入图），同时开放企业权重授权私域微调。"
+        }
+      ],
+      "text": "Black Forest Labs 发布新一代图像生成与编辑模型 FLUX 3.1 Image，主打近实时速度与像素级可控编辑。官方公布，模型可在约 3 秒内完成 1 MP 图像生成或修改，最高 16 MP（4K）分辨率耗时不到 15 秒，在第三方 Elo 榜单中较 FLUX 3 Image 上升 14 位并超过 Nano Banana 2.1。新版本重点补强生产级精修能力：用户可用画笔涂抹蒙版限定修改区域而保持其余画面纹丝不动，支持十六进制色值指定、最多 32 个边界框精准排版，以及单次最多 10 张参考图维持角色与商品一致性。模型现已登陆 Image Studio 与 BFL API，提供 Fast（0.015 美元/张 1 MP）与 Quality（0.030 美元/张 1 MP）两档模式，企业还可授权权重在自有基础设施上微调。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "BFL 官方博客",
+          "url": "https://bfl.ai/blog/flux-3-1"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 讨论",
+          "url": "https://news.ycombinator.com/item?id=50750293"
+        }
+      ],
+      "emphasis": [
+        "约 3 秒内完成 1 MP 图像生成或修改，最高 16 MP（4K）分辨率耗时不到 15 秒",
+        "提供 Fast（0.015 美元/张 1 MP）与 Quality（0.030 美元/张 1 MP）两档模式"
+      ],
+      "aiComment": "一分半美金三秒钟出图还能拿画笔指哪改哪，电商美工连夜把 PS 里的套索工具供起来当古董了 🎨",
+      "sources": [
+        {
+          "publisher": "Black Forest Labs",
+          "url": "https://bfl.ai/blog/flux-3-1",
+          "excerpt": "FLUX 3.1 Image generates and edits 1 MP images in ~3 seconds (16 MP in <15s), adds mask-based brush editing, up to 32 bounding boxes and 10 reference images, at $0.015 (fast) or $0.030 (quality) per 1 MP image."
+        }
+      ]
+    },
+    {
+      "title": "欧盟资助的 OpenEuroLLM 开源首款模型 Prelude 9B：Apache 2.0 公开权重、10T 数据配方与日志",
+      "timing": "12 月 3 日发布（HN 获 881 赞）",
+      "tldr": "欧盟 OpenEuroLLM 联盟以 Apache 2.0 端到端开源 9B 基座模型 Prelude，公开 10T token 数据配方、中间检查点与训练日志。",
+      "points": [
+        {
+          "text": "遵循 Qwen 3 稠密架构（36 层、自研 256K 欧洲多语种分词器），上下文从 4K 扩展至 256K，开箱兼容 vLLM 与 SGLang。"
+        },
+        {
+          "text": "在意大利 CINECA 超算 Leonardo 上用 1,024 块 GPU 训练约 10T token，覆盖 35 种语言（80% 英文/数学/代码，20% 欧洲等其他语言）。"
+        },
+        {
+          "text": "按 Apache 2.0 端到端开源基座、预退火/退火后及中间检查点、训练数据目录与打包代码、W&B 训练日志和评测套件。"
+        },
+        {
+          "text": "官方明确当前为未经指令微调与安全对齐的纯文本基座模型，不直接作为聊天助手使用，指令微调版预计数周后发布。"
+        }
+      ],
+      "text": "由欧盟联合资助的 OpenEuroLLM 联盟发布首款正式模型 Prelude 9B，以 Apache 2.0 协议实现罕见的端到端全开源。该模型采用类 Qwen 3 的 36 层纯文本稠密架构，配备面向欧洲语言自研的 256K SentencePiece 分词器，上下文从 4K 扩展至 256K；整个训练在意大利 CINECA 超算 Leonardo 上动用 1,024 块 GPU 完成，累计消耗约 10T token，覆盖 35 种语言（80% 为英文、数学与代码，20% 分布于欧洲等其他语言）。除主权重外，联盟同步公开了预退火与退火后权重、中间检查点、训练数据目录与代码、W&B 训练日志及评测结果，开箱支持 transformers、vLLM 与 SGLang。团队强调 Prelude 9B 尚属未对齐基座模型，指令微调版将在数周后推出。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "Prelude 公告",
+          "url": "https://openeurollm.eu/blog/prelude-announcement"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 热门讨论",
+          "url": "https://news.ycombinator.com/item?id=50749376"
+        }
+      ],
+      "emphasis": [
+        "以 Apache 2.0 协议实现罕见的端到端全开源",
+        "同步公开了预退火与退火后权重、中间检查点、训练数据目录与代码、W&B 训练日志及评测结果"
+      ],
+      "aiComment": "连 W&B 日志和 10T 数据配方都打包 Apache 2.0 端上桌，架构还顺手抄了 Qwen 3 作业 👏",
+      "sources": [
+        {
+          "publisher": "OpenEuroLLM",
+          "url": "https://openeurollm.eu/blog/prelude-announcement",
+          "excerpt": "Prelude 9B is a 36-layer Qwen 3-style dense base model trained on 1,024 GPUs (~10T tokens, 35 languages, 256k context) on Leonardo, released end-to-end under Apache 2.0 with checkpoints, data recipes, code, and W&B logs."
+        }
+      ]
+    },
+    {
+      "title": "Mistral 推出汽车碰撞物理基础模型 Crashtral，秒级预测整车正面碰撞形变",
+      "timing": "12 月 3 日发布（官方博客与论文 arXiv:2612.04257 同步上线）",
+      "tldr": "Mistral 发布 1.5B 物理基础模型 Crashtral，把数小时的整车碰撞有限元仿真压至秒级，计划 2027 年 1 月开源权重。",
+      "points": [
+        {
+          "text": "Mistral Forged 系列首个物理基础模型，旗舰版 1.5B 参数，将量产车网格、零部件与焊点等结构连接词元化输入 Transformer。"
+        },
+        {
+          "text": "在涵盖 8 款车型的 4 万余次整车碰撞仿真上预训练，官方评测显示其可在秒级预测正面碰撞轨迹与形变，达到毫米级精度并跨车型泛化。"
+        },
+        {
+          "text": "定位为车企早期设计快速筛选工具，用于替代部分高耗时有限元分析（FEA）初筛，不取代高精度仿真或法规实车碰撞测试。"
+        },
+        {
+          "text": "Stellantis 与 BMW 等工业伙伴已启动专有数据评估，当前开放早期预览，权重计划于 2027 年 1 月在 Hugging Face 开源。"
+        }
+      ],
+      "text": "Mistral AI 发布 Forged 系列首个物理基础模型 Mistral Crash Dynamics（简称 Crashtral）并公开论文，将缩放定律引入整车碰撞仿真。Crashtral 旗舰版参数量 1.5B，通过专用 Transformer 架构对量产汽车的三维网格、部件及焊点连接进行词元化，在覆盖 8 款车型的 4 万余次整车碰撞仿真上完成预训练。官方评测显示，模型可将传统有限元分析（FEA）需耗时数小时乃至数天的正面碰撞形变预测压缩至秒级，在结构形变上达到毫米级精度并能泛化至新车型。Mistral 明确其定位是帮助工程师在设计早期快速筛选方案，而非取代法规实车碰撞测试。目前 Stellantis、BMW 等客户已接入评估，模型开放早期预览，预计 2027 年 1 月在 Hugging Face 开源权重。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "Mistral 官博",
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/"
+        },
+        {
+          "kind": "论文",
+          "label": "arXiv 论文页",
+          "url": "https://arxiv.org/abs/2612.04257"
+        },
+        {
+          "kind": "讨论",
+          "label": "alphaXiv 讨论",
+          "url": "https://www.alphaxiv.org/abs/2612.04257"
+        }
+      ],
+      "emphasis": [
+        "在覆盖 8 款车型的 4 万余次整车碰撞仿真上完成预训练",
+        "可将传统有限元分析（FEA）需耗时数小时乃至数天的正面碰撞形变预测压缩至秒级",
+        "预计 2027 年 1 月在 Hugging Face 开源权重"
+      ],
+      "aiComment": "别的模型还在卷写代码，Mistral 已经拉着宝马和 Stellantis 在电脑里秒级撞车了，还真叫 Crashtral 🚗",
+      "sources": [
+        {
+          "publisher": "Mistral AI",
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "excerpt": "Mistral Crash Dynamics (Crashtral) is a 1.5B physics foundation model pretrained on 40,000+ whole-vehicle crash simulations that predicts frontal-impact deformation in seconds; open weights are planned for January 2027."
+        },
+        {
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/abs/2612.04257",
+          "excerpt": "Crashtral tokenizes production vehicle meshes and structural connectors to predict full-vehicle crash trajectories and demonstrates scaling laws in crash simulation."
+        }
+      ]
+    }
+  ],
+  "trends": [
+    {
+      "title": "后量子密码迁移从政策预警迅速转向基础设施硬截止时间",
+      "text": "前一日 NSA 通告与八大巨头声明刚落地，Cloudflare 便将全网后量子化目标从 2029 年提前两年至 2027 年底，Tailscale 也在 v1.106 立刻上线 WireGuard 叠加 ML-KEM-768 混合握手，AI 密码学进展正倒逼网络基础设施把迁移从远期规划拉进年度排期。"
+    },
+    {
+      "title": "开源大模型在极度透明与前沿红线之间出现明显分化",
+      "text": "同一天内，欧盟资助的 OpenEuroLLM 以 Apache 2.0 端到端公开了 10T 数据配方与训练日志，而长期坚持开放权重的 DeepSeek 则首次发布 L1–L3 风险政策，明确 L3 级前沿模型若无充分安全裕度将不得公开权重，开源生态正在中等规模全透明与前沿能力分级管控间走向分层。"
+    }
+  ]
+}
