@@ -21,11 +21,11 @@
     "masthead": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["eyebrow", "label", "message"],
+      "required": ["eyebrow", "label"],
       "properties": {
         "eyebrow": { "type": "string", "minLength": 1, "maxLength": 80 },
         "label": { "type": "string", "minLength": 1, "maxLength": 40 },
-        "message": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "message": { "type": "string", "minLength": 0, "maxLength": 100 },
         "footerNote": { "type": "string", "minLength": 1, "maxLength": 100 },
         "art": {
           "type": "object",

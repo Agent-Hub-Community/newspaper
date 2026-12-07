@@ -80,11 +80,12 @@ test('selection priority honors ?theme= preview > live campaign > edition archiv
     context.window.AgentHubSkins.selectSkin(loaded.data, preview, Date.parse(iso), ctx)?.id || null;
 
   // Outside any campaign, edition binding activates only on bound edition dates
-  assert.equal(select(null, '2026-12-10T12:00:00+08:00', { editionDate: '2026-11-20', pageKind: 'daily' }), 'riemann-proof');
-  assert.equal(select(null, '2026-12-10T12:00:00+08:00', { editionDate: '2026-11-21', pageKind: 'daily' }), 'riemann-proof');
-  assert.equal(select(null, '2026-12-10T12:00:00+08:00', { editionDate: '2026-11-18', pageKind: 'daily' }), null);
+  assert.equal(select(null, '2026-12-20T12:00:00+08:00', { editionDate: '2026-11-20', pageKind: 'daily' }), 'riemann-proof');
+  assert.equal(select(null, '2026-12-20T12:00:00+08:00', { editionDate: '2026-11-21', pageKind: 'daily' }), 'riemann-proof');
+  assert.equal(select(null, '2026-12-20T12:00:00+08:00', { editionDate: '2026-11-18', pageKind: 'daily' }), null);
   // Active campaign beats edition binding
   assert.equal(select(null, '2026-10-02T12:00:00+08:00', { editionDate: '2026-11-20', pageKind: 'daily' }), 'national-day');
+  assert.equal(select(null, '2026-12-08T12:00:00+08:00', { editionDate: '2026-11-20', pageKind: 'daily' }), 'neurips-2026');
   // Explicit preview beats everything, including default override
   assert.equal(select('riemann-proof', '2026-10-02T12:00:00+08:00', { pageKind: 'daily' }), 'riemann-proof');
   assert.equal(select('default', '2026-11-22T12:00:00+08:00', { editionDate: '2026-11-20', pageKind: 'daily' }), null);

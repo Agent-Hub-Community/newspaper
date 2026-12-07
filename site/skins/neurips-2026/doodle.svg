@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 96" width="180" height="96" fill="none" role="img" aria-label="悉尼歌剧院风帆剪影、达令港水波与神经网络星图插画">
+  <defs>
+    <linearGradient id="harbour-glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5ad64" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#6cd2e2" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#6cd2e2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sail-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2fafb" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#6cd2e2" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="sail-warm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7b36d" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#f5ad64" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="water-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6cd2e2" stop-opacity="0.05"/>
+      <stop offset="35%" stop-color="#6cd2e2" stop-opacity="0.75"/>
+      <stop offset="65%" stop-color="#f5ad64" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#6cd2e2" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .nips-pulse { animation: nips-breathe 3.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .nips-pulse.p2 { animation-delay: 0.9s; }
+    .nips-pulse.p3 { animation-delay: 1.8s; }
+    .nips-pulse.p4 { animation-delay: 2.7s; }
+    @keyframes nips-breathe { 0%, 100% { opacity: 0.28; transform: scale(1); } 50% { opacity: 0.92; transform: scale(1.38); } }
+    @media (prefers-reduced-motion: reduce) { .nips-pulse { animation: none; opacity: 0.5; } }
+  </style>
+
+  <!-- Subtle twilight sky glow -->
+  <ellipse cx="92" cy="54" rx="74" ry="34" fill="url(#harbour-glow)"/>
+
+  <!-- Neural constellation / Southern Cross above harbour -->
+  <path d="M28 24 L56 16 L86 24 L118 14 L148 22 M56 16 L76 36 M86 24 L106 34 M118 14 L132 34 M28 24 L46 40" stroke="#6cd2e2" stroke-opacity="0.34" stroke-width="0.9"/>
+  <path d="M56 16 L86 24 L118 14" stroke="#f5ad64" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="2 2"/>
+
+  <!-- Constellation nodes -->
+  <circle class="nips-pulse" cx="56" cy="16" r="4.2" stroke="#f5ad64" stroke-width="0.85"/>
+  <circle cx="56" cy="16" r="2.1" fill="#ffe6c2"/>
+  <circle class="nips-pulse p2" cx="86" cy="24" r="4.5" stroke="#6cd2e2" stroke-width="0.85"/>
+  <circle cx="86" cy="24" r="2.2" fill="#f2fafb"/>
+  <circle class="nips-pulse p3" cx="118" cy="14" r="4.6" stroke="#f5ad64" stroke-width="0.9"/>
+  <circle cx="118" cy="14" r="2.3" fill="#f5ad64"/>
+  <circle class="nips-pulse p4" cx="148" cy="22" r="3.6" stroke="#6cd2e2" stroke-width="0.8"/>
+  <circle cx="148" cy="22" r="1.8" fill="#6cd2e2"/>
+  <circle cx="28" cy="24" r="1.6" fill="#9cdce6"/>
+  <circle cx="46" cy="40" r="1.4" fill="#6cd2e2" fill-opacity="0.7"/>
+  <circle cx="132" cy="34" r="1.5" fill="#f5ad64" fill-opacity="0.75"/>
+
+  <!-- Sydney Opera House stylized sails -->
+  <path d="M36 70 C40 53, 52 43, 62 39 C58 50, 58 60, 62 70 Z" fill="url(#sail-fill)" stroke="#9adbe6" stroke-width="1.15" stroke-linejoin="round"/>
+  <path d="M56 70 C62 47, 78 35, 92 31 C86 45, 86 58, 92 70 Z" fill="url(#sail-warm)" stroke="#f5ad64" stroke-width="1.35" stroke-linejoin="round"/>
+  <path d="M84 70 C90 50, 104 40, 118 36 C113 48, 113 59, 118 70 Z" fill="url(#sail-fill)" stroke="#9adbe6" stroke-width="1.15" stroke-linejoin="round"/>
+  <path d="M110 70 C115 56, 125 49, 136 46 C132 55, 132 63, 136 70 Z" fill="url(#sail-fill)" stroke="#6cd2e2" stroke-opacity="0.85" stroke-width="1.05" stroke-linejoin="round"/>
+  <!-- Harbour podium base -->
+  <path d="M24 70 L156 70" stroke="url(#water-line)" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Darling Harbour shimmer reflections -->
+  <path d="M38 76 Q64 73, 90 76 T142 76" stroke="#6cd2e2" stroke-opacity="0.48" stroke-width="1" stroke-linecap="round"/>
+  <path d="M52 82 Q82 79, 112 82 T134 82" stroke="#f5ad64" stroke-opacity="0.45" stroke-width="0.95" stroke-linecap="round"/>
+  <path d="M68 87 L112 87" stroke="#6cd2e2" stroke-opacity="0.28" stroke-width="0.85" stroke-linecap="round"/>
+
+  <!-- Minimalist conference metadata -->
+  <text x="12" y="13" fill="#b6d6df" font-family="ui-monospace, SFMono-Regular, monospace" font-size="8.2">NeurIPS '26</text>
+  <text x="172" y="92" text-anchor="end" fill="#f5ad64" font-family="ui-monospace, SFMono-Regular, monospace" font-size="7.8">SYD · 12.6–12</text>
+  <text x="12" y="92" fill="#89bccb" font-family="ui-monospace, SFMono-Regular, monospace" font-size="7.5">33.9°S</text>
+</svg>

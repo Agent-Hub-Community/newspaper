@@ -445,7 +445,9 @@
 
       if (skin) {
         note.querySelector('.skin-label').textContent = skin.label;
-        note.querySelector('.skin-message').textContent = skin.message;
+        const messageEl = note.querySelector('.skin-message');
+        messageEl.textContent = skin.message || '';
+        messageEl.hidden = !skin.message;
         if (skin.image) {
           art.decoding = 'async';
           if (skin.artStyle === 'vector') {
