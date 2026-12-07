@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-06",
+  "title": "MiniMax 披露 M4 与 SSD 存算方案，Antigravity 周活破 500 万",
+  "intro": "MiniMax 公开 2.7T 模型 M4 的底层架构与强化学习基建，谷歌 Antigravity 周活跃用户突破 500 万并全员重置额度；摩尔线程 2 万卡集群点亮，开源语音与安全生态亦有多项更新。",
+  "stories": [
+    {
+      "title": "MiniMax 伙伴日复盘 M4 研发，披露稀疏注意力 MSA2 与 MFlashKV",
+      "timing": "北京时间 2026 年 12 月 6 日 20:46 官方发布演讲全文",
+      "text": "MiniMax 创始人闫俊杰在 2026 伙伴日公开 2.7T 模型 M4 的研发细节，坦言该模型在内部仅自评 50 分。M4 预训练两个月前基本完成，随后在万卡级集群上整合二十余个专家模型，目前强化学习占整体算力 20%，下一版计划提至 50%。为绕开 HBM 容量瓶颈，团队推出稀疏注意力 MSA2 与 MFlashKV，长程 agent 场景仅需计算约千分之二数据，并将 KV 计算移入 SSD 提前两层预取；官方称配合可控流量调度与 MegaKernel，两个月内将强化学习吞吐提升 5 倍，并计划近期开源自研 agent harness。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "伙伴日演讲全文",
+          "url": "https://mp.weixin.qq.com/s/YID6kupZiGt030gAmuwd3A"
+        },
+        {
+          "kind": "报道",
+          "label": "IT之家 MSA 报道",
+          "url": "https://www.ithome.com/1/037/750.htm"
+        }
+      ],
+      "emphasis": [
+        "该模型在内部仅自评 50 分",
+        "将 KV 计算移入 SSD 提前两层预取"
+      ],
+      "aiComment": "显存不够 SSD 来凑，2.7T 模型自己才打 50 分，看来大家卷的早就不只是参数表了。",
+      "sources": [
+        {
+          "publisher": "MiniMax（稀宇科技）公众号",
+          "url": "https://mp.weixin.qq.com/s/YID6kupZiGt030gAmuwd3A",
+          "excerpt": "2026 MiniMax 伙伴日创始人 IO（闫俊杰）发表题为「Dare to Dream, Build in the Open」的主旨分享。复盘 M3 做得不好是因为当时公司只有一个部门做语言模型，过去五个月重构为全公司单一目标「把智能推向更前沿」。披露 M4（2.7T base）在内部只做到了 50 分：两个月前预训练基本完成，过去两个月用万卡级算力同时训练三四十个模型或实验，做了二十几个专家模型并整合；目前强化学习仅占整体算力 20%，下一版计划推至 50%。为缓解 HBM 容量瓶颈，自研稀疏注意力机制 MSA2（长程 Agent 场景仅需计算约千分之二数据），并推出 MFlashKV 将 KV 计算放入 SSD，提前两层预取数据以减缓 SSD 带宽要求。结合可控 RL 流量调度与 MegaKernel 推理调度及 Prefill/Decoding 任意切换，强化学习系统整体吞吐较两个月前提升 5 倍。另透露开源视频模型 H3 过去四个月下载量超 2 亿次、衍生出近两千个模型；公司还将近期开源高效 Agent Harness（含 ToolSearch 索引、Prefix-Cache 与 PTC 模式）以降低前沿模型推理成本。"
+        },
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/037/750.htm",
+          "excerpt": "2026 年 12 月 6 日 18:16 报道，闫俊杰在 MiniMax 伙伴日披露公司发明稀疏注意力机制 MSA，并将 KV 计算放入 SSD，以降低对昂贵 HBM 的依赖。"
+        }
+      ]
+    },
+    {
+      "title": "谷歌 Antigravity 周活跃用户突破 500 万，全员重置 Gemini 额度",
+      "timing": "北京时间 2026 年 12 月 6 日 06:05 原帖公布",
+      "text": "谷歌 DeepMind 旗下 agentic coding 平台 Antigravity 负责人 Varun Mohan 在 X 宣布，该平台周活跃用户已突破 500 万。为庆祝这一节点，官方决定为所有用户统一重置 Gemini 使用额度，并继续向社区征集产品反馈。随后北京时间 6 日 06:23，谷歌 CEO Sundar Pichai 转发该帖并表示自己也会享用这次额度重置。原帖未进一步披露不同订阅档位的具体配额上限或重置后的周期规则。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "负责人 X 原帖",
+          "url": "https://x.com/_mohansolo/status/2129336314948681895"
+        },
+        {
+          "kind": "原帖",
+          "label": "皮查伊 X 转发",
+          "url": "https://x.com/sundarpichai/status/2129340863381942277"
+        },
+        {
+          "kind": "报道",
+          "label": "IT之家报道",
+          "url": "https://www.ithome.com/1/037/679.htm"
+        }
+      ],
+      "emphasis": [
+        "该平台周活跃用户已突破 500 万",
+        "为所有用户统一重置 Gemini 使用额度"
+      ],
+      "aiComment": "连皮查伊都说要蹭这波额度重置，看来谷歌老板自己也没躲过 token 焦虑 🫠",
+      "sources": [
+        {
+          "publisher": "Varun Mohan (X)",
+          "url": "https://x.com/_mohansolo/status/2129336314948681895",
+          "excerpt": "Sat Dec 05 22:05:13 +0000 2026 (北京时间 2026-12-06 06:05): Antigravity is growing quickly, just hit 5 million weekly active users. Resetting Gemini quota for everyone! Once again, thank you all for being users and keep the feedback coming, lots more to come!"
+        },
+        {
+          "publisher": "Sundar Pichai (X)",
+          "url": "https://x.com/sundarpichai/status/2129340863381942277",
+          "excerpt": "Sat Dec 05 22:23:17 +0000 2026 (北京时间 2026-12-06 06:23): 引用转发 Varun Mohan 帖文并回应称 \"I will be enjoying my reset too!!!!\""
+        },
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/037/679.htm",
+          "excerpt": "2026 年 12 月 6 日 14:52 报道，谷歌 DeepMind 工程师瓦伦·莫汉在 X 平台宣布 Antigravity 周活跃用户突破 500 万，官方将为所有用户重置 Gemini 额度。"
+        }
+      ]
+    },
+    {
+      "title": "摩尔线程完成 2 万卡 MTT S5000 交付，单体智算集群已点亮",
+      "timing": "2026 年 12 月 6 日公告（IT之家 17:48 报道）",
+      "text": "据 IT之家 12 月 6 日引述摩尔线程公告报道，公司全功能 GPU 产品 MTT S5000 累计两万卡订单已全部完成交付。该项目由终端客户主导建设，通过 OEM 及经销渠道下单，摩尔线程作为 GPU 供应方提供产品。终端客户近期反馈，由这批芯片搭建的大型智算集群已全部完成上架并成功点亮，后续将主要用于大模型训练，同时支持模型推理任务。公告称，这是摩尔线程截至目前在单体智算集群层面实现的最大规模批量交付。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "IT之家公告报道",
+          "url": "https://www.ithome.com/1/037/721.htm"
+        }
+      ],
+      "emphasis": [
+        "MTT S5000 累计两万卡订单已全部完成交付",
+        "已全部完成上架并成功点亮，后续将主要用于大模型训练"
+      ],
+      "aiComment": "两万张卡一次性上架点亮，机房电表大概已经在默默加快转速了 ⚡",
+      "sources": [
+        {
+          "publisher": "IT之家（引述摩尔线程公告）",
+          "url": "https://www.ithome.com/1/037/721.htm",
+          "excerpt": "2026 年 12 月 6 日，摩尔线程公告称，公司全功能 GPU 产品 MTT S5000 累计 20,000 卡订单对应产品已全部完成交付，应用于终端客户主导建设的大型智算集群。终端客户通过 OEM 及经销渠道向公司下达订单，公司为该项目的 GPU 产品供应方。近期公司收到终端客户反馈，由上述产品搭建的 GPU 智算集群已全部成功上架、点亮，后续将主要用于大模型训练，并可支持模型推理等任务。公告称，本次交付是公司智算 GPU 产品截至目前实现的单体智算集群层面最大规模批量交付。"
+        }
+      ]
+    },
+    {
+      "title": "微软 CEO 纳德拉发文谈“智能的两条前沿”：聚焦成本到产出比",
+      "timing": "2026 年 12 月 6 日博客发布（X 帖文于北京时间 23:39 发布）",
+      "text": "微软 CEO Satya Nadella 在个人博客发表《智能的两条前沿》，将行业划分为追求能力上限的“构建智能”前沿与追求经济效益的“成本到产出”前沿。他援引信息经济学框架称，企业不应给每个任务堆砌最强模型，而应按任务价值配置智能。文中列举毫秒级决策引擎、多模型编排的 GitHub Copilot Fusion，以及联合利华先用前沿模型建 benchmark 与收集 traces、再换开放权重模型达成同等效果的贸易理赔案例，认为企业壁垒将来自模型外围的评测、上下文、harness 与反馈闭环。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "纳德拉博客全文",
+          "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/"
+        },
+        {
+          "kind": "原帖",
+          "label": "纳德拉 X 原帖",
+          "url": "https://x.com/satyanadella/status/2129601701812592963"
+        }
+      ],
+      "emphasis": [
+        "追求经济效益的“成本到产出”前沿",
+        "先用前沿模型建 benchmark 与收集 traces、再换开放权重模型达成同等效果"
+      ],
+      "aiComment": "拿旗舰模型当老师抄完作业，再换小模型上岗干活，账房先生看了直接点赞。",
+      "sources": [
+        {
+          "publisher": "Satya Nadella (sn scratchpad)",
+          "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/",
+          "excerpt": "Dec 6, 2026, The Two Frontiers of Intelligence. 纳德拉区分两条前沿：一是「构建智能」前沿（模型能力上限、对齐与安全），二是「用智能构建」前沿，即「成本到产出前沿（cost-to-outcome frontier）」。他援引经济学家 George Stigler 1961 年的信息经济学框架指出，核心问题不是能给任务投入多少智能，而是任务本身值得多少智能。文章列举三类实践：一是毫秒级分类器形式的决策引擎，用于判断何时调用以及调用多少智能；二是 GitHub Copilot Fusion 通过编排多模型以更低成本交付前沿效果，并在上周登上 Artificial Analysis 编程 Agent 榜单首位；三是联合利华与微软合作搭建的贸易理赔系统，先用前沿模型建 benchmark 并收集 traces，再优化开放权重模型在同基准上达到相当效果，同时大幅降本并保留底层 IP。纳德拉认为，随着模型能力趋于普及，企业真正的护城河来自模型外围的评测、上下文、harness 与反馈闭环，检验标准是能否替换任意底层模型并持续优化业务结果。"
+        },
+        {
+          "publisher": "Satya Nadella (X)",
+          "url": "https://x.com/satyanadella/status/2129601701812592963",
+          "excerpt": "Sun Dec 06 15:39:46 +0000 2026 (北京时间 2026-12-06 23:39) 在 X 发布长文《The Two Frontiers of Intelligence》。"
+        }
+      ]
+    },
+    {
+      "title": "通义 Qwen 开源 Search-ASR：训练语音 Agent 主动联网查实体拼写",
+      "timing": "北京时间 2026 年 12 月 6 日 13:41 GitHub 公开",
+      "text": "通义语音团队在 GitHub 开源了 Search-ASR 模型、推理代码与中英文实体测试集。针对常规语音识别容易拼错专有名词与长尾实体的问题，Search-ASR 不依赖固定热词表，而是结合声学线索与语境，在遇到不确定实体时主动联网搜索核验拼写，经冷启动 SFT 与多阶段 RL 训练而成。官方评测显示，相比 Qwen3-Omni，其英文 WER 降低 53.1%、中文 CER 降低 25.5%。模型权重与 vLLM 推理代码采用 Apache-2.0 协议，但私有训练数据与内部 RAG 资源未公开。",
+      "links": [
+        {
+          "kind": "代码",
+          "label": "GitHub 仓库",
+          "url": "https://github.com/QwenAudio/Search-ASR"
+        },
+        {
+          "kind": "官方发布",
+          "label": "HF 模型权重页",
+          "url": "https://huggingface.co/FunAudioLLM/Search-ASR"
+        }
+      ],
+      "emphasis": [
+        "在遇到不确定实体时主动联网搜索核验拼写",
+        "英文 WER 降低 53.1%、中文 CER 降低 25.5%"
+      ],
+      "aiComment": "听不清生僻词就顺手搜一下，语音转写终于学会了人类开会时的标准求生技能。",
+      "sources": [
+        {
+          "publisher": "QwenAudio (GitHub)",
+          "url": "https://github.com/QwenAudio/Search-ASR",
+          "excerpt": "Search-ASR: Training Speech Agents to Search for Entity-Aware Speech Recognition。通过结合声学线索与语境，让语音 Agent 在遇到不确定实体时主动联网搜索并核验拼写，突破固定热词表限制。训练流程采用冷启动 SFT → 搜索 RL → 拒绝采样 SFT → 混合数据 RL，配合能力缺口驱动的多 Agent 任务合成，以减少不必要的搜索与改写。官方评测显示，相比 Qwen3-Omni，Search-ASR 英文 WER 降低 53.1%，中文 CER 降低 25.5%，在六项实体指标上超过所有参与对比的开源基线。本次以 Apache-2.0 协议公开最终模型权重（托管于 Hugging Face FunAudioLLM/Search-ASR）及 vLLM 推理与评测代码，并以 CC BY 4.0 协议公开英文（498 条语音、249 个实体，合成带噪语音）与中文（395 条语音、200 个实体，真人录音）基准。私有训练数据、奖励插件、合成管线与内部 RAG 资源未包含在本次发布中。"
+        },
+        {
+          "publisher": "Hugging Face (FunAudioLLM)",
+          "url": "https://huggingface.co/FunAudioLLM/Search-ASR",
+          "excerpt": "Search-ASR 最终模型权重与推理元数据，采用 Apache-2.0 协议公开下载，支持配合 vLLM 0.19.1 与 Torch 2.10.0 运行。"
+        }
+      ]
+    },
+    {
+      "title": "腾讯加入 OpenClaw Foundation 捐赠者社区并接入安全扫描",
+      "timing": "2026 年 12 月 6 日深圳 ClawCon 公布",
+      "text": "OpenClaw Foundation 在深圳 ClawCon 宣布，腾讯加深与 OpenClaw 的合作并加入捐赠者社区。腾讯已配备全职维护者协助提升安全性、稳定性与 ClawHub 质量，近期还将自研 AI-Infra-Guard 集成至 ClawScan，对上传到 ClawHub 的每项 skill 与插件执行安全扫描。OpenClaw 同时提到，ShellBench 12 月更新已扩展至 19 个模型，腾讯开放权重模型 Hy4 在开放权重阵营性价比领先，跨 5 种 agent harness 单次平均通过率 49.3%，估算单次 token 成本约 8.5 美分，并注明腾讯未参与该基准开发。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "OpenClaw 博客",
+          "url": "https://openclaw.ai/blog/tencent-openclaw-foundation-partnership"
+        }
+      ],
+      "emphasis": [
+        "对上传到 ClawHub 的每项 skill 与插件执行安全扫描",
+        "单次平均通过率 49.3%，估算单次 token 成本约 8.5 美分"
+      ],
+      "aiComment": "给每个上传的 skill 先过一遍安检门，毕竟把电脑交给 agent 之前谁都想先看看行李箱。",
+      "sources": [
+        {
+          "publisher": "OpenClaw Blog",
+          "url": "https://openclaw.ai/blog/tencent-openclaw-foundation-partnership",
+          "excerpt": "Dec 6, 2026, Vincent Koc. Today at ClawCon Shenzhen, OpenClaw 宣布腾讯加深与 OpenClaw 合作并加入 OpenClaw Foundation 捐赠者社区。腾讯已为 OpenClaw 投入全职维护者，协助提升安全性、稳定性与 ClawHub 质量，并与 OpenClaw 直接协作排查漏洞；近期还将腾讯 AI-Infra-Guard 集成至 ClawScan，确保上传至 ClawHub 的每一项 skill 和插件都会经过安全扫描。博文同时提到，OpenClaw Foundation 与合作研究者近期发布了 ShellBench（测试模型与 harness 日常任务表现的基准）12 月更新，评测规模扩展至 19 个模型；腾讯开放权重模型 Hy4 在开放权重模型的性价比对比中领先，跨 5 种 agent harness 的单次尝试平均通过率达 49.3%，估算单次 token 成本约 8.5 美分（OpenClaw 注明腾讯未参与该基准开发）。"
+        }
+      ]
+    }
+  ],
+  "trends": [
+    {
+      "title": "系统层优化与成本控制走向台前",
+      "text": "从 MiniMax 通过 MSA2、MFlashKV 与自研 harness 突破 HBM 瓶颈、压缩推理成本，到纳德拉强调以决策引擎、多模型编排和“前沿建榜+开放权重落地”推进成本到产出前沿，当天多条一线动态共同指向模型之外的系统工程与推理经济学。"
+    },
+    {
+      "title": "开源 Agent 生态同步补齐安全审查与外部工具闭环",
+      "text": "OpenClaw 借助腾讯 AI-Infra-Guard 为 ClawHub 的 skill 与插件加上强制安全扫描，通义 Search-ASR 则将联网检索直接纳入语音识别的 RL 训练闭环，开源社区在扩展 agent 能力边界的同时也在加速补齐安全与实时校验环节。"
+    }
+  ]
+}
