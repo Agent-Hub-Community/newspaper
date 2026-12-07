@@ -1,0 +1,383 @@
+{
+  "date": "2026-12-04",
+  "title": "Qwen4 开源首秀把 1M 上下文塞进单卡，OpenAI 年化营收停滞引市场震荡",
+  "intro": "开源效率与商业现实同一天摆上台面：阿里 Qwen4-35B-A3B 和面壁 MiniCPM5 把长程与端侧 Agent 成本打到新低，推理底座 Baseten 估值冲上 300 亿美元；另一边 OpenAI 营收不及内部预期，Chrome 则给全网 P-256 证书划下退场死线。",
+  "stories": [
+    {
+      "title": "阿里开源 Qwen4-35B-A3B：3B 激活原生 1M 上下文，单卡 B300 跑出 514 tok/s",
+      "timing": "12 月 4 日发布（北京时间 10:06 官宣，vLLM 同步 Day-0 支持）",
+      "tldr": "千问以 Apache 2.0 开源 Qwen4 首款模型 Qwen4-35B-A3B，3B 激活支持原生 1M 上下文，AA 评为 150B 以下最强且单任务成本降至 0.55 美元。",
+      "points": [
+        {
+          "text": "多模态 MoE 架构，35B 总参数、3B 激活，附带 20B N-gram 嵌入与 2B MTP 模块，支持原生 1M token 上下文与分档调节思考强度。"
+        },
+        {
+          "text": "采用 30 层 Gated DeltaNet 固定状态 + 10 层 QSA 稀疏注意力混合设计，每 1M 上下文 NVFP4 KV 缓存仅占 8 GiB（40 层全注意力 BF16 需 80 GiB）。"
+        },
+        {
+          "text": "vLLM 实现 Day-0 支持并将 20B N-gram 表放进主机内存，单卡即可承载完整 1M 上下文，单卡 B300 运行 FP8 单请求解码达 514 tok/s。"
+        },
+        {
+          "text": "Artificial Analysis 评测得 25 分居 150B 以下模型第一，单任务成本 0.55 美元约为 Qwen3.8-27B（3.53 美元）的六分之一；但在 Terminal Bench 4.1 与 GPQA 上仍落后于 Qwen3.8-Flash-Next。"
+        }
+      ],
+      "text": "阿里千问按 Apache 2.0 协议开源 Qwen4 系列首款模型 Qwen4-35B-A3B，把旗舰 Qwen4-Max 的混合注意力路线下放到可单卡部署的小尺寸。模型为多模态 MoE 架构，总参数 35B、单 token 激活 3B，外挂 20B N-gram 嵌入和 2B MTP 模块，支持原生 1M token 上下文。全模型 40 层中仅 10 层 QSA 稀疏注意力保留 NVFP4 KV 缓存，每 1M 上下文显存占用压至 8 GiB，其余 30 层 Gated DeltaNet 维持固定大小状态。vLLM 团队同日提供 Day-0 支持，将 N-gram 表卸载至主机内存使完整 1M 上下文装进单卡，官方测试单卡 B300 跑 FP8 单请求解码达 514 tok/s。Artificial Analysis 评测其 Intelligence Index 得 25 分，居 150B 参数以下模型首位，单任务成本 0.55 美元约为 Qwen3.8-27B 的六分之一，不过在 Terminal Bench 4.1、FrontierCode-AA 2.0 与 GPQA 上仍由 Qwen3.8-Flash-Next 领先。",
+      "links": [
+        {
+          "kind": "代码",
+          "label": "Qwen4 HF 模型页",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        },
+        {
+          "kind": "官方发布",
+          "label": "vLLM 官博",
+          "url": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 热门讨论",
+          "url": "https://news.ycombinator.com/item?id=50755448"
+        }
+      ],
+      "emphasis": [
+        "总参数 35B、单 token 激活 3B，外挂 20B N-gram 嵌入和 2B MTP 模块，支持原生 1M token 上下文",
+        "每 1M 上下文显存占用压至 8 GiB",
+        "单任务成本 0.55 美元约为 Qwen3.8-27B 的六分之一"
+      ],
+      "aiComment": "1M 上下文 KV 缓存从 80 GiB 砍到 8 GiB，单任务还只要五毛五，显卡终于不用一边冒烟一边算账单了 🔥",
+      "sources": [
+        {
+          "publisher": "Qwen Hugging Face",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "excerpt": "Qwen4-35B-A3B is released under Apache 2.0 as the first open model of the Qwen4 series. It is a multimodal MoE with 35B total and 3B active parameters, plus 20B n-gram embeddings and a 2B MTP module, supporting a native 1,000,000-token context window via a hybrid of linear attention and sparse attention. It enhances long-horizon agentic workflows and token efficiency with adjustable reasoning effort."
+        },
+        {
+          "publisher": "vLLM Blog",
+          "url": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b",
+          "excerpt": "December 4, 2026: vLLM provides Day-0 support for Qwen4-35B-A3B on NVIDIA Blackwell/Hopper, AMD MI350X/MI355X, and Alibaba T-Head Zhenwu PPUs. Keeping the 20B N-gram table in host memory lets the model and full 1M context fit on one GPU. Only the 10 Qwen Sparse Attention (QSA) layers keep an NVFP4 KV cache (8 GiB per 1M context vs. 80 GiB for BF16 full attention across 40 layers), while 30 Gated DeltaNet layers keep a fixed-size state. On one B300, FP8 generates 514 tokens/s for a single request on SPEED-Bench prompts."
+        },
+        {
+          "publisher": "The Decoder",
+          "url": "https://the-decoder.com/alibabas-new-open-qwen-model-runs-tasks-for-0-55-roughly-6x-cheaper-than-its-predecessor/",
+          "excerpt": "Dec 4, 2026: According to Artificial Analysis, Qwen4-35B-A3B scores 25 points on the Intelligence Index, making it the strongest model under 150B parameters (ahead of Inkling 2 Mini, Nanbeige4.3-33B, and Qwen3.8-27B at 20 points). At $0.55 per task, it is roughly 6x cheaper than Qwen3.8-27B ($3.53). It beats Qwen3.8-Flash-Next on DeepSWE v1.1, AutomationBench-AA, and HealthBench Professional, though Qwen3.8-Flash-Next still leads on Terminal Bench 4.1, FrontierCode-AA 2.0, and GPQA."
+        }
+      ]
+    },
+    {
+      "title": "WSJ 曝 OpenAI 年化营收停滞在 500 亿美元不及内部目标近 20%，引发科技股抛售",
+      "timing": "12 月 4 日报道（《华尔街日报》披露，当日在资本市场与 HN 发酵）",
+      "tldr": "截至 11 月底 OpenAI 年化营收维持 500 亿美元、较内部 Q4 预测低近 20%，GPT-6.2 反响平平与 7500 亿美元算力承诺引发科技股抛售。",
+      "points": [
+        {
+          "text": "知情人士向《华尔街日报》透露，截至 11 月底 OpenAI 年化营收为 500 亿美元，与 9 月底基本持平，较内部季度目标低近 20%。"
+        },
+        {
+          "text": "消息源将增速放缓主要归因于新模型 GPT-6.2 上线后市场反响平平，与 9 月广受好评的 GPT-6 形成反差。"
+        },
+        {
+          "text": "此前 OpenAI Q3 营收首次突破 100 亿美元、调整后营业利润率由 -150% 收窄至 -109%，但到本十年末仍背负约 7500 亿美元算力承诺且缩减了最新一轮融资规模。"
+        },
+        {
+          "text": "面对已凭 810 亿美元 IPO 领跑编程与效率工具的 Anthropic，OpenAI 计划在广告年化营收达 30 亿美元基础上继续扩大 ChatGPT 广告投放。"
+        }
+      ],
+      "text": "据《华尔街日报》与 The Decoder 12 月 4 日报道，OpenAI 在潜在 IPO 前夕遭遇增长减速：截至 11 月底其年化营收维持在 500 亿美元，与两个月前基本持平，较内部第四季度预测低近 20%。知情人士称，尽管 9 月推出的 GPT-6 市场反响良好、推动 Q3 营收首次达到 100 亿美元且调整后营业利润率从 -150% 收窄至 -109%，但最新发布的 GPT-6.2 表现平平，拖累了四季度销售势头。这一停滞令 OpenAI 的资本叙事承压——公司已承诺到本十年末投入约 7500 亿美元算力支出，近期融资也未达原定规模，而对手 Anthropic 刚在编程与效率工具领先的势头下完成 810 亿美元 IPO。OpenAI 计划在现有 30 亿美元年化规模之上继续扩大 ChatGPT 广告业务，并筹备网络安全等新模型。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "Decoder 报道",
+          "url": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/"
+        },
+        {
+          "kind": "报道",
+          "label": "IT之家报道",
+          "url": "https://www.ithome.com/1/036/840.htm"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 讨论",
+          "url": "https://news.ycombinator.com/item?id=50756365"
+        }
+      ],
+      "emphasis": [
+        "截至 11 月底其年化营收维持在 500 亿美元，与两个月前基本持平，较内部第四季度预测低近 20%",
+        "已承诺到本十年末投入约 7500 亿美元算力支出"
+      ],
+      "aiComment": "年化 500 亿放别家早开香槟了，架不住对面 7500 亿算力账单还挂在墙上，GPT-6.2 这回是真没顶住 💸",
+      "sources": [
+        {
+          "publisher": "The Decoder",
+          "url": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/",
+          "excerpt": "Dec 4, 2026: Citing The Wall Street Journal, OpenAI's annualized revenue stood at $50 billion at the end of November, roughly unchanged from two months earlier and nearly 20 percent below its internal quarterly forecast ahead of a potential IPO. Sources point primarily to the muted rollout of GPT-6.2, while September's GPT-6 was well received. OpenAI has committed about $750 billion for compute through the end of the decade, scaled back its latest funding round, and plans to expand ads in ChatGPT after that business reached $3 billion in annualized revenue."
+        },
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/036/840.htm",
+          "excerpt": "2026/12/4 11:13:08：《华尔街日报》援引知情人士称，OpenAI 第四季度营收未能跟上内部目标，自第三季度末以来销售额增长乏力，很大程度上受最新模型 GPT-6.2 推出后市场反响平平影响。截至 11 月底年化营收为 500 亿美元，与 9 月底基本持平；此前 Q3 营收首次达到 100 亿美元，调整后营业利润率从 -150% 改善至 -109%。"
+        }
+      ]
+    },
+    {
+      "title": "推理基础设施商 Baseten 完成 30 亿美元 G 轮融资，估值冲至 300 亿美元",
+      "timing": "北京时间 12 月 4 日 00:01 发布（官方博客官宣）",
+      "tldr": "AI 推理平台 Baseten 获 30 亿美元 G 轮融资、估值达 300 亿美元，披露过去一年净美元留存率超 400% 且企业业务环比暴增 6 倍。",
+      "points": [
+        {
+          "text": "本轮由 Sands Capital 与 Altimeter Capital 领投，NVIDIA、CapitalG、General Atlantic、Greylock、IVP 与 Spark Capital 等参投。"
+        },
+        {
+          "text": "官方披露自上轮融资以来 ARR 增至 3 倍，过去 12 个月净美元留存率（NDR）超过 400%，企业业务环比增长 6 倍。"
+        },
+        {
+          "text": "客户名单涵盖 Canva、Cognition、Coinbase、Datadog 与 HubSpot 等头部应用与编程 Agent 厂商。"
+        },
+        {
+          "text": "公司押注开源权重追近闭源后的多模型混用栈：推理正成为软件核心成本（COGS），需要统一承接托管推理、路由、沙盒与评测。"
+        }
+      ],
+      "text": "AI 推理基础设施平台 Baseten 于北京时间 12 月 4 日 00:01 宣布完成 30 亿美元 G 轮融资，投后估值达到 300 亿美元。本轮由 Sands Capital 和 Altimeter Capital 领投，NVIDIA、CapitalG、General Atlantic、Greylock、IVP 等机构参投。Baseten 披露，随着开源模型在越来越多生产任务中追近闭源模型、且 agent 工作流拉高单任务推理调用量，公司自上轮 F 轮以来 ARR 增至 3 倍，过去 12 个月净美元留存率超过 400%，企业业务环比增长 6 倍，服务 Canva、Cognition、Coinbase、Datadog 与 HubSpot 等客户。公司认为单一前沿模型 API 的旧架构正在失效，企业需要在不同质量、延迟和成本的模型间动态路由并隔离运行 agent，新资金将用于扩展推理、训练与安全沙盒基础设施。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "Baseten 官博",
+          "url": "https://www.baseten.co/blog/announcing-our-series-g"
+        }
+      ],
+      "emphasis": [
+        "完成 30 亿美元 G 轮融资，投后估值达到 300 亿美元",
+        "ARR 增至 3 倍，过去 12 个月净美元留存率超过 400%，企业业务环比增长 6 倍"
+      ],
+      "aiComment": "过去 12 个月净留存率干到 400% 以上，合着客户今年把买矿泉水的预算全拿去买 token 推理了 🚰",
+      "sources": [
+        {
+          "publisher": "Baseten",
+          "url": "https://www.baseten.co/blog/announcing-our-series-g",
+          "excerpt": "Published 2026-12-03T16:01:55Z (Dec 4 00:01 BJT): Baseten announced a $3B Series G at a $30B valuation, led by Sands Capital and Altimeter Capital with participation from NVIDIA, CapitalG, General Atlantic, Greylock, IVP, Spark Capital, and others. Customers include Canva, Cognition, Coinbase, Datadog, and HubSpot. Baseten says ARR grew 3x since its last fundraise, net dollar retention exceeded 400% over the past 12 months, and enterprise business grew 6x quarter-over-quarter."
+        }
+      ]
+    },
+    {
+      "title": "Chrome 划下红线：2027 年 3 月 15 日起不再信任 ECDSA P-256 CA 密钥",
+      "timing": "12 月 4 日发酵（Chrome 安全团队公告，北京时间 13:16 登 HN 热榜）",
+      "tldr": "Chrome 计划自 2027 年 3 月 15 日起对链向 ECDSA P-256 CA 的网站弹出全屏警告，催促站长更换 CNSA 1.0 证书并启用混合后量子密钥交换。",
+      "points": [
+        {
+          "text": "2027 年 3 月 15 日起，Chrome 将不再默认信任使用 ECDSA P-256（secp256r1）密钥的证书颁发机构（CA），受影响站点访问时将触发全屏安全拦截。"
+        },
+        {
+          "text": "该限制针对证书链中的根/中间 CA 密钥，谷歌已通知所有受影响 CA，要求站点在此前换发非 P-256（最好符合 CNSA 1.0）的新证书。"
+        },
+        {
+          "text": "Chrome 同时强烈建议网站把自身服务器私钥也迁出 ECDSA P-256，并启用混合后量子密钥交换 X25519MLKEM768。"
+        },
+        {
+          "text": "针对 Web 端完整后量子认证，Chrome 确认正与 CA 开展互操作测试，目标在 2027 年极早期上线 Merkle Tree 证书（MTCs）。"
+        }
+      ],
+      "text": "Chrome 安全团队发布加密升级路线图，宣布计划自 2027 年 3 月 15 日起停止信任使用 ECDSA P-256（secp256r1）密钥的根及中间证书颁发机构（CA），12 月 4 日在 HN 引发 525 赞热议。届时若网站 TLS 证书链仍指向 P-256 CA，Chrome 将直接向访客弹出全屏拦截提示。谷歌称已联系所有受影响 CA，要求站长在此前通过 CA 或托管商换发非 P-256 CA 签发、最好符合 CNSA 1.0 标准的新证书。Chrome 同时强烈建议站长将站点自身服务器密钥迁出 P-256，并部署混合后量子密钥交换 X25519MLKEM768。对于完整后量子身份认证，Chrome 表示已启动与各家 CA 的互操作测试，争取 2027 年初推出 Merkle Tree 证书（MTCs），其他主流浏览器也已跟进表态支持。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "Chrome 安全博客",
+          "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 热门讨论",
+          "url": "https://news.ycombinator.com/item?id=50756729"
+        }
+      ],
+      "emphasis": [
+        "计划自 2027 年 3 月 15 日起停止信任使用 ECDSA P-256（secp256r1）密钥的根及中间证书颁发机构（CA）",
+        "部署混合后量子密钥交换 X25519MLKEM768"
+      ],
+      "aiComment": "昨天 Cloudflare 刚定 DDL，今天 Chrome 直接亮全屏红页警告，运维的证书巡检表又长三页 🚑",
+      "sources": [
+        {
+          "publisher": "Google Security Blog",
+          "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+          "excerpt": "Chrome Security Team announced that as of March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256 (secp256r1). Websites whose certificates chain to a P-256 CA will face a full-page interstitial unless replaced with a certificate from a non-P-256 CA, ideally CNSA 1.0 compliant. Chrome also strongly encourages migrating server keys off ECDSA P-256, adopting hybrid ML-KEM key agreement (X25519MLKEM768), and preparing for Merkle Tree Certificates (MTCs) targeted for very early 2027."
+        }
+      ]
+    },
+    {
+      "title": "AWS 详解 Trainium4 硬件 4-bit 网格编码与新芯片 Trainium3SR：多模型输出破 2,500 tok/s",
+      "timing": "北京时间 12 月 4 日 08:13 发布（Amazon Science 刊发 re:Invent 演讲详文）",
+      "tldr": "AWS 披露 Trainium4 内置 CPTC 硬件解码实现 4-bit 98% 理论精度与 3.5 倍 KV 压缩，新芯片 Trainium3SR 用片上存储跑出超 2,500 tok/s。",
+      "points": [
+        {
+          "text": "Trainium4 引入硬件级计算置换网格编码（CPTC），支持 1–6 bit 并将最多 256 个数联合量化，反量化完全在硬件完成、计算开销近乎为零。"
+        },
+        {
+          "text": "官方测试显示 CPTC 在 4-bit 下可达 98% 有效精度，也可下探 3-bit 获得近似常规 4-bit 质量，并将 KV 缓存压缩 3.5 倍而几乎不损质量。"
+        },
+        {
+          "text": "新成员 Trainium3SR 把模型权重从 HBM 迁至速度超 10 倍的片上存储，官方测得多款模型输出速度超过 2,500 tok/s，与 Trainium 和 Graviton 经 EFA 协同跑 agent。"
+        },
+        {
+          "text": "芯片团队还披露用 AI agent 结合形式化验证与 EDA 仿真，不到一周并行跑完数百轮实验，把一块关键电路能效提升 30%。"
+        }
+      ],
+      "text": "Amazon VP 兼杰出工程师 Ron Diamant 在 Amazon Science 刊文详解新一代自研芯片 Trainium4 与推理新成员 Trainium3SR。Trainium4 在硬件中内置计算置换网格编码（CPTC），可把最多 256 个数值联合量化并支持 1 到 6 bit 格式，反量化由硬件直接完成且对算力引擎几乎零开销。官方测试表明，CPTC 在 4-bit 下达到 98% 的理论有效精度，同时把 KV 缓存压缩 3.5 倍且几乎不影响模型质量。面向长程 agent 的高频解码需求，AWS 推出 Trainium3SR，将模型权重从 HBM 搬入带宽快逾 10 倍的片上内存，官方实测多款模型输出超过 2,500 tok/s，并由 Trainium 预填充、Trainium3SR 解码、Graviton 执行工具调用协同作业。文章还透露，团队用 AI agent 配合形式化验证与 EDA 工具，不到一周就把一块核心电路的能效提升了 30%。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "AWS 科学博客",
+          "url": "https://www.amazon.science/blog/aws-trainium4-delivers-the-full-value-of-4-bit-ai-with-almost-nothing-wasted"
+        }
+      ],
+      "emphasis": [
+        "在 4-bit 下达到 98% 的理论有效精度，同时把 KV 缓存压缩 3.5 倍且几乎不影响模型质量",
+        "将模型权重从 HBM 搬入带宽快逾 10 倍的片上内存，官方实测多款模型输出超过 2,500 tok/s",
+        "不到一周就把一块核心电路的能效提升了 30%"
+      ],
+      "aiComment": "AI 一周帮芯片把电路能效抠高 30%，新芯片反手把 AI 推到 2,500 tok/s，算力套娃玩明白了 🤖",
+      "sources": [
+        {
+          "publisher": "Amazon Science",
+          "url": "https://www.amazon.science/blog/aws-trainium4-delivers-the-full-value-of-4-bit-ai-with-almost-nothing-wasted",
+          "excerpt": "Published 2026-12-04T00:13:54Z (08:13 BJT): Amazon VP and Distinguished Engineer Ron Diamant detailed AWS Trainium4 and Trainium3SR. Trainium4 introduces hardware computed-permutation trellis coding (CPTC), quantizing up to 256 numbers together across 1-to-6-bit formats with near-zero dequantization overhead, reaching 98% effective precision at 4-bit and compressing KV cache by 3.5x with virtually no quality loss. Trainium3SR moves model weights from HBM to on-chip memory more than 10x faster, exceeding 2,500 output tokens/s on a variety of models. AI agents also ran hundreds of parallel EDA/f"
+        }
+      ]
+    },
+    {
+      "title": "腾讯混元开放 Hy4 数学原始思维链并开源 HyProver：评测幻觉率 9.5%，攻克 65 年老题",
+      "timing": "北京时间 12 月 4 日 11:37 官宣（GitHub 同步公开 416 次完整轨迹）",
+      "tldr": "腾讯混元公开 Hy4 在 52 道未解数学题上的 416 次成败思维链并开源多智能体系统 HyProver，在 HYM140 基准上幻觉率仅 9.5%。",
+      "points": [
+        {
+          "text": "团队联合专家整理 140 道未解开放数学问题（HYM140）覆盖几何、代数、分析与数论；Hy4 单次通过率 26.4%，平均每题 API 成本 4.81 美元。"
+        },
+        {
+          "text": "官方评测显示，Hy4 声称已完成证明的答案中仅 9.5% 被判存在错误或缺口；未解出的尝试中，95.7% 会主动承认证明未完成。"
+        },
+        {
+          "text": "GitHub 仓库完整公开 Hy4 攻克的 52 道题目共 416 次运行（每题 8 次、含失败记录）的原始思维链轨迹，可供数学家与研究者复核。"
+        },
+        {
+          "text": "同步开源的多智能体证明框架 HyProver 接入 Hy4 后额外解出 13 题，并彻底解决了 1961 年 Hammer 提出的凸体 X 射线问题的一般维数版本。"
+        }
+      ],
+      "text": "腾讯混元团队 12 月 4 日宣布开放 Hy4 在开放数学研究中的原始思维链轨迹，并开源多智能体证明系统 HyProver。针对闭源模型解数学题时思考过程黑盒化的问题，团队筛选 140 道尚未解决的开放数学题构建 HYM140 基准。官方评测显示，Hy4 单次通过率为 26.4%、单题平均成本 4.81 美元；在严谨性指标上，其声称完成证明的答案仅 9.5% 被评审判为有错漏，而在未通过的尝试中，高达 95.7% 会主动说明未能证出而非强行编造。混元在 GitHub 公开了 Hy4 解出的 52 道题全部 416 次（每题 8 次、保留失败记录）原始轨迹；接入开源的 HyProver 后系统额外攻克 13 题，包括彻底解决 1961 年 Hammer 提出的凸体 X 射线问题一般维数版本。",
+      "links": [
+        {
+          "kind": "代码",
+          "label": "HYM140 仓库",
+          "url": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/Results%20of%20benchmark%20HYM140/README.md"
+        },
+        {
+          "kind": "报道",
+          "label": "IT之家报道",
+          "url": "https://www.ithome.com/1/037/073.htm"
+        }
+      ],
+      "emphasis": [
+        "声称完成证明的答案仅 9.5% 被评审判为有错漏，而在未通过的尝试中，高达 95.7% 会主动说明未能证出",
+        "公开了 Hy4 解出的 52 道题全部 416 次（每题 8 次、保留失败记录）原始轨迹"
+      ],
+      "aiComment": "做不出来有 95.7% 的概率老实认怂还不藏失败记录，这份科研诚实度让一堆爱瞎编引用的模型汗流浃背 😅",
+      "sources": [
+        {
+          "publisher": "Tencent Hunyuan GitHub",
+          "url": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/Results%20of%20benchmark%20HYM140/README.md",
+          "excerpt": "Results of benchmark HYM140: contains results for 65 problems from HYM140, including 52 open mathematical problems solved by Hy4 and 13 additional problems solved by HyProver. The public trajectory archive covers all 8 runs per problem across the 52 problems (416 runs total), including unsuccessful runs."
+        },
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/037/073.htm",
+          "excerpt": "2026/12/4 16:29:37：腾讯混元宣布开放 Hy4 在数学研究任务中的原始思维链轨迹并开源多智能体系统 HyProver。在整理的 140 道未解开放数学题（HYM140）中，Hy4 单次通过率 26.4%、平均每题成本 4.81 美元，声称解出答案中仅 9.5% 有误，未通过尝试中 95.7% 主动说明证明未完成；结合 HyProver 彻底解决了 1961 年 Hammer 提出的凸体 X 射线问题的一般维数版本。"
+        }
+      ]
+    },
+    {
+      "title": "面壁智能开源端侧智能体基座 MiniCPM5-15B-A2.5B：手机 3GB 内存跑出 30 tok/s",
+      "timing": "北京时间 12 月 4 日 10:02 发布（Apache 2.0 协议上架 Hugging Face）",
+      "tldr": "面壁开源 15B 总参、2.5B 激活端侧 MoE 模型，iPhone 3GB 内存解码达 30 tok/s，AA-Index 居 20B 以下第一并获 CMO 2026 金牌。",
+      "points": [
+        {
+          "text": "采用稀疏 MoE 架构，15B 总参数、2.5B 激活，Apache 2.0 开源，直接兼容 Codex、Claude Code、DeepSeek Harness 与 WorkBuddy 等 agent 框架。"
+        },
+        {
+          "text": "官方在 iPhone 18 Pro Max 实测无内存限制解码达 52 tok/s；结合原生预取路由训练（专家预取预测准确率较 LES 1.0 提升约 11%），3GB 内存下仍达 30 tok/s。"
+        },
+        {
+          "text": "在 AA-Index 基准获 11 分，官方称以不足 Qwen3.6-35B-A3B 一半的总参数实现更高综合能力，居 20B 以下模型第一。"
+        },
+        {
+          "text": "正式参加 2026 年中国数学奥林匹克（CMO 2026）决赛以 123/126 分获官方金牌认定，IMO 2026 自测得 32 分（金牌线 29 分）。"
+        }
+      ],
+      "text": "面壁智能按 Apache 2.0 协议开源新一代原生端侧智能体基座 MiniCPM5-15B-A2.5B，总参数 15B、单 token 激活 2.5B，面向手机与 PC 本地隐私数据场景，开箱兼容 Codex、Claude Code、DeepSeek Harness 与 WorkBuddy 等主流 agent 框架。为解决端侧内存瓶颈，模型在 LES 1.0 基础上引入原生预取路由训练，将专家预取预测准确率平均提升约 11%；官方在 iPhone 18 Pro Max 上实测无内存限制解码达 52 tok/s，日常约 3GB 内存占用下仍可保持 30 tok/s。能力方面，官方公布其在 AA-Index 获 11 分居 20B 以下模型首位，并于 CMO 2026 决赛以 123/126 分取得官方金牌认定，IMO 2026 自测获 32 分，成为首个达到 IMO 金牌线的端侧模型。",
+      "links": [
+        {
+          "kind": "代码",
+          "label": "MiniCPM5 模型",
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+        }
+      ],
+      "emphasis": [
+        "总参数 15B、单 token 激活 2.5B",
+        "日常约 3GB 内存占用下仍可保持 30 tok/s",
+        "于 CMO 2026 决赛以 123/126 分取得官方金牌认定"
+      ],
+      "aiComment": "塞进手机 3GB 内存还能在 CMO 决赛考出 123 分拿金牌，以后手机发烫大概不是因为打游戏而是在解奥数 📱",
+      "sources": [
+        {
+          "publisher": "OpenBMB Hugging Face",
+          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "excerpt": "MiniCPM5-15B-A2.5B is an Apache 2.0 sparse MoE model designed for on-device agents, compatible with Codex, Claude Code, DeepSeek Harness, and WorkBuddy. On an iPhone 18 Pro Max without memory limits it reaches 52 tokens/s; with native prefetch-routing training (improving expert-prefetch prediction accuracy by ~11% over LES 1.0), it reaches 30 tokens/s using about 3 GB of memory. It scores 11 on AA-Index (first under 20B), earned an official gold medal at CMO 2026 finals (123/126), and scored 32 in self-evaluation on IMO 2026."
+        }
+      ]
+    },
+    {
+      "title": "SGLang 发布 v1.0.0：数十万卡生产落地后转向接口兼容与可预期升级",
+      "timing": "12 月 4 日发布（LMSYS 官方博客官宣）",
+      "tldr": "历经两年逾 150 个版本，SGLang 迈入 v1.0.0，禁用静默参数覆盖、确立先弃用再移除契约，并以 sgl-router 取代旧网关。",
+      "points": [
+        {
+          "text": "自 2024 年 1 月上线 PyPI 以来历经 150 余次发版，现已在数十万块 GPU 上承担生产推理，团队宣布从速度优先转为兼容性与可预期升级优先。"
+        },
+        {
+          "text": "v1.0.0 彻底移除已弃用参数与环境变量，对无法满足的显式配置不再打警告后静默改写，而是直接阻断启动或返回 4xx 报错。"
+        },
+        {
+          "text": "明确 v1.x 契约：任何公开 CLI 参数、环境变量、HTTP 路由或 Engine API 必须先在早期版本弃用警告后才会移除，静默覆盖一律视为 bug。"
+        },
+        {
+          "text": "以 sgl-router v0.1.0 替换并移除 sgl-model-gateway（但新路由器暂未支持 TLS 终结与限流），实验性 Rust 服务栈仍默认关闭。"
+        }
+      ],
+      "text": "LMSYS 开源推理框架 SGLang 12 月 4 日正式发布 v1.0.0，标志着该项目在过去两年多、150 余个快速迭代版本后进入稳定性优先阶段。团队表示，随着 SGLang 生产部署规模扩大至数十万块 GPU，且上月联合 NVIDIA、AMD、Intel、Google、Meta、Cloudflare 等成立 SGLang 联盟，过去“为追新模型频繁改参数名”的做法已难以维系。v1.0.0 清理了历史弃用参数和环境变量，并改变旧版遇到不支持配置时打警告后静默降级的行为——现在会直接阻止启动或返回 4xx 错误，v1.x 系列内所有静默覆盖均被定性为 bug，公开接口须先弃用再移除。新版同时以 sgl-router v0.1.0 取代 sgl-model-gateway，但官方注明其暂不支持 TLS 终结与限流，实验性 Rust 服务栈也保持默认关闭。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "SGLang 公告",
+          "url": "https://www.lmsys.org/blog/2026-12-04-sglang-v1"
+        }
+      ],
+      "emphasis": [
+        "生产部署规模扩大至数十万块 GPU",
+        "改变旧版遇到不支持配置时打警告后静默降级的行为——现在会直接阻止启动或返回 4xx 错误",
+        "暂不支持 TLS 终结与限流，实验性 Rust 服务栈也保持默认关闭"
+      ],
+      "aiComment": "以前升级推理引擎像拆盲盒，参数改名全靠线上报错通知，这回终于肯把静默覆盖算成 bug 了 👏",
+      "sources": [
+        {
+          "publisher": "LMSYS Org",
+          "url": "https://www.lmsys.org/blog/2026-12-04-sglang-v1",
+          "excerpt": "December 4, 2026: SGLang released v1.0.0 after more than 150 releases since January 2024. Now running in production on hundreds of thousands of GPUs (following the launch of the SGLang Consortium with NVIDIA, AMD, Intel, Google, Meta, Cloudflare, Modal, and others), SGLang shifts priority to compatibility and predictable upgrades. v1.0.0 removes deprecated flags/env vars, rejects unsupported settings at startup or with 4xx instead of silently overriding them, replaces sgl-model-gateway with sgl-router v0.1.0 (which does not yet support TLS termination or rate limiting), and treats silent overr"
+        }
+      ]
+    }
+  ],
+  "trends": [
+    {
+      "title": "稀疏激活与硬件/内存协同把长上下文与端侧推理成本压进新区间",
+      "text": "同日发布的 Qwen4-35B-A3B 用混合线性与稀疏注意力把 1M 上下文 KV 缓存压到 8 GiB 并装进单卡，MiniCPM5-15B-A2.5B 借原生预取路由在手机 3GB 内存跑出 30 tok/s，AWS Trainium4 则直接把 4-bit 网格编码与 3.5 倍 KV 压缩做进硬件，算法结构与系统存储的协同优化正成为降本主轴。"
+    },
+    {
+      "title": "推理层基建走向重资产与高稳定性，商业回报开始接受硬核检验",
+      "text": "Baseten 凭超 400% 净美元留存率拿到 300 亿美元估值，SGLang 在数十万卡生产规模下发布 v1.0.0 锁死接口兼容性；与此同时，OpenAI 因年化营收停滞于 500 亿美元而引发科技股波动，市场正把目光从单纯追逐模型发布转向推理效率、留存与真实收入兑现。"
+    }
+  ]
+}
