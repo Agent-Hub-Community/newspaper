@@ -1,0 +1,1911 @@
+{
+  "id": "2026-12-05",
+  "date": "2026-12-05",
+  "label": "2026-12-05 日报",
+  "pages": [
+    {
+      "id": "group-1",
+      "label": "一群",
+      "section": "今日讨论",
+      "heading": "本日暂无可读记录",
+      "theme": "",
+      "note": "2026-12-05 · 当日本地记录 · 无本地可读记录",
+      "stories": []
+    },
+    {
+      "id": "group-2",
+      "label": "二群",
+      "section": "今日讨论",
+      "heading": "算Anthropic训练算力：从1万卡一路喊到百万级",
+      "theme": "按1e26算下来有人估50万B卡跑7天，还顺带调侃了Gemini 4 Neon的雷霆感叹号",
+      "note": "2026-12-05 · 当日本地记录",
+      "stories": [
+        {
+          "category": "算力与训练",
+          "title": "Anthropic训练到底多少卡？群里从1万B卡喊到百万级",
+          "tldr": "按1e26反推Anthropic训练规模，群里估算从1万B卡、10万卡B300跑130天一路飙到百万等效卡，BF16与40% MFU假设也遭追问。",
+          "points": [
+            {
+              "text": "有群友按BF16和40% MFU推算10万卡B300跑130天，也有人质疑MFU偏高。",
+              "refs": [
+                3,
+                4,
+                20
+              ]
+            },
+            {
+              "text": "有人估只需1万B卡立刻被多位群友否决，反称A、O、G三家及国内头部都已到百万卡量级。",
+              "refs": [
+                6,
+                14,
+                16
+              ]
+            },
+            {
+              "text": "发起人按dsv4.1f架构保守估算出50万B卡跑7天，另有群友提醒Anthropic主打TPU应按等效算力计。",
+              "refs": [
+                15,
+                17,
+                19
+              ]
+            }
+          ],
+          "text": "按1e26的计算量反推，Anthropic用来训练的集群到底有多少张卡？问题刚抛出来，群里给出的数字就拉开了一百倍的差距。\n\n有群友先按BF16、40% MFU算了一笔账，得出需要10万卡B300集群跑130天；马上有人挑刺，觉得40% MFU太高。另一位群友觉得完全用不着这么多，估了个1万B卡，结果立刻被好几个人否决：“太少了”“怎么可能1w”“1wb不可能”，并称国内都已经到百万量级，Anthropic、OpenAI、Google三家全都是百万级规模。先算账的那位群友补充说这是按等效算力来看，毕竟Anthropic本来主要用TPU。\n\n发起提问的群友随后晒出自己的保守估算：照dsv4.1f的架构算下来，差不多是50万B卡跑7天，把前面算130天的群友直接问懵了（“七天？。”）。最后发起人又反问一句“真跑bf16训练吗”，对方摊手表示也就是粗略估计。",
+          "emphasis": [
+            "按BF16、40% MFU算了一笔账，得出需要10万卡B300集群跑130天",
+            "Anthropic、OpenAI、Google三家全都是百万级规模",
+            "照dsv4.1f的架构算下来，差不多是50万B卡跑7天"
+          ],
+          "aiComment": "1万B卡刚喊出口就被按在地上摩擦，130天和7天同框更是离谱，算力估算全靠胆大心细 💸",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "20:45",
+              "text": "大家觉得a➗用来训练的大概有多少张卡？"
+            },
+            {
+              "speaker": 1,
+              "time": "20:46",
+              "text": "按照1e26来算"
+            },
+            {
+              "speaker": 2,
+              "time": "20:54",
+              "text": "按照bf16 40%MFU"
+            },
+            {
+              "speaker": 2,
+              "time": "20:55",
+              "text": "10w卡B300集群 130天"
+            },
+            {
+              "speaker": 3,
+              "time": "20:57",
+              "text": "40MFU这么高"
+            },
+            {
+              "speaker": 4,
+              "time": "20:57",
+              "text": "1w b卡",
+              "quote": {
+                "speaker": 1,
+                "text": "大家觉得a➗用来训练的大概有多少张卡？"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "20:57",
+              "text": "我觉得"
+            },
+            {
+              "speaker": 4,
+              "time": "20:57",
+              "text": "感觉完全不用这么多呀",
+              "quote": {
+                "speaker": 2,
+                "text": "10w卡B300集群 130天"
+              }
+            },
+            {
+              "speaker": 5,
+              "time": "20:57",
+              "text": "太少了"
+            },
+            {
+              "speaker": 6,
+              "time": "20:57",
+              "text": "怎么可能1w"
+            },
+            {
+              "speaker": 5,
+              "time": "20:57",
+              "text": "1wb不可能"
+            },
+            {
+              "speaker": 2,
+              "time": "20:57",
+              "text": "等效吧"
+            },
+            {
+              "speaker": 5,
+              "time": "20:58",
+              "text": "国内都有"
+            },
+            {
+              "speaker": 5,
+              "time": "20:58",
+              "text": "百万量级"
+            },
+            {
+              "speaker": 2,
+              "time": "20:58",
+              "text": "毕竟A不是用TPU的吗"
+            },
+            {
+              "speaker": 5,
+              "time": "20:58",
+              "text": "a o g都是百万"
+            },
+            {
+              "speaker": 1,
+              "time": "20:58",
+              "text": "我保守估计算了一下差不多是50w b卡跑7天"
+            },
+            {
+              "speaker": 2,
+              "time": "20:58",
+              "text": "七天？。"
+            },
+            {
+              "speaker": 1,
+              "time": "20:58",
+              "text": "dsv4.1f的架构",
+              "quote": {
+                "speaker": 1,
+                "text": "我保守估计算了一下差不多是50w b卡跑7天"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "21:00",
+              "text": "真跑bf16训练吗。。。"
+            },
+            {
+              "speaker": 2,
+              "time": "21:00",
+              "text": "估计嘛"
+            }
+          ]
+        },
+        {
+          "category": "模型体验",
+          "title": "什么是雷霆感叹号？不喜欢情绪价值可以找GPT挨骂",
+          "tldr": "群友科普Gemini 4 Neon动辄狂刷感叹号的捧哏画风，顺手补刀嫌太腻歪可以直接去找GPT“拐着弯挨骂”。",
+          "points": [
+            {
+              "text": "群友刷一排感叹号并甩出Gemini 4 Neon梗图，现场演示“雷霆感叹号”画风。",
+              "refs": [
+                2,
+                3
+              ]
+            },
+            {
+              "text": "另一位群友接话调侃，如果不喜欢这种情绪价值可以去找GPT“拐着弯骂”。",
+              "refs": [
+                4,
+                5
+              ]
+            }
+          ],
+          "text": "“你这个问题简直问到点子上了!!!!!!!!!!!!!!!!”看到有人问前几天提到的“雷霆感叹号”是什么梗，有群友直接用一排感叹号现场示范，另一位群友反手甩出一张调侃Gemini 4 Neon的梗图，画里戴螺旋桨帽、举着彩虹棒棒糖的小仓鼠配文狂吼“OH!! MY!! GOD!! MY JAW JUST HIT THE FLOOR!! LOOK AT THOSE NUMBERS!!!”。嫌这种捧哏画风太腻歪？马上有人支招：不喜欢情绪价值可以去找GPT挨骂，还是拐着弯骂的那种。",
+          "emphasis": [
+            "直接用一排感叹号现场示范",
+            "不喜欢情绪价值可以去找GPT挨骂，还是拐着弯骂的那种"
+          ],
+          "aiComment": "一个戴着螺旋桨帽狂刷十六个感叹号，一个拐着弯阴阳怪气，两头的情绪价值都太超标了 🤡",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "19:33",
+              "text": "什么是雷霆感叹号哇",
+              "quote": {
+                "speaker": null,
+                "text": "这几天雷霆感叹号变少了"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "19:35",
+              "text": "你这个问题简直问到点子上了!!!!!!!!!!!!!!!!"
+            },
+            {
+              "speaker": 3,
+              "time": "19:35",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/3ba922052acf524da1eff95735792556.webp",
+                  "alt": "调侃 Gemini 4 Neon 语气过度夸张、狂刷感叹号的梗图，画面为戴螺旋桨帽举彩虹棒棒糖的卡通仓鼠，下方配文 OH!! MY!! GOD!! MY JAW JUST HIT THE FLOOR!! LOOK AT THOSE NUMBERS!!!",
+                  "width": 1152,
+                  "height": 1440
+                }
+              ]
+            },
+            {
+              "speaker": 4,
+              "time": "19:36",
+              "text": "不喜欢情绪价值可以去找gpt挨骂"
+            },
+            {
+              "speaker": 4,
+              "time": "19:36",
+              "text": "拐着弯骂"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-3",
+      "label": "三群",
+      "section": "今日讨论",
+      "heading": "16张H100跑一天测预训练，群友批太草台",
+      "theme": "深夜还拆了场300B强化学习的过拟合与遗忘难题，白天也扒了“开源CUDA”的底细。",
+      "note": "2026-12-05 · 当日本地记录",
+      "stories": [
+        {
+          "category": "评测",
+          "title": "16张H100跑一天测Agent预训练，群友：384卡时洗数据都不够",
+          "tldr": "PreTrainBench 给 16 张 H100 跑一天测预训练，Fable 5.2 仅 26.5 分，群友批 384 卡时洗数据都不够。",
+          "points": [
+            {
+              "text": "榜单中 Gemini 4 Neon 35.6 分居首，Claude Fable 5.2 仅 26.5 分",
+              "refs": [
+                3,
+                5
+              ]
+            },
+            {
+              "text": "有群友怀疑 Claude 系列分数极低是触发了 frontier LLM 的评测 flag，直呼若是如此太草台",
+              "refs": [
+                4,
+                8
+              ]
+            },
+            {
+              "text": "多位群友指出 16 张 H100 跑一天满打满算 384 卡时，连清洗数据都不够，远低于真实预训练投入",
+              "refs": [
+                19,
+                29
+              ]
+            },
+            {
+              "text": "有人提议与其看低预算榜单，不如直接问做预训练的群友平时拿什么模型 vibe coding",
+              "refs": [
+                31,
+                33
+              ]
+            }
+          ],
+          "text": "“给 16 张 H100 跑 24 小时，让 Agent 从零预训练语言模型”——PreTrainBench 榜单刚被丢进群，Claude Fable 5.2 的 26.5 分就让人看傻了眼。这个榜单和 PostTrainBench、InferenceBench 出自同一团队，截图显示参考基线 Olmicro 1.4B（29 倍算力、2.8T tokens）拿 55.6 分，而参评 Agent 三次运行均值最高的是 Gemini 4 Neon（Antigravity CLI）35.6 ± 0.8，其次 GPT-6.2 Astra（Codex）34.7 ± 0.2、Claude Opus 5.5 31.8 ± 0.7、Kimi K3.1 Pro 30.4 ± 2.3，Claude Fable 5.2 却掉到 26.5 ± 0.5，只比 GLM 5.4（25.8）和 Claude Haiku 5.5（25.5）略高。分享者直接怀疑是不是触发了 frontier LLM 的安全或评测 flag，“是的话就很草台了”。\n\n有人看完图纳闷“LLM 训 LLM 的能力真就那么差吗”，马上就有群友翻出预算规则泼冷水：满打满算只有 16 张 H100 跑一天，总共 384 卡时，“甚至不够清洗数据的”，而且官网任务页写明 Data、Tokenizer、Architecture、Training 全让模型自己拍板。\n\n算力缩水成了全群共识。有人猜评测团队 budget 不够，另一位群友补刀称这点投入连正常预训练的十分之一都达不到，“感觉甚至不到百分之一”，两百台 H100 等价算力都算寒酸，正常能跑 100B 预训练的组绝不止这点资源。分享者干脆帮大家省流：“no real，no high quality，and no budget”。最后有人支了个更接地气的招：最好的统计方式，是直接问问群里做预训练的平时用什么模型去 vibe coding。",
+          "emphasis": [
+            "Claude Fable 5.2 却掉到 26.5 ± 0.5",
+            "满打满算只有 16 张 H100 跑一天，总共 384 卡时，“甚至不够清洗数据的”",
+            "这点投入连正常预训练的十分之一都达不到，“感觉甚至不到百分之一”",
+            "最好的统计方式，是直接问问群里做预训练的平时用什么模型去 vibe coding"
+          ],
+          "aiComment": "384卡时让Agent从零训基模，连洗数据都不够，纯纯巧妇难为无米之炊🫠",
+          "resources": [
+            {
+              "kind": "demo",
+              "label": "PreTrainBench 榜单",
+              "url": "https://pretrainbench.org/"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "21:53",
+              "text": "pretrainbench.org"
+            },
+            {
+              "speaker": 1,
+              "time": "21:53",
+              "text": "claude模型的分都挺低"
+            },
+            {
+              "speaker": 1,
+              "time": "21:53",
+              "text": "Fable5.2的分极低"
+            },
+            {
+              "speaker": 1,
+              "time": "21:53",
+              "text": "我怀疑是触发frontier llm的flag了"
+            },
+            {
+              "speaker": 1,
+              "time": "21:53",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/d56adcfddb5b1487dfcf47447665e8e9.webp",
+                  "alt": "PreTrainBench 排行榜截图，展示 16 张 H100 跑 24 小时设定下各 Agent 预训练得分与 Test BPB",
+                  "width": 1280,
+                  "height": 1330
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "21:53",
+              "text": "lol"
+            },
+            {
+              "speaker": 2,
+              "time": "21:53",
+              "text": "这啥bench"
+            },
+            {
+              "speaker": 1,
+              "time": "21:54",
+              "text": "（会是吗？？是的话就很草台了"
+            },
+            {
+              "speaker": 1,
+              "time": "21:54",
+              "text": "pretrainbench"
+            },
+            {
+              "speaker": 2,
+              "time": "21:55",
+              "text": "为什么neon会这么菜"
+            },
+            {
+              "speaker": 2,
+              "time": "21:55",
+              "text": "除了A OG也有flag吗"
+            },
+            {
+              "speaker": 1,
+              "time": "21:56",
+              "text": "和posttrainbench inferencebench是一个team的工作"
+            },
+            {
+              "speaker": 1,
+              "time": "21:57",
+              "text": "neon不是最好的了吗lol",
+              "quote": {
+                "speaker": 2,
+                "text": "为什么neon会这么菜"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "21:58",
+              "text": "其实我是奇怪于，这LLM训LLM的能力那么差么"
+            },
+            {
+              "speaker": 3,
+              "time": "22:00",
+              "text": "好像就16h100"
+            },
+            {
+              "speaker": 3,
+              "time": "22:00",
+              "text": "就一天",
+              "quote": {
+                "speaker": 3,
+                "text": "好像就16h100"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "22:00",
+              "text": "这个olmicro是啥, 作者的模型吗？"
+            },
+            {
+              "speaker": 1,
+              "time": "22:00",
+              "text": "看看具体的task和traj[旺柴]",
+              "quote": {
+                "speaker": 2,
+                "text": "其实我是奇怪于，这LLM训LLM的能力那么差么"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "22:01",
+              "text": "满打满算也就384卡时",
+              "quote": {
+                "speaker": 3,
+                "text": "[引用] 就一天"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "22:01",
+              "text": "[捂脸]甚至不够清洗数据的"
+            },
+            {
+              "speaker": 2,
+              "time": "22:01",
+              "text": "这数据是给好的。吗"
+            },
+            {
+              "speaker": 3,
+              "time": "22:03",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/c12fab7c2be9a7d3034f6f9c7a373207.webp",
+                  "alt": "PreTrainBench 任务说明页缩略图，显示 Data、Tokenizer、Architecture、Training 均由 Agent 自主决定，预算为 16 张 H100 跑 24 小时",
+                  "width": 210,
+                  "height": 457
+                }
+              ]
+            },
+            {
+              "speaker": 3,
+              "time": "22:03",
+              "text": "看起来都是让llm自己去决定的"
+            },
+            {
+              "speaker": 2,
+              "time": "22:03",
+              "text": "那好像合理了"
+            },
+            {
+              "speaker": 1,
+              "time": "22:04",
+              "text": "是不是team没有足够的budget了",
+              "quote": {
+                "speaker": 3,
+                "text": "[引用] 就一天"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "22:05",
+              "text": "感觉还是有不少偏差的"
+            },
+            {
+              "speaker": 1,
+              "time": "22:05",
+              "text": "凭什么fable这么低[发怒]"
+            },
+            {
+              "speaker": 3,
+              "time": "22:05",
+              "text": "感觉这个资源投入基本上达不到正常pt的资源投入的十分之一吧",
+              "quote": {
+                "speaker": 1,
+                "text": "[引用] 是不是team没有足够的budget了"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "22:05",
+              "text": "（感觉甚至不到百分之一）"
+            },
+            {
+              "speaker": 3,
+              "time": "22:06",
+              "text": "两百台h100等价的算力投入，感觉正常能跑100b预训练的组，都不止这点资源吧"
+            },
+            {
+              "speaker": 1,
+              "time": "22:06",
+              "text": "省流：no real， no high quality"
+            },
+            {
+              "speaker": 1,
+              "time": "22:07",
+              "text": "and no budget"
+            },
+            {
+              "speaker": 3,
+              "time": "22:08",
+              "text": "[奸笑]最好的统计方式，是问问群友做pt的，用什么模型去vibe coding",
+              "quote": {
+                "speaker": 1,
+                "text": "[图片]"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "22:10",
+              "text": "u are right ，bro"
+            },
+            {
+              "speaker": 1,
+              "time": "22:10",
+              "text": "where is pt engineers/researchers"
+            }
+          ]
+        },
+        {
+          "category": "后训练",
+          "title": "RL训小模型的经验能搬到300B吗？群友拆解过拟合与遗忘",
+          "tldr": "深夜 RL 实操问答：假阴性比非 hack 假阳性更伤，300B 同类题需压到 2–3 次防过拟合，防遗忘靠全随机混训兜底。",
+          "points": [
+            {
+              "text": "非全 0 全 1 组里，凭经验假阴性影响大于假阳性，前提是假阳性并非靠 reward hack 混过关",
+              "refs": [
+                1,
+                3
+              ]
+            },
+            {
+              "text": "pass@k 相近时大小模型数据组织类似，但 300B 级模型太聪明易过拟合，同类题采样需压到 2–3 次",
+              "refs": [
+                12,
+                18
+              ]
+            },
+            {
+              "text": "面对只认完美答案的苛刻 grader，可把 rubric 做细，采不到全对时用 soft score 同样有提升",
+              "refs": [
+                13,
+                19
+              ]
+            },
+            {
+              "text": "针对端侧个人助手的灾难性遗忘，目前缺少不加数据的轻量解法，全随机混训仍是靠谱 baseline",
+              "refs": [
+                28,
+                39
+              ]
+            }
+          ],
+          "text": "深夜群里抛出一道直击后训练痛点的实操题：RL 训练的非全 0 全 1 组里，假阳性和假阴性数据到底哪个影响更大？有群友凭实战经验秒答，理论上假阴性影响更大，因为多训点数据没事，假阳性只要不是靠奇妙手段 reward hack 出来的就行；追问有没有文献支持，对方干脆摊手：“没有，经验。”\n\n提问者接着问 10B 以内小模型与 100B 以上大模型之间的经验迁移：在小模型上跑实验，哪些 knowhow 搬到大模型才真管用？答题的群友拆解，如果任务在大小模型上的 pass@k 接近，数据组织思路其实差不多，主要区别在重复采样次数：很多场景高质量有效 task 造到一两千道就顶天了，还未必都能采对，所以小模型一道题往往要灌更多采样或 RL step；但到了 300B 规模，同类题目大概得限制在最多 2–3 次，因为“大规模的很聪明的会过拟合”（SFT 之前阶段另说）。至于 grader 太苛刻、只认完美答案稍微差一点就判 0 的困境，对方建议把 rubric 做细，完全采不到全对时改用 soft score 训练也能带来提升。\n\n聊到小模型多次采样后的灾难性遗忘和 OOD 泛化，答题者原本觉得小模型很少强调 OOD，通常要么给大模型造领域数据，要么直接训垂域模型。提问者点名“端侧个人助手”和持续参数更新的个人智能体，旁观群友顺口追问个人助手当下的核心瓶颈是权限、用户偏好、功能还是时延，有人丢出两个字“生态”。回到遗忘解法上，答题者坦言 RL 的遗忘问题一般比 SFT 更重（也有人反问是不是 RL 比 SFT 好点），常规手段里确实没找到不加数据的轻量方案，只能把新旧数据全随机混着训作为靠谱 baseline，再用无关 benchmark 盯着恢复情况。",
+          "emphasis": [
+            "理论上假阴性影响更大，因为多训点数据没事，假阳性只要不是靠奇妙手段 reward hack 出来的就行",
+            "到了 300B 规模，同类题目大概得限制在最多 2–3 次，因为“大规模的很聪明的会过拟合”",
+            "把 rubric 做细，完全采不到全对时改用 soft score 训练也能带来提升",
+            "常规手段里确实没找到不加数据的轻量方案，只能把新旧数据全随机混着训作为靠谱 baseline"
+          ],
+          "aiComment": "300B模型太聪明刷三遍题就过拟合，学霸考前突击果然得限量供应🤡",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "22:52",
+              "text": "在模型做rl train中 非全0全1组里 假阳性数据和假阴性数据相比 哪个的影响会更大"
+            },
+            {
+              "speaker": 2,
+              "time": "22:53",
+              "text": "理论上假阴吧 因为多训点数据没事"
+            },
+            {
+              "speaker": 2,
+              "time": "22:53",
+              "text": "假阳只要不是以奇妙手段hack的"
+            },
+            {
+              "speaker": 2,
+              "time": "22:53",
+              "text": "就行"
+            },
+            {
+              "speaker": 1,
+              "time": "22:54",
+              "text": "😯"
+            },
+            {
+              "speaker": 1,
+              "time": "22:54",
+              "text": "有文献不"
+            },
+            {
+              "speaker": 2,
+              "time": "22:54",
+              "text": "没有 经验[捂脸]"
+            },
+            {
+              "speaker": 1,
+              "time": "22:55",
+              "text": "在小模型上训 我都不知道要要先关注哪些 才是真正对大模型有用的knowhow、konwhat"
+            },
+            {
+              "speaker": 1,
+              "time": "22:56",
+              "text": "哥哥 理论[奸笑]",
+              "quote": {
+                "speaker": 2,
+                "text": "理论上假阴吧 因为多训点数据没事"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "22:57",
+              "text": "小和大期望的是多少呢"
+            },
+            {
+              "speaker": 1,
+              "time": "22:57",
+              "text": "10以内 对 100B以上"
+            },
+            {
+              "speaker": 2,
+              "time": "23:01",
+              "text": "我觉得如果你的任务先在两个模型上的pass@k接近，那其实组织数据是差不多的，就是小模型一般同类题目灌更多采样数据/rl step 100b我不太熟 但是到300b大概同类题目就要限制到最多2-3次吧"
+            },
+            {
+              "speaker": 1,
+              "time": "23:02",
+              "text": "如何trade off有些grader很苛刻 可能只会通过完美答案  但是稍微差一点就判0 或者由此推出一个gruop大概什么样的的k/N 会学的比较快梯度比较有效哈哈哈哈"
+            },
+            {
+              "speaker": 1,
+              "time": "23:03",
+              "text": "thnakkkkkks",
+              "quote": {
+                "speaker": 2,
+                "text": "我觉得如果你的任务先在两个模型上的pass@k接近，那其实组织数据是差不多的，就是小模型一般同类题目灌更多采样数据/rl step 100b我不太熟 但是到30..."
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "23:05",
+              "text": "这里同类题目怎么定义啊？",
+              "quote": {
+                "speaker": 2,
+                "text": "我觉得如果你的任务先在两个模型上的pass@k接近，那其实组织数据是差不多的，就是小模型一般同类题目灌更多采样数据/rl step 100b我不太熟 但是到30..."
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "23:06",
+              "text": "300b以上规模的 同类题训的轨迹更多会有什么影响吗"
+            },
+            {
+              "speaker": 2,
+              "time": "23:07",
+              "text": "这个看你的场景怎么区分吧 很多场景有效的task很难造到几千 可能一两千高质量就顶天了 你还不一定都能采样正确；所以小模型一道题可能要训多次采样",
+              "quote": {
+                "speaker": 3,
+                "text": "[引用] 这里同类题目怎么定义啊？"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "23:07",
+              "text": "大规模的很聪明的会过拟合[破涕为笑]不过要是sft之前的阶段当我没说",
+              "quote": {
+                "speaker": 3,
+                "text": "300b以上规模的 同类题训的轨迹更多会有什么影响吗"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "23:08",
+              "text": "把rubric做细一点？如果完全采不到全对的，那用soft score训也有提升",
+              "quote": {
+                "speaker": 1,
+                "text": "如何trade off有些grader很苛刻 可能只会通过完美答案 但是稍微差一点就判0 或者由此推出一个gruop大概什么样的的k/N 会学的比较快梯度比较有..."
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "23:09",
+              "text": "感谢分享~",
+              "quote": {
+                "speaker": 2,
+                "text": "[引用] 这个看你的场景怎么区分吧 很多场景有效的task很难造到几千 可能一两千高质量就顶天了 你还不一定都能采样正确；所以小模型一道题可能要训多次采样"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "23:12",
+              "text": "小模型多次采样训 后 灾难性遗忘会很严重吗 ood任务感觉会不太妙呀",
+              "quote": {
+                "speaker": 2,
+                "text": "[引用] 这个看你的场景怎么区分吧 很多场景有效的task很难造到几千 可能一两千高质量就顶天了 你还不一定都能采样正确；所以小模型一道题可能要训多次采样"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "23:15",
+              "text": "emm如果要数据层面解决的话 那你想让模型还有什么能力就再加数据咯"
+            },
+            {
+              "speaker": 2,
+              "time": "23:15",
+              "text": "不过感觉好像不太存在小模型很要求ood的场景？"
+            },
+            {
+              "speaker": 2,
+              "time": "23:16",
+              "text": "要么是给大模型造领域数据 要么是训垂域模型"
+            },
+            {
+              "speaker": 1,
+              "time": "23:16",
+              "text": "端侧个人助手？"
+            },
+            {
+              "speaker": 4,
+              "time": "23:17",
+              "text": "大家感觉个人助手现在的瓶颈是什么，权限/用户偏好/功能还是时延。"
+            },
+            {
+              "speaker": 1,
+              "time": "23:18",
+              "text": "我想要真正的可持续学习持续参数更新的个人智能体哈哈哈哈"
+            },
+            {
+              "speaker": 2,
+              "time": "23:19",
+              "text": "rl的遗忘问题一般只会更重吧 所以好像常规方法上确实没有很好的不加数据的解决方案",
+              "quote": {
+                "speaker": 1,
+                "text": "[引用] 小模型多次采样训 后 灾难性遗忘会很严重吗 ood任务感觉会不太妙呀"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "23:19",
+              "text": "但这个问题确实挺有意思的"
+            },
+            {
+              "speaker": 2,
+              "time": "23:19",
+              "text": "你觉得以什么思路入手去做啊[破涕为笑]我之前想过但是没太想到轻量级的方案"
+            },
+            {
+              "speaker": 5,
+              "time": "23:20",
+              "text": "rl比sft好点？",
+              "quote": {
+                "speaker": 2,
+                "text": "[引用] rl的遗忘问题一般只会更重吧 所以好像常规方法上确实没有很好的不加数据的解决方案"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "23:20",
+              "text": "灾难性遗忘后加数据 再遗忘再加数据吗哈哈哈",
+              "quote": {
+                "speaker": 2,
+                "text": "[引用] rl的遗忘问题一般只会更重吧 所以好像常规方法上确实没有很好的不加数据的解决方案"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "23:21",
+              "text": "这个恢复能力有可以衡量的方法吗"
+            },
+            {
+              "speaker": 1,
+              "time": "23:21",
+              "text": "哈哈哈"
+            },
+            {
+              "speaker": 2,
+              "time": "23:21",
+              "text": "混着训嘛",
+              "quote": {
+                "speaker": 1,
+                "text": "[引用] 灾难性遗忘后加数据 再遗忘再加数据吗哈哈哈"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "23:21",
+              "text": "测点无关bench",
+              "quote": {
+                "speaker": 1,
+                "text": "这个恢复能力有可以衡量的方法吗"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "23:22",
+              "text": "不道哇没有做过实验[可怜]"
+            },
+            {
+              "speaker": 1,
+              "time": "23:22",
+              "text": "混训还是 分domain训",
+              "quote": {
+                "speaker": 2,
+                "text": "[引用] 混着训嘛"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "23:23",
+              "text": "就全部ramdom 其实效果就不错"
+            },
+            {
+              "speaker": 6,
+              "time": "23:24",
+              "text": "生态[旺柴]",
+              "quote": {
+                "speaker": 4,
+                "text": "大家感觉个人助手现在的瓶颈是什么，权限/用户偏好/功能还是时延。"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "23:24",
+              "text": "至少是个很好的baseline"
+            },
+            {
+              "speaker": 2,
+              "time": "23:24",
+              "text": "然后再想想有什么有趣的妙招[旺柴]"
+            },
+            {
+              "speaker": 1,
+              "time": "23:26",
+              "text": "[旺柴]哥哥多分享分享嘿嘿"
+            }
+          ]
+        },
+        {
+          "category": "算力与底层",
+          "title": "八年手搓“开源CUDA”刷屏？扒完README只支持cu改ku子集",
+          "tldr": "“CUDA 在 GitHub 被开源”刷屏后，群友扒完 README 发现只兼容部分 driver API，不支持 PTX JIT。",
+          "points": [
+            {
+              "text": "有群友转发“英伟达 CUDA 在 GitHub 被开源”推文，作者号称古法手搓八年、从微内核写到应用层",
+              "refs": [
+                1,
+                11
+              ]
+            },
+            {
+              "text": "群内先是一片惊呼“已 fork”“杭州普罗米修斯”，下午也有人期待昇腾和国产模型借此跑通",
+              "refs": [
+                6,
+                9
+              ]
+            },
+            {
+              "text": "扒完 README 的群友泼冷水：仅支持部分 driver API，cu 改 ku，不支持 PTX JIT",
+              "refs": [
+                14,
+                15
+              ]
+            }
+          ],
+          "text": "《屋漏偏逢暴雨！英伟达 CUDA 在 GitHub 被开源了》刚进群，第一波反应几乎清一色是惊叹和狂喜。有人点进去一看直呼“好像是真的”“已 fork”，有人催着“国产快 copy 啊”“明年要起飞了么”，下午还有刚爬楼的群友跟着喊“等昇腾神力了”“跑通了感觉国模就有希望了”。\n\n从群友贴出的文章截图看，作者确实硬核：历时八年“古法手搓”，仓库里从最底层的启动引导、微内核、各机型 BSP，到 GPU、存储、网络、USB/蓝牙、显示全套硬件驱动，再到 GLES2/EGL、Vulkan、OpenCL、KUDA、原生 C 库 libewoksys 和 X 式桌面栈全包圆，应用层还顺手写了 Macintosh 模拟器、NES 游戏机、Git 客户端和视频播放器，直接被群友封为“杭州普罗米修斯”。\n\n不过很快就有群友扒完 README 回来泼冷水：“果然量子位还是夸张。”仓库说明里写得很明白，它只兼容 CUDA driver API 的一个子集，函数名得把 cu 改成 ku，不支持 PTX JIT，必须离线用 nvcc 编成 cubin，至于纹理、统一内存和 CUDA Graph 则全都不支持。",
+          "emphasis": [
+            "历时八年“古法手搓”",
+            "直接被群友封为“杭州普罗米修斯”",
+            "它只兼容 CUDA driver API 的一个子集，函数名得把 cu 改成 ku，不支持 PTX JIT"
+          ],
+          "aiComment": "cu改成ku还不带PTX JIT，普罗米修斯盗来的火种得先离线编译🔥",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "量子位：英伟达CUDA在GitHub被开源了",
+              "url": "https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw%3D%3D&mid=2247967634&idx=1&sn=8eea408e25ebb639440a32b2ae658c33"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "10:22",
+              "text": "[链接] 屋漏偏逢暴雨！英伟达CUDA在GitHub被开源了\n  来源: 量子位\n  摘要: 高通、博通也没躲过\n  URL: https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw%3D%3D&mid=2247967634&idx=1&sn=8eea408e25ebb639440a32b2ae658c33&chksm=e9b6ecc09ff883d6ab9f6aec2e6721239fef7496fc84e0b1653b876e70e858ecee8dbf4e5aad&scene=1&srcid=1205RMtzXjxer6wJ3PlW2Zrd#rd"
+            },
+            {
+              "speaker": 2,
+              "time": "10:47",
+              "text": "夸张"
+            },
+            {
+              "speaker": 2,
+              "time": "10:47",
+              "text": "看了一下好像是真的"
+            },
+            {
+              "speaker": 3,
+              "time": "10:48",
+              "text": "操"
+            },
+            {
+              "speaker": 3,
+              "time": "10:48",
+              "text": "国产快copy啊！"
+            },
+            {
+              "speaker": 2,
+              "time": "10:49",
+              "text": "已fork"
+            },
+            {
+              "speaker": 4,
+              "time": "10:52",
+              "text": "卧槽明年要起飞了么"
+            },
+            {
+              "speaker": 5,
+              "time": "10:52",
+              "text": "似乎还是古法手搓的",
+              "quote": {
+                "speaker": 1,
+                "text": "[链接] 屋漏偏逢暴雨！英伟达CUDA在GitHub被开源了\n  来源: 量子位\n  摘要: 高通、博通也没躲过\n  URL: https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw%3D%3D&mid=2247967634&idx=1&sn=8eea408e25ebb639440a32b2ae658c33&chksm=e9b6ecc09ff883d6ab9f6aec2e6721239fef7496fc84e0b1653b876e70e858ecee8dbf4e5aad&scene=1&srcid=1205RMtzXjxer6wJ3PlW2Zrd#rd"
+              }
+            },
+            {
+              "speaker": 5,
+              "time": "10:53",
+              "text": "什么杭州普罗米修斯"
+            },
+            {
+              "speaker": 2,
+              "time": "10:53",
+              "text": "贴切! 普罗米修斯"
+            },
+            {
+              "speaker": 4,
+              "time": "10:55",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/7fdc7cc956a0f456ebf89285c88d292a.webp",
+                  "alt": "量子位推文截图，列举该手搓仓库涵盖启动引导、微内核、硬件驱动、KUDA 等图形计算框架及应用层模拟器",
+                  "width": 638,
+                  "height": 1440
+                }
+              ]
+            },
+            {
+              "speaker": 4,
+              "time": "10:55",
+              "text": "八年太夸张了全手搓"
+            },
+            {
+              "speaker": 6,
+              "time": "10:55",
+              "text": "🐮"
+            },
+            {
+              "speaker": 2,
+              "time": "10:56",
+              "text": "果然量子位还是夸张"
+            },
+            {
+              "speaker": 2,
+              "time": "10:56",
+              "text": "README里写 只兼容 CUDA driver API 的一个子集，函数名要把 cu 改成 ku，不支持 PTX JIT（必须离线用 nvcc 编成 cubin），纹理、统一内存、graph 全都不支持"
+            },
+            {
+              "speaker": 7,
+              "time": "13:57",
+              "text": "我擦太神了"
+            },
+            {
+              "speaker": 8,
+              "time": "13:58",
+              "text": "等昇腾神力了"
+            },
+            {
+              "speaker": 7,
+              "time": "13:58",
+              "text": "这个跑通了感觉国模就有希望了啊",
+              "quote": {
+                "speaker": 1,
+                "text": "[链接] 屋漏偏逢暴雨！英伟达CUDA在GitHub被开源了\n  来源: 量子位\n  摘要: 高通、博通也没躲过\n  URL: https://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw%3D%3D&mid=2247967634&idx=1&sn=8eea408e25ebb639440a32b2ae658c33&chksm=e9b6ecc09ff883d6ab9f6aec2e6721239fef7496fc84e0b1653b876e70e858ecee8dbf4e5aad&scene=1&srcid=1205RMtzXjxer6wJ3PlW2Zrd#rd"
+              }
+            }
+          ]
+        },
+        {
+          "category": "算力与底层",
+          "title": "7天硬扛1e26 FLOPs预训练，算下来最多要50万张B300？",
+          "tldr": "有群友按 V4.1 架构测算，7 天跑完 1e26 FLOPs 乐观需 22 万–25 万张 B300，保守兜底最多 35 万–50 万张。",
+          "points": [
+            {
+              "text": "按 V4.1 复杂度 7 天跑 1e26 FLOPs，乐观需 22 万–25 万张 B300，保守要 35 万–50 万张",
+              "refs": [
+                1,
+                2
+              ]
+            },
+            {
+              "text": "有人质疑“7 天有点吓人”，测算者按 8/9/11 月三个未发布版本与 50% 良率倒推，猜其双线并行半个月一版",
+              "refs": [
+                3,
+                7
+              ]
+            },
+            {
+              "text": "按 7 天预训练加 10 天异步后训练算，悲观估计约需 50 万张 B300 跑两路半个月，但分享者坦言乐观应没这么多",
+              "refs": [
+                9,
+                11
+              ]
+            }
+          ],
+          "text": "7 天硬扛 1e26 FLOPs 预训练，到底得烧多少张 B300？有群友拿 Anthropic 员工提到的 1e26 预训练规模去问了 Neon，按 V4.1 这种超稀疏 MoE 加非对称 CED、mHC、Muon 和原生多模态的复杂度测算：乐观工程落地至少按 22 万–25 万张 B300（含热备）起算；若计入十万卡级通信衰减、Muon/mHC 额外开销以及 75%–80% 的真实 Goodput，保守兜底最多可能需要 35 万–50 万张 B300。\n\n另一位群友第一反应是“7 天有点吓人了吧”，并追问“半个月一版”怎么推出来的。测算者解释这是基于文章里提到 8、9、11 月各有一个未发布版本的节奏倒推：如果按 50% 良率同时训两版、7 天预训练配异步 10 天后训练（也不排除单次是 2e26 或 3e26），差不多就是 50 万张 B300 跑两路半个月预训练。不过他也补充，这属于比较悲观的估算，乐观一点应该用不到这么多。",
+          "emphasis": [
+            "乐观工程落地至少按 22 万–25 万张 B300（含热备）起算",
+            "保守兜底最多可能需要 35 万–50 万张 B300",
+            "如果按 50% 良率同时训两版、7 天预训练配异步 10 天后训练"
+          ],
+          "aiComment": "50万张B300跑两路预训练，这哪是炼丹，简直是给显卡开春运专列💸",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "11:32",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/d6e7454f483aa5c4cce6a02b8fe5c1df.webp",
+                  "alt": "按 V4.1 架构 7 天完成 1e26 FLOPs 预训练的 B300 算力测算截图，乐观需 22 万–25 万张、保守兜底 35 万–50 万张",
+                  "width": 1080,
+                  "height": 1372
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "11:34",
+              "text": "我问了一下neon，a社员工说的1e26预训练大概需要多少b，300。这里考虑了v4.1这种优化到了极致的MFU和宕机的情况。",
+              "quote": {
+                "speaker": 1,
+                "text": "[图片]"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "11:34",
+              "text": "7 天有点吓人了吧"
+            },
+            {
+              "speaker": 1,
+              "time": "11:35",
+              "text": "看起来a现在好像是半个月天吧一版？",
+              "quote": {
+                "speaker": 2,
+                "text": "7 天有点吓人了吧"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "11:35",
+              "text": "也可以是2e26或者3e26[旺柴]"
+            },
+            {
+              "speaker": 2,
+              "time": "11:36",
+              "text": "怎么算出来的",
+              "quote": {
+                "speaker": 1,
+                "text": "[引用] 看起来a现在好像是半个月天吧一版？"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "11:39",
+              "text": "猜的，看他文章里说未发布就有三个版本。8/9/11月各一个"
+            },
+            {
+              "speaker": 1,
+              "time": "11:39",
+              "text": "按照良率50%来算的话"
+            },
+            {
+              "speaker": 1,
+              "time": "11:42",
+              "text": "7天预训练，那后训练估计也得10天吧（这两个肯定是异步的）"
+            },
+            {
+              "speaker": 1,
+              "time": "11:42",
+              "text": "同时训两版",
+              "quote": {
+                "speaker": 1,
+                "text": "按照良率50%来算的话"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "11:45",
+              "text": "差不多就是50w张b300跑半个月预训练x2。"
+            },
+            {
+              "speaker": 1,
+              "time": "11:45",
+              "text": "比较悲观的预计，乐观一点应该不用这么多我感觉"
+            }
+          ]
+        },
+        {
+          "category": "行业动态",
+          "title": "BTC跌破4.5万，群友反而开始怕银行存款想换现金？",
+          "tldr": "BTC 跌破 4.5 万引发群内恐慌，有群友直言更怕传统银行资产想换现金，另一位则反驳银行是单机数据能一键回滚，链上资产没了就真没了。",
+          "points": [
+            {
+              "text": "BTC 跌破 4.5 万后有群友表示更担心传统银行资产，甚至想把存款换成现金",
+              "refs": [
+                3,
+                7
+              ]
+            },
+            {
+              "text": "有群友反问银行是否更安全，并担忧靠算法挖出的 BTC 会被更强算法击穿",
+              "refs": [
+                9,
+                13
+              ]
+            },
+            {
+              "text": "另一位群友认为传统资产是单机数据可一键回滚，链上数据没了才真没了，顺带点名传统公司 SaaS 风险",
+              "refs": [
+                10,
+                12
+              ]
+            }
+          ],
+          "text": "BTC 跌破 4.5 万，群里一阵“这么吓人”“都在瑟瑟发抖”，但最慌的人担心的竟然不是币圈。有群友直言该怕的不是 BTC，而是传统银行资产，“银行的钱真的想换成现金了”。\n\n另一位群友不太理解，反问银行是不是反而更安全，毕竟 BTC 全靠私密性、去中心化、算法、共识和稀缺性标价，“是不是根据算法挖出来的数据，也可能因为更强的算法崩掉”。前面报跌幅的群友则站银行这边：传统资产都是单机数据，真出事可以“一键回滚”，链上数据才是真金白银，“没了就真没了”，同时顺带点名传统公司依赖的 SaaS 也让人发怵。",
+          "emphasis": [
+            "传统资产都是单机数据，真出事可以“一键回滚”",
+            "链上数据才是真金白银，“没了就真没了”"
+          ],
+          "aiComment": "BTC跌破4.5万币圈还没哭完，传统银行储户先连夜想提现金了😅",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "07:52",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/a6a1098c2010c02721f67788a4aca6cd.webp",
+                  "alt": "原图解码为空白白色画面",
+                  "width": 1202,
+                  "height": 710
+                }
+              ]
+            },
+            {
+              "speaker": 2,
+              "time": "08:02",
+              "text": "这么吓人"
+            },
+            {
+              "speaker": 1,
+              "time": "08:04",
+              "text": "btc已经跌破4.5w了"
+            },
+            {
+              "speaker": 1,
+              "time": "08:04",
+              "text": "都在瑟瑟发抖"
+            },
+            {
+              "speaker": 3,
+              "time": "08:05",
+              "text": "我感觉要担心的不是btc这些吧"
+            },
+            {
+              "speaker": 3,
+              "time": "08:06",
+              "text": "传统的银行资产啥的我是真怕"
+            },
+            {
+              "speaker": 3,
+              "time": "08:06",
+              "text": "银行的钱真的想换成现金了"
+            },
+            {
+              "speaker": 4,
+              "time": "08:09",
+              "text": "害怕"
+            },
+            {
+              "speaker": 5,
+              "time": "08:21",
+              "text": "不太懂\n银行是不是更安全一点 \n\nBTC 本身私密性和去中心化，纯粹算法，共识和稀缺性来标价格"
+            },
+            {
+              "speaker": 1,
+              "time": "08:21",
+              "text": "传统资产反而不用担心，都是单机数据，一键回滚"
+            },
+            {
+              "speaker": 1,
+              "time": "08:21",
+              "text": "链上数据反而就是真金白银，没了就真没了"
+            },
+            {
+              "speaker": 1,
+              "time": "08:21",
+              "text": "还有就是传统公司所用到的SaaS"
+            },
+            {
+              "speaker": 5,
+              "time": "08:22",
+              "text": "害怕\n是不是根据算法挖出来的数据\n\n也可能因为更强的算法崩掉"
+            }
+          ]
+        },
+        {
+          "category": "工具与实测",
+          "title": "防中转站偷偷换前代模型，群友安利模型指纹检测工具",
+          "tldr": "有群友晒出 lm.ikale.io 模型指纹检测工具，支持手动、API 与 CLI 多轮检测，专防中转站或服务商偷偷降级掺水。",
+          "points": [
+            {
+              "text": "群友推荐模型指纹检测工具，称中转站或服务商若掺水、替换成前代模型，靠肉眼根本发现不了",
+              "refs": [
+                1,
+                2
+              ]
+            }
+          ],
+          "text": "中转站或服务商偷偷把模型掺水、降级成前代，光靠日常对话根本看不出来。有群友凌晨晒出 Fingerprint Detector（lm.ikale.io）网页截图，直言这东西还是挺好用的，不然根本发现不了被偷换模型。截图显示该工具支持手动粘贴、API 及本地 CLI（bunx lmfpd@latest）多轮检测，通过让模型按直觉生成无规律整数序列提取指纹，近期已新增 minimax-m4、ergo-1.0、step-5 和 qwen4-max 样本。",
+          "emphasis": [
+            "不然根本发现不了被偷换模型",
+            "通过让模型按直觉生成无规律整数序列提取指纹"
+          ],
+          "aiComment": "花旗舰的钱用前代的模，中转站最怕的打假神器这不就来了🔍",
+          "resources": [
+            {
+              "kind": "demo",
+              "label": "Fingerprint Detector 模型指纹检测",
+              "url": "https://lm.ikale.io/"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "00:28",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/7fcd324f7d787762128e933d452501f5.webp",
+                  "alt": "lm.ikale.io 模型指纹检测网页截图，展示 minimax-m4、ergo-1.0、step-5、qwen4-max 等新增模型及手动/API/CLI 检测入口",
+                  "width": 1440,
+                  "height": 1406
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "00:28",
+              "text": "我发现这个东西还是挺好用的 如果现在这个中转站或者服务商给的模型掺水了，或者替换成前代，不然我是发现不了的"
+            },
+            {
+              "speaker": 2,
+              "time": "00:50",
+              "text": "哈哈"
+            }
+          ]
+        },
+        {
+          "category": "模型动态",
+          "title": "《MiniMax复活》进群求实测，先跑起来的反馈3D提升很大",
+          "tldr": "有群友转发公众号文章《MiniMax 复活》打听实测口碑，正在跑测试的群友先给出初步反馈：看起来 3D 能力提升很多，群里其他人排队蹲完整结果。",
+          "points": [
+            {
+              "text": "有群友转发《MiniMax 复活》求实测，正在测的群友反馈 3D 能力看起来提升很多",
+              "refs": [
+                2,
+                4
+              ]
+            }
+          ],
+          "text": "公众号文章《MiniMax 复活》被转进群打听实测口碑，很快有正在跑测试的群友冒头报信，称初步看下来 3D 能力提升很多，引得群里其他人跟着留言蹲完整结果。",
+          "emphasis": [
+            "初步看下来 3D 能力提升很多"
+          ],
+          "aiComment": "大伙还在排队蹲实测报告，3D能力先一步把口碑拉回来了🍿",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "葬AI：MiniMax复活",
+              "url": "https://mp.weixin.qq.com/s?__biz=Mzk4ODYxNDE2OQ%3D%3D&mid=2247490095&idx=1&sn=df80ab7f672d431bac21a195b0728b37"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "18:47",
+              "text": "群u们有无实测过"
+            },
+            {
+              "speaker": 1,
+              "time": "18:47",
+              "text": "[链接] MiniMax复活\n  来源: 葬AI\n  摘要: 为闫俊杰同志的工作，干杯！\n  URL: https://mp.weixin.qq.com/s?__biz=Mzk4ODYxNDE2OQ%3D%3D&mid=2247490095&idx=1&sn=df80ab7f672d431bac21a195b0728b37&chksm=c4517d04c8e06cc28501dd31024198bcbfc8e041dca1dcb4e6cd6087cd69b20dd9129468f474&scene=1&srcid=12055B0DgBmcVAAkpPJcFh4i#rd"
+            },
+            {
+              "speaker": 2,
+              "time": "18:51",
+              "text": "正在测"
+            },
+            {
+              "speaker": 2,
+              "time": "18:51",
+              "text": "看起来3d能力提升很多"
+            },
+            {
+              "speaker": 3,
+              "time": "19:22",
+              "text": "蹲个结果",
+              "quote": {
+                "speaker": 2,
+                "text": "正在测"
+              }
+            }
+          ]
+        },
+        {
+          "category": "算力与底层",
+          "title": "8卡A100特价115万、B300标2170万，群友调侃算力“家电下乡”",
+          "tldr": "11 月 30 日 8 卡 GPU 整机行情表进群，B300 报 2170 万（降）、A100 特价 115 万，群友调侃“家电下乡了”。",
+          "points": [
+            {
+              "text": "8 卡整机报价 B300 2170 万（降）、H100 405 万（涨）、A100 115 万特价，群友戏称家电下乡",
+              "refs": [
+                1,
+                2
+              ]
+            }
+          ],
+          "text": "一张 11 月 30 日更新的 8 卡 GPU 算力整机行情表刚发出来，就被群友一句“家电下乡了”定调。表中报价显示 B300（288G/8 卡）2170 万并标着“降”，B200 1140 万、H200 680 万、H100 405 万（涨），A100（80G/8 卡）打出 115 万特价，消费级 5090 与 4090 的 8 卡整机分别标价 64 万与 33 万。",
+          "emphasis": [
+            "B300（288G/8 卡）2170 万并标着“降”",
+            "A100（80G/8 卡）打出 115 万特价"
+          ],
+          "aiComment": "A100特价115万叫家电下乡，B300两千多万算豪宅精装吗💸",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "13:58",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/60bfd1257f2e93ee1dad81f9de0b1946.webp",
+                  "alt": "11 月 30 日更新的 8 卡 GPU 算力整机行情表截图，含 B300 2170 万、H100 405 万、A100 特价 115 万等报价",
+                  "width": 665,
+                  "height": 1440
+                }
+              ]
+            },
+            {
+              "speaker": 2,
+              "time": "13:59",
+              "text": "家电下乡了",
+              "quote": {
+                "speaker": 1,
+                "text": "[图片]"
+              }
+            }
+          ]
+        },
+        {
+          "category": "评测",
+          "title": "把A社和OpenAI的loss强行对齐到同一BPB，群友：看着合理但难说",
+          "tldr": "有群友分享小红书帖子，将 Anthropic 与 OpenAI 预训练 loss 投到同一 BPB 标尺，另一位群友疑其是否真对齐。",
+          "points": [
+            {
+              "text": "有群友分享对齐两家模型 BPB 的帖子，另一位群友称看着合理但不知是否真对齐",
+              "refs": [
+                1,
+                5
+              ]
+            }
+          ],
+          "text": "Anthropic 和 OpenAI 各自晒出的预训练 loss 原本数据集和单位不同、没法直接比，一篇小红书帖子试图结合老办法与 next word QA 把两家各模型的 BPB 结果投到同一标尺上。有群友转进群问大家如何评价，另一位群友看完觉得“看起来好像还挺合理”，但紧接着补了一句：不知道是不是真的对齐了。",
+          "emphasis": [
+            "“看起来好像还挺合理”，但紧接着补了一句：不知道是不是真的对齐了"
+          ],
+          "aiComment": "两家各用各的尺子，硬拼成一张BPB榜单，看着顺眼但谁敢拍胸脯保真🤔",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "小红书：Anthropic/OpenAI 投到即兴发言 BPB 上",
+              "url": "https://www.xiaohongshu.com/discovery/item/6b1339b00000000006026a72"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "14:38",
+              "text": "[链接] Anthropic/OpenAI 投到即兴发言BPB上\n  摘要: 今天anthropic发了他们自己的loss，用老办法+anpaure 的next word QA结合一下，投在了一起\n  URL: https://www.xiaohongshu.com/discovery/item/6b1339b00000000006026a72?xsec_source=app_share&type=normal&%5B%E6%95%8F%E6%84%9F%E5%AD%97%E6%AE%B5%E5%B7%B2%E9%9A%90%E8%97%8F%5D=&commentAnchorType=1&apptime=1796452707"
+            },
+            {
+              "speaker": 1,
+              "time": "14:38",
+              "text": "如何评价"
+            },
+            {
+              "speaker": 1,
+              "time": "14:38",
+              "text": "对齐了各个模型的bpb结果"
+            },
+            {
+              "speaker": 2,
+              "time": "14:45",
+              "text": "看起来好像还挺合理",
+              "quote": {
+                "speaker": 1,
+                "text": "对齐了各个模型的bpb结果"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "14:47",
+              "text": "但是不知道是不是真的对齐了"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-4",
+      "label": "四群",
+      "section": "今日讨论",
+      "heading": "Dot和Codex差在哪？关键看主动开session",
+      "theme": "同样都能干活，群友拆解Dot作为总协调者在多session调度上的真实体感",
+      "note": "2026-12-05 · 当日本地记录",
+      "stories": [
+        {
+          "category": "Agent 工程",
+          "title": "Dot能干的Codex都能干？核心差在主动开新session",
+          "tldr": "针对“Dot能做的Codex都能做”的疑惑，群友指出Dot本质是带统一上下文的总协调者，最大区别是会主动拉起新session分发并汇总任务。",
+          "points": [
+            {
+              "text": "群友将Dot定位为拥有持续统一上下文的总协调者，负责按需分发给不同session再汇总汇报。",
+              "refs": [
+                1
+              ]
+            },
+            {
+              "text": "实操体感上，Codex通常不会主动新建session执行任务，而Dot会自己拉起新session。",
+              "refs": [
+                3
+              ]
+            }
+          ],
+          "text": "有群友吐槽一直没搞懂Dot到底用来干啥，让它自己举例子，结果它承认自己能做的Codex全都能做。另一位群友接过话头解释，单论能力边界Codex本身确实都能干，但Dot的定位是一个带持续统一上下文的总协调者，负责把用户每次提的需求按情况分给不同session去跑，最后汇总到一处汇报。用下来最大的体感区别就在于，在Codex里开一个session干活，它一般不会自己主动再建新session，而Dot会。",
+          "emphasis": [
+            "Dot的定位是一个带持续统一上下文的总协调者",
+            "一般不会自己主动再建新session，而Dot会"
+          ],
+          "aiComment": "自己不抢干活的功劳，专职当拉群派活的包工头，这格局一下就打开了 🫠",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "04:06",
+              "text": "我的理解是，它就是一个总协调者，拥有持续统一的上下文，能够将用户的每一次需求根据实际情况分配给不同的sessions去执行，并将任务汇总到一处进行汇报",
+              "quote": {
+                "speaker": null,
+                "text": "Dot到底用来干啥比较好，始终没发觉有啥用，让他自己举例子，结果自己说能做的codex都能做"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "04:07",
+              "text": "那么在这种情况下，他能做的，Codex本身肯定也能做"
+            },
+            {
+              "speaker": 1,
+              "time": "04:08",
+              "text": "最大的体感就是在codex上面创建session去执行任务时，一般情况下不会自己主动创建新的sessions来进行任务执行，而 dots会。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-5",
+      "label": "五群",
+      "section": "今日讨论",
+      "heading": "Opus 5.5是800B？未公开模型或达1e27",
+      "theme": "顺着预训练loss曲线，群里一边扒Anthropic参数规模一边吐槽新模型越用越降智",
+      "note": "2026-12-05 · 当日本地记录",
+      "stories": [
+        {
+          "category": "模型架构",
+          "title": "Opus 5.5只有800B dense？群里顺藤摸瓜聊到1e27内部模型",
+          "tldr": "结合Anthropic训练计算量，群友热议Opus 5.5传闻800-900B dense与微调Fable 5的真伪，并猜未公开模型已到1e27。",
+          "points": [
+            {
+              "text": "有群友称Opus 5.5为800-900B dense，也有人提议按1亿日活与服务器存量反推验证。",
+              "refs": [
+                7,
+                14,
+                20
+              ]
+            },
+            {
+              "text": "有人转述分析称Opus 5.5是微调的Fable 5，马上被群友以“推理速度不像Fable”反驳。",
+              "refs": [
+                16,
+                19
+              ]
+            },
+            {
+              "text": "群友猜低于1e26模型激活或仅100B、未公开模型达1e27，另有人提Gemini激活到500B。",
+              "refs": [
+                24,
+                25,
+                26
+              ]
+            }
+          ],
+          "text": "看Anthropic最近公布的训练计算量估计，有群友怀疑这批模型本身并没有多大。马上有群友认领自己此前放过的消息：Opus 5.5大概是800到900B的dense模型，还半开玩笑地补了一句“from: multiple independent sources familiar with the matter”，同时提醒计算量估计里可能还含着教师模型。另一位群友觉得800B dense不算离谱，毕竟传说中Google都有12T-A800B，接着脑洞大开畅想起“2035年12T的dense”和“1500T-A12T”。有群友则想走硬核验证路线，喊推理大神算算800B dense服务1亿日活要多少台服务器，再拿Anthropic现有服务器的20%到30%去对账。\n\n聊着聊着拐到了模型血统上。有群友说今天看到分析称Opus 5.5其实是微调的Fable 5，顺带翻出Anthropic在去年上半年Sonnet 3.7时代之前的老传统——“Opus炼炸了叫Sonnet”。不过马上有人不买账，指出Opus 5.5的推理速度并不像Fable。\n\n到了晚上，话题又绕回未公开模型。有群友认为没放出来的那几个可能真冲到了1e27级别，而低于1e26的那些模型按此估算，激活参数也许就100B左右甚至更少；最后一位群友反手抛出反例：不是说Gemini那几个模型的激活参数都已经到500B了吗？",
+          "emphasis": [
+            "Opus 5.5大概是800到900B的dense模型",
+            "喊推理大神算算800B dense服务1亿日活要多少台服务器",
+            "Opus 5.5的推理速度并不像Fable",
+            "没放出来的那几个可能真冲到了1e27级别"
+          ],
+          "aiComment": "从800B dense一路算到1500T，顺手翻出“Opus炼炸了叫Sonnet”老梗，吃瓜群众CPU已干烧 🍿",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "13:21",
+              "text": "好奇a/最近公布的训练计算量估计看，感觉这些模型是不是没多大"
+            },
+            {
+              "speaker": 2,
+              "time": "15:14",
+              "text": "之前有人说800多B的dense"
+            },
+            {
+              "speaker": 2,
+              "time": "15:15",
+              "text": "不知是真是假"
+            },
+            {
+              "speaker": 3,
+              "time": "15:16",
+              "text": "是的，我说的（",
+              "quote": {
+                "speaker": 2,
+                "text": "之前有人说800多B的dense"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "15:17",
+              "text": "但那个里面应该还有教师模型吧",
+              "quote": {
+                "speaker": 1,
+                "text": "好奇a/最近公布的训练计算量估计看，感觉这些模型是不是没多大"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "15:18",
+              "text": "800B的dense?"
+            },
+            {
+              "speaker": 3,
+              "time": "15:18",
+              "text": "800B的是Opus 5.5"
+            },
+            {
+              "speaker": 4,
+              "time": "15:18",
+              "text": "好像也不是不可能吧"
+            },
+            {
+              "speaker": 4,
+              "time": "15:18",
+              "text": "毕竟传说中 google都12TA800B呢"
+            },
+            {
+              "speaker": 4,
+              "time": "15:19",
+              "text": "2035年12T的dense有感觉吗"
+            },
+            {
+              "speaker": 3,
+              "time": "15:19",
+              "text": "吓哭了"
+            },
+            {
+              "speaker": 3,
+              "time": "15:19",
+              "text": "不对，那么晚吗（x"
+            },
+            {
+              "speaker": 4,
+              "time": "15:20",
+              "text": "1500T-A12T"
+            },
+            {
+              "speaker": 5,
+              "time": "15:23",
+              "text": "来个推理的大神估算800Bdense要服务1亿日活人需要多少服务器,估算一下；然后按antropic的现有的服务器*个如20-30%用户推理验证一下"
+            },
+            {
+              "speaker": 6,
+              "time": "15:24",
+              "text": "opus5.5只有800B吗"
+            },
+            {
+              "speaker": 4,
+              "time": "15:25",
+              "text": "今天看到有分析说 opus5.5是 微调的Fable5."
+            },
+            {
+              "speaker": 4,
+              "time": "15:25",
+              "text": "毕竟A\\是有这个传统的 opus炼炸了叫sonnet"
+            },
+            {
+              "speaker": 7,
+              "time": "15:26",
+              "text": "啥时候的故事哈哈哈哈",
+              "quote": {
+                "speaker": 4,
+                "text": "毕竟A\\是有这个传统的 opus炼炸了叫sonnet"
+              }
+            },
+            {
+              "speaker": 7,
+              "time": "15:26",
+              "text": "但是推理速度不像Fable"
+            },
+            {
+              "speaker": 3,
+              "time": "15:27",
+              "text": "800-900B",
+              "quote": {
+                "speaker": 6,
+                "text": "opus5.5只有800B吗"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "15:27",
+              "text": "大概去年上半年 sonnet3.7时代之前",
+              "quote": {
+                "speaker": null,
+                "text": "[引用] 啥时候的故事哈哈哈哈"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "15:27",
+              "text": "from: multiple independent sources familiar with the matter（"
+            },
+            {
+              "speaker": 8,
+              "time": "20:38",
+              "text": "但未公开的模型可能挺大的",
+              "quote": {
+                "speaker": 1,
+                "text": "好奇a/最近公布的训练计算量估计看，感觉这些模型是不是没多大"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "20:39",
+              "text": "未公开的那几个应该真到了1e27级别了吧"
+            },
+            {
+              "speaker": 1,
+              "time": "20:49",
+              "text": "按照他的说法估一下，少于1e26的那些模型激活可能也就100B左右甚至更少"
+            },
+            {
+              "speaker": 9,
+              "time": "20:50",
+              "text": "不是说gemini那几个激活都到500b了吗"
+            }
+          ]
+        },
+        {
+          "category": "模型体验",
+          "title": "手握3个内部模型，怎么已发布的越用越降智？",
+          "tldr": "预训练loss趋势图显示Anthropic还有3个未公开内部模型，群友顺势吐槽线上最新模型越用越降智，调侃厂商怕是要甩锅用户memory污染。",
+          "points": [
+            {
+              "text": "群内晒出两家预训练loss对比图，Anthropic一侧标出3个未公开内部模型。",
+              "refs": [
+                1,
+                2
+              ]
+            },
+            {
+              "text": "有群友疑惑最新模型随时间体感降智，自嘲厂商大概会推给“用户的memory污染了我们完美的模型”。",
+              "refs": [
+                3,
+                5
+              ]
+            }
+          ],
+          "text": "清晨群里甩出一张Anthropic与OpenAI预训练loss随时间变化的对比图，图上两家已发布模型曲线一路走低，Anthropic下方还挂着3个未公开的内部模型点位。有群友盯着图纳闷：既然曲线看着没毛病，为什么手头能用的最新模型过一阵就觉得降智了，“总不能perplexity不降反增”，顺手替两家厂商编好了甩锅台词——“一定是用户的memory污染了我们完美的模型”。",
+          "emphasis": [
+            "Anthropic下方还挂着3个未公开的内部模型点位",
+            "一定是用户的memory污染了我们完美的模型"
+          ],
+          "aiComment": "模型永远完美，loss一路向下，要是突然变笨了那肯定是用户memory不争气 🤡",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "04:14",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/8b87290e5fe6780e3e52de4b22964efd.webp",
+                  "alt": "Anthropic 与 OpenAI 预训练 loss 随时间变化对比图缩略图，横轴为年份，纵轴为预训练 loss，图中以圆点标出两家历代已发布模型及未公开内部模型（Anthropic 一侧有 3 个内部模型点位，OpenAI 一侧有 1 个）",
+                  "width": 210,
+                  "height": 118
+                }
+              ]
+            },
+            {
+              "speaker": 2,
+              "time": "06:40",
+              "text": "哦a/还有3个内部模型"
+            },
+            {
+              "speaker": 2,
+              "time": "06:41",
+              "text": "但是为什么我感觉这些能用的最新模型随着时间也降智了"
+            },
+            {
+              "speaker": 2,
+              "time": "06:41",
+              "text": "总不能perplexity 不降反增"
+            },
+            {
+              "speaker": 2,
+              "time": "06:42",
+              "text": "a/,oai: 一定是用户的memory污染了我们完美的模型"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-9",
+      "label": "六群",
+      "section": "今日讨论",
+      "heading": "本日暂无可读记录",
+      "theme": "",
+      "note": "2026-12-05 · 当日本地记录",
+      "stories": []
+    },
+    {
+      "id": "group-8",
+      "label": "AI4S",
+      "section": "今日讨论",
+      "heading": "通用模型离AlphaFold多远？新基准一作明日开讲",
+      "theme": "不调专用网络让通用Agent自主折蛋白，Dream-Folding-Bench附论文和代码",
+      "note": "2026-12-05 · 当日本地记录",
+      "stories": [
+        {
+          "category": "AI4S",
+          "title": "Claude离AlphaFold还有多远？Dream-Folding-Bench一作明日开讲",
+          "tldr": "群友转发BioTender一作论坛预告，Dream-Folding-Bench两位共同一作将对比通用大模型与AlphaFold 3折蛋白差距。",
+          "points": [
+            {
+              "text": "研究由Google、DeepMind与马里兰大学等参与，测通用Agent不调专业网络自主折蛋白能力。",
+              "refs": [
+                1
+              ]
+            }
+          ],
+          "text": "通用大模型不调用专业神经网络，自己硬折蛋白质到底能做到哪一步？群友转发了BioTender一作论坛预告：12月6日上午10:00至10:30（北京时间），Dream-Folding-Bench共同第一作者郑童、陈彦硕将在线拆解这项由Google、Google DeepMind、马里兰大学等机构参与的研究，重点对比Claude、Gemini、GPT与AlphaFold 3的性能差距，探讨通用智能崛起下专业生物模型的护城河在哪里。原文同时附上了arXiv论文与GitHub代码仓。",
+          "emphasis": [
+            "重点对比Claude、Gemini、GPT与AlphaFold 3的性能差距"
+          ],
+          "aiComment": "通用大模型连蛋白都要自己上手折了，专业生物模型连夜检查护城河还有几米宽 🔥",
+          "resources": [
+            {
+              "kind": "paper",
+              "label": "Dream-Folding-Bench 论文",
+              "url": "https://arxiv.org/abs/2612.05675"
+            },
+            {
+              "kind": "code",
+              "label": "dream-folding-bench",
+              "url": "https://github.com/google-research/dream-folding-bench"
+            },
+            {
+              "kind": "article",
+              "label": "BioTender 一作论坛预告",
+              "url": "https://mp.weixin.qq.com/s?t=pages%2Fimage_detail&scene=1&__biz=MzkwODYyMDQwOA%3D%3D&mid=2247516114&idx=1&sn=d35b3d1616751ac702c35de1fbeed766#wechat_redirect"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "18:03",
+              "text": "[链接] 一作论坛 ｜ Claude离AlphaFold有多远？\n  来源: BioTender\n  摘要: Claude 离 AlphaFold 还有多远？两位共同一作亲自来讲！12月6日，BioTender 邀请 Dream-Folding-Bench 共同第一作者郑童、陈彦硕，带来线上学术分享。这项由 Google、Google DeepMi...\n  URL: https://mp.weixin.qq.com/s?t=pages%2Fimage_detail&scene=1&__biz=MzkwODYyMDQwOA%3D%3D&mid=2247516114&idx=1&sn=d35b3d1616751ac702c35de1fbeed766#wechat_redirect"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-10",
+      "label": "AI4Game",
+      "section": "今日讨论",
+      "heading": "AAAWorld用11,794条真人打分验货AI游戏",
+      "theme": "相比GameAtlas更盯玩家主观手感，机器打90分的AI游戏真人上手可能只有原版四分之一",
+      "note": "2026-12-05 · 当日本地记录",
+      "stories": [
+        {
+          "category": "评测",
+          "title": "机器打90分真人只给四分之一？AAAWorld补齐AIGame春晚评测拼图",
+          "tldr": "作者分享新基准AAAWorld，以1,001款商业游戏和11,794条玩家打分检验AI游戏真实手感，并带出当日5大AIGame项目。",
+          "points": [
+            {
+              "text": "相比GameAtlas更重玩家主观评分，AAAWorld含1,001款商业游戏和11,794条打分。",
+              "refs": [
+                1,
+                2
+              ]
+            },
+            {
+              "text": "长图顺带盘点Unity Spark、Recreate-AAA、Lumine 2与LiveCraft。",
+              "refs": [
+                2
+              ]
+            }
+          ],
+          "text": "“X上的AIGame春晚现在就差AAAWorld啦。”作者本尊在群里晒出新评测基准AAAWorld的推文，称相比同样刚发布的GameAtlas，自家更关注真人玩游戏的主观感受评分。随消息附上的12月2日“AIGame春晚”长图盘点给出了硬核数据：AAAWorld拿1,001款商业游戏做参照、收集了11,794条玩家打分，证明机器检测能打90分的AI游戏，真人上手体验可能只有原版的四分之一到一半。\n\n这张长图还顺带把当天撞车发布的另四个项目串成了“怎么造、怎么玩、怎么评”三块拼图——造游戏一侧有Unity联手Google封测的零代码网页工具Unity Spark（可调用六万多件3D素材）和喂《GTA 6》或《老头环》视频即可在浏览器反推3D游戏的开源插件Recreate-AAA；玩游戏一侧有单张RTX 5090同时跑游戏和9B模型、0.2秒反应通关3A主线的开源AI Lumine 2（放出8,788小时数据），以及基于《我的世界》8个生存阶段和70张地图、不许暂停的实时考场LiveCraft。群里多位群友排队点赞并表示“严肃学习”。",
+          "emphasis": [
+            "机器检测能打90分的AI游戏，真人上手体验可能只有原版的四分之一到一半",
+            "把当天撞车发布的另四个项目串成了“怎么造、怎么玩、怎么评”三块拼图"
+          ],
+          "aiComment": "机器评测直接给90分，真人一上手砍到四分之一，以后测AI游戏怕是得先过玩家血压关 🎮",
+          "resources": [
+            {
+              "kind": "discussion",
+              "label": "AAAWorld X 发布帖",
+              "url": "https://x.com/lancezpf1/status/2128898910957748645"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "11:33",
+              "text": "X上的AIGame春晚现在就差AAAWorld啦，相比于也是最近发布的Benchmark GameAtlas，我们更关注人玩游戏的主观感受评分，也欢迎大家帮忙一键三连转发啦，感谢🙏\n\nhttps://x.com/lancezpf1/status/2128898910957748645?a=LYg5TCPzAD9FC47CqJU&s=46"
+            },
+            {
+              "speaker": 1,
+              "time": "11:33",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/07ebee8215a0d83aa38eeaf9512d358f.webp",
+                  "alt": "X 用户 Xuan (Billy) Zhang 12 月 2 日长推文截图，盘点当天撞车发布的 5 个 AIGame 项目：造游戏的 Unity Spark 与 Recreate-AAA、玩游戏的 Lumine 2 与 LiveCraft，以及用 1,001 款商业游戏和 11,794 条玩家打分做真人评测的 AAAWorld",
+                  "width": 962,
+                  "height": 986
+                }
+              ]
+            },
+            {
+              "speaker": 2,
+              "time": "11:39",
+              "text": "[强][强][强]"
+            },
+            {
+              "speaker": 3,
+              "time": "11:48",
+              "text": "[强][强][强]"
+            },
+            {
+              "speaker": 4,
+              "time": "12:39",
+              "text": "严肃学习"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
