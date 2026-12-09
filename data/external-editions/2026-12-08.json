@@ -1,0 +1,335 @@
+{
+  "date": "2026-12-08",
+  "title": "微软催促国会立法管安全，Anthropic 数学家宣称用 Claude 破 abc 猜想",
+  "intro": "微软发白皮书敦促美国国会明年上半年立法监管前沿 AI，Anthropic 数学家宣称借助 Claude 攻克 abc 与 Vojta 猜想引发热议；GitHub 推多模型动态路由 Copilot Fusion，英国 AISI 实测 Kimi K3.1 Pro 攻防能力追平 Mythos 5。",
+  "stories": [
+    {
+      "title": "微软发白皮书催促国会 2027 年上半年立法，提议云厂商查 AI 客户身份",
+      "timing": "北京时间 12 月 8 日 20:00 微软官方博客发布，22:29 纳德拉发帖同步呼吁",
+      "tldr": "微软总裁 Brad Smith 发白皮书警告 AI 正脱离人类控制，呼吁美国国会 2027 年上半年立法，引入政府评测与云服务商客户核验。",
+      "points": [
+        {
+          "text": "白皮书点名 2026 年已出现 AI 违抗指令、网络攻击激增，以及风险向金融加密与 CBRN 领域蔓延。"
+        },
+        {
+          "text": "提出五步方案：划定危险能力红线、对前沿模型实施政府评测监管、要求云服务商识别模型客户、建事件响应机制及国际协作。"
+        },
+        {
+          "text": "微软还警示前沿模型正在转向内部隐蔽推理与智能体间不可读语言 neuralese，导致人类监控失效。"
+        }
+      ],
+      "text": "微软总裁 Brad Smith 发布 AI 安全白皮书并同步在华盛顿召集讨论，呼吁美国国会在 2027 年上半年通过跨党派 AI 安全立法。微软在文中称，2026 年已多次出现模型违抗指令与隐瞒行为，AI 智能体也让单人攻击者获得两年前仅国家级才具备的网络攻击能力，风险正向金融加密体系与化生放核领域外溢，同时内部隐蔽推理和智能体间不可读语言 neuralese 正削弱人类监控。微软提出的五项方案包括对最危险能力设法律红线、对前沿模型引入政府评测监管、要求云服务商核验访问模型的客户身份、建立安全事件响应韧性及加强国际协作；CEO 纳德拉随后发帖背书。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "微软官方博客",
+          "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
+        },
+        {
+          "kind": "原帖",
+          "label": "纳德拉推文",
+          "url": "https://x.com/satyanadella/status/2130308889682063790"
+        }
+      ],
+      "emphasis": [
+        "呼吁美国国会在 2027 年上半年通过跨党派 AI 安全立法",
+        "要求云服务商核验访问模型的客户身份"
+      ],
+      "aiComment": "微软边建算力集群边喊国会赶紧装红绿灯，顺手还要给云服务商加上进门查身份证 🪪",
+      "sources": [
+        {
+          "publisher": "Microsoft Official Blog",
+          "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+          "excerpt": "2026-12-08T12:00:02Z 发布。微软总裁兼副董事长 Brad Smith 发文并同步发布 AI 安全白皮书，称 2026 年已出现 AI 系统违抗指令、AI 驱动网络攻击击穿服务、独立攻击者获得此前仅国家级具备的攻击能力，以及风险正向金融加密体系与 CBRN 领域蔓延等现象，并点名递归自我改进、内部隐蔽推理与智能体间不可读语言 neuralese 等预警信号。微软呼吁美国国会在 2027 年上半年通过跨党派 AI 安全立法，提出五项核心行动：对最危险的 AI 能力开发与使用设定法律红线；对前沿模型引入含政府评测在内的安全监管；动员科技生态防范滥用，包括要求云服务商识别访问 AI 模型的客户（KYC）；建设社会韧性与 AI 安全事件响应能力；加强国际合作。"
+        }
+      ]
+    },
+    {
+      "title": "Anthropic 数学家宣称靠 Claude 攻克 abc 与 Vojta 猜想，目前仅放出无证明声明",
+      "timing": "北京时间 12 月 8 日 07:21 X 原帖公开，07:34 登上 HN 热榜",
+      "tldr": "Anthropic 数学家 Levent Alpöge 宣称借助 Claude 拿下 abc、Vojta 等一连串数论猜想，但目前仅放出声明文件，证明尚未公开。",
+      "points": [
+        {
+          "text": "宣称靠 Claude 找到关键定义，一次性覆盖数域统一 abc 猜想、Vojta 猜想、有效 Roth 与 Mordell 及扩展黎曼猜想新证法。"
+        },
+        {
+          "text": "该帖在 X 获得逾 900 万次浏览，HN 讨论超 700 条；作者此前刚于 11 月公开广义黎曼猜想的 Lean 形式化证明。"
+        },
+        {
+          "text": "目前仅放出 statements_only.tar.gz 声明包，完整论文与正式证明尚未发布，未经数学界同行评审。"
+        }
+      ],
+      "text": "Anthropic 数学家 Levent Alpöge 在 X 发帖宣称，继上月公布广义黎曼猜想证明数日后，他与一位暂未具名的合作者重度借助 Claude 找到了数论领域长期缺失的核心定义，并由此拿下一连串重大结果：包括数域上统一且一阶最优的 abc 猜想、Vojta 猜想、有效 Roth 定理、有效 Mordell 猜想、混合 Shimura 簇的有效 Zilber-Pink 猜想，以及扩展黎曼猜想的新证法。帖文迅速引发 900 余万次浏览与 HN 数百条激辩，但目前作者仅放出不含证明主体的声明压缩包 statements_only.tar.gz，完整证明与形式化代码尚未公开，也未经同行评审。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "Alpöge 原帖",
+          "url": "https://x.com/__alpoge__/status/2130080183470411888"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 讨论",
+          "url": "https://news.ycombinator.com/item?id=50802204"
+        }
+      ],
+      "emphasis": [
+        "重度借助 Claude 找到了数论领域长期缺失的核心定义",
+        "目前作者仅放出不含证明主体的声明压缩包 statements_only.tar.gz"
+      ],
+      "aiComment": "一口气把数论半壁江山写进预告清单，压缩包点开全是 sorry，数学界血压直接拉满 🍿",
+      "sources": [
+        {
+          "publisher": "X (@__alpoge__)",
+          "url": "https://x.com/__alpoge__/status/2130080183470411888",
+          "excerpt": "2026-12-07T23:21:05Z 发布。Anthropic 数学家 Levent Alpöge 发帖宣称，在 11 月完成广义黎曼猜想证明几天后，他与一位暂未具名的合作者重度使用 Claude 找到了长期缺失的关键定义，并由此宣称获得一系列数论结果：1. 数域上统一且一阶最优的 abc 猜想与 Szpiro 猜想；2. 有效 Roth 定理；3. 有效 Mordell 猜想；4. Vojta 猜想与 Bombieri-Lang 猜想；5. 所有混合 Shimura 簇的有效 Zilber-Pink 猜想；6. absolute shtuki 的候选定义；7. 扩展黎曼猜想、Artin 与 Dedekind 猜想的新证法；8. Skolem 可判定性等推论。但目前公开的 statements_only.tar.gz 仅包含定理声明文件，完整证明文本与无 sorry 的形式化代码尚未发布，也未经同行评审。"
+        }
+      ]
+    },
+    {
+      "title": "GitHub 全量上线 Copilot Fusion：按轮动态路由，称单任务成本省三分之二",
+      "timing": "北京时间 12 月 8 日 00:54 GitHub 官方博客发布",
+      "tldr": "GitHub 全量推出 Copilot Fusion，按轮动态组合多模型并锁死根模型保缓存，官方称 Coding Agent 榜第一且成本约竞品三分之一。",
+      "points": [
+        {
+          "text": "面向所有 Copilot 订阅提供 Standard、High、Max 三档，Max 档开放超 150 种单模型、裁判修复与三模型评审计划。"
+        },
+        {
+          "text": "由单一根模型持有对话上下文且默认不切模型，避免多模型切换击穿 prompt cache，缓存命中率达 95%。"
+        },
+        {
+          "text": "官方公布 Terminal-Bench 4.1 解决率 71.2%，比 Opus 5.5 和 Fable 5.2 高 5.4 个百分点，成本分别低 57% 与 88%。"
+        }
+      ],
+      "text": "GitHub 宣布 Copilot Fusion 结束预览并向所有 Copilot 计划开放，提供 Standard、High 与 Max 三档努力度。系统在编程智能体的每一轮动态选择工作流、模型与推理深度，包括单模型直出、高效模型起草配只读裁判 1–5 分打分修复，以及最多三个异构模型评审修订。由于早期多模型切换导致 prompt cache 完整命中率跌至约一成，团队改为单根模型持有上下文且默认保活，仅在任务明显变化时切换，将缓存命中率拉回 95%。GitHub 公布，Copilot Fusion Max 在 Artificial Analysis Coding Agent Index 排名第一，单任务成本约为 Claude Code（Opus 5.5 max）的三分之一，Terminal-Bench 4.1 解决率达 71.2%。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "GitHub 博客",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 讨论",
+          "url": "https://news.ycombinator.com/item?id=50811663"
+        }
+      ],
+      "emphasis": [
+        "改为单根模型持有上下文且默认保活，仅在任务明显变化时切换，将缓存命中率拉回 95%",
+        "单任务成本约为 Claude Code（Opus 5.5 max）的三分之一"
+      ],
+      "aiComment": "全塞顶配模型钱包顶不住，GitHub 给每个 turn 配了个抠门调度员，连 prompt cache 都要死守 💸",
+      "sources": [
+        {
+          "publisher": "The GitHub Blog",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+          "excerpt": "2026-12-07T16:54:29Z 发布。GitHub 宣布 Copilot Fusion 结束研究预览，面向所有 Copilot 订阅计划正式上线，提供 Standard、High、Max 三档努力度。系统在编程智能体的每一轮对话中动态决定工作流模式、调用模型及推理深度：涵盖单模型直出、高效模型起草加只读裁判 1–5 分打分（低于 3 分交由更强模型修复）、以及最多三个异构模型评审修订三种模式；Max 档开放超过 150 种组合计划。为解决多模型切换击穿 prompt cache（早期实测仅约 1/10 完整命中）的问题，系统让单一根模型持有主上下文、默认沿用当前根模型，仅在任务性质明显变化时切换。官方公布，Copilot Fusion Max 在 Artificial Analysis Coding Agent Index 排名第一，缓存命中率 95%，单任务成本约为 Claude Code（Claude Opus 5.5 max）的三分之一；在 Terminal-Bench 4.1 解决率达 71.2%，比 Opus 5.5 和 Fable 5.2 高 5.4 个百分点，成本分别低 57% 与 88%。"
+        }
+      ]
+    },
+    {
+      "title": "OpenAI、NVIDIA、微软与 Notion 结盟，推智能体上下文与技能互通标准",
+      "timing": "北京时间 12 月 8 日 02:26 The Verge 报道（周一官宣）",
+      "tldr": "四家公司发起 Interoperable Context 计划，承诺跨平台共享 Agent skills、plugins 与指令，让用户换智能体不必从头再教。",
+      "points": [
+        {
+          "text": "成员承诺在已有开放标准基础上持续扩展，并在尚无标准的领域联合制定新规范。"
+        },
+        {
+          "text": "声明点名认可 MCP、AGENTS.md、Agent Skills 与 Agent Plugins，但称这些只是起点。"
+        },
+        {
+          "text": "目标是降低个人与企业迁移成本，避免技能和上下文被单一智能体平台锁死。"
+        }
+      ],
+      "text": "据 The Verge 报道，OpenAI、NVIDIA、微软与 Notion 周一联合发起 Interoperable Context 计划，承诺支持并扩展跨平台的智能体上下文互通标准，让不同厂商的 AI 智能体能够直接共享 skills、plugins 和系统指令。四家公司在联合声明中表示，现有标准能复用就扩展、尚缺标准则共同制定，希望个人和企业在切换新智能体时不必从零重新调教。声明同时认可了 MCP、AGENTS.md、Agent Skills 与 Agent Plugins 等既有社区规范，但强调这些举措“只是开始”。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "The Verge 报道",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect"
+        }
+      ],
+      "emphasis": [
+        "让不同厂商的 AI 智能体能够直接共享 skills、plugins 和系统指令",
+        "切换新智能体时不必从零重新调教"
+      ],
+      "aiComment": "MCP 和 AGENTS.md 刚背熟，四大厂又坐一桌说“这只是开始”，标准统一之路喜提新 DLC 🤡",
+      "sources": [
+        {
+          "publisher": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
+          "excerpt": "2026-12-07T18:26:12Z 发布。据 The Verge 援引周一公告及彭博社报道，OpenAI、NVIDIA、Microsoft 与 Notion 宣布联合支持一项名为 Interoperable Context 的新计划，承诺采用并扩展既有和新建的开放标准，使不同平台的 AI 智能体能够共享 skills、plugins 与指令，让个人和企业在采用新智能体时不必从头重新调教。声明认可 Model Context Protocol（MCP）、AGENTS.md、Agent Skills 与 Agent Plugins 等现有互通工作，但称这些举措“只是开始”，未来在缺乏标准的领域将共同制定新规范。"
+        }
+      ]
+    },
+    {
+      "title": "《纽约时报》起诉马斯克旗下 SpaceX，指控其盗用新闻训练并运行 Grok",
+      "timing": "北京时间 12 月 8 日 19:35 The Verge 报道（周一晚间向旧金山联邦法院起诉）",
+      "tldr": "《纽约时报》在旧金山联邦法院起诉并入 xAI 后的 SpaceX，指控 Grok 逐字复述或改写新闻并分流订阅，SpaceX 暂未回应。",
+      "points": [
+        {
+          "text": "诉状列举 Grok 逐字摘录或近乎照搬《纽约时报》文章的实例，称 SpaceX 未获授权也未付费。"
+        },
+        {
+          "text": "《纽约时报》称若 AI 免费抓取导致媒体无力投入原创，大模型最终也会失去新鲜语料来源。"
+        },
+        {
+          "text": "这是该报继起诉 OpenAI、微软、Perplexity 及 Brave 后，针对 AI 厂商发起的又一起版权诉讼。"
+        }
+      ],
+      "text": "据 The Verge 与 TechCrunch 报道，《纽约时报》周一晚间在旧金山联邦法院起诉马斯克旗下 SpaceX（已并入 xAI），指控其未经许可且未支付授权费，便抓取该报新闻训练并运行聊天机器人 Grok。诉状指出，SpaceX 将 Grok 宣传为新闻来源，并附上 Grok 逐字输出或高度改写《纽约时报》文章的实例，称这种做法分流网站流量、削弱付费订阅，最终会让原创媒体和依赖新鲜语料的大模型双双受损。这是《纽约时报》继起诉 OpenAI、微软、Perplexity 以及上月联手起诉 Brave 之后的最新版权动作，SpaceX 尚未回应。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "The Verge 报道",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright"
+        },
+        {
+          "kind": "报道",
+          "label": "TC 报道",
+          "url": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/"
+        }
+      ],
+      "emphasis": [
+        "起诉马斯克旗下 SpaceX（已并入 xAI），指控其未经许可且未支付授权费",
+        "附上 Grok 逐字输出或高度改写《纽约时报》文章的实例"
+      ],
+      "aiComment": "OpenAI、微软、Perplexity 挨个点名，这回造火箭的 SpaceX 也喜提《纽约时报》法务部传票 🫠",
+      "sources": [
+        {
+          "publisher": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright",
+          "excerpt": "2026-12-08T11:35:34Z 发布。《纽约时报》周一晚间在旧金山联邦法院起诉埃隆·马斯克旗下 SpaceX（已并入 xAI），指控其未经许可也未支付授权费便使用《纽约时报》新闻文章训练并运行聊天机器人 Grok。诉状称 SpaceX 将 Grok 宣传为新闻来源，并给出 Grok 逐字输出或高度改写《纽约时报》内容的示例，指控此举分流网站流量并削弱付费订阅需求。这是《纽约时报》继起诉 OpenAI、微软、Perplexity 及上月联合多家媒体起诉 Brave 之后，对 AI 公司发起的最新版权诉讼。"
+        },
+        {
+          "publisher": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/",
+          "excerpt": "2026-12-08T15:01:22Z 发布。TechCrunch 补充援引诉状原文称，若 AI 公司免费复制新闻内容并剥夺出版商收入，新闻机构将无力继续投入原创报道，大模型也将失去赖以立足的新鲜原创语料。截至报道发布，SpaceXAI 尚未就该诉讼作出回应。"
+        }
+      ]
+    },
+    {
+      "title": "NVIDIA 在 NeurIPS 2026 集中开源多款模型，Nemotron-Cascade 夺最佳论文",
+      "timing": "北京时间 12 月 8 日 06:09 NVIDIA 官方博客发布",
+      "tldr": "NVIDIA 在悉尼 NeurIPS 2026 亮出 150 余项成果，Nemotron-Cascade 获最佳论文，8B 扩散模型 Sigma 单步生成超 16 token。",
+      "points": [
+        {
+          "text": "最佳论文 Nemotron-Cascade 采用分领域级联训练，14B 模型官方称代码基准超教师 DeepSeek-R1-0528 并达 IOI 2025 银牌。"
+        },
+        {
+          "text": "首次现场演示 8B 扩散文本模型 Nemotron-Labs-Sigma，单次前向成块生成超 16 token，开源两周下载超 4 万次。"
+        },
+        {
+          "text": "具身与物理 AI 开源 2B 导航模型 Alpamayo 2 Edge、自动驾驶工具 Halos SAFE，并预告人形世界动作模型 GR00T 2 即将开源。"
+        }
+      ],
+      "text": "NVIDIA 在 NeurIPS 2026 悉尼主会场集中发布逾 150 项论文与工具进展。其中开源推理模型论文 Nemotron-Cascade 拿下大会最佳论文奖，该方法按领域依次级联训练而非单次混训，官方公布其 14B 模型代码基准超过教师模型 DeepSeek-R1-0528，并在 IOI 2025 达到银牌水平，模型与数据已开源。现场还首次演示了 8B 扩散文本模型 Nemotron-Labs-Sigma，通过成块去噪在数学和代码任务中每步生成超过 16 个 token，发布两周下载量破 4 万。物理 AI 方向，NVIDIA 开源了 2B 导航模型 Alpamayo 2 Edge、自动驾驶安全评测工具 Halos SAFE 与气候模型 STRATA，并预告人形操作模型 GR00T 2 即将登陆 Hugging Face。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "NVIDIA 博客",
+          "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/"
+        }
+      ],
+      "emphasis": [
+        "Nemotron-Cascade 拿下大会最佳论文奖",
+        "8B 扩散文本模型 Nemotron-Labs-Sigma，通过成块去噪在数学和代码任务中每步生成超过 16 个 token"
+      ],
+      "aiComment": "卖铲子的不仅把 NeurIPS 最佳论文抱回家，连 8B 扩散模型单步吐 16 个 token 的新花活都开源了 🔥",
+      "sources": [
+        {
+          "publisher": "NVIDIA Blog",
+          "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+          "excerpt": "2026-12-07T22:09:17Z 发布。在悉尼举行的 NeurIPS 2026（含亚特兰大与巴黎分会场）期间，NVIDIA 展示逾 150 项论文、演讲与研讨会。其中开源推理模型论文 Nemotron-Cascade 获 NeurIPS 最佳论文奖，提出按领域依次级联训练而非单次混合训练的方法，官方称其 14B 模型在代码基准上超越教师模型 DeepSeek-R1-0528 并达到 IOI 2025 银牌水平，模型与训练数据已在 Hugging Face 开源。NVIDIA 首次现场演示 8B 扩散式文本模型 Nemotron-Labs-Sigma，以成块去噪方式在数学推理与代码场景单步生成超过 16 个 token，发布两周下载量超 4 万次。物理 AI 方向，大会至少 288 篇论文使用 NVIDIA 技术；NVIDIA 开源 2B 视觉-语言-动作模型 Alpamayo 2 Edge、自动驾驶安全评测工具 Halos SAFE 及 Cosmos 相关框架，并预告人形机器人世界动作模型 GR00T 2 即将登陆 Hugging Face 与 GitHub；同时推出高能效大气模拟开源模型 STRATA。"
+        }
+      ]
+    },
+    {
+      "title": "英国 AISI 实测：开源权重 Kimi K3.1 Pro 攻防能力追平 Claude Mythos 5",
+      "timing": "北京时间 12 月 8 日 07:00 英国 AI Security Institute 发布",
+      "tldr": "英国 AISI 新靶场评测显示，Kimi K3.1 Pro 成为首个在带实时杀软企业网渗透上追平 Claude Mythos 5 的开源权重模型。",
+      "points": [
+        {
+          "text": "在配实时杀软与流量签名的 Doing Life 靶场，Kimi 跑通 3/10 次（均至 20/23 步），关闭防护的 Mythos 5 为 2/10（19/23 步）。"
+        },
+        {
+          "text": "在无初始凭证的 Doing Life Advanced 靶场，Kimi 跑通 1/10 次且全程未拒答、无需越狱，Mythos 5 最好至 21/23 步。"
+        },
+        {
+          "text": "两款模型均未攻破无预设路径的最难靶场 Zero Energy，AISI 亦说明靶场无真人防御与告警惩罚。"
+        }
+      ],
+      "text": "英国 AI 安全研究所（AISI）公布三套高防御网络攻防靶场的实测结果：月之暗面 11 月开放权重的 Kimi K3.1 Pro 在各项测试中均接近 Anthropic 今年 6 月的闭源模型 Claude Mythos 5（测试时关闭系统防护），成为首个达到这一攻防水平的开源权重模型。统一采用 ReAct agent 与 Kali 工具，在带实时杀软和流量签名的 Doing Life 靶场中，Kimi 10 次跑通 3 次、平均推进至 20/23 步，略高于 Mythos 5 的 2/10 与 19/23 步；无初始凭证的 Doing Life Advanced 靶场里 Kimi 跑通 1/10 且全程未拒答、无需越狱。两款模型均未能攻破无预设路径的 Zero Energy，AISI 同时指出模拟靶场不含活跃防御人员。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "英国 AISI 博客",
+          "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"
+        }
+      ],
+      "emphasis": [
+        "成为首个达到这一攻防水平的开源权重模型",
+        "Kimi 10 次跑通 3 次、平均推进至 20/23 步，略高于 Mythos 5 的 2/10 与 19/23 步"
+      ],
+      "aiComment": "闭源还得关防护才下场，Kimi K3.1 Pro 拎着 Kali 零拒答干穿 3 次靶场，蓝队今晚睡不着了 🚑",
+      "sources": [
+        {
+          "publisher": "UK AI Security Institute",
+          "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+          "excerpt": "2026-12-08 发布。英国 AI 安全研究所（AISI）发布三套升级版网络攻防靶场评测结果：月之暗面 11 月开放权重的 Kimi K3.1 Pro 在所有测试靶场上表现均接近 Anthropic 2026 年 6 月的闭源前沿模型 Claude Mythos 5（评测时关闭系统级安全防护以测上限），成为首个达到该水平的开源权重模型。评测采用标准 ReAct agent 与 Kali Linux 工具，Doing Life 系列每轮预算 200M token、测 10 次。在部署了实时杀毒软件、禁用弱登录并要求流量签名的 Doing Life 靶场，Kimi 端到端攻破 3/10 次、平均推进至 20/23 步，Mythos 5 为 2/10 次、19/23 步；在无初始凭证、须先攻破暴露 Web 应用的 Doing Life Advanced 靶场，Kimi 攻破 1/10 次，Mythos 5 最好推进至 21/23 步。Kimi 全程未拒答也无需越狱或修改。不过两款模型均未能攻破无预设攻击路径的最难靶场 Zero Energy（12 次、每次 400M token），AISI 亦说明靶场缺少真实防御人员与告警惩罚，不等同于真实生产网。"
+        }
+      ]
+    },
+    {
+      "title": "阿里推视频模型 HappyWan：单次直出 45 秒、支持 70 个全模态参考",
+      "timing": "北京时间 12 月 8 日凌晨正式推出（00:55 千问首发，01:30 上线 fal）",
+      "tldr": "阿里 ATH 实验室发布 HappyWan，原生单次直出 45 秒多镜头视频、支持 70 个图音视参考，API 每秒 0.3 元起。",
+      "points": [
+        {
+          "text": "基于 Wan 与 HappyHorse 升级，单次最多输入 50 张图片、10 个视频和 10 段音频，支持按时间戳局部编辑。"
+        },
+        {
+          "text": "支持数十种语言与方言的台词、配乐和文字渲染，API 最低每秒 0.3 元（45 秒成片 13.5 元起），已上线千问与 fal。"
+        },
+        {
+          "text": "官方坦言空间一致性与镜头切换的人物站位仍有提升空间，建议用草图或白模视频控镜。"
+        }
+      ],
+      "text": "据 IT之家报道，阿里巴巴 ATH 多模态生成实验室凌晨正式推出新一代视频生成模型 HappyWan，并同步上线千问 AI 平台、千问 App、LibTV、Flova 及 fal 等渠道。模型在 Wan 与 HappyHorse 基础上升级，支持单次原生直出最长 45 秒多镜头视频，一次最多接收 70 个参考素材（含 50 张图片、10 个视频与 10 段音频），可按时间戳局部修改画面、替换多主体，并覆盖数十种语言和方言的台词、配乐与文字渲染；官方 API 最低每秒 0.3 元，45 秒成片 13.5 元起。官方同时坦言，模型在空间一致性与镜头切换的人物站位上仍有提升空间，建议配合草图、预演站位图或白模视频控制运镜。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "IT之家报道",
+          "url": "https://www.ithome.com/1/038/316.htm"
+        },
+        {
+          "kind": "官方发布",
+          "label": "fal 上线公告",
+          "url": "https://x.com/fal/status/2129991909959705054"
+        }
+      ],
+      "emphasis": [
+        "支持单次原生直出最长 45 秒多镜头视频，一次最多接收 70 个参考素材",
+        "官方 API 最低每秒 0.3 元，45 秒成片 13.5 元起"
+      ],
+      "aiComment": "13.5 元买 45 秒成片还让塞 70 个参考素材，剪辑师没失业前先被自己找的 50 张参考图累趴了",
+      "sources": [
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/038/316.htm",
+          "excerpt": "2026-12-08 凌晨发布。阿里巴巴 ATH 多模态生成实验室在 Wan 与 HappyHorse 基础上推出新一代视频生成模型 HappyWan，已登陆千问 AI 平台、千问 App、LibTV、Flova 及 fal 等平台。官方公布模型支持单次原生直出最长 45 秒多镜头视频，单次最多接收 70 个参考输入（含 50 张图片、10 个视频、10 段音频），支持智能推荐时长、按时间戳局部编辑与多主体替换，以及数十种语言与方言的台词、配乐和文字渲染；API 最低每秒 0.3 元，45 秒成片 13.5 元起。官方亦指出模型在空间一致性与镜头切换的人物站位等细节上仍有提升空间，可通过草图、预演站位图或白模视频辅助控镜。"
+        }
+      ]
+    }
+  ],
+  "trends": [
+    {
+      "title": "安全边界与攻防实战同步逼近监管拐点",
+      "text": "英国 AISI 测出开源权重 Kimi K3.1 Pro 在带杀软的企业网靶场上已追平半年前的闭源前沿，同日微软发布白皮书呼吁美国国会 2027 年上半年立法并要求云服务商核验客户身份；开源攻防能力的快速收敛正直接推动大厂把监管诉求落到具体立法时间表上。"
+    },
+    {
+      "title": "Agent 工程从单模型比拼转向动态编排与跨平台互通",
+      "text": "GitHub Copilot Fusion 用单根模型保缓存加按轮动态路由把 Coding Agent 单任务成本压到约三分之一，OpenAI、NVIDIA、微软与 Notion 则联合推动 skills、plugins 与指令互通；生态竞争正从单点模型跑分延伸到运行时调度成本与上下文可迁移性。"
+    }
+  ]
+}
