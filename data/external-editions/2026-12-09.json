@@ -1,0 +1,385 @@
+{
+  "date": "2026-12-09",
+  "title": "Google 祭出分层生图 Nano Banana 3，Anthropic 全面封禁 Claude 密码分析",
+  "intro": "Google 凌晨发布主打原生图层与实时 SVG 的 Nano Banana 3，晚间把可调用 Claude 的企业版 Gemini 智能体推向全球；Anthropic 则连白帽项目一起封禁密码学破解研究，OpenRouter 报告显示智能体已吃掉近八成 token。",
+  "stories": [
+    {
+      "title": "Google 发布 Nano Banana 3：支持原生图层拆分、透明底与可编辑 SVG",
+      "timing": "北京时间 12 月 9 日 01:00 Google 官方博客发布并全球推送",
+      "tldr": "Google DeepMind 推出 Nano Banana 3，把平面图拆成可独立修改的图层并支持透明 PNG、分层 SVG 与最高 8K 放大，定价与 2.1 持平。",
+      "points": [
+        {
+          "text": "支持点选、涂鸦或 prompt 隔离单个物体边界，可拆分背景、主体与文字图层并自动补全遮挡区域。"
+        },
+        {
+          "text": "通过 Gemini API 或 Google Flow 可导出含实时可编辑文本与自适应阴影/倒影的分层 SVG，并支持精确 hex 色值改色。"
+        },
+        {
+          "text": "原生输出 1K/2K 且最高放大至 8K，负责人称定价与 Nano Banana 2.1 持平，已上线 Gemini App、AI Studio 并接入 Adobe 与 Figma Weave。"
+        }
+      ],
+      "text": "Google DeepMind 发布新一代图像模型 Nano Banana 3，主打非破坏性精准编辑。模型可凭点击、涂鸦或文字隔离单个物体边界，将平面图拆成背景、物体和文字独立图层并自动补全底层遮挡，同时支持原生透明背景抠图、指定 hex 色值改色与换字体。在 Gemini API 和 Google Flow 中，用户还能直接导出分层 SVG，改字重排无需重新生图，阴影、曲面贴合与倒影会随画面自适应更新。模型支持原生 1K/2K 与最高 8K 放大，Google AI Studio 负责人 Logan Kilpatrick 确认其定价与 2.1 持平，即日起陆续上线 Gemini App、Flow 与 AI Studio，并接入 Adobe、Figma Weave、Comfy 与 Unreal Engine。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+        },
+        {
+          "kind": "原帖",
+          "label": "Logan 确认定价",
+          "url": "https://x.com/OfficialLoganK/status/2130348507618013435"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 讨论",
+          "url": "https://news.ycombinator.com/item?id=50810966"
+        }
+      ],
+      "emphasis": [
+        "将平面图拆成背景、物体和文字独立图层并自动补全底层遮挡",
+        "直接导出分层 SVG，改字重排无需重新生图"
+      ],
+      "aiComment": "原生拆图层加实时可改字 SVG 还不涨价，Photoshop 看着自己那一排魔棒工具陷入沉思 🍌",
+      "sources": [
+        {
+          "publisher": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "excerpt": "2026-12-08T17:00:00Z（北京时间 12 月 9 日 01:00）发布。Google DeepMind 推出新一代图像生成与编辑模型 Nano Banana 3，主打精准创作控制与非破坏性编辑：1）点击、涂鸦或提示词即可隔离画面中单个物体边界，局部修改而不影响其余场景；2）可将平面图像拆分为背景、物体与文字等独立图层，并自动补全遮挡区域；3）支持指定十六进制色值（hex code）改色与指定字体重排；4）原生透明背景，可直接生成透明素材或从照片抠出主体；5）通过 Gemini API 或 Google Flow 可请求导出分层 SVG，内含可直接改字重排的实时文本与随场景变化的阴影、曲面贴合和倒影效果；6）原生 1K/2K 输出并支持最高 4K/8K 放大，提升多轮编辑与多参考图角色/品牌一致性。即日起陆续上线 Gemini App、Google AI Studio / Gemini API、Google Flow、Gemini for Business 及搜索，并与 Adobe、Figma Weave、Comfy 与 Unreal Engine 展开集成。"
+        }
+      ]
+    },
+    {
+      "title": "Anthropic 全面禁止用 Claude 破解主流密码学，白帽验证项目也不例外",
+      "timing": "北京时间 12 月 9 日 03:17 官方变更说明披露，03:45 TechCrunch 报道",
+      "tldr": "Anthropic 更新使用政策并在 Opus 5.5、Fable 5.2、Mythos 5.2 上线硬拦截，禁止全量用户将 Claude 用于密码分析，连白帽项目也一并封禁。",
+      "points": [
+        {
+          "text": "禁令覆盖针对现行标准加密算法、后量子替代方案及安全通信协议的破解研究，预计影响不到 0.006% 的 Opus 会话。"
+        },
+        {
+          "text": "常规给应用加加密、修过时加密套件或弱随机种子仍允许，但官方坦言可能误伤数论、计算复杂度与新密码学设计。"
+        },
+        {
+          "text": "据 TechCrunch 援引《纽约时报》称，Anthropic 与 OpenAI 近期均在椭圆曲线公钥加密（ECC）中发现弱点，此前已触发 NSA 预警。"
+        }
+      ],
+      "text": "Anthropic 更新使用政策并上线新网络安全防护，禁止用户借助 Claude 开发新的或改进的方法来破解主流密码学，或求解其安全依赖的数学难题，覆盖现行标准算法、后量子替代方案及安全协议设计。新防护已在 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2 生效，适用于所有客户，连平时权限更宽的 Cyber Verification Program 成员也不例外。官方预计受影响的 Opus 会话不到 0.006%，给应用加加密或修复过时加密套件仍允许，但新密码学设计、数论及复杂度研究可能遭遇误拦截。TechCrunch 援引《纽约时报》称，此举紧随 Anthropic 与 OpenAI 近期均在椭圆曲线加密中发现弱点并引发 NSA 预警之后。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "官方变更说明",
+          "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+        },
+        {
+          "kind": "报道",
+          "label": "TC 报道",
+          "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/"
+        },
+        {
+          "kind": "报道",
+          "label": "The Verge 报道",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research"
+        }
+      ],
+      "emphasis": [
+        "适用于所有客户，连平时权限更宽的 Cyber Verification Program 成员也不例外",
+        "新密码学设计、数论及复杂度研究可能遭遇误拦截"
+      ],
+      "aiComment": "前一天自家数学家刚拿它攻数论，第二天就给数论研究挂上误伤警告，连白帽通行证都一起没收 🫠",
+      "sources": [
+        {
+          "publisher": "Anthropic Changelog",
+          "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+          "excerpt": "2026-12-08 发布。Anthropic 宣布扩展网络安全防护并更新使用政策（Usage Policy），即日起禁止使用 Claude 开发新的或改进的破解主流密码学的方法，或求解其安全所依赖的数学难题，覆盖现行标准加密算法、后量子替代方案及安全通信协议设计。新防护已在 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2 上线，官方预计影响不到 0.006% 的 Opus 会话；适用范围涵盖全部客户，连获批开展安全研究的 Cyber Verification Program 成员也不例外。常规给应用加加密、修复过时加密套件或弱随机种子、以及非密码学量子算法不受限制，但官方提醒新防护可能误伤部分合规工作（如新密码学设计、数论与计算复杂度理论研究）。"
+        },
+        {
+          "publisher": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+          "excerpt": "2026-12-08T19:45:07Z 发布。TechCrunch 梳理背景称，此举紧随过去一周连串加密安全警报：12 月 2 日 NSA 紧急呼吁企业迁移至后量子密码，12 月 5 日 Anthropic 与 OpenAI 发表联合声明称其模型开展的密码学研究触发联邦机构警报，《纽约时报》周二披露两家公司近期均在广泛使用的椭圆曲线公钥加密（ECC）中发现了弱点。"
+        },
+        {
+          "publisher": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+          "excerpt": "2026-12-08T21:31:00Z 发布。The Verge 报道 Anthropic 已在 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2 上部署新防护，阻止用户借助模型研究破解互联网底层加密体系的新方法。"
+        }
+      ]
+    },
+    {
+      "title": "Meta 发布 Muse Ember 1.1：256K 推理成本追平前代 48K，API 免费一周",
+      "timing": "北京时间 12 月 9 日 00:00 扎克伯格官宣，00:05 Meta AI 官方发布",
+      "tldr": "Meta 推出面向智能体高频子任务的轻量闭源模型 Muse Ember 1.1，支持 1M 上下文、输入 $0.07/M 且取消长上下文加价，12 月 15 日前免费。",
+      "points": [
+        {
+          "text": "新架构将 256K 上下文的每 token 生成成本压至前代 48K 水平，支持 1M 上下文与最高 512K 输出。"
+        },
+        {
+          "text": "官方引用的 Artificial Analysis v5.0.2 中得 41 分（单任务 $0.077），Terminal-Bench 4.1-AA 由 41.9 升至 54.0。"
+        },
+        {
+          "text": "免费期后定价输入 $0.07/M、输出 $0.35/M（降 30%），缓存读取腰斩至 $0.002/M，已登陆 Muse Code 及多家云与路由平台。"
+        }
+      ],
+      "text": "Meta 正式发布轻量级多模态闭源模型 Muse Ember 1.1（即此前匿名的 Tinsel Alpha），定位为智能体流水线里的高频执行子模型，配合 Muse Wonder 等大模型分担海量调用。新架构大幅削减长上下文开销：256K 上下文每生成 token 成本约等同于 1.0 在 48K 时的水平，窗口达 1M、最大输出 512K。Meta 公布的 Artificial Analysis v5.0.2（max 档）评测显示，其综合得 41 分、单任务成本 0.077 美元，高于 Claude Haiku 5.5 的 37 分（0.411 美元）与 GPT-6 Luna 的 28 分（0.152 美元）；Terminal-Bench 4.1-AA 达 54.0。模型在 12 月 15 日前通过 Meta 免费开放，此后输入 0.07 美元/M、输出 0.35 美元/M、缓存读取 0.002 美元/M，并取消长上下文加价。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "Meta AI 博客",
+          "url": "https://research.meta.ai/blog/muse-ember-1-1"
+        },
+        {
+          "kind": "原帖",
+          "label": "Meta AI 原帖",
+          "url": "https://x.com/AIatMeta/status/2130332900449001661"
+        },
+        {
+          "kind": "原帖",
+          "label": "AA 评测推文",
+          "url": "https://x.com/ArtificialAnlys/status/2130340799162560698"
+        }
+      ],
+      "emphasis": [
+        "256K 上下文每生成 token 成本约等同于 1.0 在 48K 时的水平",
+        "输入 0.07 美元/M、输出 0.35 美元/M、缓存读取 0.002 美元/M，并取消长上下文加价"
+      ],
+      "aiComment": "缓存读取砍到两厘钱百万 token 还白嫖一周，Meta 这是把打工小模型的时薪卷到地板下了 💸",
+      "sources": [
+        {
+          "publisher": "Meta AI Research Blog",
+          "url": "https://research.meta.ai/blog/muse-ember-1-1",
+          "excerpt": "2026-12-08 发布。Meta 推出轻量级多模态闭源模型 Muse Ember 1.1，定位为智能体高频子任务执行者（例如由 Muse Wonder 规划、Muse Ember 1.1 处理海量调用）。新架构大幅压低长上下文开销：256K 上下文单 token 生成成本约等同于上一代 1.0 在 48K 时的水平，支持 1M 上下文与最高 512K 输出。官方引用 Artificial Analysis v5.0.2（max 档）数据称，Muse Ember 1.1 综合得分 41（单任务成本 $0.077），高于 Ember 1.0 的 36（$0.136）、Claude Haiku 5.5 的 37（$0.411）和 GPT-6 Luna 的 28（$0.152）；Terminal-Bench 4.1-AA 达 54.0（前代 41.9），OSWorld 2.1 二值通过率 39.1%。即日起登陆 Muse Code、Meta Model API 以及 Google Cloud、Cloudflare、Oracle、OpenRouter、Vercel 等平台，12 月 15 日前通过 Meta 免费使用，之后定价为输入 $0.07/M、输出 $0.35/M（降价 30%），缓存读取 $0.002/M（腰斩），且取消长上下文加价。"
+        }
+      ]
+    },
+    {
+      "title": "OpenRouter 年度报告：3130T token 里智能体占 79%，开源模型吃下近八成流量",
+      "timing": "北京时间 12 月 9 日 00:01 OpenRouter 官方发布",
+      "tldr": "OpenRouter 复盘全年 3130T token 实测：智能体 2 月反超人类后占 79% 流量，开源权重占 78% token 但闭源仍拿走近七成五支出。",
+      "points": [
+        {
+          "text": "年 token 量暴增 25 倍至 3130T，11 月末单周达 250T，自 9 月 28 日起每一完整周用量都超过去年全年。"
+        },
+        {
+          "text": "10 月智能体单次请求均达 86,200 token，是人类（3,500）的 24 倍；平均单会话 112 轮、工具调用率 80%。"
+        },
+        {
+          "text": "年内付费 token 涨 52 倍但均价跌 84%，未缓存输入与输出均价分别是缓存输入的近 8 倍与 28 倍。"
+        }
+      ],
+      "text": "OpenRouter 发布《State of AI, 2026》报告，统计过去一年平台 3130T token 与 2090 亿次真实请求。全年用量同比增长 25 倍（上年 127T），自 9 月 28 日起单周流量已周周超过去年全年，11 月末峰值达 250T。2026 年 2 月 6 日智能体 API 密钥首次在日 token 上反超人类，11 月占比由去年底的 19% 飙至 79%；10 月单次智能体请求平均携带 86,200 token，约为人类请求（3,500）的 24 倍，单会话均达 112 轮。另一处显著分化在于商业结构：开源权重周 token 占比从 31% 升至 78%，但闭源模型仍拿走近四分之三总支出；年内平均单 token 价格大跌 84%，缓存输入与未缓存输入、输出的价差拉大到近 8 倍与 28 倍。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "2026 完整报告",
+          "url": "https://openrouter.ai/state-of-ai/2026"
+        },
+        {
+          "kind": "原帖",
+          "label": "官方发布原帖",
+          "url": "https://x.com/OpenRouter/status/2130331829920207278"
+        }
+      ],
+      "emphasis": [
+        "2026 年 2 月 6 日智能体 API 密钥首次在日 token 上反超人类，11 月占比由去年底的 19% 飙至 79%",
+        "开源权重周 token 占比从 31% 升至 78%，但闭源模型仍拿走近四分之三总支出"
+      ],
+      "aiComment": "智能体一开口 112 轮复读自己干的活，开源负责扛走 78% 流量，闭源负责收走七成五的钱 🤡",
+      "sources": [
+        {
+          "publisher": "OpenRouter",
+          "url": "https://openrouter.ai/state-of-ai/2026",
+          "excerpt": "2026-12-08 发布。OpenRouter 发布《State of AI, 2026》实证报告，统计 2025 年 12 月至 2026 年 11 月期间平台上的 3.13 quadrillion（3130T）token 与 2090 亿次请求。总 token 量同比增长 25 倍（上年为 127T），11 月末单周流量达 250T，且自 9 月 28 日起每一完整周的用量均超过去年全年；2026 年平台日均新上线约 1.8 款模型，推理服务商由 78 家增至 131 家。结构上，2026 年 2 月 6 日智能体 API 密钥首次在单日 token 用量上反超人类，到 11 月占比已由去年 12 月的 19% 飙升至 79%（11 月 23 日当周达人类的 8.3 倍）；10 月单次智能体请求平均携带 86,200 token，约为人类请求（3,500 token）的 24 倍，单会话平均 112 轮、工具调用率 80%。开源权重模型周 token 占比从去年 12 月的 31% 升至 11 月 23 日当周的 78%，但闭源模型仍拿走近四分之三的总支出；1 月初至 11 月底，付费 token 增 52 倍、支出增 8.4 倍，平均单 token 价格下跌 84%，未缓存输入与输出 token 均价分别是缓存输入的近 8 倍与 28 倍。"
+        }
+      ]
+    },
+    {
+      "title": "OpenAI 首次公布 ChatGPT 单次水电实测：中位耗电 0.33 Wh，均值高出近九倍",
+      "timing": "北京时间 12 月 9 日 17:00 OpenAI 官网发布研究报告",
+      "tldr": "OpenAI 公布 7 月推理实测：单次查询中位耗电 0.33 Wh、机房直耗水 0.002 mL，但重任务将均值拉高到 2.9 Wh 与 11 mL 发电用水。",
+      "points": [
+        {
+          "text": "样本覆盖略超四分之一推理算力，首次同时披露机房直耗水与美国电网发电间接用水（不含训练、API、建厂与造芯）。"
+        },
+        {
+          "text": "单次耗电中位数 0.33 Wh、均值 2.9 Wh（甚至高于 90 分位 2.7 Wh）；美国站点发电间接用水均值达 11 mL，远超机房直耗水均值 0.97 mL。"
+        },
+        {
+          "text": "美国站点中位碳排 0.15 克 CO₂e（均值 1.5 克）；若摊入某近期旗舰模型预训练能耗，目前约折合每查询 2.43 Wh。"
+        }
+      ],
+      "text": "OpenAI 发布 ChatGPT 与 Codex 能耗研究报告，基于 2026 年 7 月略超四分之一推理算力的生产记录，首次同时披露机房直耗水与电网发电间接用水。数据显示单次查询呈强烈重尾分布：中位耗电 0.33 Wh（约电视开 15 秒），但 Codex 等长链路重任务把均值拉高至 2.9 Wh，甚至超过 90 分位的 2.7 Wh；机房直耗水中位数仅 0.002 mL（约一粒芝麻），均值 0.97 mL，而美国站点发电间接用水达中位数 0.91 mL、均值 11 mL；中位碳排 0.15 克 CO₂e、均值 1.5 克。OpenAI 注明口径不含 API 流量、建厂、造芯与训练，若将某近期旗舰模型预训练摊入现有查询，约合每次 2.43 Wh。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "OpenAI 研究报告",
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 讨论",
+          "url": "https://news.ycombinator.com/item?id=50828791"
+        }
+      ],
+      "emphasis": [
+        "中位耗电 0.33 Wh（约电视开 15 秒），但 Codex 等长链路重任务把均值拉高至 2.9 Wh",
+        "美国站点发电间接用水达中位数 0.91 mL、均值 11 mL"
+      ],
+      "aiComment": "问菜谱只费一粒芝麻的水，叫 Codex 改大仓库直接把均值干到超 90 分位，重度用户凭实力拉爆电表 🔥",
+      "sources": [
+        {
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+          "excerpt": "2026-12-09T09:00:00Z（北京时间 17:00）发布。OpenAI 发布技术报告，基于 2026 年 7 月覆盖其略超四分之一推理算力的真实 ChatGPT 与 Codex 请求及数据中心记录，同时估算直接与间接资源消耗（不含训练、API 流量、建厂与造芯）。单次查询耗电：中位数 0.33 Wh（约电视运行 15 秒），均值 2.9 Wh，90 分位 2.7 Wh；数据中心直接耗水：中位数 0.002 mL（约一粒芝麻大小），均值 0.97 mL，90 分位 1.0 mL；美国站点发电间接用水：中位数 0.91 mL，均值与 90 分位均为 11 mL；美国站点碳排放：中位数 0.15 克 CO₂e，均值与 90 分位均为 1.5 克。均值远高于中位数（耗电均值甚至高于 90 分位），主因少数长链路重任务（如 Codex 复杂分析）拉高整体。OpenAI 同时注明，若将某近期旗舰模型的预训练能耗摊入目前服务查询量，约折合每查询 2.43 Wh，且随总查询量增长而递减。"
+        }
+      ]
+    },
+    {
+      "title": "Google 全球推送办公版 Gemini 智能体，支持调用 Claude 并预告 Minis",
+      "timing": "北京时间 12 月 9 日 22:30 The Verge 与 TechCrunch 同步报道",
+      "tldr": "Google 分阶段在全球上线面向 Workspace 的云端 Gemini agent，已支持调用 Claude 5.5 且下周接 OpenAI，并推出带独立账号的子智能体 Minis。",
+      "points": [
+        {
+          "text": "云端后台跨设备运行，打通 Gmail、Docs、日历及 Slack 等第三方应用，可跨系统处理日常工作流。"
+        },
+        {
+          "text": "基于 Gemini 4 Neon 打造但向竞品开放，现已支持 Claude Opus 5.5 与 Sonnet 5.5，OpenAI 模型下周开启预览。"
+        },
+        {
+          "text": "新推出的 Minis 分个人版与团队版，团队版自带独立 Workspace 邮箱与 Drive 账号，现已先开放团队版预览。"
+        }
+      ],
+      "text": "据 The Verge 与 TechCrunch 报道，Google 即日起在全球分阶段推送面向办公场景的云端 Gemini agent，并同步发布专用子智能体 Minis。Gemini agent 运行在云端，可跨设备接续任务并调用 Google Workspace 邮件、文档、日历及 Slack 等连接工具。尽管围绕 Gemini 4 Neon 打造，该平台罕见开放了竞品模型接入：目前已支持调用 Claude Opus 5.5 与 Sonnet 5.5，OpenAI 模型预览支持将于下周上线。Minis 则采用类似 Meta Muse 与 OpenAI Dots 的轻量化形象，分个人版与团队版，其中团队版拥有独立 Workspace 邮箱和 Drive 账号，可在 Chat 或 Docs 评论区直接 @ 协作；团队版即日起预览，个人版未来数周推送。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "The Verge 报道",
+          "url": "https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis"
+        },
+        {
+          "kind": "报道",
+          "label": "TC 报道",
+          "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/"
+        }
+      ],
+      "emphasis": [
+        "目前已支持调用 Claude Opus 5.5 与 Sonnet 5.5，OpenAI 模型预览支持将于下周上线",
+        "团队版拥有独立 Workspace 邮箱和 Drive 账号，可在 Chat 或 Docs 评论区直接 @ 协作"
+      ],
+      "aiComment": "在 Gemini 办公智能体里直接让你选 Claude 和 OpenAI，还给小助手发了企业邮箱 💼",
+      "sources": [
+        {
+          "publisher": "The Verge",
+          "url": "https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis",
+          "excerpt": "2026-12-09T14:30:00Z（北京时间 22:30）发布。Google 即日起在全球分阶段推出面向办公场景的云端 Gemini agent，可跨设备在后台处理 Google Workspace（邮件、文档、日历）及 Slack 等外部连接服务中的任务。该智能体围绕 Gemini 4 Neon 从底层打造，但同时开放多模型选择：现已支持调用 Anthropic 的 Claude Opus 5.5 与 Sonnet 5.5，OpenAI 模型预览支持将于下周上线。Google 同期发布可定制专用子智能体 Minis，目前先以预览形式开放团队版 Minis，个人版及跨 Chat/Docs/邮件的多人协作将在未来数周推出。"
+        },
+        {
+          "publisher": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/",
+          "excerpt": "2026-12-09T14:30:00Z 发布。TechCrunch 补充介绍，Minis 采用类似 Meta Muse 与 OpenAI Dots 的拟人化造型，分个人版（沿用用户现有权限拆分并行工作流）和团队版（拥有独立的 Workspace 邮箱与 Google Drive 账号，可像人类同事一样在 Google Chat 或 Docs 评论区被 @ 调用并实时协作）。"
+        }
+      ]
+    },
+    {
+      "title": "World Labs 发布空间世界模型 Atlas，单模型打通 3D 重建与 1440p 长视频生成",
+      "timing": "北京时间 12 月 9 日 02:02 World Labs 官宣发布，论文 2612.12474 登顶 alphaXiv 第 1",
+      "tldr": "李飞飞团队 World Labs 发布全模态自回归扩散世界模型 Atlas，原生输入相机位姿，可出 1 分钟 1440p 视频与显式 3D 重建，并预告后续开源。",
+      "points": [
+        {
+          "text": "将 3D 重建与世界生成统一为同一视角合成谱系，支持 1 至上百张参考图输入，输入越密越贴近真实重建。"
+        },
+        {
+          "text": "官方盲测称相机运镜控制胜率达 75%–94%（对阵 MiniMax H3、FLUX 3 等），稀疏 3D 重建平均误差 25.3 低于 Pi3X（28.7）。"
+        },
+        {
+          "text": "模型已开放网页与 API 试用，李飞飞在 X 转发确认后续将开源 Atlas 3D 世界模型。"
+        }
+      ],
+      "text": "李飞飞联合创立的 World Labs 发布全模态世界模型 Atlas 与技术报告，论文同步登顶 alphaXiv 榜首。Atlas 采用从零预训练的多模态自回归扩散 Transformer，将 3D 重建与视角生成统一在同一框架下：以精确相机几何作原生输入，可从单张或多张图按指定运镜生成最长 1 分钟 1440p 3D 一致视频，也能从 2–3 张乃至上百张照片输出显式 3D 重建结果。官方公布的评测显示，Atlas 在运镜控制人工盲测中对阵 MiniMax H3（75%）、Gemini Omni Flash（81%）与 Seedance 2.5（94%）均占优，稀疏视角 3D 重建多基准平均误差 25.3 低于专用开源模型 Pi3X（28.7）和 Depth Anything 3（39.3）。模型现已开放网页试用，李飞飞同时确认将开源 Atlas。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "Atlas 官方博客",
+          "url": "https://worldlabs.ai/blog/atlas"
+        },
+        {
+          "kind": "论文",
+          "label": "Atlas 论文",
+          "url": "https://arxiv.org/abs/2612.12474"
+        },
+        {
+          "kind": "原帖",
+          "label": "李飞飞确认开源",
+          "url": "https://x.com/drfeifei/status/2130364010222797031"
+        }
+      ],
+      "emphasis": [
+        "将 3D 重建与视角生成统一在同一框架下：以精确相机几何作原生输入",
+        "稀疏视角 3D 重建多基准平均误差 25.3 低于专用开源模型 Pi3X（28.7）"
+      ],
+      "aiComment": "以前文生视频靠文字抽卡摇镜头，Atlas 直接把相机坐标塞进上下文，还预告开源，3D 圈先提前过年了 🎥",
+      "sources": [
+        {
+          "publisher": "World Labs Blog",
+          "url": "https://worldlabs.ai/blog/atlas",
+          "excerpt": "2026-12-08 发布。World Labs 推出下一代全模态世界模型 Atlas，采用从零预训练的多模态自回归扩散 Transformer，原生融合文本、图像、视频与 3D 空间上下文。模型把精确相机几何作为原生输入，支持从单张或多张参考图按自定义运镜生成最长 1 分钟 1440p 3D 一致视频，也能从 2–3 张或上百张实拍图重建真实场景并输出显式 3D 结果。官方公布评测称：在相机控制生成的人工盲测中，Atlas 对阵 MiniMax H3（75%）、Gemini Omni Flash（81%）、Happy Horse 1.1（86%）、FLUX 3（93%）与 Seedance 2.5（94%）均占优；在稀疏视角 3D 重建多基准平均误差为 25.3（AbsRel×10⁻³），低于 Pi3X（28.7）、Depth Anything 3（39.3）等专用开源重建模型。模型已开放网页试用与 API。"
+        },
+        {
+          "publisher": "arXiv",
+          "url": "https://arxiv.org/abs/2612.12474",
+          "excerpt": "2026-12-08 提交。论文《Atlas: Autoregressive View Synthesis from Reconstruction to Generation》提出将 3D 重建与世界生成统一为同一视角合成谱系的两端，采用逐帧自回归扩散架构与新型相机编码方案，将世界表示为带位姿的时空图像，从而可直接在海量图像与视频数据上扩展训练。"
+        }
+      ]
+    },
+    {
+      "title": "博士生用 Claude 五小时扫公开望远镜数据，独立发现潜在新矮行星",
+      "timing": "北京时间 12 月 9 日 03:15 Anthropic 官方 X 发布，研究博文同期上线",
+      "tldr": "多伦多大学博士生用一条 prompt 让 Claude Fable 5.2 自写移位叠加代码并扫 25,000 条轨道，不到 5 小时找到潜在新矮行星。",
+      "points": [
+        {
+          "text": "博士生 Nolan Koblischke 此前从未搜过矮行星，只限定 100 GB 存储，让 Claude 自主选区并攻克银道面恒星背景扣除。"
+        },
+        {
+          "text": "Claude 在 NASA TESS 2019 年公开数据中锁定目标，并在 2022/2023 年 TESS 与地面 ZTF 巡天里完成交叉复现。"
+        },
+        {
+          "text": "该候选体按估算尺寸约居已知矮行星及候选体第 20 位，MIT 一支专业团队同期也独立发现了同一天体。"
+        }
+      ],
+      "text": "Anthropic 披露了一起 AI 辅助天文发现案例：从未搜寻过矮行星的多伦多大学天体物理博士生 Nolan Koblischke，在 Claude Fable 5.2 发布后仅用一段限定 100 GB 存储的 prompt，让模型在公开天文档案中搜寻第九行星或海王星外矮行星。Claude 随后自行编写了 shift-and-stack 移位叠加程序，重点解决密集星区的恒星背景扣除，并选定此前极少被搜索的北银道面，对每块天区测试多达 25,000 条候选轨道。不到 5 小时，模型在 2019 年 NASA TESS 档案中锁定一颗极亮候选矮行星，并在 2022、2023 年 TESS 及地面 ZTF 观测中交叉复现。该天体估算尺寸约排在已知矮行星及候选体第 20 位，MIT 团队同期也独立发现了它。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "官方研究博文",
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
+        },
+        {
+          "kind": "原帖",
+          "label": "Anthropic 原帖",
+          "url": "https://x.com/AnthropicAI/status/2130380802764746820"
+        }
+      ],
+      "emphasis": [
+        "不到 5 小时，模型在 2019 年 NASA TESS 档案中锁定一颗极亮候选矮行星",
+        "并在 2022、2023 年 TESS 及地面 ZTF 观测中交叉复现"
+      ],
+      "aiComment": "限死 100 GB 硬盘，五小时从旧数据里捞出一颗前二十大候选矮行星，积灰档案要被翻底朝天了 🔭",
+      "sources": [
+        {
+          "publisher": "Anthropic Research",
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+          "excerpt": "2026-12-08 发布。Anthropic 科学团队刊文披露，多伦多大学天体物理学博士生 Nolan Koblischke 此前从未搜寻过矮行星，11 月初在 Claude Fable 5.2 发布后，仅用一段限定 100 GB 存储的 prompt 让其从公开天文档案中寻找第九行星或暗弱矮行星。Claude 自主编写了 shift-and-stack（移位叠加）检索程序，重点攻克恒星背景扣除，并选中此前少有人搜寻的北银道面高密度星区，对每块天区尝试多达 25,000 条可能轨道。不到 5 小时，Claude 在 NASA TESS 2019 年 12 月公开观测中锁定一个极亮海王星外候选矮行星，并在 2022/2023 年 TESS 数据及地面 ZTF 巡天中完成交叉复现；按估算尺寸约排在已知矮行星及候选体第 20 位，MIT 一个团队同期也独立发现了同一天体。"
+        }
+      ]
+    }
+  ],
+  "trends": [
+    {
+      "title": "智能体长链路把成本优化压到 prompt cache 与子模型分工",
+      "text": "OpenRouter 全年 3130T token 数据显示，智能体已占 79% 流量、单次请求均达 86,200 token，未缓存与缓存输入价差拉大到近 8 倍；同日 Meta 发布 Muse Ember 1.1 直接将缓存读取腰斩至 $0.002/M 并取消长上下文加价，专门承接大模型派发的高频子任务。"
+    },
+    {
+      "title": "生成式视觉模型从“单张抽卡”转向可编辑工程资产",
+      "text": "Google Nano Banana 3 把平面图拆出独立图层、透明 PNG 与实时可改字 SVG，World Labs Atlas 则用原生相机坐标打通 3D 重建与 1440p 长视频生成；两家均把发力点从盲测画质转向可直接进入设计、影视和 3D 管线的可控输出。"
+    }
+  ]
+}
