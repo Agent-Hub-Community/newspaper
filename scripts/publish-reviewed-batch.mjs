@@ -31,7 +31,20 @@ for (const issue of issues) {
 }
 const allowedKeys = (object, keys) => assert.ok(Object.keys(object).every(key => keys.includes(key)), 'Unexpected reader field');
 for (const issue of issues) {
-  allowedKeys(issue, ['id', 'date', 'label', 'pages']);
+  allowedKeys(issue, ['id', 'date', 'label', 'pages', 'desk']);
+  if (issue.desk !== undefined) {
+    assert.ok(issue.desk && typeof issue.desk === 'object');
+    allowedKeys(issue.desk, ['leads', 'features']);
+    for (const lead of issue.desk.leads || []) {
+      allowedKeys(lead, ['title', 'short', 'category', 'summary', 'note', 'illustration', 'art', 'refs', 'related', 'observations']);
+      assert.ok(typeof lead.title === 'string' && lead.title.trim(), 'desk lead title required');
+      assert.ok(Array.isArray(lead.refs) && lead.refs.length > 0, 'desk lead refs required');
+      for (const [gid, n] of lead.refs) {
+        const target = issue.pages.find(p => p.id === gid);
+        assert.ok(target && Number.isInteger(n) && n >= 1 && n <= target.stories.length, `Invalid desk ref ${gid}:${n}`);
+      }
+    }
+  }
   for (const page of issue.pages) {
     allowedKeys(page, ['id', 'label', 'section', 'heading', 'theme', 'note', 'stories']);
     assert.ok(Array.isArray(page.stories));

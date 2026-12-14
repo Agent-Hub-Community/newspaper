@@ -360,7 +360,7 @@ const index = {
   linkPreviewsVersion,
   lazyAssets,
   digests: data.digests.map(({ pages, desk, ...issue }) => ({
-    headline: desk?.features?.[0]?.title,
+    headline: desk?.leads?.[0]?.title || desk?.features?.[0]?.title,
     ...issue,
     version: issueVersions[issue.date],
     ...(discussionVersions[issue.date] ? { discussionVersion: discussionVersions[issue.date] } : {}),

@@ -21,7 +21,18 @@ test('edited issues retain source evidence and distinguish missing groups from e
 
 test('reviewed daily editions contain only reader content and dated coverage', () => {
   for (const issue of digests.filter(issue => !issue.source)) {
-    assert.deepEqual(Object.keys(issue).sort(), ['date', 'id', 'label', 'pages']);
+    assert.ok(Object.keys(issue).every(key => ['date', 'desk', 'id', 'label', 'pages'].includes(key)));
+    for (const key of ['date', 'id', 'label', 'pages']) assert.ok(key in issue);
+    if (issue.desk !== undefined) {
+      assert.ok(issue.desk && typeof issue.desk === 'object');
+      for (const lead of issue.desk.leads || []) {
+        assert.ok(lead.title?.trim() && Array.isArray(lead.refs) && lead.refs.length);
+        for (const [gid, n] of lead.refs) {
+          const target = issue.pages.find(p => p.id === gid);
+          assert.ok(target && Number.isInteger(n) && n >= 1 && n <= target.stories.length, `${issue.date} desk ref ${gid}:${n}`);
+        }
+      }
+    }
     assert.deepEqual(issue.pages.slice(0, 3).map(page => page.id), ['group-1', 'group-2', 'group-3']);
     for (const page of issue.pages.filter(page => page.stories)) {
       assert.ok(Array.isArray(page.stories));
