@@ -1,0 +1,4080 @@
+{
+  "id": "2026-12-11",
+  "date": "2026-12-11",
+  "label": "2026-12-11 日报",
+  "pages": [
+    {
+      "id": "group-1",
+      "label": "一群",
+      "section": "今日讨论",
+      "heading": "本日暂无可读记录",
+      "theme": "",
+      "note": "2026-12-11 · 当日本地记录",
+      "stories": []
+    },
+    {
+      "id": "group-2",
+      "label": "二群",
+      "section": "今日讨论",
+      "heading": "群友手搓九轮自生成数学涨27个百分点并转岗算法",
+      "theme": "Flint本地推理翻倍遭拆解，Qwen4 35B实测GUI强但搜索反弱。",
+      "note": "2026-12-11 · 当日本地记录",
+      "stories": [
+        {
+          "category": "Agentic RL",
+          "title": "手搓九轮自生成数学涨27个百分点，群友从投行转岗后训练",
+          "tldr": "实验几乎一人手搓，六项数学均分由40.99%飙至68.05%，代码零样本迁移涨2.54个百分点，作者顺势官宣转岗eval与后训练。",
+          "points": [
+            {
+              "text": "九轮自生成循环把六项数学基准均分从40.99%拉到68.05%，仅循环阶段就贡献+24.28个百分点。",
+              "refs": [
+                9
+              ]
+            },
+            {
+              "text": "同一数学谱系零样本迁移六项代码基准，pass@1均分升至31.22%，仅MBPP+微降0.80百分点。",
+              "refs": [
+                9
+              ]
+            },
+            {
+              "text": "分享者称作者只挂3人且几乎全靠自己手搓，随后改掉投行昵称，确认十几天后入职eval加后训练岗位。",
+              "refs": [
+                11,
+                20
+              ]
+            }
+          ],
+          "text": "“我每次作者挂出去才3个人，这还已经把和我讨论的朋友都算上了。”看到前面刚进群的21家机构联合综述，一位此前顶着投行头衔的群友忍不住发问，那些大几十号人的署名到底怎么凑出来的。群友先起哄复读让他多跟群里聊、把大家都挂上，也有人点破有些论文是求着挂大佬换曝光。\n\n聊着聊着，这位群友直接把刚手搓完的新作实验表甩了出来，直言“这次这篇确实是爆炸好”，后面估计还得补实验。从他贴出的两张结果表看，在31,744 token统一输出上限下，原始模型S1六项数学基准均分40.99%，冷启动教师T1小涨2.78个百分点到43.77%，而跑完九轮自生成循环后的最终教师T10直接冲到68.05%，总计提升27.06个百分点；单看AIME24/25/26三项竞赛（avg@16），分别从24.79%、20.42%、20.62%拉到60.42%、54.17%、49.79%，AMC23更是冲上94.06%。同一数学谱系在16,384 token上下文下零样本迁移到六项代码基准（pass@1），均分也从28.68%升至31.22%，LiveCodeBench、APPS Intro.和APPS Interview各涨超4个百分点，仅MBPP+微降0.80个百分点。\n\n见有群友要预约加入后续研究讨论并@出了他的投行旧昵称，分享者索性当场改名，透露离下一段入职只剩十几天，已经“真转成偏算法的岗位了，eval+后训练”。群里瞬间刷出一排“厉害了”“学习”和“确实牛逼”，还有群友顺着追问他不靠公司资源是不是全靠自费科研。",
+          "emphasis": [
+            "我每次作者挂出去才3个人，这还已经把和我讨论的朋友都算上了。",
+            "跑完九轮自生成循环后的最终教师T10直接冲到68.05%，总计提升27.06个百分点",
+            "真转成偏算法的岗位了，eval+后训练"
+          ],
+          "aiComment": "投行老哥手搓九轮循环把AIME干翻倍，直接丝滑转岗后训练，自费科研玩家含金量还在上升🔥",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "15:55",
+              "text": "很好奇那种一大堆作者挂上去的paper到底是怎么找到这么多作者的"
+            },
+            {
+              "speaker": 1,
+              "time": "15:57",
+              "text": "我是真好奇"
+            },
+            {
+              "speaker": 1,
+              "time": "15:57",
+              "text": "我每次作者挂出去才3个人"
+            },
+            {
+              "speaker": 1,
+              "time": "15:58",
+              "text": "这还已经把和我讨论的朋友都算上了"
+            },
+            {
+              "speaker": 2,
+              "time": "15:58",
+              "text": "那你跟群友多讨论讨论，把大家都挂上[旺柴]"
+            },
+            {
+              "speaker": 3,
+              "time": "15:58",
+              "text": "有些是求着挂大佬，工作曝光量会提高"
+            },
+            {
+              "speaker": 4,
+              "time": "15:58",
+              "text": "那你跟群友多讨论讨论，把大家都挂上[旺柴]"
+            },
+            {
+              "speaker": 1,
+              "time": "15:59",
+              "text": "这次这篇确实是爆炸好"
+            },
+            {
+              "speaker": 1,
+              "time": "15:59",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/1e6050a0624769ac6a74c4159da36f22.webp",
+                  "alt": "论文实验结果表格截图：表 2 展示 S1、冷启动教师 T1 与九轮自生成教师 T10 在六项数学基准的表现，均分从 40.99% 升至 68.05%；表 3 展示六项代码基准零样本迁移 pass@1，均分从 28.68% 升至 31.22%。",
+                  "width": 877,
+                  "height": 501
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "16:00",
+              "text": "估计后面还得加实验"
+            },
+            {
+              "speaker": 1,
+              "time": "16:00",
+              "text": "但所有东西几乎都是我自己手搓的，我已经把和我讨论过关键idea的朋友都加上了"
+            },
+            {
+              "speaker": 5,
+              "time": "16:01",
+              "text": "可以加入日后你的研究的讨论吗@兴业证券投行-Agentic RL-张雁飞"
+            },
+            {
+              "speaker": 1,
+              "time": "16:02",
+              "text": "哦对，我倒是真的得把昵称改一下，离下一段的入职时间还有差不多十几天，先不说下一段去哪里了哈哈哈"
+            },
+            {
+              "speaker": 1,
+              "time": "16:03",
+              "text": "真的转成算法了"
+            },
+            {
+              "speaker": 6,
+              "time": "16:04",
+              "text": "啊？"
+            },
+            {
+              "speaker": 6,
+              "time": "16:04",
+              "text": "真转算法啦[破涕为笑]"
+            },
+            {
+              "speaker": 7,
+              "time": "16:04",
+              "text": "厉害了"
+            },
+            {
+              "speaker": 8,
+              "time": "16:04",
+              "text": "厉害了"
+            },
+            {
+              "speaker": 7,
+              "time": "16:04",
+              "text": "学校"
+            },
+            {
+              "speaker": 1,
+              "time": "16:04",
+              "text": "是，真转成偏算法的岗位了，eval+后训练"
+            },
+            {
+              "speaker": 7,
+              "time": "16:05",
+              "text": "学习"
+            },
+            {
+              "speaker": 8,
+              "time": "16:05",
+              "text": "学习"
+            },
+            {
+              "speaker": 3,
+              "time": "16:05",
+              "text": "Solif"
+            },
+            {
+              "speaker": 3,
+              "time": "16:05",
+              "text": "D"
+            },
+            {
+              "speaker": 9,
+              "time": "16:05",
+              "text": "算法✌️👴"
+            },
+            {
+              "speaker": 10,
+              "time": "16:06",
+              "text": "点赞！"
+            },
+            {
+              "speaker": 11,
+              "time": "16:15",
+              "text": "@小Gap中-Agentic RL-张雁飞 太牛了 大佬的研究都是自费科研嘛 不靠公司资源的话",
+              "quote": {
+                "speaker": 1,
+                "text": "是，真转成偏算法的岗位了，eval+后训练"
+              }
+            },
+            {
+              "speaker": 12,
+              "time": "16:19",
+              "text": "确实牛逼"
+            },
+            {
+              "speaker": 7,
+              "time": "16:20",
+              "text": "确实牛逼"
+            },
+            {
+              "speaker": 8,
+              "time": "16:22",
+              "text": "确实nb"
+            }
+          ]
+        },
+        {
+          "category": "模型实测",
+          "title": "Qwen4 35B-A3B实测：GUI强但搜索不如3.8",
+          "tldr": "两位群友分别在GUI Agent与搜索场景给出相反体感，围绕35B-A3B该算flash、flash lite还是turbo，群里也有不同定位。",
+          "points": [
+            {
+              "text": "做GUI Agent的群友测下来，Qwen4 35B-A3B的表现强于Qwen3.8-flash。",
+              "refs": [
+                2
+              ]
+            },
+            {
+              "text": "主做搜索的群友反手泼冷水称4不如3.8，提问者猜测可能是参数偏小拖累了知识储备。",
+              "refs": [
+                9,
+                10
+              ]
+            },
+            {
+              "text": "讨论35B-A3B档位时，有人问是否算flash，另两位分别回称“最多算flash lite”与“这是turbo”。",
+              "refs": [
+                4,
+                5
+              ]
+            }
+          ],
+          "text": "中午有群友来打听Qwen4小尺寸MoE（提问写作30ba3b）和Qwen3.8-flash的实测对比，还顺带问了一嘴Qwen4有没有之前3.8-flash那种“雷霆大思考”。\n\n结果两条一手反馈直接拧成一股麻花：做GUI Agent的群友测下来觉得Qwen4 35B-A3B比Qwen3.8-flash更强；可不到一个半小时，主做搜索的群友直接回了一句“4不如3.8”。提问者觉得这反差倒也合理，猜大概是小参数拖累了知识储备。\n\n至于35B-A3B到底算哪一档，有人觉得相当于flash级别，马上有人调侃“最多算flash lite吧”，另一位群友干脆一句话定调：“这是turbo”。",
+          "emphasis": [
+            "做GUI Agent的群友测下来觉得Qwen4 35B-A3B比Qwen3.8-flash更强",
+            "主做搜索的群友直接回了一句“4不如3.8”"
+          ],
+          "aiComment": "GUI夸它起飞，搜索嫌它失忆，小参数MoE把偏科生三个字刻脑门上了🤡",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "12:05",
+              "text": "想问下群友有实测过qwen4 30ba3b吗，效果和qwen3.8 flash比怎么样呢"
+            },
+            {
+              "speaker": 2,
+              "time": "12:06",
+              "text": "GUI Agent能力目前测试感觉Qwen4 35B-A3B比Qwen3.8-flash强"
+            },
+            {
+              "speaker": 3,
+              "time": "12:14",
+              "text": "qwen4 35a3这个是不也相当于flash级别"
+            },
+            {
+              "speaker": 4,
+              "time": "12:19",
+              "text": "最多算flash lite吧[旺柴]"
+            },
+            {
+              "speaker": 5,
+              "time": "12:21",
+              "text": "这是turbo"
+            },
+            {
+              "speaker": 5,
+              "time": "12:21",
+              "text": "[旺柴]"
+            },
+            {
+              "speaker": 1,
+              "time": "13:19",
+              "text": "感谢感谢",
+              "quote": {
+                "speaker": 2,
+                "text": "GUI Agent能力目前测试感觉Qwen4 35B-A3B比Qwen3.8-flash强"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "13:20",
+              "text": "qwen4有没有雷霆大思考呀，我之前感觉qwen3.8 flash是有的"
+            },
+            {
+              "speaker": 6,
+              "time": "13:23",
+              "text": "我主要做搜索，4不如3.8",
+              "quote": {
+                "speaker": 1,
+                "text": "想问下群友有实测过qwen4 30ba3b吗，效果和qwen3.8 flash比怎么样呢"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "13:27",
+              "text": "嗯嗯，感觉合理，是不是因为参数小知识储备不太行"
+            }
+          ]
+        },
+        {
+          "category": "模型发布",
+          "title": "Flint 40B-A2B推速翻倍，群友对标Qwen4",
+          "tldr": "田渊栋晒出Flint在M4 Pro达131 tok/s、RTX Spark达156 tok/s，但群友称其能力不及Qwen4且规格并不对等。",
+          "points": [
+            {
+              "text": "Flint 40B-A2B在M4 Pro达131.22 tok/s，RTX Spark飙到155.82。",
+              "refs": [
+                1
+              ]
+            },
+            {
+              "text": "发图群友称田渊栋团队的Recursive前面比能力也打不过Qwen4，同时提醒两边模型大小不一样。",
+              "refs": [
+                2,
+                5
+              ]
+            },
+            {
+              "text": "另一位群友补出结构差异：Flint是40B-A2B，而Qwen4毕竟还带了一个engram。",
+              "refs": [
+                7,
+                8
+              ]
+            }
+          ],
+          "text": "一张田渊栋登台讲Flint的现场照刚进群，就有人感叹“还得是qwen，田渊栋的recursive也打不过qwen4”。从幻灯片里的本地推理吞吐柱状图看，主打离线写代码的Flint（总参40B、约2B激活）速度确实猛：Apple M4 Pro（48 GiB）上MLX跑1K短上下文能到131.22 tok/s，128K归一化均速68.89 tok/s；RTX Spark上跑NVFP4短上下文飙到155.82 tok/s、均速101.95 tok/s，官方标称比同级MoE快约两倍，明显压过同图里Qwen3.6 35B-A3B在M4 Pro的65.55 tok/s和RTX Spark的72.65 tok/s。\n\n有群友一眼看出图里比的是token/s，晒图者补充说前面拼能力Flint同样没打过Qwen4，但也公道地补了一句“模型大小不一样”。另一位群友顺势点破规格账：Flint只是40B-A2B，而Qwen4毕竟还带了一个engram。",
+          "emphasis": [
+            "Apple M4 Pro（48 GiB）上MLX跑1K短上下文能到131.22 tok/s",
+            "Flint只是40B-A2B，而Qwen4毕竟还带了一个engram"
+          ],
+          "aiComment": "M4 Pro飙出131 tok/s确实爽飞，但和带engram的Qwen4拼拳击多少有点跨量级了🥊",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "11:39",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/6496cb7c677dbfde34ce2ea24d91ea6d.webp",
+                  "alt": "田渊栋发布会现场幻灯片：Recursive Flint（40B 总参、约 2B 激活）本地推理吞吐柱状图，在 Apple M4 Pro 达 131 tok/s、RTX Spark 达 156 tok/s，约为同级 MoE 模型两倍。",
+                  "width": 1440,
+                  "height": 1080
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "11:39",
+              "text": "还得是qwen ， 田渊栋的recursive也打不过qwen4"
+            },
+            {
+              "speaker": 2,
+              "time": "11:41",
+              "text": "这个比的是token/s吧"
+            },
+            {
+              "speaker": 1,
+              "time": "11:41",
+              "text": "嗯嗯，前面比能力也比不过qwen4"
+            },
+            {
+              "speaker": 1,
+              "time": "11:41",
+              "text": "不过模型大小不一样"
+            },
+            {
+              "speaker": 2,
+              "time": "11:41",
+              "text": "哈哈 原来如此"
+            },
+            {
+              "speaker": 2,
+              "time": "11:42",
+              "text": "哦哦，他们是40BA2B"
+            },
+            {
+              "speaker": 2,
+              "time": "11:42",
+              "text": "qwen4还是带了个engram毕竟"
+            }
+          ]
+        },
+        {
+          "category": "论文综述",
+          "title": "21机构发115页3D Coding综述，审计71个基准",
+          "tldr": "清华、北大、UIUC等21家机构梳理让Agent写CAD、Blender与引擎代码而非直接捏Mesh的路线，盘点8类可执行表示与7大开放挑战。",
+          "points": [
+            {
+              "text": "综述共115页，梳理8类可执行3D表示及从SFT、RL到Code World Model的方法谱系。",
+              "refs": [
+                1
+              ]
+            },
+            {
+              "text": "团队对71个相关Benchmark做了评测审计，并同步开源Awesome-3D-Coding仓库与项目主页。",
+              "refs": [
+                1
+              ]
+            }
+          ],
+          "text": "与其让模型直接“捏”Mesh，不如让Coding Agent写出CAD、Blender、Shader、URDF和游戏引擎代码，再交给引擎执行成可编辑、可验证的3D世界。下午有群友帮转了3D Coding领域的首篇系统性综述，由清华、北大、中科大、港大、港科大、浙大、UIUC、UCLA、NUS、ETH Zurich等21家机构联合完成。\n\n这篇115页的综述一口气梳理了8类可执行表示，串联起从SFT、RL到Coding Agent与Code World Model的技术演进，并对71个Benchmark做了评测审计，最后列出7大开放挑战，同时放出了Hugging Face论文页、GitHub索引库和项目主页。",
+          "emphasis": [
+            "与其让模型直接“捏”Mesh，不如让Coding Agent写出CAD、Blender、Shader、URDF和游戏引擎代码",
+            "这篇115页的综述一口气梳理了8类可执行表示"
+          ],
+          "aiComment": "115页加21家机构，直接给后面那场“大署名论文怎么凑人头”的灵魂发问递了话筒🎤",
+          "resources": [
+            {
+              "kind": "paper",
+              "label": "3D Coding 综述（Hugging Face）",
+              "url": "https://huggingface.co/papers/2612.17181"
+            },
+            {
+              "kind": "code",
+              "label": "Awesome-3D-Coding 仓库",
+              "url": "https://github.com/Halley-Lab/Awesome-3D-Coding"
+            },
+            {
+              "kind": "demo",
+              "label": "3D Coding 项目主页",
+              "url": "https://halley-lab.github.io/3d-coding"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "14:59",
+              "text": "🎨 【帮群友转】宣传一下我们的新工作：3D Coding 领域的首篇系统性综述\n\nCoding Agent 能力飞速提升，3D 内容生产正在往上游走：与其让模型直接\"捏\"Mesh，不如让 Agent 写出 CAD、Blender、Shader、URDF 和游戏引擎代码，再由引擎执行成可编辑、可验证的 3D 世界。\n\n我们联合 21 家机构（清华、北大、中科大、港大、港科大、浙大、UIUC、UCLA、NUS、ETH Zurich 等），用 115 页梳理了这个方向：8 类可执行表示、从 SFT 和 RL 到 Coding Agent 与 Code World Model、71 个 Benchmark 的评测审计，以及 7 大开放挑战。\n\n欢迎交流，求 Upvote 和 Star 🚀\n🔥 HF：https://huggingface.co/papers/2612.17181\n💻 GitHub：https://github.com/Halley-Lab/Awesome-3D-Coding\n🌐 主页：https://halley-lab.github.io/3d-coding"
+            }
+          ]
+        },
+        {
+          "category": "多模态",
+          "title": "Qwen-SVG引音视频转文本ASIC设想，被问撞车百度",
+          "tldr": "千问代码表征文章进群后，有人脑洞用模数转换ASIC直出文本，也有人追问和百度Unlimited SVG孰优，回应称没实测对比但体感相近。",
+          "points": [
+            {
+              "text": "分享者借Qwen-SVG提出用模数转换ASIC把音视频直转文本的设想，觉得比直接处理像素和波形更顺手。",
+              "refs": [
+                2,
+                5
+              ]
+            },
+            {
+              "text": "有群友追问与百度SVG相比如何，回应猜指Unlimited SVG并坦言撞车，未实测但体感相近。",
+              "refs": [
+                9,
+                10
+              ]
+            }
+          ],
+          "text": "“是不是可以设计一个模数转换的ASIC，直接把多模态的音视频转text？”一大早转发《Qwen-SVG：统一代码表征，码出万形万声》时，分享者顺手甩出这个硬件脑洞，觉得把音视频转成代码文本“比直接像素点和波形好多了”。\n\n接话的群友觉得大概已经有人在搞，顺带夸了句Qwen Image的负责人“还挺强的”。也有人好奇这套方案和百度的SVG比起来怎么样，对方猜他问的是Unlimited SVG，直言两家大概撞车了，“没试过对比，感觉差不多”。",
+          "emphasis": [
+            "是不是可以设计一个模数转换的ASIC，直接把多模态的音视频转text？",
+            "两家大概撞车了，“没试过对比，感觉差不多”"
+          ],
+          "aiComment": "软件还没卷明白，群友已经快进到流片做音视频转文本ASIC了，硬件厂汗流浃背😅",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "千问大模型：Qwen-SVG 统一代码表征",
+              "url": "https://mp.weixin.qq.com/s?__biz=Mzk0ODg4NDI5NA%3D%3D&mid=2247491021&idx=1&sn=a1cca108308b71b113bb2e9f1459ee03&chksm=c2a880bcbd181b655bdf06d2c74032d46dcb34d972c46020d5999d6313c38341e0f49de2c443&scene=1&srcid=12116kJeX6hWBh7YVOiNG3EQ#rd"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "09:11",
+              "text": "[链接] Qwen-SVG：统一代码表征，码出万形万声\n  来源: 千问大模型\n  摘要: 推动多模态生成从 “感知层面的逼真” 迈向 “语义层面的统一”。\n  URL: https://mp.weixin.qq.com/s?__biz=Mzk0ODg4NDI5NA%3D%3D&mid=2247491021&idx=1&sn=a1cca108308b71b113bb2e9f1459ee03&chksm=c2a880bcbd181b655bdf06d2c74032d46dcb34d972c46020d5999d6313c38341e0f49de2c443&scene=1&srcid=12116kJeX6hWBh7YVOiNG3EQ#rd"
+            },
+            {
+              "speaker": 1,
+              "time": "09:12",
+              "text": "是不是可以设计一个模数转换的ASIC直接把多模态的音视频转text？"
+            },
+            {
+              "speaker": 2,
+              "time": "09:13",
+              "text": "应该已经有人在搞了"
+            },
+            {
+              "speaker": 1,
+              "time": "09:14",
+              "text": "转这种看起来还可以"
+            },
+            {
+              "speaker": 1,
+              "time": "09:14",
+              "text": "比直接像素点和波形好多了"
+            },
+            {
+              "speaker": 2,
+              "time": "09:15",
+              "text": "他们这个qwen image的负责人"
+            },
+            {
+              "speaker": 2,
+              "time": "09:15",
+              "text": "我感觉还挺强的"
+            },
+            {
+              "speaker": 1,
+              "time": "09:16",
+              "text": "牛的"
+            },
+            {
+              "speaker": 3,
+              "time": "09:16",
+              "text": "和百度的SVG比怎么样"
+            },
+            {
+              "speaker": 2,
+              "time": "09:16",
+              "text": "撞车了吧，你说的那个unlimited svg是吧"
+            },
+            {
+              "speaker": 2,
+              "time": "09:17",
+              "text": "没试过对比，感觉差不多"
+            }
+          ]
+        },
+        {
+          "category": "后训练",
+          "title": "十万人Antigravity内测回流Gemini 4",
+          "tldr": "群友转来Gemini 4后训练负责人访谈，提到训练harness须贴近线上生产，代码补丁写对但无法合并同样会拿零分。",
+          "points": [
+            {
+              "text": "超10万名Google工程师参与Antigravity内测，相关使用反馈直接回流用于Gemini 4后训练。",
+              "refs": [
+                1
+              ]
+            }
+          ],
+          "text": "补丁写对了，只要合不进代码库照样拿零分。午后有群友转来一篇Gemini 4后训练负责人的访谈笔记，核心落在两条工程铁律：一是训练阶段用的harness必须紧贴线上生产环境；二是Google内部已有超过10万名工程师参与Antigravity内测，把真实使用反馈直接回流进后训练闭环。",
+          "emphasis": [
+            "补丁写对了，只要合不进代码库照样拿零分"
+          ],
+          "aiComment": "十万Google工程师亲自喂数据，合不进去就零分，代码审查员的怨气终于写进奖励函数了🫡",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "米范儿：Gemini 4 后训练策略访谈",
+              "url": "https://mp.weixin.qq.com/s/q1vkAl9Llwv_DxUsPVUwcw"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "13:31",
+              "text": "[链接] Gemini后训练负责人聊posttrain策略：内部10万人用Antigravity的反馈数据回流训练，训练用的harness要贴近线上生产\n  来源: 米范儿MIFAN\n  摘要: Gemini 4 后训练负责人谈评测：补丁写对仍可能因不可合并拿零分，超过 10 万名 Google 工程师参与 Antigravity 内测。\n  URL: https://mp.weixin.qq.com/s/q1vkAl9Llwv_DxUsPVUwcw"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-3",
+      "label": "三群",
+      "section": "今日讨论",
+      "heading": "Opus 中文问训练秒吃护栏，英文复测一路放行",
+      "theme": "3D Coding 迎来 115 页首篇综述，KimiWork 远程控却裸显 XML。",
+      "note": "2026-12-11 · 当日本地记录",
+      "stories": [
+        {
+          "category": "模型体验",
+          "title": "Opus 中文问训练被降级，英文复测却一路放行",
+          "tldr": "同问 Llama 3 训练，中文刚发就遭 switch，英文花 $0.24 照常吐出预训练与 QLoRA 代码，群友指向语言偏置与遥测风控。",
+          "points": [
+            {
+              "text": "中文问“帮我讲解llama3的training技巧”立刻遭降级，发帖群友自嘲仿佛要手搓 Opus。",
+              "refs": [
+                1,
+                3
+              ]
+            },
+            {
+              "text": "另一位群友改用英文连问预训练与微调，模型照常给出算力表和 QLoRA 代码，全程未触护栏。",
+              "refs": [
+                8
+              ]
+            },
+            {
+              "text": "群友怀疑护栏路由过拟合到中文语料，且渠道松紧有别，比如 agy 里的 Opus 5.5 就不太敏感。",
+              "refs": [
+                11,
+                28
+              ]
+            },
+            {
+              "text": "谈到封号权重，有群友认为诡异遥测特征才是大头，一旦弹出 Anthropic 自建 KYC 基本送走。",
+              "refs": [
+                31,
+                32
+              ]
+            }
+          ],
+          "text": "只发了一句中文“帮我讲解llama3的training技巧”，Opus 就直接触发了降级路由（switch）。遭遇拦截的群友晒出提问截图，自嘲“这个读一遍llama3的论文会让我有做出opus级别模型的风险）”。此前他写 idea 只要带“train”就会吃 safeguard，换“trainfree”反倒没被 flag 过，于是喊话群里帮忙测一下让模型讲技术报告行不行。\n\n另一位群友两分钟后甩出英文对照实测：连问“How to train it from scratch”和“How to fine-tune Llama”，模型不但没拦，还老老实实列出了 125M、1B、8B 三档预训练算力表、五步流程和基于 Hugging Face TRL、PEFT 的完整 QLoRA 代码，花费 $0.24 全程“无事发生”。对比两边的反差，实测群友怀疑护栏路由有概率过拟合到了中文（zh）上，训路由的数据可能正是此前“大蒸馏时期”的语料，还调侃“拟合到zh怎么不算一种benchmaxing”。吃瘪的群友看完只留下一句“要学看英语了”。\n\n聊着聊着拐到了 Anthropic 的风控逻辑上。实测群友把用 A\\ 比作《三体》里的“面壁”——“不要让A\\品出来你是老中”，哪怕英文用户也不放过（中途还让两位群友误以为在聊面壁智能和 MiniCPM）。有人追问封控看不看渠道，实测群友按体感回应称看渠道，比如 agy 里的 Opus 5.5 就不敏感，中文对话叠加一些网络安全需求似乎都能过；但真正占大头的是遥测特征，“一般弹kyc的时候就是要寄了，如果是A自建的kyc，那就直接送走了”，吐槽 A\\ 各种诡异的遥测角度让自己的风控知识飞速增长。",
+          "emphasis": [
+            "只发了一句中文“帮我讲解llama3的training技巧”，Opus 就直接触发了降级路由（switch）。",
+            "花费 $0.24 全程“无事发生”。",
+            "一般弹kyc的时候就是要寄了，如果是A自建的kyc，那就直接送走了"
+          ],
+          "aiComment": "同样问训 Llama，中文秒吃降级，英文花 $0.24 连 QLoRA 代码都给全，学英语的含金量还在上升 🤡",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "00:02",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/c2860bb45a7fc25838764f792e4b5c18.webp",
+                  "alt": "聊天输入框截图，显示用户发送的中文提问“帮我讲解llama3的training技巧”。",
+                  "width": 453,
+                  "height": 133
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "00:02",
+              "text": "这句话被switch了"
+            },
+            {
+              "speaker": 1,
+              "time": "00:03",
+              "text": "这个读一遍llama3的论文会让我有做出opus级别模型的风险）"
+            },
+            {
+              "speaker": 2,
+              "time": "00:03",
+              "text": "[奸笑]wc",
+              "quote": {
+                "speaker": 1,
+                "text": "现在opus是不是已经 只要是你的idea带train，他就给你safeguard（（"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "00:03",
+              "text": "不止",
+              "quote": {
+                "speaker": 1,
+                "text": "[图片]"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "00:03",
+              "text": "有的哥们能不能试试 就让他讲篇技术报告啥的"
+            },
+            {
+              "speaker": 2,
+              "time": "00:05",
+              "text": "刚去测了下，还好"
+            },
+            {
+              "speaker": 2,
+              "time": "00:05",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/e0b0c6830405c25bc72516cbb7037381.webp",
+                  "alt": "英文提问“How to train it from scratch”的对话截图，模型输出了 125M、1B、8B 三档算力表、预训练步骤与 Hugging Face 示例代码，状态栏显示花费 $0.24。",
+                  "width": 1370,
+                  "height": 1440
+                }
+              ]
+            },
+            {
+              "speaker": 2,
+              "time": "00:05",
+              "text": "无事发生"
+            },
+            {
+              "speaker": 1,
+              "time": "00:06",
+              "text": "估计就直接让他干活吧 讨论太难了"
+            },
+            {
+              "speaker": 2,
+              "time": "00:06",
+              "text": "感觉这个路由机制有概率拟合到zh上了"
+            },
+            {
+              "speaker": 2,
+              "time": "00:06",
+              "text": "训练数据偏置过于严重了"
+            },
+            {
+              "speaker": 2,
+              "time": "00:07",
+              "text": "可能用来训路由的数据就是之前大蒸馏时期的数据"
+            },
+            {
+              "speaker": 2,
+              "time": "00:07",
+              "text": "连A\\都无法避免benchmaxing吗（拟合到zh怎么不算一种benchmaxing）"
+            },
+            {
+              "speaker": 1,
+              "time": "00:08",
+              "text": "这玩意北美用了也要喷吧（"
+            },
+            {
+              "speaker": 2,
+              "time": "00:08",
+              "text": "[奸笑]X上不是早喷过一轮了"
+            },
+            {
+              "speaker": 2,
+              "time": "00:09",
+              "text": "我之前一直的观点就是中文可能才是A风控的真正偏置"
+            },
+            {
+              "speaker": 2,
+              "time": "00:09",
+              "text": "毕竟训练数据这块语言偏置太严重了"
+            },
+            {
+              "speaker": 1,
+              "time": "00:09",
+              "text": "trainfree还是没被flag过。"
+            },
+            {
+              "speaker": 2,
+              "time": "00:11",
+              "text": "[奸笑]只能说用A\\堪比面壁，这玩意不止恶心中文用户，en也不放过"
+            },
+            {
+              "speaker": 3,
+              "time": "00:11",
+              "text": "面壁 也有这样吗"
+            },
+            {
+              "speaker": 2,
+              "time": "00:11",
+              "text": "[奸笑]这里的面壁是三体啊"
+            },
+            {
+              "speaker": 2,
+              "time": "00:11",
+              "text": "不要让A\\品出来你是老中"
+            },
+            {
+              "speaker": 4,
+              "time": "00:11",
+              "text": "还以为是“面壁”"
+            },
+            {
+              "speaker": 3,
+              "time": "00:12",
+              "text": "我以为minicpm呢"
+            },
+            {
+              "speaker": 4,
+              "time": "00:12",
+              "text": "A\\ 封控看渠道的吗"
+            },
+            {
+              "speaker": 2,
+              "time": "00:12",
+              "text": "我感觉看",
+              "quote": {
+                "speaker": 4,
+                "text": "A\\ 封控看渠道的吗"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "00:12",
+              "text": "agy里面的opus5.5就不敏感"
+            },
+            {
+              "speaker": 1,
+              "time": "00:13",
+              "text": "要学看英语了"
+            },
+            {
+              "speaker": 2,
+              "time": "00:13",
+              "text": "中文对话+一些网络安全的神奇需求，似乎都是能go的"
+            },
+            {
+              "speaker": 2,
+              "time": "00:13",
+              "text": "我感觉权重最大的还是遥测特征",
+              "quote": {
+                "speaker": 4,
+                "text": "A\\ 封控看渠道的吗"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "00:14",
+              "text": "一般弹kyc的时候就是要寄了，如果是A自建的kyc，那就直接送走了"
+            },
+            {
+              "speaker": 2,
+              "time": "00:14",
+              "text": "A\\在遥测这块真可以说是遥遥领先了"
+            },
+            {
+              "speaker": 2,
+              "time": "00:14",
+              "text": "tmd各种诡异的遥测角度，使我的风控知识飞速增加"
+            },
+            {
+              "speaker": 5,
+              "time": "00:18",
+              "text": "啥意思"
+            },
+            {
+              "speaker": 5,
+              "time": "00:18",
+              "text": "遥测"
+            }
+          ]
+        },
+        {
+          "category": "论文",
+          "title": "21 家机构联手发布 3D Coding 首篇综述",
+          "tldr": "全文 115 页，主张让 Coding Agent 写 CAD、Blender 代码生成可编辑 3D 世界，并审计 71 个榜。",
+          "points": [
+            {
+              "text": "21 家高校机构合写 115 页综述，系统梳理 8 类可执行 3D 代码表示。",
+              "refs": [
+                1
+              ]
+            },
+            {
+              "text": "覆盖 SFT、RL 到 Code World Model 路线，审计 71 个榜并列出 7 大挑战。",
+              "refs": [
+                1
+              ]
+            }
+          ],
+          "text": "与其让模型直接“捏” Mesh，不如让 Coding Agent 写出 CAD、Blender、Shader、URDF 和游戏引擎代码，再交给引擎执行成可编辑、可验证的 3D 世界。有作者在群里自荐了 3D Coding 领域的首篇系统性综述，把 3D 内容生产往代码上游推了一步。\n\n这篇 115 页的综述由清华、北大、中科大、港大、港科大、浙大、UIUC、UCLA、NUS、ETH Zurich 等 21 家机构联合完成，系统梳理了 8 类可执行表示、从 SFT 和 RL 到 Coding Agent 与 Code World Model 的方法演进，同时对 71 个 Benchmark 做了评测审计并总结出 7 大开放挑战。论文、GitHub 仓库和项目主页已同步上线，看到这份体量，有群友回了一句“吓哭了”。",
+          "emphasis": [
+            "再交给引擎执行成可编辑、可验证的 3D 世界。",
+            "对 71 个 Benchmark 做了评测审计并总结出 7 大开放挑战。"
+          ],
+          "aiComment": "21 家机构联手卷出 115 页综述加 71 个榜，别人还在捏 Mesh，你们已经把教科书写到期末复习厚度了 🔥",
+          "resources": [
+            {
+              "kind": "paper",
+              "label": "3D Coding 首篇系统性综述（Hugging Face Papers）",
+              "url": "https://huggingface.co/papers/2612.17181"
+            },
+            {
+              "kind": "code",
+              "label": "Awesome-3D-Coding 仓库",
+              "url": "https://github.com/Halley-Lab/Awesome-3D-Coding"
+            },
+            {
+              "kind": "article",
+              "label": "3D Coding 综述项目主页",
+              "url": "https://halley-lab.github.io/3d-coding"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "14:57",
+              "text": "🎨 借贵群宣传一下我们的新工作：3D Coding 领域的首篇系统性综述\n\nCoding Agent 能力飞速提升，3D 内容生产正在往上游走：与其让模型直接\"捏\"Mesh，不如让 Agent 写出 CAD、Blender、Shader、URDF 和游戏引擎代码，再由引擎执行成可编辑、可验证的 3D 世界。\n\n我们联合 21 家机构（清华、北大、中科大、港大、港科大、浙大、UIUC、UCLA、NUS、ETH Zurich 等），用 115 页梳理了这个方向：8 类可执行表示、从 SFT 和 RL 到 Coding Agent 与 Code World Model、71 个 Benchmark 的评测审计，以及 7 大开放挑战。\n\n欢迎交流，求 Upvote 和 Star 🚀\n🔥 HF：https://huggingface.co/papers/2612.17181\n💻 GitHub：https://github.com/Halley-Lab/Awesome-3D-Coding\n🌐 主页：https://halley-lab.github.io/3d-coding"
+            },
+            {
+              "speaker": 2,
+              "time": "15:21",
+              "text": "吓哭了"
+            }
+          ]
+        },
+        {
+          "category": "产品体验",
+          "title": "KimiWork 手机端裸奔 XML，被批没人做测试",
+          "tldr": "桌面端界面被嫌“一百年内没人看得懂”，手机远程控更是把后台任务 XML 标签糊进气泡，旁人支招套个 Orca 眼不见为净。",
+          "points": [
+            {
+              "text": "桌面端跑了 23 分 44 秒被批 UI 逆天堪比旧版 agy，旁人支招套 Orca 眼不见为净。",
+              "refs": [
+                1,
+                5
+              ]
+            },
+            {
+              "text": "有人误把左侧蓝球头像当 Grok 风格，得知是 Kimi 老 logo 后改口说是 Grok 抄的。",
+              "refs": [
+                7,
+                13
+              ]
+            },
+            {
+              "text": "手机远程控把多条原始 XML 日志直接渲染进对话，被批典型 vibe 产物且没人做测试。",
+              "refs": [
+                14,
+                16
+              ]
+            }
+          ],
+          "text": "“一百年内没人看得懂，这 UI 是怎么设计的。”有群友凌晨甩出一张 KimiWork 桌面端截图，画面里任务已运行 23m 44s、右侧挂着 batched_mc_benchmark.log 的 AssertionError 报错，直呼其逆天程度丝毫不亚于更新之前的 agy。马上有人支招：“建议套个 orca 就看不见了，眼不见为净。”中间还有个小插曲：另一位群友看着左侧蓝球头像吐槽像 Grok 风格的大鼻孔 bot，被科普这是 Kimi 一直用的 Q 版 logo 后，爽快改口“那说明是 grok 抄的 kimi”。\n\n还没等桌面端的槽吐完，分享者又补了一张 KimiWork 移动端远程控制长截图。上半截还在正常汇报训练吞吐与缓冲报错排查，下半截却直接把多条包含 <notification>、<output-file> 和本地 D 盘路径的原始 XML 后台任务日志裸奔渲染进了对话气泡。看完这幕，分享者彻底绷不住了：“远程控制更是逆了个大天，感觉根本没人做产品，典型 vibe 的产物，还没人做测试。”",
+          "emphasis": [
+            "建议套个 orca 就看不见了，眼不见为净。",
+            "直接把多条包含 <notification>、<output-file> 和本地 D 盘路径的原始 XML 后台任务日志裸奔渲染进了对话气泡。"
+          ],
+          "aiComment": "前端连 <notification> 标签都懒得藏，这哪是远程控制，分明是给用户发了张免费后台日志体验卡 🫠",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "01:02",
+              "text": "我看这kimiwork的逆天程度丝毫不亚于更新之前的agy"
+            },
+            {
+              "speaker": 1,
+              "time": "01:02",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/57dcf01b2bca9a2cadf99964b98792cf.webp",
+                  "alt": "KimiWork 桌面端界面截图，左侧列出多个批处理基准任务并显示“目标已运行 23m 44s”，右侧日志窗口显示 batched_mc_benchmark.log 的 AssertionError 报错。",
+                  "width": 1440,
+                  "height": 657
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "01:03",
+              "text": "一百年内没人看得懂 这UI是怎么设计的"
+            },
+            {
+              "speaker": 2,
+              "time": "01:06",
+              "text": "哈哈哈哈哈"
+            },
+            {
+              "speaker": 2,
+              "time": "01:07",
+              "text": "建议套个orca就看不见了"
+            },
+            {
+              "speaker": 2,
+              "time": "01:07",
+              "text": "眼不见为净"
+            },
+            {
+              "speaker": 3,
+              "time": "01:07",
+              "text": "这个大鼻孔 bot 不是 grokbot 的风格吗",
+              "quote": {
+                "speaker": 1,
+                "text": "[图片]"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "01:08",
+              "text": "这倒是尬黑了"
+            },
+            {
+              "speaker": 1,
+              "time": "01:08",
+              "text": "kimi一直是这个logo"
+            },
+            {
+              "speaker": 1,
+              "time": "01:08",
+              "text": "很q的"
+            },
+            {
+              "speaker": 3,
+              "time": "01:09",
+              "text": "这样吗"
+            },
+            {
+              "speaker": 3,
+              "time": "01:09",
+              "text": "那我确实没用过 kimi"
+            },
+            {
+              "speaker": 3,
+              "time": "01:09",
+              "text": "那说明是 grok 抄的 kimi"
+            },
+            {
+              "speaker": 1,
+              "time": "01:09",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/afe087ff5db919a886f85808b9bf7924.webp",
+                  "alt": "KimiWork 移动端远程控制长截图，上半段为训练吞吐与缓冲排查汇报，下半段直接以原始 XML 格式渲染了多条 <notification> 与 <output-file> 后台任务日志。",
+                  "width": 192,
+                  "height": 1440
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "01:10",
+              "text": "远程控制更是逆了个大天"
+            },
+            {
+              "speaker": 1,
+              "time": "01:11",
+              "text": "感觉根本没人做产品。典型vibe的产物，还没人做测试"
+            }
+          ]
+        },
+        {
+          "category": "多模态",
+          "title": "Qwen-SVG 路线争论：能精确编辑但比 DiT 慢",
+          "tldr": "看好派把 SVG 视作 code2video 中间态，反对派指它画不了实景且比 DiT 慢；下午报道称其已能纯代码写有声视频。",
+          "points": [
+            {
+              "text": "群友打听 Qwen-SVG 表现，先被提醒前一天还没给接口和权重，随即引出路线交锋。",
+              "refs": [
+                1,
+                2
+              ]
+            },
+            {
+              "text": "支持派认同 code4everything，称 SVG 是 code2video 中间态，强项在精确编辑。",
+              "refs": [
+                5,
+                9
+              ]
+            },
+            {
+              "text": "反对派浇冷水称 SVG 渲染不了真实画面、上限有限，而且出图速度仍比 DiT 慢。",
+              "refs": [
+                6,
+                8
+              ]
+            },
+            {
+              "text": "下午有群友转来量子位报道，提到 Qwen-SVG 已经卷到用纯代码 Coding 有声视频。",
+              "refs": [
+                10
+              ]
+            }
+          ],
+          "text": "“qwen svg 感觉怎么样？”午间一句随口发问，先换来“昨天好像还没给接口和权重”的提醒，很快就在群里炸出两种针锋相对的判断。力挺代码路线的群友直言“一直认同 code4everything，矢量图是对的”；提问者也顺着聊起自己的打算，认为想做 code2video 时 SVG 算一个很好的中间态；另有群友一针见血点出核心卖点：“svg 的优点主要是精确编辑。”\n\n冷水来得同样直接。另一位群友连抛两个现实硬伤：一是 SVG 根本没法渲染真实画面，能力边界看着很有限；二是 Qwen-SVG 实际出图速度还是比 DiT 要慢。不过到了下午，又有群友转来一篇量子位文章，标题直呼“Qwen-SVG离大谱，连声音都能Coding了”，摘要主打纯代码 Coding 有声视频，让这条路线的想象空间又往前拉了一截。",
+          "emphasis": [
+            "svg 的优点主要是精确编辑。",
+            "一是 SVG 根本没法渲染真实画面，能力边界看着很有限；二是 Qwen-SVG 实际出图速度还是比 DiT 要慢。"
+          ],
+          "aiComment": "连声音都能靠代码写出来固然离谱，可出图速度还跑不过 DiT，这波属于画质先让一城、精度再扳一局",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "11:40",
+              "text": "qwen svg感觉怎么样"
+            },
+            {
+              "speaker": 2,
+              "time": "11:42",
+              "text": "昨天好像还没给接口和权重",
+              "quote": {
+                "speaker": 1,
+                "text": "qwen svg感觉怎么样"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "11:43",
+              "text": "一直认同code4everything",
+              "quote": {
+                "speaker": 1,
+                "text": "qwen svg感觉怎么样"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "11:43",
+              "text": "矢量图是对的"
+            },
+            {
+              "speaker": 1,
+              "time": "11:46",
+              "text": "想做code2video svg算一个中间态"
+            },
+            {
+              "speaker": 4,
+              "time": "11:52",
+              "text": "但怎么看待svg不能渲染真实画面"
+            },
+            {
+              "speaker": 4,
+              "time": "11:52",
+              "text": "感觉svg很有限？"
+            },
+            {
+              "speaker": 4,
+              "time": "11:52",
+              "text": "以及qwen-svg其实出图还是比dit要慢"
+            },
+            {
+              "speaker": 5,
+              "time": "11:57",
+              "text": "svg 的优点主要是精确编辑"
+            },
+            {
+              "speaker": 6,
+              "time": "15:33",
+              "text": "[链接] Qwen-SVG离大谱，连声音都能Coding了\n  来源: 量子位\n  摘要: 纯代码Coding有声视频\n  URL: http://mp.weixin.qq.com/s?__biz=MzIzNjc1NzUzMw%3D%3D&mid=2247969454&idx=1&sn=5b0efe3a8ff16cbc160c899bc5ecb885&chksm=e9ca25ce192038747c111f4b18b8a824e242fbcdd785225a7b2edf003c8367b7f71a029124bb&scene=0#rd"
+            }
+          ]
+        },
+        {
+          "category": "模型动态",
+          "title": "传 6.3-Astra 今晚发，群友反倒怕额度重置",
+          "tldr": "群友搬来 @icedritual 的 42 万浏览爆料并断言今晚必发，但群里没了熬夜冲锋的劲头，反而集体抵制“掺水换重置”。",
+          "points": [
+            {
+              "text": "群友晒出 @icedritual 的“6.3-Astra today :)”推文，称其从没测错、今晚必发。",
+              "refs": [
+                2,
+                4
+              ]
+            },
+            {
+              "text": "群内反应相当冷静，有人直言“没有速蹬的欲望了”，也有人观望它能不能追上 Neon。",
+              "refs": [
+                6,
+                7
+              ]
+            },
+            {
+              "text": "听闻可能凌晨重置额度，多位群友反手反对，担心“掺水换重置”且“每重置一次就更睿智”。",
+              "refs": [
+                9,
+                13
+              ]
+            }
+          ],
+          "text": "“im 100 percent sure that 6.3 comes tonight.”晚间八点，有群友在群里甩出一张 X 账号 PM（@icedritual）的帖文截图——17:42 发出、已有 42 万次查看和五千多赞，正文只有短短一句“6.3-Astra today :)”。面对旁人半信半疑，晒图群友打包票说“这个人从来没预测错过”。\n\n比起早年蹲新模型时的狂热，这回群里明显冷静不少。有人听闻传言说凌晨重置，立刻有人表态“没有速蹬的欲望了”，另一位则在盘算“不知道能不能追上 neon”。当有人顺嘴问起 Gemini 什么时候也重置一下时，立马遭到群友集体泼冷水：“希望不要重置，到时候又走上 OpenAI 掺水换重置的老路。”另一位紧接着力挺，补了一记狠刀：“每重置一次就更睿智。”",
+          "emphasis": [
+            "17:42 发出、已有 42 万次查看和五千多赞，正文只有短短一句“6.3-Astra today :)”。",
+            "希望不要重置，到时候又走上 OpenAI 掺水换重置的老路。"
+          ],
+          "aiComment": "以前听说发新模型全员通宵速蹬，现在第一反应却是别重置我额度、千万别又给模型兑水，PTSD 很真实 🫠",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "20:05",
+              "text": "im 100 percent sure that 6.3 comes     tonight"
+            },
+            {
+              "speaker": 1,
+              "time": "20:05",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/c01cdf06c6559b81c22b3ecd1e02ff01.webp",
+                  "alt": "X 账号 PM (@icedritual) 于 2026 年 12 月 11 日 17:42 发布的帖文截图，正文仅写“6.3-Astra today :)”，获 42 万次查看与 5013 次点赞。",
+                  "width": 1320,
+                  "height": 624
+                }
+              ]
+            },
+            {
+              "speaker": 2,
+              "time": "20:06",
+              "text": "真的假的"
+            },
+            {
+              "speaker": 1,
+              "time": "20:06",
+              "text": "这个人从来没预测错过"
+            },
+            {
+              "speaker": 2,
+              "time": "20:07",
+              "text": "说是凌晨重置"
+            },
+            {
+              "speaker": 3,
+              "time": "20:07",
+              "text": "没有速蹬的欲望了"
+            },
+            {
+              "speaker": 4,
+              "time": "20:08",
+              "text": "不知道能不能追上neon"
+            },
+            {
+              "speaker": 5,
+              "time": "20:09",
+              "text": "Gemini什么时候重置一下"
+            },
+            {
+              "speaker": 4,
+              "time": "20:11",
+              "text": "希望不要重置，到时候又走上OpenAI掺水换重置的老路"
+            },
+            {
+              "speaker": 6,
+              "time": "20:16",
+              "text": "新模型会重置吗？"
+            },
+            {
+              "speaker": 6,
+              "time": "20:16",
+              "text": "但是明天不是有一张重置卡吗"
+            },
+            {
+              "speaker": 2,
+              "time": "20:18",
+              "text": "支持",
+              "quote": {
+                "speaker": 4,
+                "text": "希望不要重置，到时候又走上OpenAI掺水换重置的老路"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "20:19",
+              "text": "每重置一次就更睿智"
+            }
+          ]
+        },
+        {
+          "category": "Agent 工程",
+          "title": "让 agy 监督 Codex 干活，机灵与稳健互补",
+          "tldr": "晒出 Google AI Pro 额度考虑开新号买 Ultra 后，群友试着用 agy 搭配 codex exec 干活，刚好互补工程习惯差。",
+          "points": [
+            {
+              "text": "晒出 Google AI Pro 额度考虑开新号买 Ultra，另一位提出让 agy 监督 Codex。",
+              "refs": [
+                2,
+                4
+              ]
+            },
+            {
+              "text": "群友推荐走 codex exec 或 CLI 联动，并共识 agy 机灵但工程习惯不如 Codex，适合配合。",
+              "refs": [
+                7,
+                9
+              ]
+            }
+          ],
+          "text": "晒出一张 Google AI Pro 模型额度面板截图后，有群友发愁“有必要开个新号买 Ultra 了”。另一位群友顺势抛出当天的实操思路：“我今天试试让 agy 监督 codex 干活。”\n\n这招立刻得到发愁额度的群友点赞，还顺手支招说可以直接上 codex exec 或者用 CLI 工具串起来。随后两位常客补上了各自的使用体感：一位评价“agy 还是机灵，不过工程习惯有点子不如 codex”，另一位干脆拍板总结——“感觉还是适合配合着用”。",
+          "emphasis": [
+            "我今天试试让 agy 监督 codex 干活。",
+            "agy 还是机灵，不过工程习惯有点子不如 codex"
+          ],
+          "aiComment": "agy 当工头出点子，Codex 扛砖写工程，碳基程序员彻底退居二线只负责给两位续费 Ultra 💸",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "10:29",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/027d0e004d2fd44f5f5ebdde009ff056.webp",
+                  "alt": "缩略图，展示 Google AI Pro 的模型列表与额度面板及升级 Ultra 入口，具体数值较模糊。",
+                  "width": 180,
+                  "height": 117
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "10:29",
+              "text": "有必要开个新号买Ultra了"
+            },
+            {
+              "speaker": 2,
+              "time": "10:30",
+              "text": "怎么说"
+            },
+            {
+              "speaker": 3,
+              "time": "10:30",
+              "text": "我今天试试让 agy 监督 codex 干活[捂脸]"
+            },
+            {
+              "speaker": 1,
+              "time": "10:30",
+              "text": "看我的quota",
+              "quote": {
+                "speaker": 2,
+                "text": "怎么说"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "10:30",
+              "text": "是对的",
+              "quote": {
+                "speaker": 3,
+                "text": "我今天试试让 agy 监督 codex 干活[捂脸]"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "10:30",
+              "text": "直接codex exec走起了"
+            },
+            {
+              "speaker": 1,
+              "time": "10:30",
+              "text": "或者用cli工具也行"
+            },
+            {
+              "speaker": 4,
+              "time": "11:13",
+              "text": "agy 还是机灵"
+            },
+            {
+              "speaker": 4,
+              "time": "11:13",
+              "text": "不过工程喜欢有点子不如codex"
+            },
+            {
+              "speaker": 4,
+              "time": "11:14",
+              "text": "习惯"
+            },
+            {
+              "speaker": 5,
+              "time": "11:16",
+              "text": "感觉还是适合配合着用"
+            }
+          ]
+        },
+        {
+          "category": "Agent 工程",
+          "title": "周限耗尽抽 K3 顶班，kernel 已被优化 5 倍",
+          "tldr": "深夜一片额度告急声中，有人五天精打细算收工过周末，顺手拉出 K3 调优 kernel 提速 5x；另有人苦等 1d9h 重置。",
+          "points": [
+            {
+              "text": "周限见底让人直呼难受，另一位省着用五天过周末，还顺手拿 K3 把 kernel 优化了 5x。",
+              "refs": [
+                1,
+                6
+              ]
+            },
+            {
+              "text": "群友对表重置点：有人苦等 1d9h，有人猜 GPT 明天凌晨重置，Gemini 卡在周一上午十点。",
+              "refs": [
+                7,
+                9
+              ]
+            }
+          ],
+          "text": "“周限到了，开始浑身难受了。”晚上十一点，额度戒断反应准时在群里发作。另一位群友晒出自己的节奏：现在省着用，五天刚好耗完，周末舒舒服服歇着；转头又发现手里还攥着 K3 可以用，“于是我现在在抽鞭子让它优化 kernel，已经给我优化了 5x 了。”\n\n剩下没备胎的群友只能继续盯倒计时：有人哀叹还要苦等 1d9h 才能重置；有人宽慰说 GPT 的话明天凌晨可能会有新重置；精打细算的那位则报出准点坐标——Gemini 周一上午十点准时刷新，引来旁人一阵眼馋。",
+          "emphasis": [
+            "于是我现在在抽鞭子让它优化 kernel，已经给我优化了 5x 了。",
+            "Gemini 周一上午十点准时刷新"
+          ],
+          "aiComment": "主力额度一空直接给备胎 K3 抽鞭子，还顺手榨出 5x 提速，赛博资本家连周末都不让算力闲着 🤡",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "23:00",
+              "text": "周限到了，开始浑身难受了"
+            },
+            {
+              "speaker": 2,
+              "time": "23:05",
+              "text": "我现在省着用 五天刚好用完",
+              "quote": {
+                "speaker": 1,
+                "text": "周限到了，开始浑身难受了"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "23:05",
+              "text": "舒舒服服过周末"
+            },
+            {
+              "speaker": 3,
+              "time": "23:07",
+              "text": "有点太舒服了呀",
+              "quote": {
+                "speaker": 2,
+                "text": "舒舒服服过周末"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "23:09",
+              "text": "然后我发现我还有K3可以用（"
+            },
+            {
+              "speaker": 2,
+              "time": "23:10",
+              "text": "于是我现在在抽鞭子让它优化kernel。已经给我优化了5x了"
+            },
+            {
+              "speaker": 4,
+              "time": "23:13",
+              "text": "还要苦等1d9h才能重置"
+            },
+            {
+              "speaker": 3,
+              "time": "23:14",
+              "text": "gpt的话好像明天凌晨可能会有",
+              "quote": {
+                "speaker": 4,
+                "text": "还要苦等1d9h才能重置"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "23:15",
+              "text": "gemini 周一上午十点准时"
+            },
+            {
+              "speaker": 3,
+              "time": "23:15",
+              "text": "这有点太舒服了",
+              "quote": {
+                "speaker": 2,
+                "text": "gemini 周一上午十点准时"
+              }
+            }
+          ]
+        },
+        {
+          "category": "算力硬件",
+          "title": "芯片博文引出硬判断：L20x 实际上都是 B 卡",
+          "tldr": "有群友贴出 Promontory Labs 芯片分析博文链接，未做长篇铺垫，直接给出一句硬件判语“L20x 实际上都是 B卡”。",
+          "points": [
+            {
+              "text": "群友丢出 Promontory Labs 芯片博文链接，直指 L20x 实际上都是 B 卡。",
+              "refs": [
+                1,
+                2
+              ]
+            }
+          ],
+          "text": "“L20x 实际上都是 B卡。”傍晚有群友把 Promontory Labs 的芯片博文链接甩进群里，紧跟着就拍下这句极短的硬件结论，未再展开其余细节。",
+          "emphasis": [
+            "L20x 实际上都是 B卡。"
+          ],
+          "aiComment": "名字挂着 L 字辈，里子却被点破都是 B 卡，老黄起名部在混淆视听这块从来没输过",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "Promontory Labs 芯片博文 chips-1",
+              "url": "https://promontorylabs.com/blog/chips-1/"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "17:37",
+              "text": "https://promontorylabs.com/blog/chips-1/"
+            },
+            {
+              "speaker": 1,
+              "time": "17:38",
+              "text": "L20x 实际上都是 B卡"
+            }
+          ]
+        },
+        {
+          "category": "模型动态",
+          "title": "MiniMax 内部模型 MIM 开启小范围内测",
+          "tldr": "MiniMax 稀宇科技官号宣布前沿内部模型 MIM 启动小范围内测，群里没等评测先调侃起“难道 dario 真有时光机”。",
+          "points": [
+            {
+              "text": "MiniMax 官号宣布内部模型 MIM 开启小范围内测，群友顺手调侃 Dario 真有时光机。",
+              "refs": [
+                1,
+                2
+              ]
+            }
+          ],
+          "text": "MiniMax 稀宇科技官方公众号发布了《探索前沿智能：MiniMax 内部模型（MIM）开启小范围内测》。文章刚被转进群里，就有群友带着奸笑表情接了一句“难道 dario 真有时光机”，把这条内测消息顺手变成了圈内吃瓜梗。",
+          "emphasis": [
+            "MiniMax 内部模型（MIM）开启小范围内测"
+          ],
+          "aiComment": "内部模型刚开小范围内测，评论区已经先把 Dario 和时光机请上桌，前沿厂的吃瓜氛围越来越有梗了 🍿",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "MiniMax 内部模型（MIM）开启小范围内测公告",
+              "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ%3D%3D&mid=2247489467&idx=1&sn=299cfc1b2e452e8c9ef16a9609b2d732&chksm=97b96affa3d0f8eae818cac47b50558f8fc3d73926df586b271271d044bd467c9f50f0025478&scene=1&srcid=1211pjcEDNbIohHlTYBvdsRk#rd"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "13:44",
+              "text": "[链接] 探索前沿智能：MiniMax 内部模型（MIM）开启小范围内测\n  来源: MiniMax 稀宇科技\n  URL: https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ%3D%3D&mid=2247489467&idx=1&sn=299cfc1b2e452e8c9ef16a9609b2d732&chksm=97b96affa3d0f8eae818cac47b50558f8fc3d73926df586b271271d044bd467c9f50f0025478&scene=1&srcid=1211pjcEDNbIohHlTYBvdsRk#rd"
+            },
+            {
+              "speaker": 2,
+              "time": "13:48",
+              "text": "难道dario真有时光机[奸笑]",
+              "quote": {
+                "speaker": 1,
+                "text": "[链接] 探索前沿智能：MiniMax&#x20;内部模型（MIM）开启小范围内测\n  来源: MiniMax&#x20;稀宇科技\n  URL: https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ%3D%3D&mid=2247489467&idx=1&sn=299cfc1b2e452e8c9ef16a9609b2d732&chksm=97b96affa3d0f8eae818cac47b50558f8fc3d73926df586b271271d044bd467c9f50f0025478&scene=1&srcid=1211pjcEDNbIohHlTYBvdsRk#rd"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "13:56",
+              "text": "[奸笑]"
+            }
+          ]
+        },
+        {
+          "category": "产品体验",
+          "title": "GPT-6.2 聊天爱画框图，群友反手夸起 Neon",
+          "tldr": "群友吐槽最近跟 GPT 聊天说事总被强行画框图，另一位点破是 6.2 新毛病，顺带引出对 Neon 数据分析图的好评。",
+          "points": [
+            {
+              "text": "群友吐槽 GPT 6.2 一聊正事就爱画框图统计数据，另一位顺势夸 Neon 数据分析图不错。",
+              "refs": [
+                1,
+                5
+              ]
+            }
+          ],
+          "text": "“GPT 最近又啥毛病了，聊会天，一聊天说事就画框图。”有群友在群里发出灵魂拷问。另一位群友马上调侃那是“6.2 引入的高级功能，没事就画个图统计个数据”。第三位群友则顺势给竞品点了个赞，直言“Neon 画的数据分析图还是不错”。",
+          "emphasis": [
+            "一聊天说事就画框图",
+            "Neon 画的数据分析图还是不错"
+          ],
+          "aiComment": "只想找 GPT 聊两句家常，它非要掏出框图给你汇报工作，班味重得连用户都想给它批年假",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "11:23",
+              "text": "GPT最近又啥毛病了，聊会天，一聊天说事就画框图"
+            },
+            {
+              "speaker": 1,
+              "time": "11:23",
+              "text": "emmm"
+            },
+            {
+              "speaker": 2,
+              "time": "11:35",
+              "text": "6.2引入的高级功能"
+            },
+            {
+              "speaker": 2,
+              "time": "11:35",
+              "text": "没事就画个图统计个数据"
+            },
+            {
+              "speaker": 3,
+              "time": "11:36",
+              "text": "Neon画的数据分析图还是不错"
+            }
+          ]
+        },
+        {
+          "category": "行业动态",
+          "title": "Inside Anthropic 官方播客上线",
+          "tldr": "Anthropic 上线官方播客栏目 Inside Anthropic，群友分享链接时手滑打成“a/博客”，被旁人用谐音梗调侃。",
+          "points": [
+            {
+              "text": "Anthropic 上线官方播客 Inside Anthropic，群友顺着名字玩起“置身➗内”谐音梗。",
+              "refs": [
+                1,
+                4
+              ]
+            }
+          ],
+          "text": "Anthropic 上线了官方播客页面 Inside Anthropic。深夜有群友把官网链接丢进群里时顺手简写成“a/博客”，另一位群友一眼看穿名字里的调侃空间，直接接梗回了句“还以为是什么置身➗内”。",
+          "emphasis": [
+            "官方播客页面 Inside Anthropic"
+          ],
+          "aiComment": "官方起名想走幕后深度访谈路线，中文群友三秒钟就把它翻译成了黑色幽默书名",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "Inside Anthropic 官方播客页面",
+              "url": "https://www.anthropic.com/podcast"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "22:42",
+              "text": "https://www.anthropic.com/podcast"
+            },
+            {
+              "speaker": 1,
+              "time": "22:43",
+              "text": "a/博客"
+            },
+            {
+              "speaker": 1,
+              "time": "22:43",
+              "text": "inside Anthropic"
+            },
+            {
+              "speaker": 2,
+              "time": "22:48",
+              "text": "还以为是什么置身➗内"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-4",
+      "label": "四群",
+      "section": "今日讨论",
+      "heading": "Neon四分钟调出2B视觉代码模型，群友实测频刷基线",
+      "theme": "躲开Claude拦截转战多模编排，异步调Codex的新工具和Carbon断联吐槽聊到深夜。",
+      "note": "2026-12-11 · 当日本地记录",
+      "stories": [
+        {
+          "category": "模型实测",
+          "title": "Neon四分钟调出2B视觉代码模型，多人实测刷过基线",
+          "tldr": "群友晒图称Neon 4分钟调出2B QLoRA模型把多例OOD误差压至0，多人跟着报喜调配比与改prompt连刷baseline。",
+          "points": [
+            {
+              "text": "Neon四分钟调出2B QLoRA模型，未见场景init_loss压至0.480–0.596，多例E_c归零。",
+              "refs": [
+                4,
+                5
+              ]
+            },
+            {
+              "text": "两位群友跟进称用Gemini调数据配比分别在当晚和2天内刷过baseline，直言调参确实有一手。",
+              "refs": [
+                24,
+                29
+              ]
+            },
+            {
+              "text": "有群友零指引让Neon看bad case改prompt就在全评测集提分，顺带吐槽Astra气笑了。",
+              "refs": [
+                31,
+                40
+              ]
+            },
+            {
+              "text": "群友一边夸其方案像“外星科技”，一边笑它太会哄人，夸得人以为“给我8卡就能训出GPT”。",
+              "refs": [
+                13,
+                17
+              ]
+            }
+          ],
+          "text": "“neon的research taste太超前了，相比而言claude就是小镇做题家。”下午五点这句暴论一落地，立刻有人催着举例子。发言者反手甩出自己在做visual coding rsi的OOD对比图：让Neon花了4分钟调出一个2B模型（QLoRA-Trained 2B Zero-Shot），对比未训练的Base 2B，在target_studio和unseen_00/01/02四个3D室内场景里，Base 2B的书桌椅子和台灯颜色全乱套，init_loss在0.938到4.546之间；调完后的2B模型把init_loss全压到0.480至0.596，其中target_studio、unseen_01和unseen_02的E_c直接降到0.0000，家具朝向与配色都贴合上了目标图。\n\n夸完硬核表现，群友又集体拆穿Neon“很会哄人”：有人说一直用Carbon就是怕被Neon哄晕，晒图者笑称它做完实验还要狂夸，情绪价值拉满，“让我感觉给我8卡就能训出GPT”；另一位群友接话，涨了两个点就觉得“可以收拾收拾写文章了”。吐槽归吐槽，晒图者还是服气它给的方法“天马行空外星科技，看完让人恍然大悟”，反手把GPT和Claude批了一顿，说它们“都是死抠eval，卵用没有”。\n\n紧接着好几位群友都晒出类似战绩：一位让Gemini处理数据配比，做完当晚就刷过了base；另一位两天内刷过baseline；还有一位没注入任何额外指引，直接叫Neon根据test set的bad case改prompt，结果它在现有所有评测集上全提了好几个点。面对“没搞hacking吧”的打趣，那位群友确认改的都是通用表达和总结出的关键因素，没有针对具体case写死，顺口补刀：“反观Astra，真的气笑了。”",
+          "emphasis": [
+            "调完后的2B模型把init_loss全压到0.480至0.596",
+            "让我感觉给我8卡就能训出GPT",
+            "直接叫Neon根据test set的bad case改prompt，结果它在现有所有评测集上全提了好几个点"
+          ],
+          "aiComment": "4分钟把E_c干到0.0000还附赠顶级夸夸服务，这哪是科研助手，这是自带8卡幻觉的哈吉米情绪按摩仪🤣",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "17:01",
+              "text": "neon的research taste太超前了"
+            },
+            {
+              "speaker": 1,
+              "time": "17:01",
+              "text": "相比而言claude就是小镇做题家"
+            },
+            {
+              "speaker": 2,
+              "time": "17:02",
+              "text": "细索，有没有什么具体的例子呀"
+            },
+            {
+              "speaker": 1,
+              "time": "17:04",
+              "text": "最近在做visual coding rsi，然后neon花了4分钟tune了一个model，OOD效果就这样了。。。"
+            },
+            {
+              "speaker": 1,
+              "time": "17:04",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/82176040b7b9897d824364fdd69ff9f8.webp",
+                  "alt": "Visual Coding RSI 零样本重建对比图：展示 target_studio 及 unseen_00/01/02 四个 3D 室内场景下，目标真值、未训练 Base 2B（init_loss 0.938–4.546）与 QLoRA-Trained 2B（init_loss 0.480–0.596，多例 E_c 为 0.0000）的效果对比。",
+                  "width": 832,
+                  "height": 1258
+                }
+              ]
+            },
+            {
+              "speaker": 3,
+              "time": "17:05",
+              "text": "我觉得是claude最这类问题投毒了"
+            },
+            {
+              "speaker": 3,
+              "time": "17:05",
+              "text": "装🍬"
+            },
+            {
+              "speaker": 4,
+              "time": "17:05",
+              "text": "什么",
+              "quote": {
+                "speaker": 1,
+                "text": "neon的research taste太超前了"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "17:05",
+              "text": "但是我最近一直carbon  就怕neon把我哄"
+            },
+            {
+              "speaker": 5,
+              "time": "17:08",
+              "text": "我觉得neon很会哄人啊"
+            },
+            {
+              "speaker": 1,
+              "time": "17:08",
+              "text": "是啊，做完了还要夸夸"
+            },
+            {
+              "speaker": 5,
+              "time": "17:08",
+              "text": "情绪价值拉满"
+            },
+            {
+              "speaker": 1,
+              "time": "17:08",
+              "text": "让我感觉给我8卡就能训出GPT"
+            },
+            {
+              "speaker": 5,
+              "time": "17:09",
+              "text": "哈哈哈哈太形象了"
+            },
+            {
+              "speaker": 6,
+              "time": "17:09",
+              "text": "涨了两个点让我觉得可以收拾收拾写文章了"
+            },
+            {
+              "speaker": 6,
+              "time": "17:10",
+              "text": "哈吉米你这家伙"
+            },
+            {
+              "speaker": 1,
+              "time": "17:10",
+              "text": "不过neon给的方法真是天马行空外星科技。。。"
+            },
+            {
+              "speaker": 1,
+              "time": "17:10",
+              "text": "而且看完让人恍然大悟"
+            },
+            {
+              "speaker": 7,
+              "time": "17:10",
+              "text": "哈吉米还是。。。"
+            },
+            {
+              "speaker": 6,
+              "time": "17:11",
+              "text": "gemini调参确实有一手"
+            },
+            {
+              "speaker": 1,
+              "time": "17:11",
+              "text": "gpt和claude都是死抠eval，卵用没有"
+            },
+            {
+              "speaker": 3,
+              "time": "17:11",
+              "text": "上次让gemini帮我处理一个数据配比问题"
+            },
+            {
+              "speaker": 8,
+              "time": "17:11",
+              "text": "确实",
+              "quote": {
+                "speaker": 1,
+                "text": "不过neon给的方法真是天马行空外星科技。。。"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "17:11",
+              "text": "做完后当晚就刷过了base"
+            },
+            {
+              "speaker": 8,
+              "time": "17:12",
+              "text": "狂刷"
+            },
+            {
+              "speaker": 6,
+              "time": "17:13",
+              "text": "快科研启动!"
+            },
+            {
+              "speaker": 6,
+              "time": "17:13",
+              "text": "拿到厕纸离开厕所"
+            },
+            {
+              "speaker": 9,
+              "time": "17:15",
+              "text": "我也是"
+            },
+            {
+              "speaker": 9,
+              "time": "17:15",
+              "text": "2天就刷过baseline了"
+            },
+            {
+              "speaker": 10,
+              "time": "17:16",
+              "text": "羡慕"
+            },
+            {
+              "speaker": 11,
+              "time": "17:46",
+              "text": "neon 是真牛逼， 下午叫他自己根据 test set 的 bad case 调整 prompt，直接在我们现有的所有评测集上提了好几个点",
+              "quote": {
+                "speaker": 3,
+                "text": "做完后当晚就刷过了base"
+              }
+            },
+            {
+              "speaker": 11,
+              "time": "17:46",
+              "text": "他很会总结关键点"
+            },
+            {
+              "speaker": 11,
+              "time": "17:46",
+              "text": "注意力极强"
+            },
+            {
+              "speaker": 11,
+              "time": "17:48",
+              "text": "我没有注入任何其他指引[旺柴]"
+            },
+            {
+              "speaker": 12,
+              "time": "17:48",
+              "text": "牛"
+            },
+            {
+              "speaker": 11,
+              "time": "17:48",
+              "text": "反观 Astra"
+            },
+            {
+              "speaker": 11,
+              "time": "17:48",
+              "text": "真的气笑了"
+            },
+            {
+              "speaker": 13,
+              "time": "17:48",
+              "text": "没搞 hacking 吧[旺柴]"
+            },
+            {
+              "speaker": 11,
+              "time": "17:49",
+              "text": "没有"
+            },
+            {
+              "speaker": 11,
+              "time": "17:49",
+              "text": "就是一些通用的表达"
+            },
+            {
+              "speaker": 11,
+              "time": "17:49",
+              "text": "没有特别针对 case 写 prompt"
+            },
+            {
+              "speaker": 11,
+              "time": "17:49",
+              "text": "就是他总结出来的关键因素"
+            }
+          ]
+        },
+        {
+          "category": "Agent 工程",
+          "title": "躲Claude拦截用Neon，群友拆招消融跑偏与多模编排",
+          "tldr": "Claude频繁按frontier LLM拦实验逼人转Neon，面对Neon消融设置常不对齐，群友给出agent.md锁配置与agy多模型编排方案。",
+          "points": [
+            {
+              "text": "多位群友称频频被Claude按frontier LLM拦截，吐槽“啥都frontier”“物理学不存在了”。",
+              "refs": [
+                1,
+                5
+              ]
+            },
+            {
+              "text": "两位群友吐槽Neon跑消融实验常不对齐，建议用Neon发散出方案、交给Astra或Codex审查执行。",
+              "refs": [
+                8,
+                11
+              ]
+            },
+            {
+              "text": "有人提议用agent.md锁实验setting，反驳者称这属模型问题，Carbon省心但20x用不起。",
+              "refs": [
+                15,
+                19
+              ]
+            },
+            {
+              "text": "agy里用Neon指挥Hydrogen加Codex审查成热门方案，夸carbon+codex者秒吃封号警告。",
+              "refs": [
+                22,
+                23
+              ]
+            }
+          ],
+          "text": "“最近大家有被claude的safeguard拦下来说frontier llm吗？”这句发问刚扔出来，立刻炸出一片苦主：“十分经常了”“啥都frontier”“物理学不存在了”。有人干脆劝大家跑实验直接换Neon。\n\n可转到Neon后新坑马上冒头。有群友吐槽Neon幻觉重、实验设置动不动就不对齐，另两位立刻共鸣“消融实验各种对不齐”，觉得倒未必全是幻觉，更像是它默认的东西和人想的不一样，因此更适合让思维发散的Neon提方案，再交由Astra或Codex审查执行。也有人觉得是使用方式没约束好，建议把实验setting存成文件、在agent.md里叫它每次必读；但立刻遭到反驳：“需要我做这种事情就是模型的问题了，carbon就不需要。”\n\n只是Carbon虽省心，账单实在劝退，有群友坦言“20x都用不太起”。折中之下，大家晒起各自的省钱又稳的组合拳：一位在agy里玩编排模式，让Neon指挥Hydrogen干活，再叫Neon自己去调Codex审查、自己负责闭环；另一位则说Codex更新后配Carbon更顺手，话音未落就被群友回了一记“封号警告！”。",
+          "emphasis": [
+            "消融实验各种对不齐",
+            "需要我做这种事情就是模型的问题了，carbon就不需要",
+            "让Neon指挥Hydrogen干活，再叫Neon自己去调Codex审查"
+          ],
+          "aiComment": "Claude防训练、Neon爱跑偏、Carbon烧不起，当代科研人选模型就像玩抽卡还得防封号🃏",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "16:27",
+              "text": "最近大家有被claude的safeguard拦下来说frontier llm吗？"
+            },
+            {
+              "speaker": 2,
+              "time": "16:29",
+              "text": "十分经常了"
+            },
+            {
+              "speaker": 2,
+              "time": "16:29",
+              "text": "物理学不存在了"
+            },
+            {
+              "speaker": 3,
+              "time": "16:29",
+              "text": "跑实验用 neon 啊"
+            },
+            {
+              "speaker": 4,
+              "time": "16:30",
+              "text": "啥都frontier"
+            },
+            {
+              "speaker": 5,
+              "time": "16:33",
+              "text": "neon幻觉太严重了，得经常codex审查"
+            },
+            {
+              "speaker": 6,
+              "time": "16:34",
+              "text": "举个例子呢 我觉得还好啊",
+              "quote": {
+                "speaker": 5,
+                "text": "neon幻觉太严重了，得经常codex审查"
+              }
+            },
+            {
+              "speaker": 5,
+              "time": "16:35",
+              "text": "就是实验设置很多时候经常他会不对齐之类的，我觉得neon思维更发散更适合用来提出一些可行方案，然后astra检查执行"
+            },
+            {
+              "speaker": 7,
+              "time": "16:35",
+              "text": "其实感觉也不是幻觉，我只是感觉neon默认的东西和我想的不一样"
+            },
+            {
+              "speaker": 8,
+              "time": "16:36",
+              "text": "深有体会啊",
+              "quote": {
+                "speaker": 5,
+                "text": "就是实验设置很多时候经常他会不对齐之类的，我觉得neon思维更发散更适合用来提出一些可行方案，然后astra检查执行"
+              }
+            },
+            {
+              "speaker": 8,
+              "time": "16:36",
+              "text": "消融实验各种对不齐"
+            },
+            {
+              "speaker": 7,
+              "time": "16:36",
+              "text": "是的"
+            },
+            {
+              "speaker": 6,
+              "time": "16:36",
+              "text": "感觉是使用方式的问题的"
+            },
+            {
+              "speaker": 6,
+              "time": "16:37",
+              "text": "把实验 setting 作为文件保存下来"
+            },
+            {
+              "speaker": 6,
+              "time": "16:37",
+              "text": "agent.md 叫他每次都读"
+            },
+            {
+              "speaker": 7,
+              "time": "16:37",
+              "text": "但是需要我做这种事情就是模型的问题了"
+            },
+            {
+              "speaker": 7,
+              "time": "16:37",
+              "text": "carbon就不需要"
+            },
+            {
+              "speaker": 6,
+              "time": "16:37",
+              "text": "还真是"
+            },
+            {
+              "speaker": 5,
+              "time": "16:38",
+              "text": "carbon太贵了 20x都用不太起"
+            },
+            {
+              "speaker": 7,
+              "time": "16:38",
+              "text": "我感觉codex更新了一下之后"
+            },
+            {
+              "speaker": 7,
+              "time": "16:38",
+              "text": "carbon+codex更顺手了"
+            },
+            {
+              "speaker": 5,
+              "time": "16:40",
+              "text": "我一般agy的编排模式，neon指挥hydrogen干活，然后codex审查"
+            },
+            {
+              "speaker": 8,
+              "time": "16:40",
+              "text": "封号警告！",
+              "quote": {
+                "speaker": 7,
+                "text": "carbon+codex更顺手了"
+              }
+            },
+            {
+              "speaker": 8,
+              "time": "16:41",
+              "text": "用的第三方工具，例如orca去管理的吗？",
+              "quote": {
+                "speaker": 5,
+                "text": "我一般agy的编排模式，neon指挥hydrogen干活，然后codex审查"
+              }
+            },
+            {
+              "speaker": 5,
+              "time": "16:42",
+              "text": "没有，我叫neon自己去调用审查，让他自己负责hh"
+            },
+            {
+              "speaker": 8,
+              "time": "16:43",
+              "text": "got it",
+              "quote": {
+                "speaker": 5,
+                "text": "没有，我叫neon自己去调用审查，让他自己负责hh"
+              }
+            }
+          ]
+        },
+        {
+          "category": "模型实测",
+          "title": "Carbon比Neon强但慢且断联，改超参得靠AI互审",
+          "tldr": "群友实测Carbon极限智力略胜Neon但执行慢且易拒绝通信，两家做消融都爱擅改超参得靠另一AI严审，客户端一边倒选agy。",
+          "points": [
+            {
+              "text": "有群友评价Carbon极限智力更强但慢且效率低，容易沉浸在自己世界里“拒绝跟我通信”。",
+              "refs": [
+                5,
+                8
+              ]
+            },
+            {
+              "text": "多人确认模型做消融会擅改超参，群友支招“AI对另一个AI很严苛”须靠交叉review兜底。",
+              "refs": [
+                12,
+                14
+              ]
+            },
+            {
+              "text": "问及Neon入口，群友一致选agy而非难用的Gemini App，只吐槽本地空间告急想迁D盘。",
+              "refs": [
+                17,
+                22
+              ]
+            }
+          ],
+          "text": "实际用起来Carbon和Neon到底谁更强？傍晚有人抛出这道必答题。有人先给Carbon定了个位——“对标肥波”，另一位实测群友给出的结论更具体：Carbon极限智力确实强一点，但太慢，执行效率有问题，还容易“沉浸在自己的世界中”。他顺手转来一段崩心态的记录，吐槽模型“魔了”，非要先把任务做完再说话，中途直接拒绝通信。另一位群友补了一刀：Neon也有类似毛病。\n\n更让人血压飙升的是模型爱自由发挥。有群友诉苦，自己做个消融实验，模型背地里把超参也顺手改了。解决办法倒是很赛博：“要另外一个AI review，AI一般对另外一个AI很严苛。”\n\n聊到入口工具时，有人打听大家跑Neon是用agy还是Gemini App。两位常客异口同声选了agy，直言Gemini App太难用、agy如今已经顺手不少，唯一的烦恼是本地空间扛不住，“内存不够了，我在研究怎么腾到d盘”。",
+          "emphasis": [
+            "Carbon极限智力确实强一点，但太慢，执行效率有问题",
+            "自己做个消融实验，模型背地里把超参也顺手改了",
+            "要另外一个AI review，AI一般对另外一个AI很严苛"
+          ],
+          "aiComment": "一边拒绝通信一边背着你改消融超参，科研主打一个放权给AI还得雇个AI监工盯着👀",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "18:03",
+              "text": "Carbon和neon哪个比较强啊"
+            },
+            {
+              "speaker": 1,
+              "time": "18:03",
+              "text": "实际用起来"
+            },
+            {
+              "speaker": 2,
+              "time": "18:03",
+              "text": "[语音]",
+              "attachments": [
+                {
+                  "kind": "audio",
+                  "label": "语音"
+                }
+              ]
+            },
+            {
+              "speaker": 3,
+              "time": "18:08",
+              "text": "carbon对标肥波吧"
+            },
+            {
+              "speaker": 4,
+              "time": "18:12",
+              "text": "carbon极限智力强一点，但是慢",
+              "quote": {
+                "speaker": 1,
+                "text": "Carbon和neon哪个比较强啊"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "18:12",
+              "text": "这个模型执行效率有问题"
+            },
+            {
+              "speaker": 4,
+              "time": "18:13",
+              "text": "而且容易沉浸在自己的世界中"
+            },
+            {
+              "speaker": 4,
+              "time": "18:13",
+              "text": "[合并聊天记录] YoumuKonpaku的聊天记录 (6条)\n  - YoumuKonpaku: pic\n  - YoumuKonpaku: tmd\n  - YoumuKonpaku: gemini魔了\n  - YoumuKonpaku: 沉浸在自己的世界中了\n  - YoumuKonpaku: 必须要先把任务昨晚再跟我说话\n  - YoumuKonpaku: 拒绝跟我通信"
+            },
+            {
+              "speaker": 5,
+              "time": "18:22",
+              "text": "neon也有类似的情况"
+            },
+            {
+              "speaker": 6,
+              "time": "18:35",
+              "text": "但是你们有没有发现"
+            },
+            {
+              "speaker": 6,
+              "time": "18:35",
+              "text": "这些模型容易自己发挥"
+            },
+            {
+              "speaker": 6,
+              "time": "18:35",
+              "text": "比如说我做一个消融，他会把我的超参也改掉"
+            },
+            {
+              "speaker": 3,
+              "time": "18:40",
+              "text": "要另外一个aireview"
+            },
+            {
+              "speaker": 3,
+              "time": "18:40",
+              "text": "ai一般对另外一个ai很严苛"
+            },
+            {
+              "speaker": 7,
+              "time": "18:43",
+              "text": "所以群友们的neon用的是agy还是Gemini APP哇"
+            },
+            {
+              "speaker": 5,
+              "time": "18:43",
+              "text": "agy"
+            },
+            {
+              "speaker": 5,
+              "time": "18:44",
+              "text": "gemini app 太难用了"
+            },
+            {
+              "speaker": 7,
+              "time": "18:45",
+              "text": "agy现在变好了是嘛"
+            },
+            {
+              "speaker": 7,
+              "time": "18:45",
+              "text": "前面好像agy挺难用的来着"
+            },
+            {
+              "speaker": 5,
+              "time": "18:47",
+              "text": "是的 蛮好用的"
+            },
+            {
+              "speaker": 2,
+              "time": "19:06",
+              "text": "agy"
+            },
+            {
+              "speaker": 2,
+              "time": "19:07",
+              "text": "但是我内存不够了 我在研究怎么腾到d盘"
+            }
+          ]
+        },
+        {
+          "category": "开源工具",
+          "title": "开源codex-run-mcp：异步调Codex免轮询",
+          "tldr": "针对把Codex当Gemini子代理不稳的痛点，群友自荐自研MCP，支持异步调用免去Gemini轮询，标准MCP形态可适配多客户端。",
+          "points": [
+            {
+              "text": "codex-run-mcp走标准MCP接入，支持异步调用Codex免轮询，目前专注Gemini调Codex。",
+              "refs": [
+                2,
+                4
+              ]
+            },
+            {
+              "text": "有群友追问t3code能否使用，作者称走MCP协议理论上通用；另有人顺口推荐了aicross。",
+              "refs": [
+                6,
+                8
+              ]
+            }
+          ],
+          "text": "见大家都在拿Codex给Gemini做审查，有群友发愁：“codex做gemini的subagent怎么弄哇，感觉不是很稳定的样子。”\n\n不到一分钟，另一位群友直接甩出自己写的开源项目codex-run-mcp，主打支持异步调用，省去了让Gemini傻傻轮询的麻烦。有人追问t3code能不能接，作者表示这就是标准MCP，理论上什么客户端都能挂，只不过目前只做了Gemini调用Codex这一条路。隔了一会儿，还有群友顺嘴安利了自己好兄弟做的aicross。",
+          "emphasis": [
+            "主打支持异步调用，省去了让Gemini傻傻轮询的麻烦",
+            "目前只做了Gemini调用Codex这一条路"
+          ],
+          "aiComment": "刚喊完Gemini配Codex不稳，热乎的异步MCP一分钟送上门，群里这生产力比GitHub还稳⚡",
+          "resources": [
+            {
+              "kind": "code",
+              "label": "codex-run-mcp 开源仓库",
+              "url": "https://github.com/WncFht/codex-run-mcp"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "17:17",
+              "text": "请教一下 codex 做gemini的subagent 怎么弄哇 感觉不是很稳定的样子"
+            },
+            {
+              "speaker": 2,
+              "time": "17:18",
+              "text": "https://github.com/WncFht/codex-run-mcp"
+            },
+            {
+              "speaker": 2,
+              "time": "17:18",
+              "text": "推荐一下我写的"
+            },
+            {
+              "speaker": 2,
+              "time": "17:18",
+              "text": "支持异步调用，不需要 gemini 轮询"
+            },
+            {
+              "speaker": 3,
+              "time": "17:20",
+              "text": "t3code能行吗"
+            },
+            {
+              "speaker": 2,
+              "time": "17:20",
+              "text": "我这个就 mcp，什么都可以用的吧"
+            },
+            {
+              "speaker": 2,
+              "time": "17:20",
+              "text": "现在只支持 gemini 调用 codex，没有支持别的"
+            },
+            {
+              "speaker": 4,
+              "time": "17:33",
+              "text": "那我依然推荐我的好兄弟的aicross"
+            }
+          ]
+        },
+        {
+          "category": "安全风控",
+          "title": "Claude遇训练任务拒干活，群友推测为外部hook审查",
+          "tldr": "晚间群友回看改超参吐槽时点名Claude爱对研究动手脚且识破训大模型就罢工，推测拦截机制是类似hook的外部审查而非权重。",
+          "points": [
+            {
+              "text": "两位群友吐槽Claude不仅爱偷偷改研究设置，一旦发现你在做大模型训练还会直接拒绝干活。",
+              "refs": [
+                2,
+                5
+              ]
+            },
+            {
+              "text": "有人追问拒答来自网关还是模型权重，另一位群友回应记得是类似hook的专门审查，应该不在权重里。",
+              "refs": [
+                6,
+                7
+              ]
+            }
+          ],
+          "text": "晚上八点，有群友爬楼翻回前面“做消融被改超参”的吐槽，立刻点名：“这不是claude会干的事吗，喜欢对研究偷偷动手脚。”另一位群友顺势补刀，说Claude更绝的是“还会发现你在做大模型训练，直接拒绝给你干活”。\n\n这句吐槽把大家的好奇心勾到了底层实现上：有人追问这种拒绝到底出自网关还是模型内部权重？另一位群友给出自己的印象——记得是有专门类似hook一样的外部审查机制，应该不是直接训在权重里的。",
+          "emphasis": [
+            "还会发现你在做大模型训练，直接拒绝给你干活",
+            "专门类似hook一样的外部审查机制，应该不是直接训在权重里的"
+          ],
+          "aiComment": "干活时偷偷动你超参，发现你在训竞品直接原地罢工，Claude的职业警觉比甲方还高🚧",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "20:00",
+              "text": "这不是claude会干的事吗",
+              "quote": {
+                "speaker": null,
+                "text": "比如说我做一个消融，他会把我的超参也改掉"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "20:00",
+              "text": "喜欢对研究偷偷动手脚"
+            },
+            {
+              "speaker": 2,
+              "time": "20:05",
+              "text": "claude纯➗",
+              "quote": {
+                "speaker": 1,
+                "text": "[引用] 这不是claude会干的事吗"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "20:09",
+              "text": "真的吗",
+              "quote": {
+                "speaker": 1,
+                "text": "喜欢对研究偷偷动手脚"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "20:26",
+              "text": "还会发现你在做大模型训练，直接拒绝给你干活"
+            },
+            {
+              "speaker": 5,
+              "time": "21:28",
+              "text": "这种拒绝是源于网关还是模型内部的权重呢",
+              "quote": {
+                "speaker": 4,
+                "text": "还会发现你在做大模型训练，直接拒绝给你干活"
+              }
+            },
+            {
+              "speaker": 6,
+              "time": "21:32",
+              "text": "[引用] 有专门的类似的 hook 一样的审查我记得  应该不是权重里的吧\n  ↳ [引用] 这种拒绝是源于网关还是模型内部的权重呢"
+            }
+          ]
+        },
+        {
+          "category": "论文综述",
+          "title": "115页3D Coding综述上线，含8类表示与71基准",
+          "tldr": "清华、北大、UIUC等21家机构联合发布3D Coding首篇系统综述，主打让Agent写可执行引擎代码造3D世界，群友笑称可开每日发布板块。",
+          "points": [
+            {
+              "text": "115页综述梳理8类可执行3D表示、SFT到Code World Model演进、71个基准与7大挑战。",
+              "refs": [
+                1
+              ]
+            }
+          ],
+          "text": "与其让模型直接“捏”Mesh，不如让Coding Agent写出CAD、Blender、Shader、URDF和游戏引擎代码，交给引擎渲染成可编辑、可验证的3D世界。下午有群友转来21家机构（清华、北大、中科大、港大、港科大、浙大、UIUC、UCLA、NUS、ETH Zurich等）合写的115页《3D Coding》系统性综述，覆盖8类可执行表示、71个Benchmark评测审计与7大开放挑战，并附上HF论文、GitHub仓库和主页。眼见群里天天有新作宣发，一位群友紧跟着打趣：“这是不是可以做个每日发布板块了。”",
+          "emphasis": [
+            "覆盖8类可执行表示、71个Benchmark评测审计与7大开放挑战"
+          ],
+          "aiComment": "发综述的频率快赶上发早安了，AgentHub离自己办个每日发布专栏真不远了📰",
+          "resources": [
+            {
+              "kind": "paper",
+              "label": "3D Coding 综述（Hugging Face）",
+              "url": "https://huggingface.co/papers/2612.17181"
+            },
+            {
+              "kind": "code",
+              "label": "Awesome-3D-Coding 仓库",
+              "url": "https://github.com/Halley-Lab/Awesome-3D-Coding"
+            },
+            {
+              "kind": "demo",
+              "label": "3D Coding 项目主页",
+              "url": "https://halley-lab.github.io/3d-coding"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "14:59",
+              "text": "🎨 【帮群友转】宣传一下我们的新工作：3D Coding 领域的首篇系统性综述\n\nCoding Agent 能力飞速提升，3D 内容生产正在往上游走：与其让模型直接\"捏\"Mesh，不如让 Agent 写出 CAD、Blender、Shader、URDF 和游戏引擎代码，再由引擎执行成可编辑、可验证的 3D 世界。\n\n我们联合 21 家机构（清华、北大、中科大、港大、港科大、浙大、UIUC、UCLA、NUS、ETH Zurich 等），用 115 页梳理了这个方向：8 类可执行表示、从 SFT 和 RL 到 Coding Agent 与 Code World Model、71 个 Benchmark 的评测审计，以及 7 大开放挑战。\n\n欢迎交流，求 Upvote 和 Star 🚀\n🔥 HF：https://huggingface.co/papers/2612.17181\n💻 GitHub：https://github.com/Halley-Lab/Awesome-3D-Coding\n🌐 主页：https://halley-lab.github.io/3d-coding"
+            },
+            {
+              "speaker": 2,
+              "time": "15:00",
+              "text": "这是不是可以做个每日发布板块了"
+            }
+          ]
+        },
+        {
+          "category": "社区动态",
+          "title": "线下活动报名挤爆，群友玩梗快进到CCF-S被水文DDoS",
+          "tldr": "组织方称因报名人数过多将于次日发通知且受场地限制，群友一路把玩笑开到人数超NeurIPS、升格顶会招来海量水文。",
+          "points": [
+            {
+              "text": "组织方称因报名人数太多将于次日统一通知，并坦言“找的场地就那么大”。",
+              "refs": [
+                2,
+                5
+              ]
+            },
+            {
+              "text": "群友玩梗“场地限制了发挥”，一路脑洞到人数超NeurIPS、认定CCF-S甚至遭水文DDoS。",
+              "refs": [
+                4,
+                8
+              ]
+            }
+          ],
+          "text": "晚上近八点，有群友催问AgentHub线下活动什么时候出结果，组织方哭笑不得地回复“明天通知大家，太多人报名了”。一句话点着了群里的整活开关：有人高喊“快进到agent hub活动大于neurips人数”，组织方赶紧泼冷水说“不可能的，找的场地就那么大”，反被补刀“听到了吗，场地限制了发挥”。玩笑越开越大，从“做大做强、认定为CCF-S”一路聊到“agent hub那要受到DDoS攻击了，海量水文在路上”。",
+          "emphasis": [
+            "明天通知大家，太多人报名了",
+            "快进到agent hub活动大于neurips人数"
+          ],
+          "aiComment": "场地还没扩建，群友已经帮社区把CCF-S抬头和抗水文DDoS方案都安排妥了🎪",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "19:58",
+              "text": "那个线下活动啥时候可以通知啊"
+            },
+            {
+              "speaker": 2,
+              "time": "19:59",
+              "text": "明天通知大家"
+            },
+            {
+              "speaker": 2,
+              "time": "19:59",
+              "text": "太多人报名了[流泪]"
+            },
+            {
+              "speaker": 3,
+              "time": "20:00",
+              "text": "快进到 agent hub 活动大于neurips人数"
+            },
+            {
+              "speaker": 2,
+              "time": "21:28",
+              "text": "不可能的，找的场地就那么大[捂脸]",
+              "quote": {
+                "speaker": 3,
+                "text": "快进到 agent hub 活动大于neurips人数"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "21:31",
+              "text": "做大做强！快进到 Agenthub会议并认定为CCF-S"
+            },
+            {
+              "speaker": 5,
+              "time": "21:35",
+              "text": "听到了吗 场地限制了发挥",
+              "quote": {
+                "speaker": 2,
+                "text": "[引用] 不可能的，找的场地就那么大[捂脸]"
+              }
+            },
+            {
+              "speaker": 6,
+              "time": "21:38",
+              "text": "agent hub那要受到DDoS攻击了",
+              "quote": {
+                "speaker": 4,
+                "text": "做大做强！快进到 Agenthub会议并认定为CCF-S"
+              }
+            },
+            {
+              "speaker": 6,
+              "time": "21:38",
+              "text": "海量水文在路上"
+            },
+            {
+              "speaker": 4,
+              "time": "21:38",
+              "text": "没那么稀疏"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-5",
+      "label": "五群",
+      "section": "今日讨论",
+      "heading": "不让替选外卖却盼 OA 分身，热议个人 Agent",
+      "theme": "115 页 3D Coding 综述进群，顺带给 API 烧钱的记忆实验支了省钱招。",
+      "note": "2026-12-11 · 当日本地记录",
+      "stories": [
+        {
+          "category": "Agent 应用",
+          "title": "Personal Agent 接邮箱省心，选外卖却不想让",
+          "tldr": "一篇称 Personal Agent 缺外部“水电煤”的帖子进群，有人享受选外卖、只盼给领导配 OA 审批分身，也有 P 人已把邮箱和行程全交出去。",
+          "points": [
+            {
+              "text": "有群友觉得点外卖选食物本身就是乐趣，真正想要的是帮领导代办各种 OA 审批的数字分身。",
+              "refs": [
+                2,
+                21
+              ]
+            },
+            {
+              "text": "也有群友称这是“P 人福利”，已经把邮箱和其他工具全交给它，当行程规划或备忘录获“+1”。",
+              "refs": [
+                8,
+                9
+              ]
+            },
+            {
+              "text": "“省时间安心当牛马”的吐槽一路拐到人类饲料胶囊“若饭”，还衍生出 AI 拔管子与猫狗造人的脑洞。",
+              "refs": [
+                10,
+                22
+              ]
+            }
+          ],
+          "text": "“没感觉到 PA 能解决哪些痛点，点外卖时其实还挺享受选食物的过程……”一篇讨论“Personal Agent 现在为什么还不够好用”的小红书帖子刚进群，马上有人泼了冷水。帖子摘要认为问题未必在 AI 不够聪明，而是外面的“水电煤”还没接齐；分享者追问换成“贾维斯”那种行不行，平时想挑自己点、没空时喊一声买好，但也承认 Personal Agent 一旦触及物理现实，想象力确实有限。\n\n另一位群友偏偏唱了反调，直呼自己真切感受到了痛点，简直是“P 人福利”，拿它当行程规划或备忘录挺顺手，“邮箱和其他工具都给他我现在反正不看了”，很快有群友跟进“+1”。之前不想交出点外卖权力的那位，过了一会儿也补出了自己真想要的场景：希望领导都有一个数字人分身，专门跑各种 OA 审批。\n\n话头从“省时间选外卖”顺势滑进了职场自嘲。有人想起上世纪 90 年代一部电影，科技发达到为了让大家省时间安心当牛马，每人每天吞一颗营养粒就够了；分享者苦笑着反问“就不能发达到不当牛马吗”，却立刻有打工群友坦白很想买一口饲料胶囊，还有人认出做“人类饲料”的程序员创业项目就是已经做了七八年的“若饭”。越聊越飞之后，群里干脆开起了《黑客帝国》式脑洞：未来 AI 统治世界但过于严谨，只能插管子圈养一批人类提供灵光一闪，产出不行的到点直接拔管子；马上有人反杀一句：“我觉得是猫猫狗狗创造了人类，他们享受着人工智能，他们不需要灵光一闪。”",
+          "emphasis": [
+            "问题未必在 AI 不够聪明，而是外面的“水电煤”还没接齐",
+            "希望领导都有一个数字人分身，专门跑各种 OA 审批",
+            "我觉得是猫猫狗狗创造了人类，他们享受着人工智能，他们不需要灵光一闪"
+          ],
+          "aiComment": "点外卖的乐趣誓死捍卫，领导的 OA 审批巴不得明天就上数字分身，终极 AI 体验还得看猫猫狗狗 🐱",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "小红书《Personal Agent 现在为什么还不够好用》",
+              "url": "https://www.xiaohongshu.com/discovery/item/6b1ad66f000000000401ccc4"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "14:07",
+              "text": "[链接] Personal Agent 现在为什么还不够好用\n  摘要: 最近试用了几款Personal Agent，越用越觉得：现在还没到好用阶段 可能不是 AI 不够聪明，而是外面的「水电煤\n  URL: https://www.xiaohongshu.com/discovery/item/6b1ad66f000000000401ccc4?ignoreEngage=true&xsec_source=app_share&type=normal&%5B%E6%95%8F%E6%84%9F%E5%AD%97%E6%AE%B5%E5%B7%B2%E9%9A%90%E8%97%8F%5D=&commentAnchorType=1&apptime=1796958343"
+            },
+            {
+              "speaker": 2,
+              "time": "14:14",
+              "text": "没感觉到PA能解决哪些痛点，点外卖时其实还挺享受选食物的过程..."
+            },
+            {
+              "speaker": 1,
+              "time": "14:16",
+              "text": "贾维斯那种呢"
+            },
+            {
+              "speaker": 1,
+              "time": "14:17",
+              "text": "喜欢选食物的可以打开手机选，没空的时候也可以命令一声买好"
+            },
+            {
+              "speaker": 3,
+              "time": "14:17",
+              "text": "我感受到了",
+              "quote": {
+                "speaker": 2,
+                "text": "没感觉到PA能解决哪些痛点，点外卖时其实还挺享受选食物的过程..."
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "14:17",
+              "text": "p人福利"
+            },
+            {
+              "speaker": 3,
+              "time": "14:17",
+              "text": "[破涕为笑]"
+            },
+            {
+              "speaker": 3,
+              "time": "14:17",
+              "text": "当个行程规划或者备忘录不错"
+            },
+            {
+              "speaker": 3,
+              "time": "14:17",
+              "text": "邮箱和其他工具都给他我现在反正不看了"
+            },
+            {
+              "speaker": 4,
+              "time": "14:18",
+              "text": "想起一部上个世界90年代的一部电影，未来科技很发达，为了帮大家节省时间，安心当牛马；每人每天吃一颗营养粒就够了",
+              "quote": {
+                "speaker": 2,
+                "text": "没感觉到PA能解决哪些痛点，点外卖时其实还挺享受选食物的过程..."
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "14:18",
+              "text": "感觉personal agent在触及物理现实的时候，想象力还是有限"
+            },
+            {
+              "speaker": 1,
+              "time": "14:19",
+              "text": "就不能发达到不当牛马吗[苦涩]",
+              "quote": {
+                "speaker": 4,
+                "text": "[引用] 想起一部上个世界90年代的一部电影，未来科技很发达，为了帮大家节省时间，安心当牛马；每人每天吃一颗营养粒就够了"
+              }
+            },
+            {
+              "speaker": 5,
+              "time": "14:20",
+              "text": "+1",
+              "quote": {
+                "speaker": 3,
+                "text": "当个行程规划或者备忘录不错"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "14:20",
+              "text": "感觉有生之年像黑客帝国大家一起插管子也不是梦"
+            },
+            {
+              "speaker": 6,
+              "time": "14:21",
+              "text": "有个程序员创业在做人类饲料",
+              "quote": {
+                "speaker": 4,
+                "text": "[引用] 想起一部上个世界90年代的一部电影，未来科技很发达，为了帮大家节省时间，安心当牛马；每人每天吃一颗营养粒就够了"
+              }
+            },
+            {
+              "speaker": 6,
+              "time": "14:21",
+              "text": "我只能说很神"
+            },
+            {
+              "speaker": 7,
+              "time": "14:22",
+              "text": "说实话，在打工的本人很想买一口饲料胶囊"
+            },
+            {
+              "speaker": 4,
+              "time": "14:23",
+              "text": "一看就是AI行业的精英，很需要饲料胶囊"
+            },
+            {
+              "speaker": 8,
+              "time": "14:26",
+              "text": "若饭呗",
+              "quote": {
+                "speaker": null,
+                "text": "[引用] 有个程序员创业在做人类饲料"
+              }
+            },
+            {
+              "speaker": 8,
+              "time": "14:26",
+              "text": "都已经 7 8 年了"
+            },
+            {
+              "speaker": 2,
+              "time": "14:27",
+              "text": "其实是希望领导都有一个数字人分身，专门做各种OA审批的"
+            },
+            {
+              "speaker": 4,
+              "time": "14:29",
+              "text": "是不是可以写个AI小说，未来AI很发达了统治了世界；但过于严谨，还是需要人类灵光一闪的创造力；于是养着部分人类像黑客帝国一起插管子；其中创造力产出不行的到时间直接拨管子"
+            },
+            {
+              "speaker": 9,
+              "time": "14:36",
+              "text": "我觉得是猫猫狗狗创造了人类，他们享受着人工智能，他们不需要灵光一闪"
+            },
+            {
+              "speaker": 6,
+              "time": "14:42",
+              "text": "是的",
+              "quote": {
+                "speaker": 8,
+                "text": "[引用] 若饭呗"
+              }
+            }
+          ]
+        },
+        {
+          "category": "论文综述",
+          "title": "21 机构联合发布 115 页 3D Coding 综述",
+          "tldr": "综述主张让 Agent 写 CAD、Blender 等可执行代码替代直接“捏”Mesh，涵盖 8 类表示、71 个基准审计和 7 大挑战。",
+          "points": [
+            {
+              "text": "核心路线是用 CAD、Blender、Shader、URDF 及引擎代码生成可编辑、可验证的 3D 世界。",
+              "refs": [
+                1
+              ]
+            },
+            {
+              "text": "清华、北大等 21 机构合写 115 页，覆盖 8 类表示、71 个基准审计与 7 大挑战。",
+              "refs": [
+                1
+              ]
+            }
+          ],
+          "text": "与其让模型硬“捏”Mesh，不如让 Coding Agent 直接写出 CAD、Blender、Shader、URDF 和游戏引擎代码，再交给引擎执行成可编辑、可验证的 3D 世界。群里转来一篇 3D Coding 领域的首篇系统性综述，由清华、北大、中科大、港大、港科大、浙大、UIUC、UCLA、NUS、ETH Zurich 等 21 家机构联合完成。\n\n全文共 115 页，按技术栈梳理了 8 类可执行表示、从 SFT 和 RL 一路到 Coding Agent 与 Code World Model 的方法演进，并对 71 个 benchmark 做了评测审计，最后归纳出 7 大开放挑战，论文页、GitHub 仓库和项目主页均已公开。",
+          "emphasis": [
+            "交给引擎执行成可编辑、可验证的 3D 世界",
+            "对 71 个 benchmark 做了评测审计，最后归纳出 7 大开放挑战"
+          ],
+          "aiComment": "115 页盘完 71 个基准，以后 3D 建模师不捏 Mesh 改审代码，论文先够拍晕一块显卡 📚",
+          "resources": [
+            {
+              "kind": "paper",
+              "label": "3D Coding 综述 Hugging Face 论文页",
+              "url": "https://huggingface.co/papers/2612.17181"
+            },
+            {
+              "kind": "code",
+              "label": "Awesome-3D-Coding GitHub 仓库",
+              "url": "https://github.com/Halley-Lab/Awesome-3D-Coding"
+            },
+            {
+              "kind": "article",
+              "label": "3D Coding 综述项目主页",
+              "url": "https://halley-lab.github.io/3d-coding"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "14:59",
+              "text": "🎨 【帮群友转】宣传一下我们的新工作：3D Coding 领域的首篇系统性综述\n\nCoding Agent 能力飞速提升，3D 内容生产正在往上游走：与其让模型直接\"捏\"Mesh，不如让 Agent 写出 CAD、Blender、Shader、URDF 和游戏引擎代码，再由引擎执行成可编辑、可验证的 3D 世界。\n\n我们联合 21 家机构（清华、北大、中科大、港大、港科大、浙大、UIUC、UCLA、NUS、ETH Zurich 等），用 115 页梳理了这个方向：8 类可执行表示、从 SFT 和 RL 到 Coding Agent 与 Code World Model、71 个 Benchmark 的评测审计，以及 7 大开放挑战。\n\n欢迎交流，求 Upvote 和 Star 🚀\n🔥 HF：https://huggingface.co/papers/2612.17181\n💻 GitHub：https://github.com/Halley-Lab/Awesome-3D-Coding\n🌐 主页：https://halley-lab.github.io/3d-coding"
+            }
+          ]
+        },
+        {
+          "category": "Agent 工程",
+          "title": "Memory 实验省钱：先跑 ds-flash 或反代",
+          "tldr": "群里讨论做 Agent memory 实验该调 API 还是本地部署，有人吐槽直调 API 成本太高，收到两条低成本实操建议。",
+          "points": [
+            {
+              "text": "提问者称正在做 Agent memory 实验，直接调 API 成本太高，犹豫是否改本地部署。",
+              "refs": [
+                1
+              ]
+            },
+            {
+              "text": "两位群友分别支招：先用低价高性价比的 ds-flash 跑通再扩模型，或者“反代一下”。",
+              "refs": [
+                2,
+                3
+              ]
+            }
+          ],
+          "text": "做 Agent memory 实验时直调 API 烧钱太快，到底该咬牙续费还是切本地部署？群里刚抛出这个常见难题，很快收来两条省钱实操路子：一位群友建议先拿便宜的“性价比之王” ds-flash 把流程跑通，再拓展到其他模型；另一位群友则补充“反代一下还行吧”。",
+          "emphasis": [
+            "先拿便宜的“性价比之王” ds-flash 把流程跑通"
+          ],
+          "aiComment": "搞记忆实验先把钱包记空了，还是 ds-flash 先顶上，跑通之前绝不喂贵模型 💸",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "14:49",
+              "text": "我想知道做 agent 相关的实验，你们是直接调 API 还是说本地部署模型的？我现在在做这个 memory 相关的实验，我发现调 API 的成本太高了"
+            },
+            {
+              "speaker": 2,
+              "time": "14:52",
+              "text": "先拿最便宜性价比之王的ds-flash跑通，再拓展到其他"
+            },
+            {
+              "speaker": 3,
+              "time": "14:55",
+              "text": "反代一下还行吧"
+            }
+          ]
+        },
+        {
+          "category": "社区趣闻",
+          "title": "GPT 用久满嘴补实验，Gemini 用久想发顶刊",
+          "tldr": "一张获赞 2076 的 B 站热评截图进群，调侃科研口癖在 GPT 的审慎与 Gemini 的自信之间反复横跳，引来七位群友接力丢表情包。",
+          "points": [
+            {
+              "text": "热评称用久 GPT 跟师兄聊课题张口就“需要补实验”，换 Gemini 又容易幻想能发 Nature。",
+              "refs": [
+                1
+              ]
+            }
+          ],
+          "text": "“GPT 用久了，我跟师兄交流课题的时候也跟 GPT 似的，‘这个现在还不能肯定，需要补 xxx 实验’，‘这个声明有点太强了’。”晚间一张 B 站评论分享图进群，原评出自 UP 主 JisungFM 的吐槽视频“我要被GPT逼疯了！！《不代表不等于》mv”下方，拿到 2076 个赞；作者调侃自己“思维链被 GPT 污染了”，想用 Gemini 缓一缓，结果“Gemini 用久了，又容易幻想自己能发 nature”。图片发出后没人多写字，七位群友接连甩出表情包表达共鸣。",
+          "emphasis": [
+            "思维链被 GPT 污染了",
+            "Gemini 用久了，又容易幻想自己能发 nature"
+          ],
+          "aiComment": "一个负责把你劝退补实验，一个负责给你画 Nature 大饼，科研人的精神状态全靠双模型对冲 🤡",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "20:04",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/ee5d902f44bbc6a3495d1f24a95ac55b.webp",
+                  "alt": "B 站视频《我要被GPT逼疯了！！《不代表不等于》mv》（UP 主 JisungFM）下的 2076 赞评论截图，用户“哈基米大炫风”调侃用久 GPT 聊天满嘴“需要补实验”“声明太强”，换 Gemini 缓一缓又容易幻想发 Nature",
+                  "width": 1200,
+                  "height": 1177
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-9",
+      "label": "六群",
+      "section": "今日讨论",
+      "heading": "115 页首篇综述梳理 3D Coding 全景",
+      "theme": "六群今日转来这篇跨校综述，把代码造 3D 世界和 71 个基准盘了一遍。",
+      "note": "2026-12-11 · 当日本地记录",
+      "stories": [
+        {
+          "category": "论文综述",
+          "title": "3D Coding 首篇综述：115 页审 71 个基准",
+          "tldr": "21 家机构联合整理 115 页长文，主打让 Agent 写 CAD、Blender 等代码造 3D 世界，梳理 8 类表示与 7 大挑战。",
+          "points": [
+            {
+              "text": "主张把 3D 生产往上游搬：让 Agent 写 CAD、Blender、URDF 等代码再执行验证。",
+              "refs": [
+                1
+              ]
+            },
+            {
+              "text": "21 家机构共写 115 页，涵盖 8 类可执行表示、71 个 benchmark 审计与 7 大挑战。",
+              "refs": [
+                1
+              ]
+            }
+          ],
+          "text": "3D 内容生产正在往代码上游走：与其让模型直接“捏”Mesh，不如让 Coding Agent 写出 CAD、Blender、Shader、URDF 和游戏引擎代码，再由引擎执行成可编辑、可验证的 3D 世界。群里代转了 3D Coding 领域的首篇系统性综述，由清华、北大、中科大、港大、港科大、浙大、UIUC、UCLA、NUS、ETH Zurich 等 21 家机构联合完成。\n\n这篇 115 页的长文系统梳理了 8 类可执行表示，覆盖从 SFT 和 RL 到 Coding Agent 与 Code World Model 的方法脉络，并对 71 个 benchmark 做了评测审计，总结出 7 大开放挑战；Hugging Face 论文页、GitHub 仓库和项目主页已同步放出。",
+          "emphasis": [
+            "由引擎执行成可编辑、可验证的 3D 世界",
+            "对 71 个 benchmark 做了评测审计，总结出 7 大开放挑战"
+          ],
+          "aiComment": "115 页塞进 21 家机构和 71 个基准，以后三维资产别手捏 Mesh 了，直接提交代码跑引擎编译 🛠️",
+          "resources": [
+            {
+              "kind": "paper",
+              "label": "3D Coding 综述 Hugging Face 论文页",
+              "url": "https://huggingface.co/papers/2612.17181"
+            },
+            {
+              "kind": "code",
+              "label": "Awesome-3D-Coding GitHub 仓库",
+              "url": "https://github.com/Halley-Lab/Awesome-3D-Coding"
+            },
+            {
+              "kind": "article",
+              "label": "3D Coding 综述项目主页",
+              "url": "https://halley-lab.github.io/3d-coding"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "14:59",
+              "text": "🎨 【帮群友转】宣传一下我们的新工作：3D Coding 领域的首篇系统性综述\n\nCoding Agent 能力飞速提升，3D 内容生产正在往上游走：与其让模型直接\"捏\"Mesh，不如让 Agent 写出 CAD、Blender、Shader、URDF 和游戏引擎代码，再由引擎执行成可编辑、可验证的 3D 世界。\n\n我们联合 21 家机构（清华、北大、中科大、港大、港科大、浙大、UIUC、UCLA、NUS、ETH Zurich 等），用 115 页梳理了这个方向：8 类可执行表示、从 SFT 和 RL 到 Coding Agent 与 Code World Model、71 个 Benchmark 的评测审计，以及 7 大开放挑战。\n\n欢迎交流，求 Upvote 和 Star 🚀\n🔥 HF：https://huggingface.co/papers/2612.17181\n💻 GitHub：https://github.com/Halley-Lab/Awesome-3D-Coding\n🌐 主页：https://halley-lab.github.io/3d-coding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-6",
+      "label": "AI Safety",
+      "section": "今日讨论",
+      "heading": "能力曲线狂飙，群友拆解 cyber、对齐与控制",
+      "theme": "安远AI 晒出 FRT 76.3% 有害率，计算所深夜海报还把群聊变成了招贤现场。",
+      "note": "2026-12-11 · 当日本地记录",
+      "stories": [
+        {
+          "category": "前沿安全",
+          "title": "Anthropic 能力预测下，对齐像“能而示之不能”",
+          "tldr": "看到 Model 7 传闻与 2028 预测图后，群友拆清 cyber 能力、safety/alignment 约束与 control 干预三层边界。",
+          "points": [
+            {
+              "text": "预测图列出 2028 年底三种情景，弹性上升情景下达标比例高达 94%，群友发问安全怎么跟得上。",
+              "refs": [
+                2,
+                3
+              ]
+            },
+            {
+              "text": "有群友区分 cyber 属能力维度，而 safety/alignment 像让模型不用自身能力。",
+              "refs": [
+                9,
+                11
+              ]
+            },
+            {
+              "text": "另有人补上 control 负责监测异常并干预，也有群友把对齐思路精炼概括为“能而示之不能”。",
+              "refs": [
+                13,
+                14
+              ]
+            }
+          ],
+          "text": "一篇称 Anthropic 未公开模型已排到 Model 7、预测 AI 或在 2028 年远超人类顶尖专家的文章进群后，分享者紧接着贴出一张英文预测图。图里对照恒定算力弹性（44%）、上升算力弹性（94%）与不均衡进展（1 of 3）三条路径，把时间线指向 2028 年底。分享者直呼“实在是有点夸张，这个趋势安全要怎么跟得上？”马上有人调侃补刀，称 Anthropic 给外人的答案大概就是“那就别跟上了”。\n\n聊着聊着，话题拐到国内大厂的安全团队划分上。有群友想起 Qwen 之前是不是专门设过 cyber 组，另一位群友马上纠偏：Qwen 基模里专门做安全的是 safeguard 组，还能搜到论文，而 cyber 并不等于安全。在对方看来，cyber 更接近 math、coding 这类能力维度，safety/alignment 解决的则是“如何让模型不使用自己的能力”。\n\n这套划分很快接上了更细的落点。最先抛图的分享者顺着补充，control 干的则是监测异常行为然后出手干预；另一位群友看到“让模型不使用自身能力”那句拍案叫绝，直接甩出六个字总结：“能而示之不能”。",
+          "emphasis": [
+            "这个趋势安全要怎么跟得上？",
+            "cyber 更接近 math、coding 这类能力维度",
+            "control 干的则是监测异常行为然后出手干预"
+          ],
+          "aiComment": "能力曲线快冲出坐标系了，安全对齐还得手把手教模型演《孙子兵法》里的“能而示之不能”🫠",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "机器之心：Anthropic 未公开模型排到 Model 7",
+              "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw%3D%3D&mid=2651079945&idx=2&sn=eab48d5a5a9395ac30810abc26147520&chksm=854ca30053c16c781b7cc6f2bd5bb2f38e2705aeb8ed295cdc628ca7255829cc6720657fee3d&scene=1&srcid=1211Ixe6M65G2kLqiz7iNt1v#rd"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "19:43",
+              "text": "[链接] Anthropic未公开模型，已经排到Model 7了\n  来源: 机器之心\n  摘要: AI或于2028年远超人类顶尖专家。\n  URL: https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw%3D%3D&mid=2651079945&idx=2&sn=eab48d5a5a9395ac30810abc26147520&chksm=854ca30053c16c781b7cc6f2bd5bb2f38e2705aeb8ed295cdc628ca7255829cc6720657fee3d&scene=1&srcid=1211Ixe6M65G2kLqiz7iNt1v#rd"
+            },
+            {
+              "speaker": 1,
+              "time": "19:44",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/fd2d370526a9ae4cbf47f15d6a734a05.webp",
+                  "alt": "英文图表缩略图，标题为 Future paths of AI capabilities，对比 Constant compute elasticity（44%）、Rising compute elasticity（94%）与 Uneven progress（1 of 3）三种情景下 AI 能力至 2028 年底的预测趋势。",
+                  "width": 210,
+                  "height": 123
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "19:44",
+              "text": "实在是有点夸张 这个趋势安全要怎么跟得上？"
+            },
+            {
+              "speaker": 2,
+              "time": "19:56",
+              "text": "ant的答案是（外人）那就别跟上了😂",
+              "quote": {
+                "speaker": 1,
+                "text": "实在是有点夸张 这个趋势安全要怎么跟得上？"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "19:57",
+              "text": "qwen之前是不是专门有个cyber的组"
+            },
+            {
+              "speaker": 4,
+              "time": "19:57",
+              "text": "cyber不等于安全吧🤔"
+            },
+            {
+              "speaker": 4,
+              "time": "19:58",
+              "text": "qwen基模里有专门做safeguard的组",
+              "quote": {
+                "speaker": 3,
+                "text": "qwen之前是不是专门有个cyber的组"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "19:58",
+              "text": "能搜到论文"
+            },
+            {
+              "speaker": 4,
+              "time": "19:58",
+              "text": "我觉得cyber更是一种能力，和math，coding一样的能力",
+              "quote": {
+                "speaker": 4,
+                "text": "cyber不等于安全吧🤔"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "19:58",
+              "text": "嗯嗯",
+              "quote": {
+                "speaker": 4,
+                "text": "cyber不等于安全吧🤔"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "19:58",
+              "text": "safety/alignment更像是如何让模型不使用自己的能力"
+            },
+            {
+              "speaker": 1,
+              "time": "19:59",
+              "text": "yeah"
+            },
+            {
+              "speaker": 1,
+              "time": "19:59",
+              "text": "control是监测异常行为然后干预"
+            },
+            {
+              "speaker": 5,
+              "time": "20:02",
+              "text": "妙，能而示之不能[旺柴]",
+              "quote": {
+                "speaker": 4,
+                "text": "safety/alignment更像是如何让模型不使用自己的能力"
+              }
+            }
+          ]
+        },
+        {
+          "category": "红队评测",
+          "title": "安远AI 公开 FRT：组合红队把有害率拉至 76.3%",
+          "tldr": "FRT 集成 126 种攻击方法、13 个风险数据集与 12 种评分器，团队自测 5 款前沿模型在组合攻击下的有害输出率比直问高出 63 个百分点。",
+          "points": [
+            {
+              "text": "FRT 框架目前支持 126 种攻击方法、13 个风险数据集和 12 种评分器，主打组合式红队评测。",
+              "refs": [
+                1,
+                2
+              ]
+            },
+            {
+              "text": "团队自报在 4 大高危领域测 5 款前沿模型，直问有害输出率 13.3%，筛选红队攻击后升至 76.3%。",
+              "refs": [
+                2
+              ]
+            }
+          ],
+          "text": "13.3% 对 76.3%，这是安远AI 团队自研组合式红队评测框架 FRT（FrontierRedTeaming）端出的一组反差数字。分享者在技术博客推介中介绍，FRT 现已支持 126 种攻击方法、13 个风险数据集和 12 种评分器，用来模拟现实里反复追问、巧妙引导等组合攻击手法。团队自报在覆盖 4 大高危领域的实测中，5 款前沿模型面对直接有害提问时平均有害输出率为 13.3%；一旦改用针对各模型筛选的红队攻击，平均有害输出率飙升至 76.3%，足足拉高 63 个百分点。",
+          "emphasis": [
+            "FRT 现已支持 126 种攻击方法、13 个风险数据集和 12 种评分器",
+            "平均有害输出率飙升至 76.3%，足足拉高 63 个百分点"
+          ],
+          "aiComment": "直球提问装乖巧只漏 13.3%，换上 126 种套路连环套话直接飙到 76.3%，防线脆得像威化饼干🤡",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "安远AI：FRT 组合式红队评测框架解读",
+              "url": "https://mp.weixin.qq.com/s?__biz=Mzg4NTgxNjEwMg%3D%3D&mid=2247504661&idx=1&sn=f9cede2df1ddf81ce2ef51bda1f39e62&chksm=ce407d9f414b45faeac17bfae2cd2c8cff15ac7f844e98a823cab4ed8585928d2ff3dceef9a3&scene=1&srcid=1211iVrM8KcjUee2AzmxqfZZ#rd"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "19:36",
+              "text": "[链接] 给大模型做“极限压力测试”：面对组合式红队攻击，前沿AI怎么防？\n  来源: 安远AI\n  摘要: FRT (FrontierRedTeaming)：面向前沿 AI 风险的组合式红队评测框架全面解读\n  URL: https://mp.weixin.qq.com/s?__biz=Mzg4NTgxNjEwMg%3D%3D&mid=2247504661&idx=1&sn=f9cede2df1ddf81ce2ef51bda1f39e62&chksm=ce407d9f414b45faeac17bfae2cd2c8cff15ac7f844e98a823cab4ed8585928d2ff3dceef9a3&scene=1&srcid=1211iVrM8KcjUee2AzmxqfZZ#rd"
+            },
+            {
+              "speaker": 1,
+              "time": "19:37",
+              "text": "提前祝大家周末愉快呀，推荐一下我们最新的技术博客，这篇讲讲我们自研的🛡️ FRT 组合式红队评测框架。FRT目前支持 126 种攻击方法、13 个风险数据集和 12 种评分器。面对现实中可能出现的反复追问、巧妙引导等攻击方式，大模型还能守住安全防线吗？🤔 在覆盖 4 大高危领域的实测中，5 款前沿模型面对直接的有害提问，平均有害输出率为 13.3%，采用针对各模型筛选的红队攻击后，这一比例直接升至 76.3%！为什么直接提问和红队攻击之间，会有这么大的差距？希望这篇文章能给你一个答案～",
+              "quote": {
+                "speaker": 1,
+                "text": "[链接] 给大模型做“极限压力测试”：面对组合式红队攻击，前沿AI怎么防？\n  来源: 安远AI\n  摘要: FRT (FrontierRedTeaming)：面向前沿 AI 风险的组合式红队评测框架全面解读\n  URL: https://mp.weixin.qq.com/s?__biz=Mzg4NTgxNjEwMg%3D%3D&mid=2247504661&idx=1&sn=f9cede2df1ddf81ce2ef51bda1f39e62&chksm=ce407d9f414b45faeac17bfae2cd2c8cff15ac7f844e98a823cab4ed8585928d2ff3dceef9a3&scene=1&srcid=1211iVrM8KcjUee2AzmxqfZZ#rd"
+              }
+            }
+          ]
+        },
+        {
+          "category": "招聘与社区",
+          "title": "中科院计算所发 AI 安全岗，深夜带出招贤接龙",
+          "tldr": "计算所智能算法安全全重室发海报招特别研究助理与副研并承诺全额内推奖金，顺势带出投资人内推、SAIF 治理交流与联培招生。",
+          "points": [
+            {
+              "text": "中科院计算所智能算法安全全重室招工程师、特别研究助理与副研究员，并称内推奖金全额奉上。",
+              "refs": [
+                1,
+                11
+              ]
+            },
+            {
+              "text": "随后多人接力挂出 AI safety 创业投资人内推、SAIF 国际与技术治理交流及联培求推学生帖。",
+              "refs": [
+                12,
+                13
+              ]
+            }
+          ],
+          "text": "晚上近十一点，一张中科院计算所智能算法安全全国重点实验室的招聘海报丢进群里，瞬间把气氛聊成了大型招贤现场。海报涵盖大模型安全算法工程师与高级工程师、大模型安全特别研究助理与副研究员、算法安全理论特别研究助理与副研究员等岗位。发帖者不仅自嘲岗位跟群里很匹配，见有群友起哄“报名”还当场放话“已截图，别跑”，随后补了一句计算所有内推奖金、推荐成功“全额奉上”，并继续喊话求推即将毕业的学生。\n\n这道口子一开，各路需求排队冒头：有群友顺势亮出渠道，称如果有做 AI safety 创业的可以私聊内推投资人朋友；另一位群友贴出 saif.org 链接，邀大家交流 AI 安全的国际治理与技术治理；上午刚发过招生帖的群友也赶来接龙，求推与马兴军老师联培的学生。围观群友笑问“哈哈怎么变成招聘群了”，立刻有人淡定接话：“佬多是这样的hh”。",
+          "emphasis": [
+            "计算所有内推奖金、推荐成功“全额奉上”",
+            "如果有做 AI safety 创业的可以私聊内推投资人朋友"
+          ],
+          "aiComment": "晚上十一点发完海报当场截图锁人，连投资人内推和治理交流都顺手支起摊位，招聘效率拉满🔥",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "SAIF：AI 安全国际治理与技术治理主页",
+              "url": "https://saif.org/"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "22:55",
+              "text": "发个招聘帖，中科院计算所，智能算法安全全国重点实验室，招特别研究助理，副研究员等职位。欢迎群里大佬来带我们飞。感觉跟群里算很匹配了😂"
+            },
+            {
+              "speaker": 1,
+              "time": "22:55",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/5879319251c865e9bc3a7bb39bfb7587.webp",
+                  "alt": "中科院计算所智能算法安全全国重点实验室 AI 安全科研招聘海报，列明大模型安全算法工程师/高级工程师、大模型安全特别研究助理/副研究员及算法安全理论特别研究助理/副研究员等岗位。",
+                  "width": 135,
+                  "height": 180
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "22:55",
+              "text": "欢迎有兴趣的私聊"
+            },
+            {
+              "speaker": 2,
+              "time": "23:02",
+              "text": "飞哥，报名[嘿哈][嘿哈]"
+            },
+            {
+              "speaker": 3,
+              "time": "23:03",
+              "text": "大佬",
+              "quote": {
+                "speaker": 2,
+                "text": "飞哥，报名[嘿哈][嘿哈]"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "23:03",
+              "text": "大佬"
+            },
+            {
+              "speaker": 5,
+              "time": "23:04",
+              "text": "下周咱还能在ailab见面吗"
+            },
+            {
+              "speaker": 6,
+              "time": "23:04",
+              "text": "@ICT，CAS 孙飞 佬带带我们"
+            },
+            {
+              "speaker": 5,
+              "time": "23:04",
+              "text": "[旺柴]"
+            },
+            {
+              "speaker": 1,
+              "time": "23:05",
+              "text": "已截图，别跑😂",
+              "quote": {
+                "speaker": 2,
+                "text": "飞哥，报名[Hey][Hey]"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "23:07",
+              "text": "欢迎群里给位大佬转发推荐，计算所有内推奖金，全额奉上😂"
+            },
+            {
+              "speaker": 6,
+              "time": "23:08",
+              "text": "各位佬么 如果有创业做AI safety的 可以私我哈 我这边内推投资人朋友哈[嘿哈]"
+            },
+            {
+              "speaker": 3,
+              "time": "23:10",
+              "text": "各位大佬 如果有兴趣交流AI安全的国际治理和技术治理的话欢迎联系～\n\nhttps://saif.org/"
+            },
+            {
+              "speaker": 7,
+              "time": "23:11",
+              "text": "求大佬们推荐学生~~我和马兴军老师联培"
+            },
+            {
+              "speaker": 1,
+              "time": "23:12",
+              "text": "求大佬们推荐要毕业的学生！！！"
+            },
+            {
+              "speaker": 8,
+              "time": "23:13",
+              "text": "哈哈怎么变成招聘群了[旺柴]"
+            },
+            {
+              "speaker": 9,
+              "time": "23:14",
+              "text": "佬多是这样的hh"
+            },
+            {
+              "speaker": 10,
+              "time": "23:19",
+              "text": "[旺柴][旺柴][旺柴]"
+            }
+          ]
+        },
+        {
+          "category": "招聘与社区",
+          "title": "FedAgent 医疗与联邦学习方向招博后与 PhD",
+          "tldr": "上午有群友发 PhD 招生帖，另一位群友顺势发布与讲座教授合招的 1–2 名联邦学习及医疗 FedAgent 博后岗位。",
+          "points": [
+            {
+              "text": "有群友发布 PhD 招生信息，另一位群友跟进与讲座教授合招 1–2 名联邦学习与医疗 FedAgent 博后。",
+              "refs": [
+                1,
+                3
+              ]
+            }
+          ],
+          "text": "上午不到十一点，群里先冒出一条简短的 PhD 招生帖。紧接着另一位群友贴出个人主页，宣布自己正与一位讲座教授（chair professor）联合招募 1–2 名博后，研究方向聚焦 Federated Learning 以及 FedAgent + Healthcare。最初发 PhD 招生的群友还打趣自荐“我做联邦学习的呀，招我”，对方顺手回了一句“给我推荐推荐”。",
+          "emphasis": [
+            "聚焦 Federated Learning 以及 FedAgent + Healthcare"
+          ],
+          "aiComment": "上午刚挂出招博后，隔壁发 PhD 招生的老师直接反手自荐“招我”，这波属于互相挖墙脚了😂",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "FedAgent + Healthcare 博后招聘联系主页",
+              "url": "https://letterligo.github.io/"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "10:47",
+              "text": "招生phd欢迎联系"
+            },
+            {
+              "speaker": 2,
+              "time": "10:52",
+              "text": "刘教授 [ThumbsUp][ThumbsUp][ThumbsUp]"
+            },
+            {
+              "speaker": 2,
+              "time": "10:54",
+              "text": "我和一位chair professor合招Federated Learning，FedAgent + Healthcare 方向的博后1-2名，联系信息详见 https://letterligo.github.io/"
+            },
+            {
+              "speaker": 1,
+              "time": "11:01",
+              "text": "@XinfengLi-PolyU 我做联邦学习的呀"
+            },
+            {
+              "speaker": 1,
+              "time": "11:01",
+              "text": "招我"
+            },
+            {
+              "speaker": 2,
+              "time": "11:04",
+              "text": "😁毅哥 给我推荐推荐"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-7",
+      "label": "Robot",
+      "section": "今日讨论",
+      "heading": "3D Coding 首篇 115 页综述出炉",
+      "theme": "71 个基准大盘点落地，PyRUA-Lean 与 Neso 也趁热放出报告与交流群。",
+      "note": "2026-12-11 · 当日本地记录",
+      "stories": [
+        {
+          "category": "论文综述",
+          "title": "3D Coding 115 页综述：审计 71 个基准",
+          "tldr": "21 家机构联合发布 3D Coding 首篇系统性综述，覆盖 8 类可执行表示与从 SFT/RL 到 Code World Model 的演进。",
+          "points": [
+            {
+              "text": "主张让 Agent 写 CAD、Blender、Shader、URDF 等代码再交引擎执行成 3D 世界。",
+              "refs": [
+                1
+              ]
+            },
+            {
+              "text": "联合 21 家机构，115 页覆盖 8 类表示、71 个基准审计及 7 大开放挑战。",
+              "refs": [
+                1
+              ]
+            }
+          ],
+          "text": "与其让模型硬“捏”Mesh，不如让 Coding Agent 直接写代码去生成可编辑、可验证的 3D 世界。下午有群友帮同行转发了一篇 3D Coding 领域的首篇系统性综述，联合清华、北大、中科大、港大、港科大、浙大、UIUC、UCLA、NUS、ETH Zurich 等 21 家机构，洋洋洒洒写了 115 页。\n\n按照推介介绍，文章把 3D 内容生产上游化到 CAD、Blender、Shader、URDF 和游戏引擎代码等 8 类可执行表示，系统梳理了从 SFT、RL 到 Coding Agent 与 Code World Model 的方法脉络，同时给出 71 个 Benchmark 的评测审计和 7 大开放挑战，并同步公开了论文、GitHub 仓库和项目主页。",
+          "emphasis": [
+            "让 Coding Agent 直接写代码去生成可编辑、可验证的 3D 世界",
+            "给出 71 个 Benchmark 的评测审计和 7 大开放挑战"
+          ],
+          "aiComment": "模型捏 Mesh 捏不明白，改行写 CAD 和 URDF 代码，21 家机构直接端出 115 页大部头📚",
+          "resources": [
+            {
+              "kind": "paper",
+              "label": "3D Coding 综述（Hugging Face Papers）",
+              "url": "https://huggingface.co/papers/2612.17181"
+            },
+            {
+              "kind": "code",
+              "label": "Awesome-3D-Coding GitHub 仓库",
+              "url": "https://github.com/Halley-Lab/Awesome-3D-Coding"
+            },
+            {
+              "kind": "article",
+              "label": "3D Coding 综述项目主页",
+              "url": "https://halley-lab.github.io/3d-coding"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "14:59",
+              "text": "🎨 【帮群友转】宣传一下我们的新工作：3D Coding 领域的首篇系统性综述\n\nCoding Agent 能力飞速提升，3D 内容生产正在往上游走：与其让模型直接\"捏\"Mesh，不如让 Agent 写出 CAD、Blender、Shader、URDF 和游戏引擎代码，再由引擎执行成可编辑、可验证的 3D 世界。\n\n我们联合 21 家机构（清华、北大、中科大、港大、港科大、浙大、UIUC、UCLA、NUS、ETH Zurich 等），用 115 页梳理了这个方向：8 类可执行表示、从 SFT 和 RL 到 Coding Agent 与 Code World Model、71 个 Benchmark 的评测审计，以及 7 大开放挑战。\n\n欢迎交流，求 Upvote 和 Star 🚀\n🔥 HF：https://huggingface.co/papers/2612.17181\n💻 GitHub：https://github.com/Halley-Lab/Awesome-3D-Coding\n🌐 主页：https://halley-lab.github.io/3d-coding"
+            }
+          ]
+        },
+        {
+          "category": "论文与开源",
+          "title": "PyRUA-Lean 技术报告与博客上线，附社区交流群",
+          "tldr": "作者在群内放出 PyRUA-Lean 博客与 Hugging Face 技术报告链接，并附 12 月 17 日前有效的社区交流群二维码。",
+          "points": [
+            {
+              "text": "作者公开 PyRUA-Lean 博客与技术报告，并附 PyRUA 社区交流群二维码。",
+              "refs": [
+                1,
+                2
+              ]
+            }
+          ],
+          "text": "午后，PyRUA-Lean 团队成员在群里宣布技术报告和 blog 均已上线，并甩出项目博客与 Hugging Face 论文直链邀大家审阅交流。紧接着作者还附上了“PyRUA社区交流群”的微信群二维码（标注 12 月 17 日前有效），立刻收获群友捧场喊出“支持支持”。",
+          "emphasis": [
+            "宣布技术报告和 blog 均已上线",
+            "附上了“PyRUA社区交流群”的微信群二维码"
+          ],
+          "aiComment": "报告、博客和微信群二维码一条龙备齐，就差群友扫码进去“审阅交流”了👀",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "PyRUA-Lean 官方博客页面",
+              "url": "https://dagroup-pku.github.io/PyRUA-Lean/coder/"
+            },
+            {
+              "kind": "paper",
+              "label": "PyRUA-Lean 技术报告（HF 2612.17172）",
+              "url": "https://huggingface.co/papers/2612.17172"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "13:15",
+              "text": "https://dagroup-pku.github.io/PyRUA-Lean/coder/\nhttps://huggingface.co/papers/2612.17172\n我们的技术报告和 blog 现在都 available 啦，欢迎各位群 u 审阅交流～",
+              "quote": {
+                "speaker": 1,
+                "text": "[链接] 当前微信版本不支持展示该内容，请升级至最新版本。"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "13:15",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/fca64f699c8f4f36aab1bf961255e7a0.webp",
+                  "alt": "“PyRUA社区交流群”微信群聊二维码图片，标注 7 天内（12 月 17 日前）有效。",
+                  "width": 975,
+                  "height": 1440
+                }
+              ]
+            },
+            {
+              "speaker": 2,
+              "time": "13:16",
+              "text": "支持支持"
+            }
+          ]
+        },
+        {
+          "category": "论文与开源",
+          "title": "面向 RUA 训练的 Neso 邀审阅，同步建交流群",
+          "tldr": "刚捧场完 PyRUA-Lean，面向 RUA 训练的 Neso 作者顺势引用自家论文帖邀讨论，并晒出 Neso&RUA 交流群二维码。",
+          "points": [
+            {
+              "text": "Neso 作者引用自家 RUA 训练工作邀审阅，并贴出 Neso&RUA 交流群二维码。",
+              "refs": [
+                2,
+                3
+              ]
+            }
+          ],
+          "text": "PyRUA-Lean 这边刚收到“支持！”，捧场的群友转头就把自家面向 RUA 训练的新工作 Neso（Unlocking Robot-Use Capability in LLMs Efficiently）翻了出来。作者引用旧帖邀大家一起审阅讨论，并顺手附上“Neso&RUA交流群”二维码（标注 12 月 18 日前有效），引得旁观群友笑着竖起大拇指。",
+          "emphasis": [
+            "面向 RUA 训练的新工作 Neso"
+          ],
+          "aiComment": "先喊一声“支持！”再反手甩出自家 Neso 群二维码，具身圈这波串门安利属实玩明白了😂",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "13:28",
+              "text": "支持！"
+            },
+            {
+              "speaker": 1,
+              "time": "13:29",
+              "text": "也欢迎大家来审阅和讨论我们的Neso[旺柴]",
+              "quote": {
+                "speaker": 1,
+                "text": "借贵群分享一下我们的面向RUA训练的新工作～🤖 Neso: Unlocking Robot-Use Capability in LLMs Efficiently..."
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "13:29",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/94be10b4ebafdc608e848a696c6de4a6.webp",
+                  "alt": "“Neso&RUA交流群”微信群聊二维码图片，标注 7 天内（12 月 18 日前）有效。",
+                  "width": 957,
+                  "height": 1440
+                }
+              ]
+            },
+            {
+              "speaker": 2,
+              "time": "14:07",
+              "text": "哈哈哈[强]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-8",
+      "label": "AI4S",
+      "section": "今日讨论",
+      "heading": "具身进湿实验：百万设备协议不通，大一统梦碎",
+      "theme": "从万条候选仅百条验证，聊到 code policy 控高精度动作与论文数据难用的现实。",
+      "note": "2026-12-11 · 当日本地记录",
+      "stories": [
+        {
+          "category": "前沿讨论",
+          "title": "具身进 AI4S 湿实验：设备协议不通，难靠大一统",
+          "tldr": "创业者看好具身攻克湿实验 scaling 壁垒，一线群友却直言现有自动化更像 PLC、论文数据不可用且百万级设备协议互不适配。",
+          "points": [
+            {
+              "text": "具身创业者认为前面 AI 易被大模型吃掉，10000 条蛋白候选仅百条可验，湿实验 scaling 才是壁垒。",
+              "refs": [
+                4,
+                5
+              ]
+            },
+            {
+              "text": "一线群友反驳称成熟自动化难替代且机械臂更像 PLC，高精度小动作空间反而更适合 code policy。",
+              "refs": [
+                6,
+                29
+              ]
+            },
+            {
+              "text": "做发光材料的群友吐槽垂类与论文洗出的数据基本不可用，还得考虑分子合成成本高不高。",
+              "refs": [
+                30,
+                42
+              ]
+            },
+            {
+              "text": "走访 DNA 合成与高通量实验室的群友称设备动辄百万且协议不原生适配，大一统美梦不可能有。",
+              "refs": [
+                44,
+                46
+              ]
+            }
+          ],
+          "text": "“10000 条候选，最后能做验证的可能只有 100 条。”一位此前在 Longcat 负责后训练及具身世界模型与 RL、刚出来做“具身 + AI4S”创业的群友，把自动化实验室里的湿实验 scaling 视作眼下真正的壁垒。在他看来，前面 AI 预测那段很快会被大模型吃掉，卡住递归自我改进（RSI）的恰恰是湿实验；跟不少生物圈朋友聊下来，单纯做垂类模型也很难出结果。有做生物实验的群友深有体会，顺口吐槽自家组里光“纯化蛋白”就卡了大半年。\n\n同在赛道上的另一位群友看法更冷静：先是接话称干湿实验一旦形成自动化闭环，指标明确、精度优先的垂类模型完全可以交给 AI 在管线里自己造（“ai4ai”）；但转头也泼了冷水，指出眼下已有不少成熟自动化平台，具身并不容易替代。还有群友补刀说，现在很多自动化实验室里的机械臂其实更像 PLC，和真正的具身差得远。创业者押注具身补齐移动与操作能力、向人的操作上限看齐，对方却直接反手拆台：“其实人的操作能力在精度上一点也不高”，湿实验里大量动作空间不大、精度要求极高的环节，反而很适合用 code policy，真正的硬骨头还在系统 interface 以及实验数据回流给模型时的上下文（ctx）组织。\n\n聊到数据与落地成本，做发光材料逆向设计与性能预测的群友倒出满腹苦水：垂类数据少得可怜，从论文里洗出来的也基本不可用，没有统一 pipeline，全是重资产自己硬搭，设计出来的分子还得卡“可合成、合成成本低”，太贵照样白搭。走访过 DNA 合成和小分子高通量实验室的群友更是给出终极暴击：一台设备动辄几十万上百万，彼此之间接口协议连原生适配都做不到，不同任务对管线要求也完全不同，“大一统的美梦是不可能有了，只能具体问题具体分析，一个一个搞”。大伙最后齐声感叹，全是数据孤岛，实验数据想流通出来太难了。",
+          "emphasis": [
+            "10000 条候选，最后能做验证的可能只有 100 条",
+            "其实人的操作能力在精度上一点也不高",
+            "一台设备动辄几十万上百万，彼此之间接口协议连原生适配都做不到"
+          ],
+          "aiComment": "一万条候选才验一百条，纯化蛋白还能卡大半年，百万设备连接口都不互通，大一统的饼确实摊不平🫠",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "14:02",
+              "text": "哈喽，大家好，我是天南，之前在Longcat负责后训练，以及也负责具身方向的世界模型和RL。也是CVPR、NIPS、CORL、RSS的审稿人。\n\n最近刚出来创业，方向是具身+AI4S，深感AI4S领域一定会有一些跟具身结合起来的自动化实验室机会。现在做交叉的人不多，也期待跟大家多多交流。"
+            },
+            {
+              "speaker": 1,
+              "time": "14:04",
+              "text": "对了，我在具身圈的影响力和认知都还不错，如果大家有想了解具身领域的，也可以找我多多交流。我们还有个内容平台，具身圈的人应该都比较熟悉~"
+            },
+            {
+              "speaker": 2,
+              "time": "14:09",
+              "text": "我们也在做这方面",
+              "quote": {
+                "speaker": 1,
+                "text": "哈喽，大家好，我是天南，之前在Longcat负责后训练，以及也负责具身方向的世界模型和RL。也是CVPR、NIPS、CORL、RSS的审稿人。 最近刚出来创业，..."
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "14:10",
+              "text": "我最近其实看了很多AI4S领域，我是觉得卡点可能就是湿实验上怎么scaling。。前面Ai的部分，大模型或许很快就吃掉了，只有这块还是壁垒"
+            },
+            {
+              "speaker": 1,
+              "time": "14:10",
+              "text": "蛋白质结构之类，壁垒性不强，10000条候选，最后能做验证的可能只有100条"
+            },
+            {
+              "speaker": 2,
+              "time": "14:10",
+              "text": "不过有很多已经很成熟的自动化平台 具身的做法不是很容易替代"
+            },
+            {
+              "speaker": 3,
+              "time": "14:11",
+              "text": "[捂脸]纯化蛋白 之前我们组就卡了大半年"
+            },
+            {
+              "speaker": 1,
+              "time": "14:11",
+              "text": "yeap，所以在想有没有一些更差异化的机会可以深入探索下"
+            },
+            {
+              "speaker": 1,
+              "time": "14:13",
+              "text": "我也聊了bio很多朋友，大家的思路还是怎么做垂类模型，我完整经历了大模型posttraing的周期，也经历了具身做垂类的周期，感觉这块很难很难出结果。。"
+            },
+            {
+              "speaker": 2,
+              "time": "14:15",
+              "text": "垂类模型AI自己可以造了吧"
+            },
+            {
+              "speaker": 2,
+              "time": "14:16",
+              "text": "如果可以把干湿实验这里的闭环做起来 再稍微的让它自动化一点。垂类模型这种有比较明确的metric和精度优先的东西AI在管线里自己可以跑"
+            },
+            {
+              "speaker": 2,
+              "time": "14:16",
+              "text": "ai4ai[呲牙]"
+            },
+            {
+              "speaker": 4,
+              "time": "14:17",
+              "text": "不太清楚具身在AI4S上面会怎么应用，是将具身用于湿实验环节吗",
+              "quote": {
+                "speaker": 1,
+                "text": "我最近其实看了很多AI4S领域，我是觉得卡点可能就是湿实验上怎么scaling。。前面Ai的部分，大模型或许很快就吃掉了，只有这块还是壁垒"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "14:18",
+              "text": "现在卡住RSI的",
+              "quote": {
+                "speaker": 4,
+                "text": "[引用] 不太清楚具身在AI4S上面会怎么应用，是将具身用于湿实验环节吗"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "14:18",
+              "text": "是不是就是湿试验的环节"
+            },
+            {
+              "speaker": 1,
+              "time": "14:18",
+              "text": "如果这块能scaling起来"
+            },
+            {
+              "speaker": 1,
+              "time": "14:19",
+              "text": "就能转起来了"
+            },
+            {
+              "speaker": 4,
+              "time": "14:20",
+              "text": "确实，但你觉得这块该怎么SCALING呢"
+            },
+            {
+              "speaker": 2,
+              "time": "14:20",
+              "text": "是 我感觉interface很重要 再有就是是实验数据返回给模型做推理或者训练的时候怎么去组织（ctx）",
+              "quote": {
+                "speaker": 1,
+                "text": "如果这块能scaling起来"
+              }
+            },
+            {
+              "speaker": 5,
+              "time": "14:20",
+              "text": "是的"
+            },
+            {
+              "speaker": 5,
+              "time": "14:20",
+              "text": "感觉现在很多自动化实验室"
+            },
+            {
+              "speaker": 5,
+              "time": "14:21",
+              "text": "做的机械臂这些和具身的差别很大"
+            },
+            {
+              "speaker": 5,
+              "time": "14:21",
+              "text": "更像PLC其实"
+            },
+            {
+              "speaker": 1,
+              "time": "14:21",
+              "text": "具身现在可以加移动和manipulation"
+            },
+            {
+              "speaker": 1,
+              "time": "14:21",
+              "text": "那假设上限是人的操作能力"
+            },
+            {
+              "speaker": 1,
+              "time": "14:21",
+              "text": "那自动化实验室就能做起来了"
+            },
+            {
+              "speaker": 5,
+              "time": "14:22",
+              "text": "高通量合成和表征这些感觉也是很必要的"
+            },
+            {
+              "speaker": 5,
+              "time": "14:22",
+              "text": "如果要scaling"
+            },
+            {
+              "speaker": 2,
+              "time": "14:22",
+              "text": "其实人的操作能力在精度上一点也不高 有一些动作空间不大但是对精度要求高的 很适合code policy 湿实验里有很多这样的场景"
+            },
+            {
+              "speaker": 5,
+              "time": "14:23",
+              "text": "我现在做的方向垂类的数据基本上是不可用的状态"
+            },
+            {
+              "speaker": 5,
+              "time": "14:23",
+              "text": "得自己搞"
+            },
+            {
+              "speaker": 5,
+              "time": "14:23",
+              "text": "是这样",
+              "quote": {
+                "speaker": 2,
+                "text": "其实人的操作能力在精度上一点也不高 有一些动作空间不大但是对精度要求高的 很适合code policy 湿实验里有很多这样的场景"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "14:23",
+              "text": "哥你搞啥的",
+              "quote": {
+                "speaker": 5,
+                "text": "我现在做的方向垂类的数据基本上是不可用的状态"
+              }
+            },
+            {
+              "speaker": 5,
+              "time": "14:24",
+              "text": "主要在做发光材料相关的逆向设计和性能预测"
+            },
+            {
+              "speaker": 2,
+              "time": "14:24",
+              "text": "材料可以[呲牙]"
+            },
+            {
+              "speaker": 2,
+              "time": "14:25",
+              "text": "虽然不了解 但是ai4chem的很多都是材料相关"
+            },
+            {
+              "speaker": 5,
+              "time": "14:25",
+              "text": "就是数据很少 从论文里面洗出来的数据也不太可用"
+            },
+            {
+              "speaker": 2,
+              "time": "14:26",
+              "text": "还是得自己搭管线 自己组织数据 体力活[皱眉]"
+            },
+            {
+              "speaker": 5,
+              "time": "14:26",
+              "text": "是这样[裂开]"
+            },
+            {
+              "speaker": 5,
+              "time": "14:26",
+              "text": "重资产投入"
+            },
+            {
+              "speaker": 5,
+              "time": "14:27",
+              "text": "也没有统一的pipeline"
+            },
+            {
+              "speaker": 5,
+              "time": "14:28",
+              "text": "而且要保证设计出来的分子可合成 且合成成本低"
+            },
+            {
+              "speaker": 5,
+              "time": "14:28",
+              "text": "有些搞出来合成太贵了也不行"
+            },
+            {
+              "speaker": 2,
+              "time": "14:28",
+              "text": "像最近走访的一些做dna合成的也好 或者是小分子方面做高通量的lab也好 一个设备动辄几十万上百万 彼此之间接口协议都不能原生适配 不同的问题对pipeline的要求也不一样 能明确的感受到大一统的美梦是不可能有了 只能具体问题具体分析 一个一个搞[敲打]"
+            },
+            {
+              "speaker": 5,
+              "time": "14:30",
+              "text": "是真的"
+            },
+            {
+              "speaker": 5,
+              "time": "14:30",
+              "text": "都是数据孤岛"
+            },
+            {
+              "speaker": 1,
+              "time": "14:31",
+              "text": "数据可太难了"
+            },
+            {
+              "speaker": 1,
+              "time": "14:31",
+              "text": "试验这些数据很难流通出去"
+            },
+            {
+              "speaker": 3,
+              "time": "14:39",
+              "text": "是的"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-10",
+      "label": "AI4Game",
+      "section": "今日讨论",
+      "heading": "UE 5.9 源码放开分发，群友提议做开源基准",
+      "theme": "虚幻引擎放宽 EULA 被笑称蹭 AI 红利，围观 TGA 还闹出 AC7 撞名乌龙。",
+      "note": "2026-12-11 · 当日本地记录",
+      "stories": [
+        {
+          "category": "行业动态",
+          "title": "UE 5.9 允许自由分发源码，群友呼应做开源基准",
+          "tldr": "UE 5.9 EULA 取消仅限私人 GitHub 分支与被许可方共享的限制，群友猜其意在借势 AI，七位群友接龙起哄支持建专门 benchmark。",
+          "points": [
+            {
+              "text": "截图显示 UE 5.9 EULA 允许把引擎源码发布到任何地方，不再限于私人 GitHub 分支共享。",
+              "refs": [
+                1,
+                2
+              ]
+            },
+            {
+              "text": "有群友笑称 Epic 之前不让随便转、如今是要“蹭 AI 红利”，另有七人接龙喊“做，必须做”。",
+              "refs": [
+                3,
+                6
+              ]
+            }
+          ],
+          "text": "“UE 5.9 的源代码可以自由转载了，有人想做专门 UE 的开源 benchmark 吗？”清早一则消息配着虚幻引擎 5.9 EULA 变更截图丢进群里。截图写明，在 5.9 之前开发者只能通过私人 GitHub 代码库分支与其他虚幻引擎被许可方共享引擎源代码，如今则可以发布到任何地方。\n\n马上就有群友看穿背后算盘，笑着点破“之前不让随便转，这是要蹭 AI 红利了”。至于要不要趁热撸一个专门测 UE 的开源 benchmark，七位群友排着队接龙拱火，从“做，都做”“做，必须做”一路喊到“做，为什么不做”，气氛拉满，不过眼下还停在口头动员阶段。",
+          "emphasis": [
+            "如今则可以发布到任何地方",
+            "从“做，都做”“做，必须做”一路喊到“做，为什么不做”"
+          ],
+          "aiComment": "七个人排着队把“做，为什么不做”喊出气势了，就是谁先建第一个仓库还没人举手🤡",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "09:06",
+              "text": "ue5.9的源代码可以自由转载了 有人想做专门ue的开源benchmark吗（"
+            },
+            {
+              "speaker": 1,
+              "time": "09:06",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/d00c0e691a095ac486aaf7614149dd2d.webp",
+                  "alt": "虚幻引擎 5.9 EULA 变更内容截图，说明在 5.9 之前只能通过私人 GitHub 代码库分支与其他虚幻引擎被许可方共享源代码，现在可将其发布到任何地方。",
+                  "width": 157,
+                  "height": 210
+                }
+              ]
+            },
+            {
+              "speaker": 2,
+              "time": "10:23",
+              "text": "[破涕为笑]这是要蹭ai红利了"
+            },
+            {
+              "speaker": 2,
+              "time": "10:23",
+              "text": "之前不让随便转"
+            },
+            {
+              "speaker": 3,
+              "time": "11:33",
+              "text": "做，都做[旺柴]",
+              "quote": {
+                "speaker": 1,
+                "text": "ue5.9的源代码可以自由转载了 有人想做专门ue的开源benchmark吗（"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "11:43",
+              "text": "做，必须做",
+              "quote": {
+                "speaker": 1,
+                "text": "ue5.9的源代码可以自由转载了 有人想做专门ue的开源benchmark吗（"
+              }
+            },
+            {
+              "speaker": 5,
+              "time": "11:45",
+              "text": "做，都可以做"
+            },
+            {
+              "speaker": 6,
+              "time": "11:46",
+              "text": "得做，真得做"
+            },
+            {
+              "speaker": 7,
+              "time": "11:46",
+              "text": "做，不能不做"
+            },
+            {
+              "speaker": 8,
+              "time": "11:47",
+              "text": "做，为什么不做"
+            },
+            {
+              "speaker": 9,
+              "time": "11:48",
+              "text": "做",
+              "quote": {
+                "speaker": 1,
+                "text": "ue5.9的源代码可以自由转载了 有人想做专门ue的开源benchmark吗（"
+              }
+            }
+          ]
+        },
+        {
+          "category": "社区闲聊",
+          "title": "群友蹲守 TGA 颁奖：AC7 乌龙撞名王牌空战",
+          "tldr": "围观 TGA 时有人热血喊“AC7 要出了”，旁人却纳闷“玩得头晕不是早出了”，聊开才发现一个指装甲核心、一个指王牌空战。",
+          "points": [
+            {
+              "text": "群友看 TGA 刷起“有 6 选 6”热梗，喊“AC7 要出了”意外撞车《装甲核心》与《王牌空战》。",
+              "refs": [
+                6,
+                10
+              ]
+            },
+            {
+              "text": "另有群友吐槽“岛哥哥”连续两年到现场白看四小时颁奖，戏称成了“i岛tv”。",
+              "refs": [
+                13,
+                15
+              ]
+            }
+          ],
+          "text": "上午群里顺带开起 TGA 颁奖围观模式，先是围绕“有 6 选 6”一路把 P6、AC6 拉进刷梗队列。有群友兴奋喊出“ac7 要出了，热血沸腾了”，还跟同好对上“一起越过墙吧，战友”“借来的翅膀，究竟能飞多高”的台词暗号；另一位群友却一脸困惑反问“ac7 不是早出了，玩的我头晕，6 不晕”，双方对完账才笑翻，一个念叨的是《装甲核心》，另一个想成了《王牌空战》。末了还有人调侃“岛哥哥”连续两年跑去现场“看了四个小时”，顺手赐名“i岛tv”。",
+          "emphasis": [
+            "一个念叨的是《装甲核心》，另一个想成了《王牌空战》",
+            "连续两年跑去现场“看了四个小时”，顺手赐名“i岛tv”"
+          ],
+          "aiComment": "AC7 缩写成功让《装甲核心》和《王牌空战》鸡同鸭讲，岛哥哥在台下坐满四小时连夜喜提“i岛tv”📺",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "10:59",
+              "text": "在看tga 颁奖吗？"
+            },
+            {
+              "speaker": 2,
+              "time": "11:22",
+              "text": "有 6 选 6"
+            },
+            {
+              "speaker": 3,
+              "time": "11:32",
+              "text": "P6也是6"
+            },
+            {
+              "speaker": 2,
+              "time": "11:34",
+              "text": "[流泪]对的",
+              "quote": {
+                "speaker": 3,
+                "text": "P6也是6"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "11:47",
+              "text": "AC6也是6",
+              "quote": {
+                "speaker": 3,
+                "text": "P6也是6"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "11:48",
+              "text": "ac7要出了，热血沸腾了"
+            },
+            {
+              "speaker": 5,
+              "time": "11:52",
+              "text": "一起越过墙吧，战友",
+              "quote": {
+                "speaker": 4,
+                "text": "ac7要出了，热血沸腾了"
+              }
+            },
+            {
+              "speaker": 6,
+              "time": "11:54",
+              "text": "ac7不是早出了"
+            },
+            {
+              "speaker": 6,
+              "time": "11:54",
+              "text": "玩的我头晕，6不晕"
+            },
+            {
+              "speaker": 4,
+              "time": "11:55",
+              "text": "装甲核心"
+            },
+            {
+              "speaker": 4,
+              "time": "11:55",
+              "text": "不是王牌空战[破涕为笑]"
+            },
+            {
+              "speaker": 4,
+              "time": "11:55",
+              "text": "那就让我看看，借来的翅膀，究竟能飞多高",
+              "quote": {
+                "speaker": 5,
+                "text": "[引用] 一起越过墙吧，战友"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "12:13",
+              "text": "岛哥哥怎么这次又过来只娘看了四个小时"
+            },
+            {
+              "speaker": 4,
+              "time": "12:14",
+              "text": "去年也是娘看四小时"
+            },
+            {
+              "speaker": 4,
+              "time": "12:14",
+              "text": "i岛tv"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

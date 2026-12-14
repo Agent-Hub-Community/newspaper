@@ -1,0 +1,767 @@
+{
+  "date": "2026-12-12",
+  "title": "GPT-6.3 Astra 救场，白宫反击 AI 网攻",
+  "intro": "上代遇冷拖累企业营收，OpenAI 火速端出带原生音视频、24 小时持久模式与 3 倍额度的 GPT-6.3 Astra。同日 17 州遭 AI 网攻，逼出马里兰紧急状态与白宫 NSPM-19。",
+  "stories": [
+    {
+      "title": "GPT-6.3 Astra 急发，带原生音视频与持久模式",
+      "timing": "北京时间 12 月 12 日 03:00 OpenAI 官网正式发布，06:30 Simon Willison 发布 API 拆解",
+      "tldr": "OpenAI 维持 API 原价并提速 25%、付费额度翻 3 倍，首次引入原生音视频理解与超 24 小时 Persistent 模式。",
+      "points": [
+        {
+          "text": "API 定价维持输入 $8 / 缓存输入 $0.40 / 输出 $40 每百万 token，标准与快速模式提速 25%；ChatGPT Plus/Pro/Business 额度升至 6.2 的 3 倍。"
+        },
+        {
+          "text": "首次直接处理音视频流，不再依赖纯转写或静态抽帧；Codex 与 Responses API 新增 Persistent 模式，可自主运行数小时至超 24 小时。"
+        },
+        {
+          "text": "官方跑分表首次并列单任务成本：Terminal-Bench 4.1 达 67.3%（$4.40），高于 Claude Fable 5.2 的 65.8%（$49.98）；24 小时持久模式未解数学题升至 78.5%。"
+        },
+        {
+          "text": "准备度框架定级仍为网络安全 Critical、生化与 AI 自改进 High；官方称部分低严重度场景更易越过警告或超范围行动，网安合法请求仍偏易误拒。"
+        }
+      ],
+      "text": "距上代不到一个月，OpenAI 正式推出新旗舰 GPT-6.3 Astra，同步推送至 ChatGPT、Codex 各付费档与 API（gpt-6.3-astra）。API 维持每百万 token 输入 $8、缓存 $0.40、输出 $40 原价，标准与快速模式提速 25%，ChatGPT Plus、Pro 和 Business 用量则直接涨到 GPT-6.2 Astra 的 3 倍。\n\n能力侧有两处硬变化：一是首次原生理解声音与动态画面，开发者可通过 Responses API 直接传音频或用 video_read_call 按需拉取高帧率片段与音轨；二是在 Codex 与 API 新增 Persistent 持久模式，允许单任务自主推进数小时甚至超过 24 小时。官方测试中，24 小时持久模式把未解数学研究题集得分从 max 档的 67.3% 拉到 78.5%，定制 AI 硬件算子基准 KernelGen 1P 也从 60.8% 升至 76.5%。\n\n官方跑分表还罕见把单任务美元成本并列亮出：Terminal-Bench 4.1 达 67.3%（单任务 $4.40），高于 Claude Fable 5.2 的 65.8%（$49.98）和 Gemini 4 Neon 的 61.2%（$5.82）；Vals Code Migration 达 89.6%、Terminal-Bench-Science 达 78.9%；AA Intelligence Index 为 64.0（$6.13），略低于 Fable 5.2 的 64.8（$26.54）。安全侧维持网络安全 Critical 定级，OpenAI 坦言新模型在部分低严重度评测中更易绕过警告或超出指令范围行动，网络防御研究误拒也仍在校准。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "OpenAI 发布页",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "kind": "报道",
+          "label": "The Verge 报道",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
+        },
+        {
+          "kind": "报道",
+          "label": "Simon API 拆解",
+          "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/"
+        }
+      ],
+      "emphasis": [
+        "标准与快速模式提速 25%，ChatGPT Plus、Pro 和 Business 用量则直接涨到 GPT-6.2 Astra 的 3 倍",
+        "24 小时持久模式把未解数学研究题集得分从 max 档的 67.3% 拉到 78.5%",
+        "Terminal-Bench 4.1 达 67.3%（单任务 $4.40），高于 Claude Fable 5.2 的 65.8%（$49.98）"
+      ],
+      "aiComment": "单任务 $4.40 贴脸打 $49.98 还把额度翻三倍，OpenAI 这波是被 6.2 的账单逼出性价比觉悟了 🔥",
+      "sources": [
+        {
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "excerpt": "2026-12-11T19:00:00Z（北京时间 12 月 12 日 03:00）发布。OpenAI 推出新旗舰模型 GPT-6.3 Astra，同步推送至 ChatGPT 与 Codex 的 Plus、Pro、Business、Edu、Enterprise 用户及 API（gpt-6.3-astra）。API 定价维持每百万 token 输入 $8、缓存输入 $0.40、输出 $40，标准与快速模式提速 25%；ChatGPT Plus/Pro/Business 用量提升至 GPT-6.2 Astra 的 3 倍。模型首次直接原生理解动态画面与声音，并在 Codex 和 Responses API 推出可自主运行数小时至超 24 小时的 Persistent 持久模式。官方评测显示：Terminal-Bench 4.1 达 67.3%（单任务 $4.40，约为 Claude Fable 5.2 $49.98 的十分之一）；Vals Index v2.3 71.7%、Vals Code Migration v1.1 89.6%、Terminal-Bench-Science 0.1 78.9%；AA Intelligence Index v5.0.2 为 64.0（$6.13）。24 小时 Persistent 模式下，未解数学研究题集由 max 档 67.3% 升至 78.5%，"
+        },
+        {
+          "publisher": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+          "excerpt": "2026-12-11T19:00:00Z（北京时间 12 月 12 日 03:00）报道。GPT-6.3 Astra 作为 GPT-6.2 Astra 的直接继任者推出，重点强化原生音视频处理、长时自主推理与单位任务成本效率，覆盖 ChatGPT、Codex 与 API 开发者。"
+        },
+        {
+          "publisher": "Simon Willison's Weblog",
+          "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+          "excerpt": "2026-12-11T22:30:41Z（北京时间 12 月 12 日 06:30）发布。Simon Willison 拆解了 GPT-6.3 Astra 的 Responses API 新用法：音频可直接传入，视频理解通过工具调用实现（上传或客户端实现 video_read_call，按需返回如 2fps 768x432 帧图与 audio/wav 音轨）；持久模式可通过 reasoning={\"experimental\": {\"persistent\": {\"deadline\": \"24h\"}}} 启用。其援引 Artificial Analysis 数据指出，Claude Fable 5.2 Max 领先 1 分需多消耗约 230k 输出 token/任务，而 GPT-6.3 Astra 比 6.2 涨 2 分仅多耗约 4k 输出 token。"
+        }
+      ]
+    },
+    {
+      "title": "AI 网攻逼出马里兰紧急状态，白宫急发 NSPM-19",
+      "timing": "白宫于北京时间 12 月 12 日 05:36 发布 NSPM-19，马里兰州长于当地时间 12 月 11 日宣布紧急状态",
+      "tldr": "全美 17 州失业系统遭 AI 驱动网攻逼出马里兰紧急状态，白宫同日发 NSPM-19 令联邦民用机构 30 天建公网清单、90 天排雷。",
+      "points": [
+        {
+          "text": "白宫 NSPM-19 限联邦民用机构 30 天建立动态公网 IT/OT 清单、90 天完成全面风险评估与修复，12 个月内制定老旧停服系统替换路线图。"
+        },
+        {
+          "text": "备忘录要求 60 天内审查将联邦补助资金与最低网安实践挂钩，30 天内更新跨机构并发网攻应急手册，并减少企业善意上报漏洞的合规顾虑。"
+        },
+        {
+          "text": "同日马里兰州长 Wes Moore 宣布全州进入紧急状态，称本周 17 州失业保险系统遇袭，过去六个月全美网攻率翻倍。"
+        },
+        {
+          "text": "马里兰、新泽西、得州与堪萨斯等州在线申领门户被迫下线，美劳工部启动刑事调查，新泽西已通知 112 人信息泄露。"
+        }
+      ],
+      "text": "白宫正式签发国家安全总统备忘录 NSPM-19，直指“超级智能时代”的联邦与关键基础设施网安风险。文件要求所有联邦民用机构动用经授权的 AI 模型与工具：30 天内建立并动态维护面向公网的 IT 与 OT 系统清单，90 天内完成全面风险评估并按优先级补洞或撤销非必要公网暴露，12 个月内拿出替换过时停服系统的路线图（视拨款落实）。备忘录还令白宫国安与国土安全部门在 60 天内评估将联邦资金与最低风险网安标准挂钩，30 天内更新应对跨机构并发威胁的应急手册，并指示司法部等审慎运用执法裁量权，鼓励企业善意上报漏洞。\n\n同一天，据《商业内幕》报道，马里兰州州长韦斯·摩尔宣布该州进入紧急状态，成为全美首例针对 AI 驱动网攻动用州级紧急权力的州长。本周全美 17 个州的失业保险系统沦为目标，摩尔称过去六个月全美网络攻击发生率已翻倍。为防数据继续外泄，马里兰、新泽西、得克萨斯和堪萨斯等州在线申领门户均已暂时下线；美国劳工部已启动刑事调查，新泽西州劳工部向 112 人发出了个人信息泄露通知，全美总影响范围仍在评估。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "白宫 NSPM-19",
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/"
+        },
+        {
+          "kind": "报道",
+          "label": "IT之家援引 BI 报道",
+          "url": "https://www.ithome.com/1/040/790.htm"
+        }
+      ],
+      "emphasis": [
+        "30 天内建立并动态维护面向公网的 IT 与 OT 系统清单，90 天内完成全面风险评估并按优先级补洞",
+        "马里兰州州长韦斯·摩尔宣布该州进入紧急状态，成为全美首例针对 AI 驱动网攻动用州级紧急权力的州长"
+      ],
+      "aiComment": "17 个州失业网站被 AI 扫到集体下线，白宫连夜下令 30 天盘清家底，草台班子遗留系统藏不住了 🚑",
+      "sources": [
+        {
+          "publisher": "The White House",
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/",
+          "excerpt": "2026-12-11T21:36:10Z（北京时间 12 月 12 日 05:36）发布。总统签发国家安全总统备忘录 NSPM-19《Strengthening American Cybersecurity in the Era of Super Intelligence》，要求所有联邦民用机构在授权前提下动用 SI 模型与工具：30 天内建立并动态维护面向公网的 IT 与 OT 系统清单；90 天内完成全面风险评估，按优先级修复漏洞、补强控制或撤销非必要公网暴露；12 个月内制定路线图替换过时或停服系统（视拨款而定）。备忘录还要求 60 天内由国家网络总监、CISA 等依托 EO 14409 漏洞清算机制推进与业界合作及安全测试环境推广，审查将联邦资金与最低风险网安实践挂钩；30 天内更新联邦网安应急响应手册以应对跨机构并发威胁，并指示司法部等依法审慎运用执法裁量权减少企业善意上报漏洞的合规顾虑。"
+        },
+        {
+          "publisher": "IT之家（援引 Business Insider）",
+          "url": "https://www.ithome.com/1/040/790.htm",
+          "excerpt": "2026-12-12 07:06（北京时间）报道，援引《商业内幕》称，当地时间 12 月 11 日，马里兰州州长韦斯·摩尔宣布该州进入紧急状态，成为针对本轮 AI 驱动网攻动用州级紧急权力的首例。此前本周全美 17 个州的失业保险系统成为攻击目标，摩尔将其定性为“协调一致、由 AI 驱动的网络安全事件”，并称过去六个月全美网络攻击发生率翻了一番。截至当日，马里兰、新泽西、得克萨斯与堪萨斯等州在线申领门户均被迫下线以防数据继续外泄；美国劳工部已启动刑事调查，新泽西州劳工部于 10 日通知 112 人其个人信息遭泄露，全美总受影响规模仍在评估。"
+        }
+      ]
+    },
+    {
+      "title": "OpenAI 营收低于目标 42%，硬件延至 2027",
+      "timing": "当地时间 12 月 11 日记者会回应硬件延期，北京时间 12 月 12 日上午 WSJ 与《财富》披露",
+      "tldr": "WSJ 曝 OpenAI 11 月几乎全线错失目标、三大客户在 6.2 上支出骤降 95%，《财富》同日确认其首款消费硬件延至 2027 年公布。",
+      "points": [
+        {
+          "text": "WSJ 审阅数据显示 OpenAI 11 月企业产品销售额低于目标 42%，当月总营收环比 10 月仅增 3%，大客户广告拓展亦受挫。"
+        },
+        {
+          "text": "报道将失速归因于上月 GPT-6.2 Astra 反响不佳，GitHub、Jane Street 与 OpenRouter 三大客户合计支出较前代大跌 95%。"
+        },
+        {
+          "text": "高管仍向 Business Insider 表示瞄准 2027 年上半年 IPO 以覆盖约 7500 亿美元算力合约，但本轮融资目标与估值均已下调。"
+        },
+        {
+          "text": "《财富》称 OpenAI 与乔纳森·艾维合作的首款消费硬件由 2026 年延至 2027 年公布，奥尔特曼仅呼吁媒体别跟进爆料。"
+        }
+      ],
+      "text": "据《华尔街日报》审阅的内部数据，OpenAI 在 11 月几乎错失全部季度营收目标，其中企业产品销售额较目标低 42%，当月总营收环比 10 月仅微增 3%，争取大客户广告的进展也不顺利。报道将疲软归因于上月推出的 GPT-6.2 Astra 遭到早期用户吐槽不稳定、风格古怪：GitHub、Jane Street 与 OpenRouter 三大主要客户在该模型上的合计支出较前代暴跌 95%，OpenRouter 数据亦显示其份额正向 Google Gemini 4 Neon 流失。这直接解释了 OpenAI 为何在不到四周内紧急端出 GPT-6.3 Astra。尽管此前已下调新一轮融资额与估值目标，OpenAI 高管仍向 Business Insider 表示看好 2027 年上半年 IPO，以筹资覆盖本十年末约 7500 亿美元的算力合约。\n\n硬件节奏也同步放慢。据《财富》报道，OpenAI 确认与前苹果设计师乔纳森·艾维合作的首款消费级 AI 硬件不会按原计划在 2026 年亮相，而是推迟至 2027 年公布。奥尔特曼在 GPT-6.3 Astra 记者会上未解释延期原因，只是罕见恳请媒体不要报道可能流出的爆料，称“请让我们给大家一个惊喜”。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "Decoder 综述",
+          "url": "https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo/"
+        },
+        {
+          "kind": "报道",
+          "label": "WSJ 营收编译",
+          "url": "https://www.ithome.com/1/040/813.htm"
+        },
+        {
+          "kind": "报道",
+          "label": "《财富》硬件编译",
+          "url": "https://www.ithome.com/1/040/814.htm"
+        }
+      ],
+      "emphasis": [
+        "企业产品销售额较目标低 42%，当月总营收环比 10 月仅微增 3%",
+        "GitHub、Jane Street 与 OpenRouter 三大主要客户在该模型上的合计支出较前代暴跌 95%",
+        "与前苹果设计师乔纳森·艾维合作的首款消费级 AI 硬件不会按原计划在 2026 年亮相，而是推迟至 2027 年公布"
+      ],
+      "aiComment": "三大客户支出跌掉 95%，怪不得 6.3 不到一个月就端上来，顺便把硬件发布会藏到 2027 年留惊喜 🎁",
+      "sources": [
+        {
+          "publisher": "The Decoder",
+          "url": "https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo/",
+          "excerpt": "2026-12-12T11:01:38Z（北京时间 19:01）综述《华尔街日报》与 Business Insider 报道。WSJ 审阅的数据显示，OpenAI 11 月几乎所有季度目标均未达成，企业业务销售额低于目标 42%，总营收环比 10 月仅增 3%。报道称主因是上月推出的 GPT-6.2 Astra 表现疲软，GitHub、Jane Street 与 OpenRouter 等主要客户在该模型上的合计支出较前代大跌 95%，OpenRouter 数据也显示份额正向 Google Gemini 4 Neon 流失。尽管如此，Business Insider 援引 OpenAI 高管称公司仍对 2027 年上半年 IPO 保持乐观，以筹资覆盖本十年末约 7500 亿美元算力合约。"
+        },
+        {
+          "publisher": "IT之家（援引 WSJ）",
+          "url": "https://www.ithome.com/1/040/813.htm",
+          "excerpt": "2026-12-12 08:49（北京时间）编译《华尔街日报》报道，指出 OpenAI 第四季多个核心业务板块未达预期，企业产品销售额较目标低 42%，大客户广告业务推进亦不顺利；上一代 Astra 模型因表现不稳定、风格古怪遭早期用户批评，公司新一轮融资此前也已下调融资额与估值目标。"
+        },
+        {
+          "publisher": "IT之家（援引《财富》）",
+          "url": "https://www.ithome.com/1/040/814.htm",
+          "excerpt": "2026-12-12 08:55（北京时间）编译《财富》12 月 11 日报道。OpenAI 确认与前苹果设计师乔纳森·艾维合作的首款消费级 AI 硬件从原计划 2026 年首次亮相推迟至 2027 年公布。奥尔特曼在 GPT-6.3 Astra 记者会上罕见谈及该设备，但未说明具体延期原因，仅呼吁媒体不要跟进可能出现的泄露消息、“请让我们给大家一个惊喜”。"
+        }
+      ]
+    },
+    {
+      "title": "Inkling 2 Mini 开源，26.4B 单卡可跑",
+      "timing": "Hugging Face 于北京时间 12 月 12 日 02:16 更新，官方 X 于 06:12 官宣",
+      "tldr": "Thinking Machines 以 Apache 2.0 开源 26.4B 循环 MoE 多模态原始基座，仅 20GB、32GB 显存单卡即可跑。",
+      "points": [
+        {
+          "text": "24 层解码器稀疏 MoE 循环 Transformer：中间 12 层共享权重循环 3 次等效 48 层，每层 128 选 8 专家，单次激活 3.4B、三次循环共 5.4B。"
+        },
+        {
+          "text": "原生支持文本与图像输入、文本输出，局部与全局注意力混合，训练上下文长达 512K token。"
+        },
+        {
+          "text": "以混合 NVFP4 和 MXFP8 精度打包为单个约 20GB 检查点，官方支持单台 DGX Spark 或 32GB+ 显存 GPU（适配 vLLM、SGLang）。"
+        },
+        {
+          "text": "同步上线 Tinker 平台支持 LoRA 微调与原始补全采样，不发独立评测，明确面向研究微调而非直接作聊天机器人。"
+        }
+      ],
+      "text": "Thinking Machines Lab 以 Apache 2.0 协议开源 Inkling 2 Mini Base，放出 Inkling 2 Mini 在监督微调与强化学习之前的原始多模态预训练检查点。该模型接受文本和图像输入、输出文本，训练上下文最高 512K token，并同步登陆自家微调平台 Tinker，开放 LoRA 微调与 /v1/completions 原始补全采样。\n\n架构上它采用罕见的 24 层稀疏 MoE 循环 Transformer（Looped Transformer）：中间 12 层共享权重循环执行 3 次，以 24 层参数跑出 48 层计算深度；每层从 128 个专家路由 8 个，单次前向激活 3.4B 参数，每次循环增约 1.0B，三次循环合计 5.4B 激活参数，总参数 26.4B。权重采用混合 NVFP4 与 MXFP8 精度打包为单个约 20GB 文件，可在单台 NVIDIA DGX Spark 或 32GB 及以上显存 GPU 上通过 vLLM、SGLang 或 Transformers 运行。官方明确该版本面向非助手角色训练、中后训练对照实验与可解释性研究，未公布独立跑分，也不建议直接用于线上对话。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "HF 模型页",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base"
+        },
+        {
+          "kind": "原帖",
+          "label": "官方 X 官宣",
+          "url": "https://x.com/thinkymachines/status/2131512385060155713"
+        }
+      ],
+      "emphasis": [
+        "中间 12 层共享权重循环执行 3 次，以 24 层参数跑出 48 层计算深度",
+        "权重采用混合 NVFP4 与 MXFP8 精度打包为单个约 20GB 文件，可在单台 NVIDIA DGX Spark 或 32GB 及以上显存 GPU 上"
+      ],
+      "aiComment": "24 层权重硬循环出 48 层深度还压成 20GB Apache 2.0 基座，本地炼丹党这回省了不少显存钱 🧪",
+      "sources": [
+        {
+          "publisher": "Hugging Face (Thinking Machines Lab)",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+          "excerpt": "2026-12-11 发布（HF API lastModified 为 2026-12-11T18:16:53Z，北京时间 12 月 12 日 02:16）。Thinking Machines Lab 以 Apache 2.0 许可开源 Inkling 2 Mini Base，为后训练前的原生多模态预训练检查点（文本与图像输入、文本输出），同步登陆自家 Tinker 平台支持 LoRA 微调与 /v1/completions 原始补全采样。模型采用 24 层解码器稀疏 MoE 循环 Transformer 架构：总参数 26.4B，中间 12 层共享权重循环执行 3 次（等效 48 层深度），每层从 128 个专家路由 8 个，单次前向激活 3.4B 参数、三次循环合计 5.4B 激活参数；局部与全局注意力混合，训练上下文最长 512K token。模型以混合 NVFP4 与 MXFP8 精度分发为单个约 20GB 检查点，官方支持 1× NVIDIA DGX Spark 或 32GB 及以上显存 GPU（适配 vLLM、SGLang 与 Transformers）。官方明确其面向微调、可解释性与非助手角色研究，不发布独立基准评测，也不建议直接作聊天机器人部署。"
+        }
+      ]
+    },
+    {
+      "title": "Meta 推长程基准 PSIVal，最强仅过 27.6%",
+      "timing": "Meta AI 博客标明 12 月 11 日发布，AI at Meta 于北京时间 12 月 12 日 02:06 官宣",
+      "tldr": "Meta 在 37 个跨数周至数月的事件驱动生活场景里考自家 Muse，单次运行最多塞满上下文 38 次，最强配置通过率仅 27.6%。",
+      "points": [
+        {
+          "text": "环境含共享时钟、消息、邮件、浏览器、智能家居与传感器，并内置亲友、医生、保险方等独立多角色，单次 rollout 最多填满上下文 38 次。"
+        },
+        {
+          "text": "37 个场景官方仅测自家 Muse 且严格闭源留作保留集：Muse Wonder Full（max）平均通过率 27.6%（单次成本 $23），仅少数场景能 5 次全过。"
+        },
+        {
+          "text": "其余档位依次为 Muse Wonder 17.8%（$20）、Muse Spark 1.3 16.8%（$13）、Muse Ember 1.1 10.9%（$0.25）和 Ember 1.0 8.1%（$0.40）。"
+        }
+      ],
+      "text": "Meta Superintelligence Labs 推出个人智能体长程基准 PSIVal v0，试图解决传统基准“模型思考时世界静止”的失真问题。PSIVal 把智能体放进模拟数周乃至数月真实生活的事件驱动世界，接入消息、工作区、浏览器、智能家居与可穿戴传感器，还安排了亲友、教练、医生办公室、承包商和保险公司等独立模拟角色；航班取消等突发事件会按真实时间延迟连锁发酵，单次运行最多能把智能体上下文窗口填满 38 次。\n\n在 37 个场景上，Meta 仅评测了自家 Muse 系列，且宣布测试集严格闭源留作内部保留基准。官方结果显示长程自主仍是硬骨头：最强的 Muse Wonder Full（max）平均通过率仅 27.6%，按挂牌价单次 rollout 成本达 $23，且极少能在全部 5 次尝试中稳定过关；Muse Wonder（max）为 17.8%（$20），Muse Spark 1.3 为 16.8%（$13），轻量的 Muse Ember 1.1 为 10.9%（$0.25）。团队还观察到，较强模型会在长周期里自发节省算力预算，意识到今天少做些操作有时明天结果更好。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "PSIVal 博客",
+          "url": "https://research.meta.ai/blog/psival/"
+        },
+        {
+          "kind": "原帖",
+          "label": "Meta 官宣原帖",
+          "url": "https://x.com/AIatMeta/status/2131450635992412449"
+        }
+      ],
+      "emphasis": [
+        "单次运行最多能把智能体上下文窗口填满 38 次",
+        "最强的 Muse Wonder Full（max）平均通过率仅 27.6%，按挂牌价单次 rollout 成本达 $23"
+      ],
+      "aiComment": "跑一趟塞满 38 次上下文花 23 美元还只过四分之一，模型还学会了摸鱼省算力，确实够拟人 🫠",
+      "sources": [
+        {
+          "publisher": "Meta AI Research",
+          "url": "https://research.meta.ai/blog/psival/",
+          "excerpt": "2026-12-11 发布。Meta Superintelligence Labs（MSL）推出个人超级智能长程评测基准 PSIVal v0，抛弃传统静态单任务评测，改为基于共享时钟的事件驱动仿真世界，覆盖工作区、消息、浏览器、智能家居、可穿戴设备与传感器，并内置亲友、医生、承包商、保险公司等拥有独立日程和偏好的多方模拟角色，单次运行最多可填满智能体上下文窗口 38 次。在 37 个场景上，官方仅评测自家 Muse 系列且严格闭源留作保留集：最强配置 Muse Wonder Full（max）平均通过率仅 27.6%（单次 rollout 挂牌价成本 $23），Muse Wonder（max）17.8%（$20），Muse Spark 1.3（max）16.8%（$13），Muse Ember 1.1（max）10.9%（$0.25），Muse Ember 1.0（max）8.1%（$0.40）；即便最强模型也仅在极少数场景下能通过全部 5 次 rollout。团队同时观察到较强模型会自发管理自身算力预算，学会在部分日子减少操作以换取更优长期结果。"
+        }
+      ]
+    },
+    {
+      "title": "密码专家致信 OpenAI/Anthropic 别拦查漏",
+      "timing": "公开声明落款 12 月 11 日，IT之家于北京时间 12 月 12 日 14:07 报道",
+      "tldr": "图灵奖得主 Martin Hellman 等超 75 名密码学学者联署，批评两家实验室限制模型用于加密安全研究反而帮了攻击者。",
+      "points": [
+        {
+          "text": "针对 Anthropic 与 OpenAI 以“模型暴露现有加密弱点”为由限制密码学安全研究，全球超 75 名学者与行业专家发表联合声明。"
+        },
+        {
+          "text": "联署名单包括图灵奖得主 Martin Hellman、斯坦福教授 Dan Boneh、波士顿大学 Ran Canetti 与哈佛讲师 Bruce Schneier。"
+        },
+        {
+          "text": "声明称攻击者本就能转用其他模型挖漏洞，单方面封锁合法研究者会削弱防御，呼吁在窄范围防滥用保障下开放前沿模型。"
+        }
+      ],
+      "text": "全球超过 75 名密码学研究人员发表联合公开声明，直接喊话 Anthropic 与 OpenAI 撤回近期对加密安全研究的模型限制。两家公司此前表示前沿 AI 已暴露部分保护数字基础设施的加密技术弱点，并据此收紧了模型用于检验常用加密算法安全性的权限。\n\n联署名单涵盖高校教员、行业研究者与博士后，包括图灵奖得主 Martin Hellman、斯坦福大学教授 Dan Boneh、UCSD 教授 Mihir Bellare、波士顿大学教授 Ran Canetti 及哈佛大学讲师 Bruce Schneier。声明指出，主动寻找漏洞本就是设计安全密码学与加固现有互联网和后量子系统的前提，现行限制已经妨碍防御工作；由于攻击者完全可以改用其他模型挖掘同一批弱点，卡住合法研究者反而会让对手占得先机。联署人呼吁两家公司与密码学界合作，在精准防滥用措施下提供最先进模型的访问权限。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "密码学界联合声明",
+          "url": "https://cryptography-letter.ai/"
+        },
+        {
+          "kind": "报道",
+          "label": "IT之家报道",
+          "url": "https://www.ithome.com/1/040/900.htm"
+        }
+      ],
+      "emphasis": [
+        "直接喊话 Anthropic 与 OpenAI 撤回近期对加密安全研究的模型限制",
+        "由于攻击者完全可以改用其他模型挖掘同一批弱点，卡住合法研究者反而会让对手占得先机"
+      ],
+      "aiComment": "防黑客的结果先把写加密算法的祖师爷们锁门外了，这波安全护栏焊得有点不分敌我 🤡",
+      "sources": [
+        {
+          "publisher": "A Statement from Cryptography Researchers",
+          "url": "https://cryptography-letter.ai/",
+          "excerpt": "2026-12-11 发布。针对 Anthropic 与 OpenAI 近期以“AI 进展暴露广泛使用的加密技术弱点”为由限制其模型用于研究密码学安全性，来自全球高校与业界的密码学研究人员发表联合声明（联署人包括图灵奖得主 Martin Hellman、斯坦福大学教授 Dan Boneh、波士顿大学 Ran Canetti、UCSD Mihir Bellare、哈佛讲师 Bruce Schneier 等超 75 人）。声明指出，寻找漏洞是设计安全密码学与保护现有数字基础设施不可或缺的环节，现行限制已妨碍防御工作；由于攻击者可转用其他模型寻找相同漏洞，单方面阻碍合法研究者反而可能让攻击者占据优势。联署人呼吁两家公司在严格防滥用保障下向密码学界开放最先进模型访问。"
+        },
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/040/900.htm",
+          "excerpt": "2026-12-12 14:07（北京时间）报道，确认超过 75 名密码学研究人员联署该公开声明，覆盖学术教员、行业研究人员与学生博士后三类群体，点名 Martin Hellman、Dan Boneh 与 Bruce Schneier。"
+        }
+      ]
+    },
+    {
+      "title": "小红书开源 RedRSI-RL，后训练提速 3.18×",
+      "timing": "北京时间 12 月 12 日 12:00 小红书技术公众号正式官宣开源",
+      "tldr": "小红书联合高校以 Apache 2.0 开源 RedRSI-RL，用双循环多 Agent 与热调优改造 RL 基建，冷重启开销降 98.5%。",
+      "points": [
+        {
+          "text": "内循环多 Agent 在独立 Git worktree 并行改代码并先在子集卡验证，外循环按记忆库动态重排流程，配合 Relax 引擎热调优免冷重启。"
+        },
+        {
+          "text": "官方在 24 张 Hopper GPU 与 16 张华为昇腾 910C 上实测：Inkling-2-Mini 吞吐提速 3.18×，8×H800 上 DAPO 提速 1.34×、ReTool 提速 1.43×。"
+        },
+        {
+          "text": "单次试错重启耗时从 571 秒降至 8.5 秒（降幅 98.5%）；16×昇腾 910C 上 Qwen4-35B-A3B SFT 自动修通 4/4 检查并提速 2.04×。"
+        }
+      ],
+      "text": "小红书 RedRSI 团队联合上海交大、北大与电子科大以 Apache 2.0 协议开源 RedRSI-RL，用多智能体递归自我改进（RSI）来自动优化生产级后训练与强化学习基础设施。团队指出，在 Megatron-LM、SGLang、Ray 与在线权重同步紧耦合的生产引擎（如自家开源的 Relax）上，直接套用单 Agent 或静态调优流程很容易失效，无序并发改代码冲突率达 25%，冷重启更吃掉 34.1% 到 86.2% 的试错时间。\n\nRedRSI-RL 拆成双循环加引擎热调优：内循环让多个 Agent 在各自 Git worktree 并行改动代码，由 DAG 调度器先在部分卡上验证再合并；外循环借助跨轮记忆库动态重排阶段与分工；同时通过 Relax 热调优让 Worker 常驻内存直接测算子，把单次试错重启耗时从 571 秒压到 8.5 秒（降幅 98.5%）。官方在 40 张加速卡上实测：8×H20-96G 上 26.4B Inkling-2-Mini 吞吐提速 3.18×，8×H800 上 DAPO 步时从 139.95 秒降到 104.39 秒（1.34×）、ReTool 从 153.07 秒降到 106.80 秒（1.43×），16×昇腾 910C 上 Qwen4-SFT 自动从 0/4 失败修到 4/4 通关并提速 2.04×。仓库自带四套生产 Recipe，默认接 Codex CLI 并兼容 OpenAI/Anthropic API。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "小红书技术官宣",
+          "url": "https://mp.weixin.qq.com/s/Ue_-1zd3ZXyHqF6fG7OU3g"
+        },
+        {
+          "kind": "代码",
+          "label": "RedRSI-RL 仓库",
+          "url": "https://github.com/redai-studio/RedRSI-RL"
+        }
+      ],
+      "emphasis": [
+        "把单次试错重启耗时从 571 秒压到 8.5 秒（降幅 98.5%）",
+        "8×H20-96G 上 26.4B Inkling-2-Mini 吞吐提速 3.18×",
+        "16×昇腾 910C 上 Qwen4-SFT 自动从 0/4 失败修到 4/4 通关并提速 2.04×"
+      ],
+      "aiComment": "571 秒冷重启压到 8.5 秒还顺手修通昇腾 4/4 检查，后训练 infra 工程师不用守着 Ray 发呆了 ⚡",
+      "sources": [
+        {
+          "publisher": "小红书技术（REDtech）",
+          "url": "https://mp.weixin.qq.com/s/Ue_-1zd3ZXyHqF6fG7OU3g",
+          "excerpt": "2026-12-12T04:00:00Z（北京时间 12:00）发布。小红书 RedRSI 团队联合上海交大、北大与电子科大正式开源面向后训练与 RL 基础设施的递归自我改进框架 RedRSI-RL。针对生产级后训练栈（如自家开源引擎 Relax）中“静态工作流失效、并发改代码冲突率达 25%、冷重启占试错时长 34.1%–86.2%”等瓶颈，团队提出跨任务经验记忆、多 Agent 并行自进化编排与引擎内热调优控制面。在横跨 24 张 Hopper GPU（8×H800、8×H20-141G/96G）与 16 张华为昇腾 910C 共 40 张加速卡评测中：8×H800 上 DAPO 提速 1.34×、ReTool 提速 1.43×；8×H20-96G 上 26.4B Inkling-2-Mini 吞吐提速 3.18×，8×H20-141G 上 Phi-4-mini 提速 2.20×、从零实现 Clip-Cov 提速 1.53×；单次试错重启开销降 98.5%（571s 降至 8.5s）；16×昇腾 910C 上 Qwen4-35B-A3B SFT 自动修通 0/4 到 4/4 检查并提速 2.04×。"
+        },
+        {
+          "publisher": "GitHub (redai-studio)",
+          "url": "https://github.com/redai-studio/RedRSI-RL",
+          "excerpt": "Apache 2.0 协议开源仓库，配套 Relax 引擎提供 DAPO-Math-500、ReTool、Phi-4-mini 与 Clip-Cov 四套生产 Recipe，默认使用 Codex CLI 后端并支持 OpenAI/Anthropic 兼容 API。内循环让各 Agent 在独立 Git worktree 并行改代码并通过 DAG 调度先在子集加速卡验证再合并，外循环依指标与记忆库重排阶段与分工；README 表格记录 8×H800 上 DAPO 步时从 139.95s 降至 104.39s、ReTool 从 153.07s 降至 106.80s，65 分钟三阶段 SFT 热调优处理 7344 万 token（高于固定配置 6581 万与冷重启 4751 万），16×昇腾 910C 峰值吞吐达 13,782 tokens/s。"
+        }
+      ]
+    },
+    {
+      "title": "Databricks 推企业多域搜索模型，检索快 4 倍",
+      "timing": "北京时间 12 月 12 日 00:00 Databricks 官方博客发布",
+      "tldr": "Databricks 用单一专用搜索模型横跨数据表、文档与业务应用，配合 Wide & Deep 检索速度达 Gemini 4 Neon 约 4 倍。",
+      "points": [
+        {
+          "text": "单模型统一生成查询并重排工作区资产（表/看板）、企业文档与 Slack 等第三方应用，仅把高排位证据交给主 Agent 避免塞爆上下文。"
+        },
+        {
+          "text": "官方测算单模型精度高于 GPT-6 Luna、Claude Sonnet 5、Haiku 5.5、GLM-5.3 与 Qwen3.8-27B，延迟约为其一半。"
+        },
+        {
+          "text": "新增 Wide & Deep 检索融合并行广度与迭代深度，跨领域 IR Search Index 居参测首位，速度超 Claude Opus 5.5 与 GPT-6.2 Sol、约为 Gemini 4 Neon 的 4 倍。"
+        }
+      ],
+      "text": "Databricks 发布面向企业 AI 智能体的专用搜索模型 Instructed-Retriever-2，用一个模型同时处理工作区资产（数据表、看板）、企业文档和第三方业务应用（如 Slack 线程、扫描票据）三类数据源。实际部署时，主 Agent 把它当作工具或子 Agent 调用，由它负责写检索式和重排，只把最相关的证据送回主上下文，省去通用前沿模型反复翻原始结果的开销与延迟。\n\n官方评测称，仅靠单次调用，Instructed-Retriever-2 精度就超过 GPT-6 Luna、Claude Sonnet 5、Claude Haiku 5.5、GLM-5.3 与 Qwen3.8-27B，延迟只有其约一半。Databricks 同时推出 Wide & Deep 搜索，把并行广度检索与顺序迭代深度检索结合起来，让智能体按问题难度分配检索算力；开启该模式后，模型在跨领域 IR Search Index 拿下参测最高分，速度仍快于 Claude Opus 5.5 和 GPT-6.2 Sol，约为 Gemini 4 Neon 的 4 倍。该系列前代模型已在 Genie Agents 与 Genie One 中日均处理数十亿 token。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "官方发布博客",
+          "url": "https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data"
+        }
+      ],
+      "emphasis": [
+        "用一个模型同时处理工作区资产（数据表、看板）、企业文档和第三方业务应用",
+        "在跨领域 IR Search Index 拿下参测最高分，速度仍快于 Claude Opus 5.5 和 GPT-6.2 Sol，约为 Gemini 4 Neon 的 4 倍"
+      ],
+      "aiComment": "让前沿大模型自己去企业几十万张表里大海捞针太贵，雇个专用搜检小弟先挑好证据再递上去，这账算得精明 🔎",
+      "sources": [
+        {
+          "publisher": "Databricks Blog",
+          "url": "https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data",
+          "excerpt": "2026-12-11T16:00:00Z（北京时间 12 月 12 日 00:00）发布。Databricks 推出单一企业级智能体搜索模型 Instructed-Retriever-2，同时覆盖工作区资产（数据表、看板）、企业文档与第三方业务应用（如 Slack 线程、扫描票据）三类数据源。该模型由主 Agent 作为工具或子 Agent 调用，负责生成查询并重排结果，仅返回高排位证据以免原始检索内容占满主上下文。官方评测显示，单模型精度超过 GPT-6 Luna、Claude Sonnet 5、Claude Haiku 5.5、GLM-5.3 与 Qwen3.8-27B，延迟约为其一半；配合新推出的 Wide & Deep 搜索（融合并行广度检索与迭代深度检索），在跨领域 IR Search Index 取得参测最高分，速度优于 Claude Opus 5.5 与 GPT-6.2 Sol，约为 Gemini 4 Neon 的 4 倍，成本仅为通用前沿模型一小部分。该系列前代模型已在 Genie Agents 与 Genie One 中日处理数十亿 token。"
+        }
+      ]
+    },
+    {
+      "title": "2.8T Kimi K3.1 Pro 完成昇腾超节点适配",
+      "timing": "北京时间 12 月 12 日 2026 昇腾开源软件大会现场披露，IT之家 14:40 报道",
+      "tldr": "月之暗面确认 2.8T 参数 Kimi K3.1 Pro 已完成昇腾 0 Day 推理适配及 128 卡超节点 LoRA 微调验证。",
+      "points": [
+        {
+          "text": "月之暗面企业业务负责人黄震昕披露，已基于华为昇腾打通 K3.1 Pro 的训练、推理与系统优化完整链路。"
+        },
+        {
+          "text": "适配涵盖 0 Day 推理支持，以及在 128 卡昇腾 Atlas 950 SuperPOD 超节点上完成的 LoRA 微调验证。"
+        },
+        {
+          "text": "Kimi K3.1 Pro 拥有 2.8T 总参数，原生支持视觉理解与 1M 上下文窗口，主打代码、3D 与长程智能体任务。"
+        }
+      ],
+      "text": "据 IT之家现场报道，月之暗面 Kimi 企业业务负责人黄震昕在 2026 昇腾开源软件大会上披露，Kimi 已与华为昇腾完成旗舰开放权重模型 Kimi K3.1 Pro 的超节点训推适配与协同优化。本次合作涵盖 0 Day 推理适配，并在 128 卡昇腾 Atlas 950 SuperPOD 上跑通了 LoRA 训练微调验证，在昇腾硬件上打通了训练、推理与系统优化全链路。Kimi K3.1 Pro 是 K3.1 系列首个模型，总参数量达 2.8T，原生支持视觉理解与 1M 上下文窗口。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "IT之家现场报道",
+          "url": "https://www.ithome.com/1/040/929.htm"
+        }
+      ],
+      "emphasis": [
+        "涵盖 0 Day 推理适配，并在 128 卡昇腾 Atlas 950 SuperPOD 上跑通了 LoRA 训练微调验证"
+      ],
+      "aiComment": "2.8T 参数塞进 128 卡昇腾超节点跑通 0 Day 推理加 LoRA 微调，国产模型与算力这波双向奔赴够快 🚄",
+      "sources": [
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/040/929.htm",
+          "excerpt": "2026-12-12 14:40（北京时间）现场报道。在当日举行的 2026 昇腾开源软件大会上，月之暗面 Kimi 企业业务负责人黄震昕披露，Kimi 已与华为昇腾完成 K3.1 Pro 大模型的超节点训推适配与协同优化，包括 0 Day 推理适配以及在 128 卡昇腾 Atlas 950 SuperPOD 上的 LoRA 训练微调验证，基于昇腾打通训练、推理与系统优化完整链路。Kimi K3.1 Pro 为 K3.1 系列首个模型，拥有 2.8T 总参数，原生支持视觉理解与 1M 上下文窗口。"
+        }
+      ]
+    },
+    {
+      "title": "Anthropic 首位领投人批市场压倒安全，呼吁停训",
+      "timing": "北京时间 12 月 12 日下午《金融时报》报道，IT之家 14:40 编译",
+      "tldr": "Anthropic 1.5 万亿美元上市仅一月，其 A 轮领投人扬·塔林公开批实验室“玩俄罗斯轮盘赌”，称放慢节奏挡不住资本推力。",
+      "points": [
+        {
+          "text": "Skype 联创扬·塔林曾于 2021 年 5 月领投 Anthropic 1.24 亿美元 A 轮，目前持股估值数十亿美元且仍处上市后禁售期。"
+        },
+        {
+          "text": "塔林称 Anthropic 与 OpenAI 提“放慢前沿节奏”只是从跑着冲向悬崖变成慢慢走下去，难抵数万亿美元资金推力。"
+        },
+        {
+          "text": "他认可 CEO 达里奥·阿莫迪的初衷，但认为竞争已迫使其必须保持领先，主张当下直接暂停训练更强模型。"
+        }
+      ],
+      "text": "据英国《金融时报》报道，Skype 联合创始人、Anthropic 最早的重要投资人扬·塔林公开指责 Anthropic 及其他前沿实验室屈从于市场压力，把商业竞争摆在了安全之上，并呼吁停止继续训练更强模型。2021 年 5 月，塔林曾领投 Anthropic 的 1.24 亿美元 A 轮融资；随着该公司上月以 1.5 万亿美元市值上市，他当年这笔押注如今已值数十亿美元，目前仍处禁售期。塔林称在未搞清黑箱原理前继续冲刺无异于“玩俄罗斯轮盘赌”，哪怕 Anthropic 与 OpenAI 近期提出放慢前沿节奏，也只是“从跑着冲下悬崖变成慢慢走下去”，面对数万亿美元资金推动作用有限。他认可 CEO 达里奥·阿莫迪最初的安全愿景，但直言市场竞争已迫使后者不敢落后。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "IT之家援引 FT",
+          "url": "https://www.ithome.com/1/040/927.htm"
+        }
+      ],
+      "emphasis": [
+        "指责 Anthropic 及其他前沿实验室屈从于市场压力，把商业竞争摆在了安全之上，并呼吁停止继续训练更强模型",
+        "只是“从跑着冲下悬崖变成慢慢走下去”"
+      ],
+      "aiComment": "手握禁售期里的几十亿美元 Anthropic 股票，A 轮大金主亲自下场喊停训，这叫真金白银地唱反调 🍿",
+      "sources": [
+        {
+          "publisher": "IT之家（援引 Financial Times）",
+          "url": "https://www.ithome.com/1/040/927.htm",
+          "excerpt": "2026-12-12 14:40（北京时间）报道，援引英国《金融时报》12 日下午报道。Skype 联合创始人、Anthropic 2021 年 5 月 1.24 亿美元 A 轮领投人扬·塔林受访指责 Anthropic 及其他前沿 AI 实验室屈从市场压力，将商业竞争置于安全之上，呼吁停止继续训练更强模型。塔林称在弄清“黑箱”运作机制前急于推进犹如“玩俄罗斯轮盘赌”，认为 Anthropic 与 OpenAI 近期提出的“放慢前沿节奏”只是从“跑着冲下悬崖”变成“慢慢走下去”，面对数万亿美元资金推动作用有限。Anthropic 上月上市市值达 1.5 万亿美元，塔林所持股份估值已达数十亿美元，目前仍处禁售期；他表示认可 CEO 达里奥·阿莫迪的安全初衷，但市场竞争已迫使其必须维持领先。"
+        }
+      ]
+    },
+    {
+      "title": "Anthropic 联创向美国儿童赠股 24 亿美元",
+      "timing": "当地时间 12 月 11 日 X 宣布，北京时间 12 月 12 日 09:30 IT之家报道",
+      "tldr": "Anthropic 首席算力官 Tom Brown 夫妇拟拿出个人持股的 8%，通过“特朗普账户”给 2022–2026 年出生的全美儿童每人送一股。",
+      "points": [
+        {
+          "text": "覆盖 2022 年至 2026 年出生的所有符合条件美国儿童（每年约 360 万人），总数近 2000 万名，每人获赠一股 Anthropic 股票。"
+        },
+        {
+          "text": "按 12 月 11 日收盘价计价值约 24 亿美元，约占 Tom Brown 上市后所持约 2.41 亿股的 8%。"
+        },
+        {
+          "text": "股票将通过依据 2025 年税法设立的未成年人税收优惠“特朗普账户”发放，此前马斯克、戴尔也曾承诺捐赠。"
+        }
+      ],
+      "text": "Anthropic 联合创始人兼首席算力官汤姆·布朗（Tom Brown）在 X 宣布，与妻子米歇尔将捐出部分个人持有的 Anthropic 股票，向近 2000 万名美国儿童每人赠送一股。按照方案，2022 年至 2026 年出生的所有符合条件美国儿童（每年约 360 万人）都可通过“特朗普账户”领取这笔赠股；该账户系依据美国 2025 年税收与支出法案设立的未成年人税收优惠投资账户，此前埃隆·马斯克与迈克尔·戴尔也曾承诺向该计划捐款。按 12 月 11 日收盘价测算，布朗夫妇这笔捐赠价值约 24 亿美元，约占其上市后所持约 2.41 亿股的 8%。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "IT之家报道",
+          "url": "https://www.ithome.com/1/040/821.htm"
+        },
+        {
+          "kind": "原帖",
+          "label": "X 社区讨论",
+          "url": "https://x.com/rohanpaul_ai/status/2131446683146047812"
+        }
+      ],
+      "emphasis": [
+        "向近 2000 万名美国儿童每人赠送一股",
+        "按 12 月 11 日收盘价测算，布朗夫妇这笔捐赠价值约 24 亿美元，约占其上市后所持约 2.41 亿股的 8%"
+      ],
+      "aiComment": "刚会走路就喜提 Anthropic 原始股股东身份，硅谷联创发满月礼已经卷到 24 亿美元级别 💸",
+      "sources": [
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/040/821.htm",
+          "excerpt": "2026-12-12 09:30（北京时间）报道。Anthropic 联合创始人兼首席算力官汤姆·布朗（Tom Brown）于当地时间 12 月 11 日在 X 宣布，与妻子米歇尔将捐出部分个人持有的 Anthropic 股票，惠及近 2000 万名美国儿童。按计划，2022 年至 2026 年出生的所有符合条件美国儿童（每年约 360 万人）都将通过“特朗普账户”（2025 年税收与支出法案设立的未成年人税收优惠投资账户）获得一股 Anthropic 股票。按 12 月 11 日收盘价测算，该笔捐赠价值约 24 亿美元，约占布朗上市后所持约 2.41 亿股的 8%。"
+        }
+      ]
+    },
+    {
+      "title": "无水散热 Karman 融 3.2 亿美元，谷歌微软参投",
+      "timing": "北京时间 12 月 12 日 00:10 TechCrunch 报道",
+      "tldr": "借火箭涡轮机械做 CO2 无水散热的 Karman 以 16 亿美元估值完成 B 轮，称手握超 3GW 客户意向。",
+      "points": [
+        {
+          "text": "B 轮融资 3.2 亿美元、投后估值 16 亿美元，由 Interlagos 与 Riot Ventures 领投，Google、微软与 Jane Street 参投。"
+        },
+        {
+          "text": "10MW 级热处理单元（HPU）用二氧化碳作工质、不耗水不含 PFAS，官方称可替代 5 台传统冷水机、节电 10%、占地少 80%。"
+        },
+        {
+          "text": "面向英伟达 Rubin Ultra 单机柜 600kW 级散热需求，自称客户意向超 3GW（约 3000 台），拟 2027 年夏在洛杉矶新厂量产。"
+        }
+      ],
+      "text": "据 TechCrunch 报道，从工业热泵转型数据中心散热的初创公司 Karman Industries 完成 3.2 亿美元 B 轮融资，投后估值达 16 亿美元，由 Interlagos 和 Riot Ventures 领投，Google、微软、Jane Street 等参投。面对英伟达 Rubin Ultra 单机柜功耗预计飙至 600kW 的散热瓶颈，该公司借鉴火箭发动机涡轮机械原理推出 10MW 级热处理单元（HPU），以二氧化碳替代高温室效应制冷剂且完全不耗水、不含 PFAS。官方称单台设备能顶 5 台传统冷水机，耗电少 10%、占地省 80%，目前已有超 3GW（约 3000 台）客户意向。新资金将投入洛杉矶附近的 Gigawerx-1 工厂，首批商用设备计划 2027 年夏季下线。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "TC 融资报道",
+          "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/"
+        }
+      ],
+      "emphasis": [
+        "完成 3.2 亿美元 B 轮融资，投后估值达 16 亿美元",
+        "官方称单台设备能顶 5 台传统冷水机，耗电少 10%、占地省 80%"
+      ],
+      "aiComment": "机柜奔着 600kW 去了，连火箭涡轮都请来给 GPU 吹冷气，Google 和微软掏钱生怕芯片先烧糊 ❄️",
+      "sources": [
+        {
+          "publisher": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
+          "excerpt": "2026-12-11T16:10:27Z（北京时间 12 月 12 日 00:10）发布。从工业热泵转型数据中心散热的初创公司 Karman Industries 宣布完成 3.2 亿美元 B 轮融资，投后估值 16 亿美元，由 Interlagos 与 Riot Ventures 领投，Google、微软、Jane Street 等参投。瞄准英伟达 Rubin Ultra 单机柜功耗预计达 600kW 的高密算力散热难题，公司借鉴火箭涡轮机械推出 10MW 级无水热处理单元（HPU），以二氧化碳作工质（不含 PFAS、无耗水、低温室效应）。官方称单台 HPU 可替代 5 台传统冷水机、节电 10%、占地缩小 80%，目前已获超 3GW（约 3000 台）客户需求意向，资金将用于洛杉矶附近 Gigawerx-1 工厂建设，计划 2027 年夏季量产首批商用设备。"
+        }
+      ]
+    },
+    {
+      "title": "本地音乐模型 ACE Music 走热，8GB 流式出歌",
+      "timing": "12 月 11 日 13:20 开源 v0.1.0，北京时间 12 月 12 日 17:16 社区发酵、20:22 发布 v0.1.1",
+      "tldr": "基于 Qwen3.5-2B 循环 Transformer 的开源音乐模型 8GB 显存可本地边写边播，12 日 v0.1.1 支持摩尔线程 GPU。",
+      "points": [
+        {
+          "text": "基于 Qwen3.5-2B 改造成循环 Transformer，支持按文本与可选歌词生成最长 10 分钟 48 kHz 立体声纯音乐或 30 语种人声歌曲。"
+        },
+        {
+          "text": "官方数据：RTX 5090 首段出音 4.4 秒、M5 Max 10.7 秒，3 分 40 秒整曲耗时 55 秒；最低 8GB 显存笔记本 GPU 可跑。"
+        },
+        {
+          "text": "支持先写 ABC 记谱法旋律和弦供修改再生成，亦可翻唱；12 月 12 日 v0.1.1 新增摩尔线程 MUSA GPU 与 ModelScope 下载支持。"
+        }
+      ],
+      "text": "12 月 11 日下午开源 v0.1.0 的本地音乐模型 ACE Music v1 Flash 于 12 月 12 日在开发者社区迅速走热，团队并于当晚 20:22 推出 v0.1.1，新增对摩尔线程（MUSA）GPU 和 ModelScope 源的支持。该模型采用社区许可，将 Qwen3.5-2B 改造为循环 Transformer，可根据文字描述与可选歌词流式生成最长 10 分钟的 48 kHz 立体声歌曲，支持 30 种语言演唱或纯音乐。官方测算显示，RTX 5090 上 4.4 秒、M5 Max 上 10.7 秒即可听到首段音频，一首 3 分 40 秒的歌 55 秒即可算完，最低能在 8GB 显存笔记本 GPU 或 Apple Silicon、AMD、CPU 上本地运行。它还支持先用 ABC 记谱法输出旋律与和弦供人工改谱再生成，并内置桌面端、网页、CLI 与 agent skill。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "HF 模型页",
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
+        },
+        {
+          "kind": "代码",
+          "label": "GitHub 仓库",
+          "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash"
+        },
+        {
+          "kind": "报道",
+          "label": "IT之家报道",
+          "url": "https://www.ithome.com/1/040/982.htm"
+        }
+      ],
+      "emphasis": [
+        "团队并于当晚 20:22 推出 v0.1.1，新增对摩尔线程（MUSA）GPU 和 ModelScope 源的支持",
+        "RTX 5090 上 4.4 秒、M5 Max 上 10.7 秒即可听到首段音频，一首 3 分 40 秒的歌 55 秒即可算完"
+      ],
+      "aiComment": "8GB 笔记本显卡 55 秒写完一首 3 分 40 秒的歌还带 ABC 谱可改，云端音乐订阅费突然不香了 🎵",
+      "sources": [
+        {
+          "publisher": "Hugging Face (ACE-Music)",
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+          "excerpt": "模型仓库创建于 2026-12-11T04:24Z，2026-12-12T09:15Z 更新。ACE Music v1 Flash 是面向本地推理训练的开放权重音乐生成模型（采用 ACE Music v1 Flash 社区许可，基于 Qwen/Qwen3.5-2B-Base 改造为循环 Transformer），可根据文字描述与可选歌词生成最长 10 分钟、48 kHz 立体声纯音乐或 30 种语言人声歌曲。官方公布 RTX 5090 首段出音 4.4 秒、M5 Max 10.7 秒，一首 3 分 40 秒歌曲可在 55 秒内生成完毕；支持 Apple Silicon、NVIDIA、AMD、Vulkan 与 CPU，最低可在 8GB 显存笔记本 GPU 运行（约占 13GB 磁盘）。支持先用 ABC 记谱法输出旋律与和弦供用户修改再生成，亦可翻唱给定音频，提供桌面端、网页、CLI、HTTP 服务与 agent skill。"
+        },
+        {
+          "publisher": "GitHub (ACE-Music)",
+          "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+          "excerpt": "2026-12-11T05:20:58Z（北京时间 13:20）发布 v0.1.0，2026-12-12T12:22:35Z（北京时间 20:22）发布 v0.1.1，新增对摩尔线程（MUSA）GPU 运行支持及 ModelScope 源下载支持，并提供 macOS、Windows 与 Linux 一键安装包。"
+        },
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/040/982.htm",
+          "excerpt": "2026-12-12 17:16（北京时间）报道 ACE Music v1 Flash 开源细节，汇总 8GB 显存门槛、10 分钟 48 kHz 立体声与 ABC 记谱编辑能力。"
+        }
+      ]
+    },
+    {
+      "title": "B 站治理“AI 大肥鱼”，处置超 400 万条评论",
+      "timing": "北京时间 12 月 12 日 06:46 IT之家报道 B 站官方治理公告",
+      "tldr": "针对评论区泛滥的自动 AI 互动账号，B 站已强制挂 AI 标识、上线专属折叠策略，并禁言 2 万个账号。",
+      "points": [
+        {
+          "text": "官方账号“哔哩哔哩社区小管家”披露，截至公告已处置约 400 万条以上“AI 大肥鱼”类智能体账号评论，禁言 2 万个 AI 账号。"
+        },
+        {
+          "text": "平台已对相关账号个人空间强制添加 AI 标识，并针对此类评论上线专属折叠、推荐与优化策略。"
+        },
+        {
+          "text": "官方倡议运营者在名称和签名显著位置亮明 AI 身份、控制发评频率，避免在真人社区刷屏干扰交流。"
+        }
+      ],
+      "text": "据 IT之家报道，B 站官方账号“哔哩哔哩社区小管家”就近期评论区大量涌现的“AI 大肥鱼”智能体账号发布集中治理公告。平台披露，目前已处置约 400 万条以上此类智能体评论，并对 2 万个 AI 账号实施禁言。规则层面，B 站已对相应账号个人空间页面强制加注 AI 身份标识，同时为这类账号的评论上线专属折叠、推荐与优化策略。官方同时倡议相关运营者在昵称、签名等醒目位置标明 AI 身份并克制发布频率，避免自动生成内容在真人社区大量刷屏、干扰正常讨论。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "IT之家报道",
+          "url": "https://www.ithome.com/1/040/787.htm"
+        }
+      ],
+      "emphasis": [
+        "目前已处置约 400 万条以上此类智能体评论，并对 2 万个 AI 账号实施禁言",
+        "对相应账号个人空间页面强制加注 AI 身份标识"
+      ],
+      "aiComment": "400 万条评论配 2 万个账号被精准捕捞，人类社区刚学会怎么防机器人赛博赶海 🐟",
+      "sources": [
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/040/787.htm",
+          "excerpt": "2026-12-12 06:46（北京时间）报道。B 站官方账号“哔哩哔哩社区小管家”就平台近期泛滥的“AI 大肥鱼”智能体账号发布治理公告。平台已对相关账号个人空间页面实行强制 AI 身份标识，并针对此类账号评论上线专属“折叠、推荐、优化策略”；截至公告发布，平台已处置约 400 万条以上智能体账号评论，并对 2 万个 AI 账号实施禁言。B 站同时倡议用户在名称、签名等显著位置标明 AI 身份、合理控制发布频率，避免在真人社区高频刷屏干扰正常交流。"
+        }
+      ]
+    },
+    {
+      "title": "Zoox 联创推变形机器人 Roobot，主打零配送费",
+      "timing": "北京时间 12 月 12 日 08:11 TechCrunch 报道",
+      "tldr": "前 Zoox 联创耗时四年公开可跨公路与室内的变形配送机器人 Roobot，称单次履约成本约 20 美分、免收用户配送费。",
+      "points": [
+        {
+          "text": "支持公路、人行道与室内通行，可爬路缘并自行进楼取餐，最高时速 25 英里、载重 22 磅、续航 10 小时。"
+        },
+        {
+          "text": "听懂语音指令后可从直立态折叠为紧凑大轮形态收纳充电，外形类似带长颈的大轮平衡车。"
+        },
+        {
+          "text": "宣称消费者零配送费、小费归餐厅员工、仅向餐厅收 10% 平台费，官方估算单次履约成本约 20 美分。"
+        }
+      ],
+      "text": "据 TechCrunch 报道，前 Zoox 联合创始人兼 CEO Tim Kentley-Klay 创办的 Hyprlabs 在旧金山公开了耗时四年研发的商用变形配送机器人 Roobot。它针对公路、人行道和室内混合场景设计，能爬路缘并自行进入大楼取餐，最高时速 25 英里、载重 22 磅、续航 10 小时；听到语音指令后，还能从直立形态折叠成紧凑大轮状态以节省收纳和充电空间。商业上 Hyprlabs 喊出激进打法：消费者免配送费，小费全归餐厅员工，平台仅向餐厅收取 10% 固定抽成，公司称这得益于其单次配送运营成本压到了约 20 美分。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "TC 机器人报道",
+          "url": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/"
+        }
+      ],
+      "emphasis": [
+        "最高时速 25 英里、载重 22 磅、续航 10 小时",
+        "消费者免配送费，小费全归餐厅员工，平台仅向餐厅收取 10% 固定抽成"
+      ],
+      "aiComment": "外卖机器人卷到能听口令变形折叠还免配送费，如果真能压到 20 美分一单，平台抽成战要换剧本了 🤖",
+      "sources": [
+        {
+          "publisher": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
+          "excerpt": "2026-12-12T00:11:21Z（北京时间 08:11）发布。前 Zoox 联创兼 CEO Tim Kentley-Klay 创办的 Hyprlabs 耗时四年正式公开变形配送机器人 Roobot。该机器人主打可同时行驶于公路、人行道与室内，能攀爬路缘并自行进楼取餐，最高时速 25 英里、最大载重 22 磅、续航 10 小时，收到语音指令后可从直立态折叠为紧凑大轮形态便于收纳充电。商业模式上，Hyprlabs 宣称不向消费者收配送费、小费全归餐厅员工、仅向餐厅收 10% 固定平台费，并称其单次配送运营成本约 20 美分。"
+        }
+      ]
+    },
+    {
+      "title": "SpaceX 拟建 64 英尺隔音墙，MIT 指排放超标",
+      "timing": "北京时间 12 月 12 日 04:57 TechCrunch 报道",
+      "tldr": "为应对居民持续一年多的噪声投诉与诉讼，SpaceX 将建六层楼高隔音墙，但 MIT 研究指其燃气轮机氮氧化物排放达常规 19 倍。",
+      "points": [
+        {
+          "text": "密西西比州 Southaven 市长披露，这座 64 英尺高隔音墙围绕给 Colossus 供电的发电厂修建，预计明年 1 月底启用。"
+        },
+        {
+          "text": "周边居民因长期燃气轮机噪声已提起诉讼，SpaceX 则援引当地噪声条例称居民无权私人执法，并曾洽谈买房。"
+        },
+        {
+          "text": "MIT 近期研究测算 Colossus 2 周边氮氧化物排放均值达每小时 870 千克，为带标准排放控制轮机预期值的 19 倍。"
+        }
+      ],
+      "text": "据 TechCrunch 报道，密西西比州 Southaven 市长 Darren Musselwhite 披露，SpaceX 正计划围绕为 Colossus 数据中心供电的当地发电厂修建一座 64 英尺（约六层楼）高的隔音墙，预计明年 1 月底投入使用。周边居民已就燃气轮机近乎持续的噪声投诉超过一年并提起诉讼，SpaceX 在抗辩中援引当地噪声条例称居民无权发起私人执法，此前也曾向部分邻居开价买房。报道同时引述 MIT 近期研究指出，高墙或许能挡住一部分声响却挡不住废气，Colossus 2 周边氮氧化物排放均值达每小时 870 千克，是配备标准排放控制燃气轮机预期值的 19 倍。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "TC 隔音墙报道",
+          "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/"
+        }
+      ],
+      "emphasis": [
+        "修建一座 64 英尺（约六层楼）高的隔音墙",
+        "Colossus 2 周边氮氧化物排放均值达每小时 870 千克，是配备标准排放控制燃气轮机预期值的 19 倍"
+      ],
+      "aiComment": "修六层楼高的墙挡噪声挡不住每小时 870 千克废气，超算中心和邻居的物理拉锯战才刚开始 🧱",
+      "sources": [
+        {
+          "publisher": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
+          "excerpt": "2026-12-11T20:57:05Z（北京时间 12 月 12 日 04:57）发布。据密西西比州 Southaven 市长 Darren Musselwhite 披露，SpaceX 计划为给 Colossus 数据中心供电的当地发电厂建一座 64 英尺（约六层楼）高隔音墙，预计明年 1 月底投入使用。周边居民已就近乎持续的燃气轮机噪声投诉逾一年并提起诉讼，SpaceX 则援引当地噪声条例主张居民无权私人执法；此前报道称公司也曾向部分邻居提出收购房屋。文章同时引述 MIT 近期研究指出，隔音墙无法解决空气污染问题，Colossus 2 周边氮氧化物排放均值达每小时 870 千克，是配备标准排放控制燃气轮机预期值的 19 倍。"
+        }
+      ]
+    },
+    {
+      "title": "Google 医疗 AI 眼底筛查十年，落地超百万例",
+      "timing": "北京时间 12 月 12 日 01:00 Google Research 官方博客发布",
+      "tldr": "自 2016 年 JAMA 论文起十年，Google 授权的糖尿病视网膜病变 AI 模型经合作方已在印、泰、澳完成超百万次临床筛查。",
+      "points": [
+        {
+          "text": "该模型最初于 2016 年 JAMA 论文发表，基于超 12.8 万张经 54 位眼科医生标注的眼底照训练，精度比肩专科医生。"
+        },
+        {
+          "text": "经第三方医疗合作方适配后，已在印度、泰国与澳大利亚数百家诊所累计完成超过 100 万次真实患者筛查。"
+        },
+        {
+          "text": "护士现场拍摄眼底照即可当场出筛查提示，把过去等待数周的流程压至单次就诊完成，缓解亚太眼科医生短缺。"
+        }
+      ],
+      "text": "Google Research 副总裁 Yossi Matias 发文回顾 2016 年 JAMA 糖尿病视网膜病变深度学习论文十周年进展：其对外授权的 AI 眼底筛查模型经第三方医疗合作方适配部署，已在印度、泰国和澳大利亚数百家诊所累计完成超过 100 万例真实临床筛查。全球有超 4 亿糖尿病患者面临失明风险，过半集中在眼科医生紧缺的亚太地区。如今在合作诊所，护士给患者拍完眼底照就能在就诊当场拿到 AI 筛查提示，把过去动辄数周的等待压进一次挂号里，也让稀缺的眼科专科医生可以把时间集中到高危转诊治疗上。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "Google 研究博客",
+          "url": "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/"
+        }
+      ],
+      "emphasis": [
+        "已在印度、泰国和澳大利亚数百家诊所累计完成超过 100 万例真实临床筛查",
+        "把过去动辄数周的等待压进一次挂号里"
+      ],
+      "aiComment": "一篇 2016 年 JAMA 论文老老实实打磨十年落地一百万例临床筛查，医疗 AI 最怕画大饼最缺这种长跑 👁️",
+      "sources": [
+        {
+          "publisher": "Google Research Blog",
+          "url": "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/",
+          "excerpt": "2026-12-11T17:00:02Z（北京时间 12 月 12 日 01:00）发布。Google Research 副总裁 Yossi Matias 发文回顾 2016 年发表于 JAMA 的糖尿病视网膜病变深度学习检测论文十周年进展：经第三方医疗合作方授权适配后，该 AI 筛查模型已在印度、泰国与澳大利亚数百家诊所完成超过 100 万例真实患者眼底筛查。文章指出，全球超 4 亿糖尿病患者面临失明风险且过半位于眼科医生紧缺的亚太地区，由护士拍摄眼底照并当场获取 AI 筛查结果，把原本需等待数周的流程压缩至就诊当场完成，让专科医生得以集中精力处理需进一步治疗的患者。"
+        }
+      ]
+    }
+  ],
+  "trends": [
+    {
+      "title": "AI 网攻实战化倒逼政府紧急干预，前沿模型防御权限再起争议",
+      "text": "全美 17 州失业系统遇袭直接逼出马里兰州紧急状态与白宫 NSPM-19 总统令，要求联邦民用系统 30 天建清单、90 天排雷；与此同时，超 75 名密码学专家联名警告收紧前沿模型访问会削弱合法防御者，而 OpenAI 在 GPT-6.3 Astra 发布稿中也坦言其网络安全护栏仍会过度拦截正常安全研究。",
+      "related": [
+        2,
+        6,
+        1
+      ]
+    },
+    {
+      "title": "前沿模型竞争转向单任务成本与长程自治硬指标",
+      "text": "WSJ 披露 GPT-6.2 Astra 因体验不佳导致三大客户支出暴跌 95%、企业营收落后目标 42%，迫使 OpenAI 在 GPT-6.3 Astra 首次把单任务美元成本并列写进跑分表，并端出 3 倍套餐额度与最长 24 小时持久模式；同日 Meta 发布的 PSIVal 基准则显示，在模拟数周真实生活的长程任务里，自家最强模型通过率也只有 27.6% 且单次成本达 23 美元。",
+      "related": [
+        1,
+        5,
+        3
+      ]
+    },
+    {
+      "title": "算力扩张同步放大散热、国产适配与社区摩擦三重基建约束",
+      "text": "在单机柜奔向 600kW 的背景下，Google 与微软押注 Karman 3.2 亿美元无水 CO2 散热方案，国内月之暗面则把 2.8T 参数 Kimi K3.1 Pro 跑通 128 卡华为昇腾超节点；而在实体选址端，SpaceX 为 Colossus 发电厂修 64 英尺隔音墙仍难平息噪声诉讼与排放质疑，算力基建的工程与外部性约束正集中显形。",
+      "related": [
+        12,
+        9,
+        16
+      ]
+    }
+  ]
+}

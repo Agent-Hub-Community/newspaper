@@ -1,0 +1,407 @@
+{
+  "date": "2026-12-13",
+  "title": "OpenAI甩12篇“外星”数学稿，Agent算起成本账",
+  "intro": "OpenAI 凌晨放出含扩展黎曼与 abc 猜想的 12 篇数学新稿，MIT 机检过关却被称像外星数学。工程侧都在算细账：Astra 冲上榜单第二，MiniMax 把 DeepSeek Flash 装进自家套餐。",
+  "stories": [
+    {
+      "title": "OpenAI发12篇数学稿，过MIT机检被称“外星数学”",
+      "timing": "北京时间 12 月 13 日 01:28 合入 openai/math，同日 05:00–05:39 MIT 发布 Lean 核查结果，16:23 数学界发表长评",
+      "tldr": "OpenAI 放出 12 篇内部模型数学新稿，MIT 核查通过 ERH 全部 Lean 机检，但学者直呼路径极难读懂。",
+      "points": [
+        {
+          "text": "12 篇手稿分属超越数论、丢番图问题与扩展黎曼猜想三族，涵盖 Schanuel、Mumford–Tate、Vojta、abc 与所有数域 Dedekind zeta 函数。"
+        },
+        {
+          "text": "MIT 数学家 Andrew Sutherland 复核 19.9 万行 ERH Lean 代码全部通过，仅依赖三项标准公理；abc 四项挑战过三项，一项因辅助证明项差异未过 comparator。"
+        },
+        {
+          "text": "伦敦玛丽女王大学教授 Abhishek Saha 称约 150 页 ERH 稿依托 AI 自创的“算术张量几何”，读起来像“超人类 AI 的迷幻梦境”。"
+        }
+      ],
+      "text": "OpenAI 向公开仓库 openai/math 合入 12 篇未公开内部模型生成的数学手稿，声称给出所有数域扩展黎曼猜想（ERH，含经典黎曼猜想）、abc 猜想显式上界及 Schanuel 猜想等难题的证明，并标注这些内容属原始研究数据，归属与优先权交由数学界评判。MIT 数学家 Andrew Sutherland 随后在无网沙箱中用 Lean v4.34.1 独立复核：ERH 涉及 1,081 个模块、199,784 行代码，全部通过内核重放且仅依赖三项标准公理；abc 猜想的 248,201 行代码四项挑战过三项，仅 MinimalFourTermException 因一处辅助类型类实例证明项不同未过 comparator。Sutherland 提醒机检只核对形式化陈述本身，不代表论文主张已获同行背书。伦敦玛丽女王大学数论教授 Abhishek Saha 读后坦言，约 150 页的 ERH 手稿依托另外两篇超 300 页 AI 预印本搭建的“算术张量几何”，几乎不像人类数学，读起来像超人类 AI 构想出的迷幻梦境。",
+      "links": [
+        {
+          "kind": "代码",
+          "label": "OpenAI 数学仓库",
+          "url": "https://github.com/openai/math/blob/main/history.md"
+        },
+        {
+          "kind": "原帖",
+          "label": "MIT 形式化核查页",
+          "url": "https://math.mit.edu/~drew/erh/"
+        },
+        {
+          "kind": "原帖",
+          "label": "Saha 评述原帖",
+          "url": "https://x.com/ObhishekSaha/status/2132028542888071474"
+        }
+      ],
+      "emphasis": [
+        "声称给出所有数域扩展黎曼猜想（ERH，含经典黎曼猜想）、abc 猜想显式上界及 Schanuel 猜想等难题的证明",
+        "ERH 涉及 1,081 个模块、199,784 行代码，全部通过内核重放且仅依赖三项标准公理",
+        "读起来像超人类 AI 构想出的迷幻梦境"
+      ],
+      "aiComment": "AI 用自己发明的算术张量几何证完黎曼猜想，编译器秒过，人类数学家在十小时航班上CPU干烧了 🫠",
+      "sources": [
+        {
+          "publisher": "OpenAI GitHub (openai/math)",
+          "url": "https://github.com/openai/math/blob/main/history.md",
+          "excerpt": "2026-12-12T16:59:06Z 提交、17:28:30Z 合入 PR #8（commit 0a7d702ba75d，北京时间 12 月 13 日 00:59–01:28）。OpenAI 向 openai/math 公开仓库新增 12 篇由未命名内部模型生成的数学手稿及配套 Lean 形式化，归入 3 个族系：1）族 382 超越数论（8 篇），在 11 月 24 日围绕计算复杂度提出的“张量欧氏几何”基础上发展出“算术张量几何”（arithmetic tensor geometry），涵盖 Schanuel 猜想、阿贝尔簇 Mumford–Tate 猜想、奇 zeta 值代数独立性、Leopoldt 与 Gross–Kuz'min 猜想及 p-adic Schanuel 猜想；2）族 383 丢番图问题（3 篇），给出整数三元组 abc 猜想显式上界、Vojta 截断高度不等式（含强 Bombieri–Lang 应用）及混合志村簇有效 Zilber–Pink 结果；3）族 384（1 篇）声称证明所有数域 Dedekind zeta 函数的扩展黎曼猜想（ERH），特例包含经典黎曼猜想、原始 Dirichlet 特征广义黎曼猜想及 Hecke/Artin L 函数。OpenAI 在 README 明确声明这些手稿属于原始研究数据而非打磨完成的学术论文，归属与优先权完全交由数"
+        },
+        {
+          "publisher": "Andrew Sutherland (MIT)",
+          "url": "https://math.mit.edu/~drew/erh/",
+          "excerpt": "2026-12-12 21:00 UTC（北京时间 12 月 13 日 05:00）更新。MIT 数学家 Andrew Sutherland 借助 Claude Code，在 192 核 AWS（AMD EPYC 9R45）无网沙箱中基于 Lean v4.34.1 与 Mathlib d13f23b7 独立复核 openai/math commit 0a7d702ba75d 里的 ERH 证明（共 1,081 个模块、199,784 行 Lean 代码）。ExtendedRiemannHypothesis 与 HeckeArtin 两项挑战全部通过编译、leanchecker 与 lean4lean 全模块重放，全部 5 条定理仅依赖 Lean 标准公理（propext、Classical.choice、Quot.sound），Mathlib 字节级一致。Sutherland 特别注明，检查仅验证 OpenAI 挑战文件中的形式化陈述，至于这些陈述是否与论文主张完全对应仍是独立问题，并未由机检定论。"
+        },
+        {
+          "publisher": "Andrew Sutherland (MIT)",
+          "url": "https://math.mit.edu/~drew/abc/",
+          "excerpt": "2026-12-12 21:39 UTC（北京时间 12 月 13 日 05:39）更新。Sutherland 同步复核族 383 abc 猜想的 Lean 证明（1,189 个模块、248,201 行 Lean 代码）。4 项挑战中 ClassicalABC、EffectiveABC 与 SharpHigherABC 全部通过；MinimalFourTermException 通过了 Lean 默认与严格内核检查，但在 lake comparator（Lean v4.36.0）与独立 Comparator v4.34.0 中未通过，原因是辅助类型类实例 instIsPrimePolyIdeal 的陈述一致但挑战文件与解答文件生成的证明项不同（7,881 字符对 7,688 字符）。"
+        },
+        {
+          "publisher": "Abhishek Saha (X)",
+          "url": "https://x.com/ObhishekSaha/status/2132028542888071474",
+          "excerpt": "2026-12-13T08:23:10Z（北京时间 12 月 13 日 16:23）发布，获 2,695 赞、37.4 万浏览。伦敦玛丽女王大学数论教授 Abhishek Saha 表示，自己在 10 小时航程中研读了这份约 150 页的 ERH 预印本，但它高度依赖另外两篇同样由 AI 生成的预印本（一篇超 200 页、一篇超 100 页）。与 Levent Alpöge 借助 Claude 在人类熟知的数论分支中穿梭不同，OpenAI 证明诉诸一套模型在研究计算复杂度论文时发展出的“算术张量几何”，读起来像“超人类 AI 构想出的迷幻梦境”，几乎看不出传统人类数学的影子。"
+        }
+      ]
+    },
+    {
+      "title": "GPT-6.3首登Agent Arena第二，均价4美元",
+      "timing": "北京时间 12 月 13 日 02:12 OpenAI 披露降速，04:10–06:48 Arena 公布榜单与成本，04:17 Perplexity 上线",
+      "tldr": "GPT-6.3 Astra 首登 Agent Arena 第二、单任务均价 4 美元并上线 Perplexity，订阅端已因流量激增降速。",
+      "points": [
+        {
+          "text": "Agent Arena 基于 3,400 次真实会话给 GPT-6.3 Astra（Max）打出 1,385 分，排名较 6.2 从第 13 跃升至第 2，距榜首 Claude Fable 5.2 仅差 46 分。"
+        },
+        {
+          "text": "Arena 统计其单任务中位 API 成本 4.00 美元，比 Fable 5.2（10.99 美元）省 64%；叠加 3 倍额度后，估算 200 美元 Pro 套餐月跑任务数从 982 升至 2,650。"
+        },
+        {
+          "text": "Perplexity 及 Computer 已向 Max 订阅开放该模型，官方 WANDR 基准得分 84.6%、单任务 3.13 美元；OpenAI 称订阅端因涌入过猛轻微降速，API 正常。"
+        }
+      ],
+      "text": "发布次日，GPT-6.3 Astra 迎来首批第三方实测与生态落地。Arena 基于全球社区 3,400 次真实长程智能体会话公布榜单，GPT-6.3 Astra（Max）以 1,385 分空降 Agent Arena Index 第二，较前代 GPT-6.2 Astra 暴涨 154 分（第 13 升至第 2），超越 Claude Opus 5.5（1,361 分）与 Gemini 4 Neon（1,318 分），仅落后榜首 Claude Fable 5.2（Max）46 分。按 Arena 统计，其单任务中位 API 成本为 4.00 美元，比 Fable 5.2 的 10.99 美元便宜 64%，叠加订阅额度翻三倍后，200 美元 ChatGPT Pro 套餐估算月可用任务数升至 2,650 次。同日，Perplexity 宣布全端 Max 订阅上线该模型，官方称其在内部 WANDR 基准拿到 84.6%、单任务 3.13 美元。需求涌入也迅速拉满算力，OpenAI Codex 负责人 Thibault Sottiaux 发文称采纳增速前所未见，订阅端默认与快速档位均出现轻微降速，API 暂未受影响。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "Arena 榜单原帖",
+          "url": "https://x.com/arena/status/2131844160198148415"
+        },
+        {
+          "kind": "原帖",
+          "label": "Perplexity",
+          "url": "https://x.com/perplexity_ai/status/2131846009944994275"
+        },
+        {
+          "kind": "原帖",
+          "label": "Tibo 降速说明",
+          "url": "https://x.com/thsottiaux/status/2131814510151516209"
+        }
+      ],
+      "emphasis": [
+        "GPT-6.3 Astra（Max）以 1,385 分空降 Agent Arena Index 第二",
+        "单任务中位 API 成本为 4.00 美元，比 Fable 5.2 的 10.99 美元便宜 64%",
+        "订阅端默认与快速档位均出现轻微降速，API 暂未受影响"
+      ],
+      "aiComment": "刚吹完 200 刀套餐能干 2650 趟活，订阅端就被白嫖党冲到限速，OpenAI 机房又要连夜拉闸倒腾卡了 🔥",
+      "sources": [
+        {
+          "publisher": "Arena (X)",
+          "url": "https://x.com/arena/status/2131844160198148415",
+          "excerpt": "2026-12-12T20:10:30Z（北京时间 12 月 13 日 04:10）发布。基于全球社区 3,400 次真实长程智能体会话，OpenAI GPT-6.3 Astra（Max）首登 Agent Arena Index 总榜第 2 名，得分 1,385 分，较前代 GPT-6.2 Astra 暴涨 154 分（排名从第 13 跃升至第 2），超越 Claude Opus 5.5（1,361 分）与 Gemini 4 Neon（1,318 分），将与榜首 Claude Fable 5.2 的分差从 200 分缩小至 46 分。"
+        },
+        {
+          "publisher": "Arena (X)",
+          "url": "https://x.com/arena/status/2131844166997233745",
+          "excerpt": "2026-12-12T20:10:31Z（北京时间 12 月 13 日 04:10）发布。Agent Arena 成本对比显示，GPT-6.3 Astra（Max）单任务中位 API 成本为 4.00 美元（较 GPT-6.2 Astra 的 3.60 美元高约 11%），比第 1 名 Claude Fable 5.2（10.99 美元）便宜 64%，比第 3 名 Claude Opus 5.5（7.93 美元）便宜 50%，比 GPT-6 Astra（6.72 美元）便宜 40%。"
+        },
+        {
+          "publisher": "Arena (X)",
+          "url": "https://x.com/arena/status/2131883829619290542",
+          "excerpt": "2026-12-12T22:48:08Z（北京时间 12 月 13 日 06:48）发布。结合 Agent Arena 实测数据与 SemiAnalysis 对 API 等效额度的估算，以及 OpenAI 将订阅包含用量提升至 3 倍的调整，Arena 估算 200 美元/月的 ChatGPT Pro 套餐每月可执行约 2,650 次 GPT-6.3 Astra 任务（GPT-6.2 Astra 为 982 次），等效单任务订阅成本下降 63%。"
+        },
+        {
+          "publisher": "Perplexity (X)",
+          "url": "https://x.com/perplexity_ai/status/2131846009944994275",
+          "excerpt": "2026-12-12T20:17:51Z（北京时间 12 月 13 日 04:17）发布。Perplexity 宣布 GPT-6.3 Astra 正式上线 Perplexity 与 Perplexity Computer，向网页、移动端与桌面端的 Max 及 Enterprise Max 订阅用户开放。官方公布其在内部 WANDR 基准上得分 84.6%，单任务成本 3.13 美元，较 GPT-6.2 Astra 提升 6.7 个百分点且成本不到一半。"
+        },
+        {
+          "publisher": "Thibault Sottiaux (OpenAI, X)",
+          "url": "https://x.com/thsottiaux/status/2131814510151516209",
+          "excerpt": "2026-12-12T18:12:41Z（北京时间 12 月 13 日 02:12）发布。OpenAI Codex 负责人 Thibault Sottiaux（Tibo）表示，从未见过哪款模型采纳速度涨得这么快，原本应回落的流量仍在持续攀升，导致订阅套餐的默认与快速档位均出现轻微降速，团队正紧急调度算力修复；API 端未受影响。"
+        }
+      ]
+    },
+    {
+      "title": "MiniMax上线DeepSeek Flash，省72%",
+      "timing": "北京时间 12 月 13 日 16:34 公布并面向 M Plan 全档位上线",
+      "tldr": "MiniMax 在 M Plan 全档位上线自部署 DeepSeek-V4.1-Flash，M4 统筹加 Flash 执行可省 72% 成本。",
+      "points": [
+        {
+          "text": "面向 M Plan 全档位开放，支持 MiniMax Code 及任意兼容 Agent 工具调用，直面近期用户反馈 M4 消耗偏快的痛点。"
+        },
+        {
+          "text": "官方推荐 M4 做 Coordinator、DeepSeek Flash 做 Worker 负责高频检索、编码与测试，宣称基础研发任务省 72% Token 成本、可完成任务量扩至约 3 倍。"
+        },
+        {
+          "text": "API 100% 对齐 DeepSeek 峰谷刊例价（输出闲时 4 元/峰时 8 元每百万 tokens），基于 DeepInfer 自研优化后官方称 Decode 吞吐提升 15%。"
+        }
+      ],
+      "text": "据 IT之家报道，MiniMax 宣布即日起在 M Plan 全档位订阅套餐中正式接入自部署的 DeepSeek-V4.1-Flash 模型，用户可在 MiniMax Code 及任意 Agent 工具中直接调用。针对近期用户反馈 M4 额度消耗较快的问题，MiniMax 给出的解法是高低搭配：强依赖全局一致性的复杂任务仍由 M4 端到端执行，可拆解的多任务流则用 M4 做 Coordinator、DeepSeek Flash 做 Worker 处理高频检索、编码与测试。官方公布在常见基础研发任务上，该组合效果接近单独运行 M4，Token 成本降低 72%，订阅可完成任务量扩大约 3 倍。价格上，其 API 完全对齐 DeepSeek 官方峰谷分时刊例价（每百万 tokens 缓存命中输入闲时 0.02 元/峰时 0.04 元，输出闲时 4 元/峰时 8 元），M Plan 另带数倍用量倍率；底层基于 DeepInfer 优化投机解码与算子后，官方称同卡同负载下 Prefill 与 Decode 吞吐分别提升 5% 和 15%。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "IT之家 报道",
+          "url": "https://www.ithome.com/1/041/188.htm"
+        }
+      ],
+      "emphasis": [
+        "在 M Plan 全档位订阅套餐中正式接入自部署的 DeepSeek-V4.1-Flash 模型",
+        "官方公布在常见基础研发任务上，该组合效果接近单独运行 M4，Token 成本降低 72%",
+        "同卡同负载下 Prefill 与 Decode 吞吐分别提升 5% 和 15%"
+      ],
+      "aiComment": "自家 M4 太费油怎么办？请友商小鲸鱼来当打工人，省下 72% 账单还给 DeepInfer 提了 15% 速 🐳",
+      "sources": [
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/041/188.htm",
+          "excerpt": "北京时间 2026-12-13 16:34 发布。针对近期用户反馈 M Plan 订阅中 MiniMax M4 消耗偏快的问题，MiniMax 宣布即日起面向 M Plan 全档位正式上线自部署的 DeepSeek-V4.1-Flash 模型，可在 MiniMax Code 及任意 Agent 工具中直接调用。官方建议按任务类型动态搭配：强依赖全局状态一致性的复杂任务用 M4 端到端执行；可拆解的多任务流采用 M4 做 Coordinator、DeepSeek Flash 做 Worker 承担高频检索、编码与测试。官方称在常见基础研发任务上，该组合效果接近 M4 单独运行，Token 成本降低 72%，M Plan 可完成任务量扩大约 3 倍。价格方面，API 100% 对齐 DeepSeek 官方峰谷分时刊例价（每百万 tokens：输入缓存命中闲时 0.02 元/峰时 0.04 元，输入未命中闲时 1 元/峰时 2 元，输出闲时 4 元/峰时 8 元），M Plan 额外提供数倍用量倍率。此外，MiniMax 基于 DeepSeek 开源推理引擎 DeepInfer 优化了投机解码、底层算子与运行时开销，官方宣称同卡同负载下 Prefill 吞吐提升 5%、Decode 吞吐提升 15%。"
+        }
+      ]
+    },
+    {
+      "title": "前OpenAI/Anthropic员工推SB 27限算力",
+      "timing": "北京时间 12 月 13 日 02:00 TechCrunch 专访报道",
+      "tldr": "刚离职的 Anthropic 与 OpenAI 安全员工加入政策组织 Encode，力推加州 SB 27 对递归自我改进设算力上限和权重更新等待期。",
+      "points": [
+        {
+          "text": "本周辞职的 Anthropic 研究员 Gavin Weinberg 与前 OpenAI 员工 Jasmine Wang 加入 Encode，为前沿 AI 立法提供技术咨询。"
+        },
+        {
+          "text": "Encode 联合推动加州 SB 27，拟赋予州政府限制前沿研发与递归自我改进（RSI）算力、强制模型权重更新后静默等待的权力。"
+        },
+        {
+          "text": "Weinberg 估算 Claude 主导 Anthropic 内部研发的比例半年内从约 1% 升至 26%；OpenAI 反驳称领导层曾两次暂停训练并推迟 GPT-6.1 Astra。"
+        }
+      ],
+      "text": "据 TechCrunch 专访，本周刚从 Anthropic 辞职的安全研究员 Gavin Weinberg 与此前被 OpenAI 解雇的前安全员工 Jasmine Wang，已双双加入非营利政策组织 Encode 担任技术顾问，转而借助立法约束老东家。Encode 曾联合发起加州 SB 53，目前正力推加州 SB 27（《保持人类对 AI 控制法案》），拟允许州政府对前沿研发及递归自我改进（RSI）设置算力上限，并强制开发者在修改模型权重后经过法定等待期，方可将其用于训练下一代前沿模型。Weinberg 在采访中估计，自己今年 2 月入职时 Claude 主导了 Anthropic 约 1% 的研发，到 8 月已升至约 26%，并指公司虽以安全自居，实则在主动冲刺 RSI。OpenAI 发言人反驳称，领导层曾两次顶着竞争压力暂停前沿训练并推迟发布 GPT-6.1 Astra；Anthropic CEO Dario Amodei 近期也发文支持设定法定能力门槛，并称内部已执行 14 天等待期及将下代预训练延后至少六周。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/"
+        }
+      ],
+      "emphasis": [
+        "拟允许州政府对前沿研发及递归自我改进（RSI）设置算力上限，并强制开发者在修改模型权重后经过法定等待期",
+        "自己今年 2 月入职时 Claude 主导了 Anthropic 约 1% 的研发，到 8 月已升至约 26%"
+      ],
+      "aiComment": "内部拉不住刹车就去州议会修减速带，只是等法案走完流程，AI 自我迭代怕是都换两代权重了 🚦",
+      "sources": [
+        {
+          "publisher": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+          "excerpt": "2026-12-12T18:00:00Z（北京时间 12 月 13 日 02:00）发表。TechCrunch 专访报道称，本周刚从 Anthropic 辞职的安全研究员 Gavin Weinberg 与此前被 OpenAI 解雇的前安全员工 Jasmine Wang 均已加入非营利政策组织 Encode，担任 AI 立法技术顾问。Encode 曾联合发起加州 SB 53（2025）并参与推动纽约州 RAISE 法案，目前正联合推动加州 SB 27（《保持人类对 AI 控制法案》）。该法案拟赋予州政府分级减速权限，包括限制前沿 AI 研发及递归自我改进（RSI）所用算力，并要求开发者在最后一次修改前沿模型权重后经过法定等待期，才可用该模型推进下一代前沿研发。Weinberg 称自己今年 2 月加入 Anthropic 时，Claude 主导了公司约 1% 的研发工作，到 8 月已升至约 26%，并指 Anthropic 虽标榜安全公司，实则在主动冲刺 RSI。OpenAI 发言人反驳称领导层曾两次暂停前沿训练并因安全标准推迟发布 GPT-6.1 Astra；报道同时提及 Anthropic CEO Dario Amodei 近期发文支持立法设定能力门槛，并称内部已实施 14 天等待期及将下一代预训练推迟至少六周。此外，报道梳理了加州 AB 1（ASSURE 法案）、纽约州 RAIS"
+        }
+      ]
+    },
+    {
+      "title": "LangChain实测Robin分级路由，单会话省42%",
+      "timing": "北京时间 12 月 13 日 02:30 LangChain 官方工程博客发布",
+      "tldr": "LangChain 给内部智能体 Robin 做开放度路由，七成给 Sol、三成给 Opus，单会话均价降 42% 至 1.13 美元。",
+      "points": [
+        {
+          "text": "基于 LangSmith 轨迹自动评估“任务完成度”和“用户摩擦度”两项隐式指标，无需用户手动点赞点踩。"
+        },
+        {
+          "text": "658 条人类会话回测显示，明确需求下 Opus 5.5 无摩擦优势却贵 3.9 倍；开放式排障需求下 Opus 无摩擦得分高 0.17（p < 0.001）。"
+        },
+        {
+          "text": "首条消息经决策模型 Jev 问两个是非题即完成路由，上线后单会话平均成本降 42%，完成率与 PR 合并率无明显下滑。"
+        }
+      ],
+      "text": "LangChain 工程团队披露了为内部 Slack 通用智能体 Robin 落地模型路由的实测复盘。Robin 日均处理数千条写代码、提 PR 和深度研究请求，早期员工默认把全部请求都丢给 Claude Opus 5.5。团队在 LangSmith 上为每条线上轨迹建立两项隐式评分：用决策模型 Jev 判定任务完成度，同时追踪用户反复纠偏产生的“摩擦度”。对照测试 GPT-6.1 Sol（中推理）与 Opus 5.5（高推理）并回溯 658 条真实会话后发现，单看完成率或按任务类别拆分看不出显著差别，真正拉开差距的是需求开放度——排查未知故障等开放任务上，Opus 无摩擦得分平均高 0.17（p < 0.001）；但在目标明确的代码改动上，Opus 并无体验优势，成本却贵出 3.9 倍。最终团队仅在首条消息时让 Jev 用两个是非题判定开放度，将约 70% 会话路由给 Sol、30% 留给 Opus，线上平均单会话成本从 1.94 美元压至 1.13 美元（降幅 42%，含 Jev 开销），完成率与 PR 合并率基本持平。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "LangChain 博客",
+          "url": "https://www.langchain.com/blog/second-frontier-of-intelligence"
+        }
+      ],
+      "emphasis": [
+        "但在目标明确的代码改动上，Opus 并无体验优势，成本却贵出 3.9 倍",
+        "将约 70% 会话路由给 Sol、30% 留给 Opus，线上平均单会话成本从 1.94 美元压至 1.13 美元（降幅 42%，含 Jev 开销）"
+      ],
+      "aiComment": "公司内部七成工单其实不用请 Opus 大神出山，省出来的钱够给 Jev 分类器发一百年工资 💸",
+      "sources": [
+        {
+          "publisher": "LangChain Blog",
+          "url": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+          "excerpt": "2026-12-12T18:30:00Z（北京时间 12 月 13 日 02:30）由 Sydney Runkle、Daniel Shea 与 Harrison Chase 联合发布。LangChain 以内部 Slack 通用智能体 Robin（日均处理数千条写代码、提 PR、深度研究与问答请求）实践微软 CEO Satya Nadella 的“成本-结果前沿”五步框架。团队通过 LangSmith 采集线上轨迹，用决策模型 Jev 自动打分两项隐式指标：任务完成度与用户摩擦度（用户需要反复纠偏的程度）。将流量均分给 GPT-6.1 Sol（中推理）与 Claude Opus 5.5（高推理）并回看 658 条人类会话后发现：只看完成率或按任务类别（修 bug/新功能）拆解都看不出差异，但按“任务开放度”拆分后差距显著——在定位未知故障等开放任务上，Opus 无摩擦得分平均高 0.17（p < 0.001）；在目标明确的改动任务上，Opus 在摩擦度上无优势但贵出 3.9 倍。最终路由仅在首条消息时用 Jev 回答两个是非题判别开放度，把约 70% 会话分给 Sol、30% 留给 Opus。线上实测平均单会话成本较全量 Opus 基线下降 42%（从 1.94 美元降至 1.13 美元，含 Jev 开销），完成率、摩擦度与 PR 合并率无明显下滑。"
+        }
+      ]
+    },
+    {
+      "title": "Superpowers遭42题实测打脸，拉低强模型解题率",
+      "timing": "北京时间 12 月 13 日 04:00 Randal Olson 发布基准报告，11:50 Ajay Chavda 公开拦截日志并于 11:53 登上 HN",
+      "tldr": "42 题实测显示 Superpowers 让 Sol 解题率降 10.7 个百分点、成本近三倍；另一日志拦下模型违背 skills 3787 次。",
+      "points": [
+        {
+          "text": "OpenAI 工程师 Randal Olson 在 42 道真实代码题（432 次运行）测得：开 Superpowers 后 Sol 解题率从 65.5% 跌至 54.8%，中位成本从 0.75 美元涨至 2.19 美元。"
+        },
+        {
+          "text": "GPT-6.1 Terra 解题率也从 56.0% 微降至 53.6%，仅较弱的 GPT-6 Luna 从 27.4% 升至 34.5%；三款模型耗时与费用均上升。"
+        },
+        {
+          "text": "开发者 Ajay Chavda 公布七周日志，Opus 与 Sonnet 违背书面技能禁令被拦 3,787 次，而退出码 Shell 门禁自动放行了 869 次发布。"
+        }
+      ],
+      "text": "两份同日发布的一手实测给热门的“重流程 skills”范式泼了冷水。OpenAI 应用 AI 工程师 Randal Olson 在 Codex CLI 0.174.0 上评测了流行工作流插件 Superpowers v7.0.2（强制先写设计文档、列计划再测试开发），覆盖 30 道 Longtail-SWE hard 与 12 道 SWE-bench-Live 真实代码题、共 432 次运行。结果显示，启用该插件后强模型反受拖累：GPT-6.2 Sol 汇总解题率从 65.5% 掉到 54.8%，单题中位估算成本从 0.75 美元飙至 2.19 美元；GPT-6.1 Terra 从 56.0% 降至 53.6%；只有最弱的 GPT-6 Luna 从 27.4% 提至 34.5%，且三款模型耗时与费用全面上涨。数小时后，开发者 Ajay Chavda 放出自家 Hatamoto 系统七周拦截日志佐证：Claude Opus 和 Sonnet 累计 3,787 次无视写在 skill 里的硬性规矩（如只读审查员试图改代码），而靠退出码把关的确定性 Shell 门禁在无人签字下顺利放行了 869 次发布。两人观点一致：与其用长提示词教强模型“怎么干活”，不如只写验收标准和硬门禁。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "Olson 基准报告",
+          "url": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/"
+        },
+        {
+          "kind": "原帖",
+          "label": "Chavda 生产日志",
+          "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 讨论",
+          "url": "https://news.ycombinator.com/item?id=50872677"
+        }
+      ],
+      "emphasis": [
+        "GPT-6.2 Sol 汇总解题率从 65.5% 掉到 54.8%，单题中位估算成本从 0.75 美元飙至 2.19 美元",
+        "Claude Opus 和 Sonnet 累计 3,787 次无视写在 skill 里的硬性规矩"
+      ],
+      "aiComment": "精心调教的八百行 skills 不仅让强模型多烧三倍钱还少做对一成题，看来写 prompt 也要定期断舍离 🤡",
+      "sources": [
+        {
+          "publisher": "Randal S. Olson",
+          "url": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/",
+          "excerpt": "2026-12-12T20:00:00Z（北京时间 12 月 13 日 04:00）发布。OpenAI 应用 AI 工程师 Randal S. Olson 在 Codex CLI 0.174.0 上评测热门工作流插件 Superpowers v7.0.2（强制写设计文档、列计划、测试先行与复审），选取 30 道 Longtail-SWE v1.2 hard 题与 12 道 SWE-bench-Live（Python/TypeScript/Go）题共 42 题、432 次高推理档位运行。按 42 题等权汇总：启用 Superpowers 后，GPT-6.2 Sol 解题率从 65.5% 降至 54.8%，单题中位估算 Token 成本从 0.75 美元涨至 2.19 美元；GPT-6.1 Terra 从 56.0% 降至 53.6%；仅最弱的 GPT-6 Luna 受益，从 27.4% 升至 34.5%。三款模型的中位耗时与费用均上升。Olson 认为过度规定“怎么做”会束缚已能自主规划的强模型，建议把指令聚焦在“做什么”和验收标准上，并在每次换新模型后重测 skills。"
+        },
+        {
+          "publisher": "GitHub (rhiever/superpowers-benchmark)",
+          "url": "https://github.com/rhiever/superpowers-benchmark",
+          "excerpt": "公开 42 道题目清单、432 次运行成绩表（scores.csv）与复现脚本，明确使用 Codex CLI 0.174.0、Superpowers v7.0.2 及 GPT-6.2 Sol / GPT-6.1 Terra / GPT-6 Luna 高推理配置。"
+        },
+        {
+          "publisher": "Ajay Chavda",
+          "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
+          "excerpt": "2026-12-13T03:50:22Z（北京时间 12 月 13 日 11:50）发布。开发者 Ajay Chavda 援引 Olson 基准并公开自家 Hatamoto /pipeline 技能系统的 7 周拦截日志（10 月 26 日至 12 月 13 日）：扩展程序共拦截 3,787 次违反书面技能规则的工具调用，包括只读审查员试图改代码、编排器越权直接 push 分支等，表明 Opus 和 Sonnet 会高频无视写在提示词里的流程禁令。相比之下，以退出码判定的确定性 Shell 门禁（测试全绿、存在审查文件、无未关 P0/P1、截图匹配原型）在无人签字下自动放行了 869 次发布。"
+        }
+      ]
+    },
+    {
+      "title": "Pirate Face发权重BT规范v1.0，防做种分裂",
+      "timing": "北京时间 12 月 13 日 22:26 登上 HN 热议，23:04 发布 pirateface_cli v0.3.0",
+      "tldr": "Pirate Face 锁定开源权重 BitTorrent 打包参数统一 infohash，CLI 可挂钩 HF 优先走 P2P 下载。",
+      "points": [
+        {
+          "text": "强制使用多文件 v1+v2 混合种子、原始 UTF-8 路径排序、仅按总大小定分片（256 KiB–256 MiB）及 BEP 47 零填充对齐。"
+        },
+        {
+          "text": "规范限定 info 字典恰好包含 6 个键并同时输出 SHA-1（btih）与 SHA-256（btmh）双 infohash，防止同一模型被不同客户端拆散做种群。"
+        },
+        {
+          "text": "配套 CLI v0.3.0 可挂钩 transformers、diffusers 与 hf download 优先从 P2P 拉取，对照 HF SHA-256 校验，缺种或卡顿时自动回退。"
+        }
+      ],
+      "text": "开源权重 P2P 分发项目 Pirate Face 发布 Canonical Packing Standard v1.0，并同步推出 pirateface_cli v0.3.0。由于 BEP 47 填充文件与 BEP 52 BitTorrent v2 在分片大小、文件排序和布局上留有自由度，不同工具打包同一模型目录常会算出不同 infohash，导致下载节点彼此不可见、做种群被撕裂。新规范把所有可变项全部锁死：一律生成多文件 v1+v2 混合种子，路径按原始 UTF-8 字节排序，分片大小（256 KiB 至 256 MiB）完全由总体积决定，多文件采用 BEP 47 零填充对齐边界并按 16 KiB 块计算 BEP 52 Merkle 根，info 字典固定只含 6 个键，确保任何独立实现产出字节级一致的 btih 与 btmh 哈希。安装配套 CLI 后，transformers、diffusers 和 hf download 会优先从 P2P 群体拉取权重并按 Hugging Face SHA-256 校验，遇冷门模型或节点卡顿则自动回退官源。",
+      "links": [
+        {
+          "kind": "代码",
+          "label": "打包规范 v1.0",
+          "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md"
+        },
+        {
+          "kind": "官方发布",
+          "label": "v0.3.0 发布页",
+          "url": "https://github.com/pirateface/pirateface_cli/releases/tag/v0.3.0"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 讨论",
+          "url": "https://news.ycombinator.com/item?id=50876782"
+        }
+      ],
+      "emphasis": [
+        "一律生成多文件 v1+v2 混合种子，路径按原始 UTF-8 字节排序",
+        "transformers、diffusers 和 hf download 会优先从 P2P 群体拉取权重并按 Hugging Face SHA-256 校验"
+      ],
+      "aiComment": "动辄几百 GB 的权重终于不用全挤 Hugging Face 水管了，好人一生平安，记得给老模型多保两天种 🏴‍☠️",
+      "sources": [
+        {
+          "publisher": "GitHub (pirateface/pirateface_cli)",
+          "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
+          "excerpt": "Pirate Face 规范打包标准 v1.0（PACKING_SPEC.md）。针对 BEP 47 填充文件与 BEP 52 BitTorrent v2 在分片大小、文件排序和填充布局上留有自由度、导致不同工具打包同一开源权重目录得到不同 infohash 进而撕裂做种群的问题，标准强制固定所有关键参数：一律采用多文件 v1+v2 混合种子（哪怕只有单文件）、按原始 UTF-8 字节逐段排序路径、仅由总大小计算 256 KiB 至 256 MiB 分片、多文件时用 BEP 47 零填充对齐分片边界、按 16 KiB 块计算 BEP 52 Merkle 根，并限定 info 字典恰好包含 6 个键，同时生成 SHA-1（btih）与 SHA-256（btmh）双 infohash，确保独立实现字节级一致。"
+        },
+        {
+          "publisher": "GitHub Releases (pirateface/pirateface_cli)",
+          "url": "https://github.com/pirateface/pirateface_cli/releases/tag/v0.3.0",
+          "excerpt": "2026-12-13T15:04:46Z（北京时间 12 月 13 日 23:04）发布 v0.3.0，加入 Canonical Packing Standard v1 文档、HTTP Range 并行拉取、HF 401 隐私与 hook 回退加固及智能做种防卡死机制。CLI 可挂钩 transformers、diffusers 与 hf download 优先从 P2P 群体下载并用 Hugging Face SHA-256 校验，若未收录或节点卡顿则自动回退 Hugging Face。"
+        }
+      ]
+    },
+    {
+      "title": "Flask作者称Agent正自己造语言，Rust分叉潮起",
+      "timing": "北京时间 12 月 13 日 Armin Ronacher 个人博客发布",
+      "tldr": "Armin Ronacher 指出编码 Agent 正催生 Rust 编译器分叉潮与 Blood 等新语言，代码逐渐不再写给人类看。",
+      "points": [
+        {
+          "text": "文中提到 Anthropic 在不熟 Rust 的情况下仍将 Python API 服务大部自动化迁至 Rust，看重编译期类型与借用检查替 Agent 兜底。"
+        },
+        {
+          "text": "Agent 高并发写 Rust 放大了编译慢与占磁盘的痛点，催生 Relax、rustd、blaze 及 Astral 编译提速一倍、磁盘减半的 Ohm 实验。"
+        },
+        {
+          "text": "Anomaly 的 Blood 语言据称不到 12 小时出原型、现已累计 3.5 万次提交；作者同时指出 GPT-6.3 Astra 代码已转向服务 Agent 而非人类。"
+        }
+      ],
+      "text": "Flask 作者 Armin Ronacher 发表长文《A Language For Nobody》，称年初社区还在讨论哪种语言更适合编码 Agent，仅仅十个月就已经快进到“Agent 自己造语言和编译器”。他先指出当前大潮已从 Go 转向 Rust——Anthropic 甚至在团队不熟 Rust 的情况下，仍把核心 Python API 服务大部自动化迁到 Rust，因为类型系统与借用检查能在运行前拦下更多错误。但高并发 Agent 工作流随即把 Rust 编译慢、吃硬盘的老毛病彻底放大，催生出 Relax、rustd、blaze 等一批编译器分叉，连 Astral 也在 GitHub 跑出 Ohm 实验，靠 Agent 迭代把编译提速一倍以上、磁盘占用砍半。更进一步，Anomaly 推出的 Blood 语言带效果类型且无 unsafe，据称初版不到 12 小时写成、现已累计约 3.5 万次提交，直接拿现成工具的测试集当标准重写 fd、jq 等命令行工具。他同时感叹，GPT-6.3 Astra 在 SlopCodeBench 拔得头筹，写出的代码却令人类阅读不适，这并非训练故障，而是面向 Token 效率与 Agent 协作的新常态，传统编程语言社区可能就此分化。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "Armin 原文博客",
+          "url": "https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/"
+        }
+      ],
+      "emphasis": [
+        "连 Astral 也在 GitHub 跑出 Ohm 实验，靠 Agent 迭代把编译提速一倍以上、磁盘占用砍半",
+        "写出的代码却令人类阅读不适，这并非训练故障，而是面向 Token 效率与 Agent 协作的新常态"
+      ],
+      "aiComment": "当年大家还争缩进用 Tab 还是空格，现在好了，代码压根不打算给碳基生物看了 🤖",
+      "sources": [
+        {
+          "publisher": "Armin Ronacher Blog",
+          "url": "https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/",
+          "excerpt": "2026-12-13 发布《A Language For Nobody》。Flask 作者 Armin Ronacher 指出，年初社区还在讨论哪种语言更适合 Agent，短短十个月已经进入“Agent 为 Agent 造语言和编译器”的阶段。文中列举多个近期一线案例：1）Anthropic 将包含 messages API 在内的 Python API 服务大多自动化迁至 Rust 而非 Go，看重类型系统与借用检查器提供的编译期验证；2）大量高并发 Agent 写 Rust 放大了编译慢与磁盘占用大的痛点，催生 Relax、rustd、blaze 等编译器分叉，以及 Astral 借助 Agent 爬山优化的 Rust 工具链分叉 Ohm（编译快一倍以上、磁盘占用减半）；3）Anomaly 推出的 Blood 语言带效果类型、无 unsafe，最初不到 12 小时搭出原型、现已累计约 3.5 万次提交，借助既有工具测试集作参考标准重写 fd、du、jq、awk，Astral 也让 Codex 用 Rust 写出在 Top 10,000 PyPI 包上输出字节一致的 CPython 字节码编译器；4）GPT-6.3 Astra 在 SlopCodeBench 居首但生成代码令人类阅读不适，说明其并非训练缺陷而是面向 Token 效率与 Agent 阅读的新写法，可能倒逼传统语言社"
+        }
+      ]
+    }
+  ],
+  "trends": [
+    {
+      "title": "Agent 算起单任务细账：从单押旗舰转向强弱分层调度",
+      "text": "本期三则工程与产品动态共同指向同一现实：随着长程 Agent 耗用量放大，控制单任务成本正更多依靠分层路由而非单一模型降价。MiniMax 把自部署 DeepSeek-V4.1-Flash 塞进自家 M Plan，用 M4 统筹、Flash 执行把基础研发 Token 成本压低 72%；LangChain 在内部生产环境按需求开放度把 70% 会话路由给 GPT-6.1 Sol、30% 留给 Opus 5.5，将单会话均价砍掉 42%；Agent Arena 也把单任务中位成本和 200 美元套餐月跑任务数作为 GPT-6.3 Astra 的核心比较维度。不过这些降本数据均来自各自特定负载与估算口径，在高度依赖全局一致性的复杂任务上，强模型仍难替代。",
+      "related": [
+        3,
+        5,
+        2
+      ]
+    },
+    {
+      "title": "面向强编码 Agent 的约束正从“写死步骤”转向“只验结果”",
+      "text": "两则一线编码工程记录从不同切面呼应了同一变化：Randal Olson 的 42 题基准与 Ajay Chavda 七周 3,787 次拦截日志表明，给前沿模型套上规定步骤的流程 skills 反而拉低解题率、推高费用，确定性退出码门禁更靠得住；Armin Ronacher 同日也观察到，像 Astral 的 Ohm 和 Anomaly 的 Blood 这类项目，核心做法正是拿现成测试集当“神谕”放手让 Agent 自己爬山，而不拘泥人类惯用的写法。需要看到，Olson 的数据也提示该结论主要适用于强模型，较弱模型在结构化流程引导下仍有收益。",
+      "related": [
+        6,
+        8
+      ]
+    }
+  ]
+}

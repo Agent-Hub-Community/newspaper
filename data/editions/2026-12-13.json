@@ -1,0 +1,3188 @@
+{
+  "id": "2026-12-13",
+  "date": "2026-12-13",
+  "label": "2026-12-13 日报",
+  "pages": [
+    {
+      "id": "group-1",
+      "label": "一群",
+      "section": "今日讨论",
+      "heading": "6.3 Astra靠笔杆猜中汉字，一群深夜实测",
+      "theme": "从听打字音、读唇语到只看笔杆还原中文手写字，还有人夸它这次连流程图和中文表达都顺了不少。",
+      "note": "2026-12-13 · 当日本地记录",
+      "stories": [
+        {
+          "category": "多模态推理",
+          "title": "GPT-6.3 Astra看笔杆听声猜字，中文实测跑通",
+          "tldr": "网传案例花32分30秒从313帧推出“Codex 牛逼”；深夜有群友自录遮住笔尖的视频实测，6.3 Astra极高模式6分51秒准确还原中英混写字迹。",
+          "points": [
+            {
+              "text": "网传案例显示模型结合笔杆角度、纸面移动和落笔声分析313帧，耗时32分30秒反推出手写“Codex 牛逼”。",
+              "refs": [
+                29,
+                30
+              ]
+            },
+            {
+              "text": "针对“全都是英文案例”的质疑，有群友自录不拍笔尖的视频投喂，极高模式用6分51秒精准还原出中英混写原稿。",
+              "refs": [
+                20
+              ]
+            },
+            {
+              "text": "关于底层机制群内分歧明显：有人猜靠ego具身数据涌现或调了轨迹工具，也有人反驳推理本身融合了声音。",
+              "refs": [
+                16,
+                19
+              ]
+            },
+            {
+              "text": "顺着多模态能力延伸，有群友实测读唇语基本准确；对于听打字音还原内容，另有人提醒USENIX前两年已有研究。",
+              "refs": [
+                27,
+                46
+              ]
+            }
+          ],
+          "text": "“我宣布这是agi。”傍晚一条转进群的聊天记录直接把一群炸开了锅，里面有人说自己发了一段打字音频，GPT-6.3 Astra居然直接推导出敲的是什么字。马上有人觉得纯靠打字声音还原太离谱，倒是之前见过的“看手写笔摆动视频猜字”还算讲得通，因为模型会解释自己追踪了笔杆的运动轨迹。没过多久，大家又接连转进“6.3 Astra听声辨位 vs 维斯塔潘”和笔迹反推短视频截图，画面里镜头没拍笔尖，模型把笔杆追踪线和书写声波形拼在一起逐段还原字母，群里一片“这下真瘫坐了”“吓哭了”，还有人顺嘴起哄催同行赶紧去打听是怎么做到的。\n\n惊叹之余，大家很快吵起了底层到底怎么实现的。有群友盯着短视频里的笔杆轴线，猜这像是喂多了具身数据涌现出来的能力，顺带补了一句，ego数据本来就是把大量人类动作转成类似机械臂操作。马上有人怀疑背后是不是调了什么轨迹识别工具，“原生vlm那是真瘫了”。另一位群友不太买账，指出模型的推理明显结合了声音信息，不像单纯调用视觉轨迹工具。至于纯听打字录音还原输入内容，晚些时候也有群友泼了点冷水，提醒USENIX前两年就发过相关研究。\n\n真正把讨论推向高潮的是中文和实测。先是有群友抱怨网上传的案例全是英文，问有没有人测过中文；紧接着有人晒出自己刚试过的读唇语结果，说基本上也都是准的，“都能读笔的轨迹了，唇语太简单了”，还打趣自己像发现了什么灰产。不久后另一位群友贴出一张高耗时截图求实测：面对一段没拍到笔尖的视频，模型硬是跑了32分30秒、分析全部313帧，参考同款笔外形比例，结合笔杆角度、纸面移动和落笔声，不仅还原出手写字迹“Codex 牛逼”，连d的竖拉得很高、和e连写，以及“逼”写完走之底后回左上角补一点这类细节都拆了出来。看到这张图，群里直呼“人类还能干嘛”，也有两人接连发问这到底算利好多模态还是利空，另一位群友冷静拆解，说得看是理解还是生成、在学术界还是工业界、在中国还是美国，结论可能都不同。\n\n深夜23点多，先前反驳“只靠工具”的那位群友亲自交了作业。他拍了一段只露出手和笔杆上半截、完全拍不到笔尖和纸面的视频，丢给GPT-6.3 Astra极高模式。模型用时6分51秒，沿用逐帧追踪笔杆位置与角度并结合书写摩擦声的做法，直接还原出他在方格本上写下的“Dario is a 傻逼”，还给出逐段置信度表，连最后两个汉字的单人旁、田字和走之底笔画都对上了。随着实拍纸面原稿晒进群，他也给晚上的悬念落了锤：“是可以识别中文的。”",
+          "emphasis": [
+            "把笔杆追踪线和书写声波形拼在一起逐段还原字母",
+            "猜这像是喂多了具身数据涌现出来的能力",
+            "跑了32分30秒、分析全部313帧",
+            "连最后两个汉字的单人旁、田字和走之底笔画都对上了"
+          ],
+          "aiComment": "以后在咖啡馆写密码不但要挡键盘，连笔杆抖动和写字声都得消音，这波隐私防御直接干烧了 🫠",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "18:02",
+              "text": "[合并聊天记录] Chat History for 坐 忘 (3条)\n  - 坐 忘: 我宣布这是agi\n  - 坐 忘: 我发了一段打字的音频，6.3astra直接推断出我打的是什么字了\n  - 坐 忘: [Sticker]"
+            },
+            {
+              "speaker": 2,
+              "time": "18:08",
+              "text": "我看过通过看手写笔的摆动的视频，推断准确写的是什么字，这个打字推断也太扯了吧"
+            },
+            {
+              "speaker": 1,
+              "time": "18:09",
+              "text": "纯打字音频推断太夸张了"
+            },
+            {
+              "speaker": 1,
+              "time": "18:10",
+              "text": "视频那个多少make sense，gpt他有解释追踪了笔的运动轨迹倒推的"
+            },
+            {
+              "speaker": 3,
+              "time": "18:35",
+              "text": "[链接] 当前微信版本不支持展示该内容，请升级至最新版本。"
+            },
+            {
+              "speaker": 3,
+              "time": "18:35",
+              "text": "震惊了"
+            },
+            {
+              "speaker": 4,
+              "time": "18:50",
+              "text": "这下真瘫坐了"
+            },
+            {
+              "speaker": 5,
+              "time": "19:25",
+              "text": "那是瘫到坐不起来了"
+            },
+            {
+              "speaker": 6,
+              "time": "19:26",
+              "text": "我们是不是真的依旧低估了这一场技术革命"
+            },
+            {
+              "speaker": 7,
+              "time": "19:30",
+              "text": "吓哭了"
+            },
+            {
+              "speaker": 8,
+              "time": "19:33",
+              "text": "这么牛逼"
+            },
+            {
+              "speaker": 9,
+              "time": "19:34",
+              "text": "怎么这么看像具身的数据喂多了涌现的[捂脸][捂脸]"
+            },
+            {
+              "speaker": 10,
+              "time": "19:35",
+              "text": "[链接] gpt6.3 astra 听声辨位 vs 维斯塔潘"
+            },
+            {
+              "speaker": 10,
+              "time": "19:35",
+              "text": "这个也挺有意思的"
+            },
+            {
+              "speaker": 9,
+              "time": "19:36",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/6600e70c78b8b70894b5112fa63e58e1.webp",
+                  "alt": "短视频截图：展示 GPT-6.3 Astra 结合笔杆运动追踪和书写声波形，逐段推测未拍到笔尖时的手写字母轨迹",
+                  "width": 665,
+                  "height": 1440
+                }
+              ]
+            },
+            {
+              "speaker": 9,
+              "time": "19:36",
+              "text": "ego数据就是拿大量人类数据去转成类似机械臂操作"
+            },
+            {
+              "speaker": 5,
+              "time": "19:58",
+              "text": "感觉是调了什么轨迹识别工具之类的？"
+            },
+            {
+              "speaker": 5,
+              "time": "19:58",
+              "text": "原生vlm那是真瘫了"
+            },
+            {
+              "speaker": 11,
+              "time": "20:04",
+              "text": "感觉不像,他的推理是结合了声音的",
+              "quote": {
+                "speaker": 5,
+                "text": "感觉是调了什么轨迹识别工具之类的？"
+              }
+            },
+            {
+              "speaker": 6,
+              "time": "20:11",
+              "text": "都是英文。有没有xdm测中文的"
+            },
+            {
+              "speaker": 12,
+              "time": "20:23",
+              "text": "怎么做到的",
+              "quote": {
+                "speaker": 10,
+                "text": "[链接] gpt6.3 astra 听声辨位 vs 维斯塔潘"
+              }
+            },
+            {
+              "speaker": 12,
+              "time": "20:23",
+              "text": "太强了"
+            },
+            {
+              "speaker": 9,
+              "time": "20:25",
+              "text": "你赶紧去问问"
+            },
+            {
+              "speaker": 13,
+              "time": "20:26",
+              "text": "@USTC 熊伟 你赶紧去问问"
+            },
+            {
+              "speaker": 2,
+              "time": "20:29",
+              "text": "听多了就成为汽车人、机器人母语了"
+            },
+            {
+              "speaker": 2,
+              "time": "20:29",
+              "text": "@USTC 熊伟 你赶紧去问问"
+            },
+            {
+              "speaker": 2,
+              "time": "20:35",
+              "text": "我刚才试了一下，读唇语基本上也都是准的\n\n都能读笔的轨迹了，唇语太简单了"
+            },
+            {
+              "speaker": 2,
+              "time": "20:37",
+              "text": "感觉我发现了什么灰产"
+            },
+            {
+              "speaker": 5,
+              "time": "20:41",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/5fd160fb549520401e053d2dfa5fd07a.webp",
+                  "alt": "对话截图：模型耗时 32 分 30 秒分析 313 帧未拍到笔尖的写字视频，结合笔杆角度、纸面移动与落笔声反推出手写字迹“Codex 牛逼”",
+                  "width": 1206,
+                  "height": 1090
+                }
+              ]
+            },
+            {
+              "speaker": 5,
+              "time": "20:41",
+              "text": "有没有群友实测一下…"
+            },
+            {
+              "speaker": 7,
+              "time": "20:43",
+              "text": "，"
+            },
+            {
+              "speaker": 7,
+              "time": "20:43",
+              "text": "？？"
+            },
+            {
+              "speaker": 7,
+              "time": "20:43",
+              "text": "吓哭了"
+            },
+            {
+              "speaker": 14,
+              "time": "20:44",
+              "text": "瘫坐眩晕"
+            },
+            {
+              "speaker": 15,
+              "time": "20:46",
+              "text": "有点6"
+            },
+            {
+              "speaker": 16,
+              "time": "20:46",
+              "text": "这算利好多模态还是利空"
+            },
+            {
+              "speaker": 15,
+              "time": "20:46",
+              "text": "人类还能干嘛。。。"
+            },
+            {
+              "speaker": 14,
+              "time": "20:46",
+              "text": "只能坐等agi大人降临了"
+            },
+            {
+              "speaker": 12,
+              "time": "20:52",
+              "text": "这算利好多模态还是利空"
+            },
+            {
+              "speaker": 6,
+              "time": "20:52",
+              "text": "大模型观测员在哪里."
+            },
+            {
+              "speaker": 6,
+              "time": "20:53",
+              "text": "大模型观测员已经饱含热泪!"
+            },
+            {
+              "speaker": 17,
+              "time": "20:53",
+              "text": "看是理解还是生成，看在学术界还是工业界，看中国还是美国？结论可能都不同呢"
+            },
+            {
+              "speaker": 18,
+              "time": "21:19",
+              "text": "[链接] 感受Astra 6.3的神力吧"
+            },
+            {
+              "speaker": 18,
+              "time": "21:19",
+              "text": "太吓人了"
+            },
+            {
+              "speaker": 1,
+              "time": "21:30",
+              "text": "[链接] AI灵异事件：GPT新模型只听打字录音还原输入内容"
+            },
+            {
+              "speaker": 19,
+              "time": "21:34",
+              "text": "打字声音还原输入内容我记得 usenix 前两年就有研究了"
+            },
+            {
+              "speaker": 1,
+              "time": "21:37",
+              "text": "确实"
+            },
+            {
+              "speaker": 11,
+              "time": "23:21",
+              "text": "是可以识别中文的"
+            }
+          ]
+        },
+        {
+          "category": "模型体验",
+          "title": "实测6.3 Astra胜6.2，主动画流程图、中文说人话",
+          "tldr": "有群友试用6.3 Astra后称体感明显好于连中文都讲不顺的6.2，另一位群友猜测改动可能来自reward融合做得更好。",
+          "points": [
+            {
+              "text": "有群友试用6.3 Astra时发现它会主动画流程图解释改了什么，吐槽6.2连中文都不愿讲到中国人能听懂。",
+              "refs": [
+                2,
+                3
+              ]
+            },
+            {
+              "text": "面对“不知道他们做对了什么”的感叹，另一位群友猜测是reward融合做得更好。",
+              "refs": [
+                4,
+                5
+              ]
+            }
+          ],
+          "text": "“astra 6.2的时候它甚至不愿意把中文讲到中国人能听懂。”傍晚有群友聊起当天简单试用GPT-6.3 Astra的体感，直言比上一代好出不少，最意外的是它竟然会主动画流程图来讲解自己改了什么。聊到“不知道他们做对了什么”，另一位群友顺口猜了一句，估计是reward融合做得好。",
+          "emphasis": [
+            "竟然会主动画流程图来讲解自己改了什么",
+            "估计是reward融合做得好"
+          ],
+          "aiComment": "从6.2的“不说人话”进化到6.3自带流程图做代码汇报，这reward怕不是拿人类耐心喂出来的 😂",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "17:45",
+              "text": "astra 体感是好不少啊"
+            },
+            {
+              "speaker": 1,
+              "time": "17:45",
+              "text": "今天简单试用了一下 竟然会给我画流程图讲解它改了什么"
+            },
+            {
+              "speaker": 1,
+              "time": "17:46",
+              "text": "astra 6.2 的时候它甚至不愿意把中文讲到中国人能听懂"
+            },
+            {
+              "speaker": 1,
+              "time": "17:46",
+              "text": "不知道他们做对了什么"
+            },
+            {
+              "speaker": 2,
+              "time": "17:49",
+              "text": "估计是reward融合做的好"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-2",
+      "label": "二群",
+      "section": "今日讨论",
+      "heading": "本日暂无可读记录",
+      "theme": "",
+      "note": "2026-12-13 · 当日本地记录 · 无本地可读记录",
+      "stories": []
+    },
+    {
+      "id": "group-3",
+      "label": "三群",
+      "section": "今日讨论",
+      "heading": "GPT-6.3听声还原画面外笔迹，省token成焦点",
+      "theme": "DeepSeek路线传闻吵翻V4消融，审美可否验证热议不断，北大放出快24倍的机器人框架。",
+      "note": "2026-12-13 · 当日本地记录",
+      "stories": [
+        {
+          "category": "模型实测",
+          "title": "6.3听声猜画外笔迹，token效率被赞8倍于6.2",
+          "tldr": "33 秒不拍纸面的写字视频首轮被拒，提示听声看笔杆后还原出“I LOVE CHINA”；横评表里 Animation 仅 ¥36.18。",
+          "points": [
+            {
+              "text": "九项任务横评表显示 GPT-6.3 Astra 在 Animation 获 Perfect 仅 ¥36.18",
+              "refs": [
+                1
+              ]
+            },
+            {
+              "text": "多位群友实测称其 CoT 很短、几乎不掉用量，体感 token 效率达到 6.2 的 8 倍",
+              "refs": [
+                7,
+                12
+              ]
+            },
+            {
+              "text": "博主复现仅靠书写声与笔杆轨迹，在补一句提示后还原出画面外“I LOVE CHINA”",
+              "refs": [
+                4,
+                5
+              ]
+            },
+            {
+              "text": "Three.js 复刻女团舞与听声辨位刷屏，但下午已有帖调侃“晚上已进怀旧服”",
+              "refs": [
+                17,
+                27
+              ]
+            }
+          ],
+          "text": "笔尖和纸面全程留在镜头之外，GPT-6.3 Astra 靠听书写声和盯笔尾轨迹，硬是把白纸上的“I LOVE CHINA”还原了出来。中午进群的 X 博主王布斯（@_wangbooth）复现截图显示，这段 33 秒写字视频首次提问时其实被拒答了，模型思考 2 分 19 秒后认为画面信息不足以可靠还原文字；直到用户补了一句“尝试通过声音和笔杆运动来推理，我写的是英文”，模型才结合 60 帧原片的笔尾速度与前移约 0.17 秒对齐的高频声音波形，分段估算出完整英文笔迹。紧接着小红书上 9814 人分享的手写推理案例“神之一笔”也被翻出来印证。\n\n更让群友直呼超模的还有它的省 token 手法。凌晨群里先贴出一张 15 款推理模型的九项任务横评表：GPT-6.3 Astra (high) 在 Animation 拿到 Perfect 只花了 ¥36.18，Rust App 拿到 2/A+ 也只要 ¥39.06，而同表里 Opus 5.5 (max) 的 Animation 4/A+ 花了 ¥358.92，Science 2/A+ 更是烧到 ¥1406.8。几位上手过的群友直接报出体感——token efficiency 像 6.2 的 8 倍、“no token wasted”、CoT 很短，“昨天用根本感觉不到用量在掉”，有人忍不住感叹“少 token 高智能是真 AGI”，还惊讶于 6.2 到 6.3 迭代才隔了一个月。\n\n从中午到深夜，围绕 6.3 Astra 的多模态和代码玩法一路刷屏：有人转出纯 Three.js 代码复刻女团舞《恋爱的条件》，也有人晒出 Three.js 做的仿真手（线框网格对上逼真手部渲染），直呼“音视频联合理解有点超模”。晚上又冒出“听声辨位 vs 维斯塔潘”和“做成了测谎仪”两条视频链接，群友调侃“oai 蒸 vstp 了”“没绷住”。不过情绪起伏也够快，下午两点多就有人甩进一篇小红书热帖——《上午封神的 6.3 Astra，晚上已进入怀旧服》。",
+          "emphasis": [
+            "结合 60 帧原片的笔尾速度与前移约 0.17 秒对齐的高频声音波形，分段估算出完整英文笔迹",
+            "token efficiency 像 6.2 的 8 倍",
+            "上午封神的 6.3 Astra，晚上已进入怀旧服"
+          ],
+          "aiComment": "笔尖出画都能听声破案，下回考试得给铅笔装消音器了；就是上午封神晚上进怀旧服，AI 圈的保质期比酸奶还短 🥛",
+          "resources": [
+            {
+              "kind": "demo",
+              "label": "小红书案例：GPT-6.3 纯代码复刻女团舞《恋爱的条件》",
+              "url": "https://www.xiaohongshu.com/discovery/item/6b1d2296000000000401fa10"
+            },
+            {
+              "kind": "demo",
+              "label": "小红书案例：GPT-6.3 Astra 手写推理“神之一笔”",
+              "url": "https://www.xiaohongshu.com/discovery/item/6b1d8ed1000000002903f452"
+            },
+            {
+              "kind": "discussion",
+              "label": "小红书热帖：上午封神的 6.3 Astra，晚上已进入怀旧服",
+              "url": "https://www.xiaohongshu.com/discovery/item/6b1da6ed00000000130065eb"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "03:06",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/177f70d99d54b5567db66e2ec71f01af.webp",
+                  "alt": "15款主流推理模型在 Simple Model、Animation、Data Process、Metal、Science、Rust App、Debug、Layout、Optimization 九项任务上的评级与费用对比表，其中 GPT-6.3 Astra (high) 在 Animation 获 Perfect 耗费 ¥36.18",
+                  "width": 1248,
+                  "height": 760
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "03:07",
+              "text": "[奸笑]wc"
+            },
+            {
+              "speaker": 2,
+              "time": "12:01",
+              "text": "这么夸张"
+            },
+            {
+              "speaker": 2,
+              "time": "12:01",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/41fefc5d4d412782b80897b24c9d32b0.webp",
+                  "alt": "X 博主王布斯 (@_wangbooth) 推文截图，展示其复现用 GPT-6.3-Astra 仅凭书写声音与笔杆运动轨迹，反推画面外白纸上所写“I LOVE CHINA”的对话与纸面实拍",
+                  "width": 1042,
+                  "height": 1440
+                }
+              ]
+            },
+            {
+              "speaker": 2,
+              "time": "12:05",
+              "text": "有人测试这个吗",
+              "quote": {
+                "speaker": 2,
+                "text": "[图片]"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "12:05",
+              "text": "astra太牛逼了"
+            },
+            {
+              "speaker": 3,
+              "time": "12:06",
+              "text": "token efficiency感觉是6.2的8倍"
+            },
+            {
+              "speaker": 4,
+              "time": "12:06",
+              "text": "cot很短体感上"
+            },
+            {
+              "speaker": 3,
+              "time": "12:06",
+              "text": "no token wasted"
+            },
+            {
+              "speaker": 5,
+              "time": "12:06",
+              "text": "这个是真的强",
+              "quote": {
+                "speaker": 3,
+                "text": "token efficiency感觉是6.2的8倍"
+              }
+            },
+            {
+              "speaker": 5,
+              "time": "12:06",
+              "text": "少token体验才好啊"
+            },
+            {
+              "speaker": 2,
+              "time": "12:06",
+              "text": "昨天用根本感觉不到用量在掉"
+            },
+            {
+              "speaker": 3,
+              "time": "12:07",
+              "text": "少token 高智能 是真agi"
+            },
+            {
+              "speaker": 3,
+              "time": "12:07",
+              "text": "卧槽6.2到6.3才一个月吗"
+            },
+            {
+              "speaker": 3,
+              "time": "12:07",
+              "text": "时间过得好快啊"
+            },
+            {
+              "speaker": 5,
+              "time": "12:07",
+              "text": "等一波6.4",
+              "quote": {
+                "speaker": 3,
+                "text": "卧槽6.2到6.3才一个月吗"
+              }
+            },
+            {
+              "speaker": 5,
+              "time": "12:28",
+              "text": "[链接] GPT-6.3 纯代码复刻女团舞 恋爱的条件\n  摘要: 83人分享 @张指导 大…的笔记\n  URL: https://www.xiaohongshu.com/discovery/item/6b1d2296000000000401fa10?ignoreEngage=true&xsec_source=app_share&type=video&%5B%E6%95%8F%E6%84%9F%E5%AD%97%E6%AE%B5%E5%B7%B2%E9%9A%90%E8%97%8F%5D=&apptime=1797136062"
+            },
+            {
+              "speaker": 5,
+              "time": "12:29",
+              "text": "这three.js有实力的",
+              "quote": {
+                "speaker": 5,
+                "text": "[链接] GPT-6.3&#x20;纯代码复刻女团舞&#x20;恋爱的条件\n  摘要: 83人分享&#x0A;@张指导&#x20;大…的笔记\n  URL: https://www.xiaohongshu.com/discovery/item/6b1d2296000000000401fa10?ignoreEngage=true&xsec_source=app_share&type=video&%5B%E6%95%8F%E6%84%9F%E5%AD%97%E6%AE%B5%E5%B7%B2%E9%9A%90%E8%97%8F%5D=&apptime=1797136062"
+              }
+            },
+            {
+              "speaker": 5,
+              "time": "12:29",
+              "text": "居然还能这么搞啊"
+            },
+            {
+              "speaker": 5,
+              "time": "12:30",
+              "text": "three.js可以做的事太多了吧"
+            },
+            {
+              "speaker": 5,
+              "time": "12:32",
+              "text": "感觉6.3在视频上的能力还是挺强大的，感觉比5.2强？"
+            },
+            {
+              "speaker": 6,
+              "time": "12:32",
+              "text": "收集数据和训work速度有点太快了）"
+            },
+            {
+              "speaker": 5,
+              "time": "12:33",
+              "text": "[链接] gpt 6.3astra 神之一笔\n  摘要: 9814人分享 @向日葵的笔记\n  URL: https://www.xiaohongshu.com/discovery/item/6b1d8ed1000000002903f452?ignoreEngage=true&xsec_source=app_share&type=video&%5B%E6%95%8F%E6%84%9F%E5%AD%97%E6%AE%B5%E5%B7%B2%E9%9A%90%E8%97%8F%5D=&apptime=1797136389"
+            },
+            {
+              "speaker": 5,
+              "time": "12:33",
+              "text": "刚刚群里有人问测试手写字，这里有个案例@HKUSTGZ-戴松",
+              "quote": {
+                "speaker": 5,
+                "text": "[链接] gpt&#x20;6.3astra&#x20;神之一笔\n  摘要: 9814人分享&#x0A;@向日葵的笔记\n  URL: https://www.xiaohongshu.com/discovery/item/6b1d8ed1000000002903f452?ignoreEngage=true&xsec_source=app_share&type=video&%5B%E6%95%8F%E6%84%9F%E5%AD%97%E6%AE%B5%E5%B7%B2%E9%9A%90%E8%97%8F%5D=&apptime=1797136389"
+              }
+            },
+            {
+              "speaker": 5,
+              "time": "12:34",
+              "text": "还能做手"
+            },
+            {
+              "speaker": 2,
+              "time": "12:35",
+              "text": "[捂脸]感音视频联合理解有点超模"
+            },
+            {
+              "speaker": 7,
+              "time": "14:54",
+              "text": "[链接] 上午封神的6.3 Astra，晚上已进入怀旧服\n  摘要: @竹帚 的笔记 1025人分享\n  URL: https://www.xiaohongshu.com/discovery/item/6b1da6ed00000000130065eb?xsec_source=app_share&type=normal&%5B%E6%95%8F%E6%84%9F%E5%AD%97%E6%AE%B5%E5%B7%B2%E9%9A%90%E8%97%8F%5D=&commentAnchorType=0&commentFeaturesOpt=0&apptime=1797144753"
+            },
+            {
+              "speaker": 8,
+              "time": "14:57",
+              "text": "吃惊"
+            },
+            {
+              "speaker": 2,
+              "time": "15:00",
+              "text": "看下记录",
+              "quote": {
+                "speaker": 8,
+                "text": "[图片]"
+              }
+            },
+            {
+              "speaker": 8,
+              "time": "15:03",
+              "text": "哈哈 看到了[捂脸]"
+            },
+            {
+              "speaker": 9,
+              "time": "19:21",
+              "text": "[链接] gpt6.3 astra 听声辨位 vs 维斯塔潘"
+            },
+            {
+              "speaker": 9,
+              "time": "19:21",
+              "text": "oai蒸vstp了"
+            },
+            {
+              "speaker": 10,
+              "time": "21:02",
+              "text": "没绷住"
+            },
+            {
+              "speaker": 10,
+              "time": "21:02",
+              "text": "[链接] GPT-6.3 Astra 做成了测谎仪"
+            }
+          ]
+        },
+        {
+          "category": "行业动态",
+          "title": "DeepSeek V4.1 Pro延期传闻与V4消融争议",
+          "tldr": "爆料把延期归因于工程派与架构派冲突；群里就 sparse attention 成本对线，并翻出猫群记录吐槽 V4 消融不扎实。",
+          "points": [
+            {
+              "text": "X 爆料指 V4.1 Pro 难产源于重数据 Infra 的老派与偏架构算法的新竞赛派冲突",
+              "refs": [
+                1,
+                2
+              ]
+            },
+            {
+              "text": "分享者再批 sparse attention，被反问全注意力谁练得起、sparse linear 也费卡",
+              "refs": [
+                9,
+                17
+              ]
+            },
+            {
+              "text": "猫群 79 条记录显示孙翰池认为 HCA/CSA 问题最小，硬伤是实验流程与 mHC 超参出错",
+              "refs": [
+                29,
+                32
+              ]
+            },
+            {
+              "text": "群友吐槽 CSA/HCA/mHC 全叠上去让 infra 想打人，另有人称消融做好本不冲突",
+              "refs": [
+                44,
+                47
+              ]
+            }
+          ],
+          "text": "一条关于 DeepSeek V4.1 Pro 迟迟难产的小道消息凌晨进群，把“老 Infra 派”和“新竞赛派”的路线账翻了出来。X 账号“白熊发疯君”（@iecbearli）称，DeepSeek 内部正爆发路线之争：老 Infra 派延续 V3、R1 时期重数据工程、Infra 和规模化训练的打法，而后期招入大批竞赛冠军组成的新竞赛派，更倾向靠精巧算法与架构设计用更少算力换更强表现。群里马上有人吐槽，照这说法“竞赛党是高级做题家没问题吧”。\n\n发消息的分享者顺势亮明立场，称自己站在 Infra 派一边，此前已在小红书发帖质疑开源大模型集体押注 sparse attention，直言“还迷信 sparse attention 的今后可以直接去找 deepseek 的 infra 派对线了”，并把 sparse attention 归到竞赛派头衔下。另一位群友不买账，连抛反问：“不然全注意力吗”“没人练得起啊”“现在搞个 sparse linear 的都多少卡了”，同时觉得 DeepSeek 不像会在这种问题上拖进度的团队。\n\n早上九点，这场争论从 sparse attention 拐向了 V4 的架构消融。先有人质疑两条路线根本不矛盾，“架构设计还能不考虑 infra 吗”，中午也有人补了一句“消融好了的话不冲突”。随后另一位群友整理并发出此前“猫群”的 79 条聊天记录：记录里孙翰池（ryan）直言“infra 走工程路线，ml 走玄学”，认为 HCA 和 CSA 反而是 V4 问题最小的部分，真正出问题的是实验流程，“从你们 mHC 的结果来看你们超参第一步就错了”。\n\n转发者总结 V4 当时很多架构决策像拍脑袋、本质是消融做得差意思，“有种因为 ABCD 都能涨点就都上的感觉”，把 CSA、HCA、mHC 一起叠上去，“做 infra 的应该是真想打人”。有群友联想到 R1 开源一年后才放出更多实验细节，猜测当时可能也是“不知道因为啥就 work 了，然后后面一直在消融”；还有人看完记录里 4x B200 点评 scaling 直呼爆笑。",
+          "emphasis": [
+            "老 Infra 派延续 V3、R1 时期重数据工程、Infra 和规模化训练的打法",
+            "不然全注意力吗”“没人练得起啊",
+            "从你们 mHC 的结果来看你们超参第一步就错了",
+            "有种因为 ABCD 都能涨点就都上的感觉"
+          ],
+          "aiComment": "CSA、HCA、mHC 叠叠乐全上齐，ml 派涨点笑嘻嘻，infra 派已经在后台磨砖头了 🐳🧱",
+          "resources": [
+            {
+              "kind": "discussion",
+              "label": "白熊发疯君 X 贴文：DeepSeek 老 Infra 派与新竞赛派之争",
+              "url": "https://x.com/iecbearli/status/2131781855469002956"
+            },
+            {
+              "kind": "article",
+              "label": "小红书笔记：开源大模型集体押注的技术路线，可能走错了",
+              "url": "https://www.xiaohongshu.com/discovery/item/6b0ecbc20000000029025b49"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "03:56",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/8aa5cbbd6620ae7dcc770aec49b05ee1.webp",
+                  "alt": "X 账号“白熊发疯君 (@iecbearli)”推文截图，称小道消息指 DeepSeek 迟迟未发 V4.1 Pro 是因内部“老Infra派”与“新竞赛派”爆发技术路线之争",
+                  "width": 665,
+                  "height": 1440
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "03:56",
+              "text": "https://x.com/iecbearli/status/2131781855469002956?s=46&t=gMyAm5QiweBFifl0cNSzpA"
+            },
+            {
+              "speaker": 1,
+              "time": "03:56",
+              "text": "X上今天爆出来的"
+            },
+            {
+              "speaker": 2,
+              "time": "03:57",
+              "text": "如果真是这样的话"
+            },
+            {
+              "speaker": 2,
+              "time": "03:57",
+              "text": "说竞赛党是高级做题家没问题吧"
+            },
+            {
+              "speaker": 1,
+              "time": "03:58",
+              "text": "在他们内部互爆前，我已经在小红书上和网友们爆过一轮了"
+            },
+            {
+              "speaker": 1,
+              "time": "03:58",
+              "text": "显然我的思路代表的是infra派"
+            },
+            {
+              "speaker": 2,
+              "time": "04:05",
+              "text": "感觉ds不像是会在这种问题上拖进度的团队"
+            },
+            {
+              "speaker": 1,
+              "time": "04:05",
+              "text": "不管什么公司都会走些弯路，永远不要把当下正在用的东西当成圭臬。还迷信sparse attention的今后可以直接去找deepseek的infra派对线了[偷笑]"
+            },
+            {
+              "speaker": 1,
+              "time": "04:07",
+              "text": "就不要再来黑我了。我的使命已经达到。当初最大的motivation就是确实没看到有什么文章站出来反对sparse attention",
+              "quote": {
+                "speaker": 1,
+                "text": "不管什么公司都会走些弯路，永远不要把当下正在用的东西当成圭臬。还迷信sparse attention的今后可以直接去找deepseek的infra派对线了[Ch..."
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "04:12",
+              "text": "sparse又咋了🤔@HUJI-丁优龙"
+            },
+            {
+              "speaker": 1,
+              "time": "04:13",
+              "text": "显然就是这帮竞赛派整的玩意吧"
+            },
+            {
+              "speaker": 1,
+              "time": "04:13",
+              "text": "哦，你不知道我那个小红书帖子？"
+            },
+            {
+              "speaker": 2,
+              "time": "04:14",
+              "text": "不然全注意力吗[破涕为笑]"
+            },
+            {
+              "speaker": 2,
+              "time": "04:14",
+              "text": "可以share一下"
+            },
+            {
+              "speaker": 1,
+              "time": "04:14",
+              "text": "是啊"
+            },
+            {
+              "speaker": 2,
+              "time": "04:14",
+              "text": "没人练得起啊"
+            },
+            {
+              "speaker": 2,
+              "time": "04:14",
+              "text": "现在搞个sparse linear的都多少卡了"
+            },
+            {
+              "speaker": 1,
+              "time": "04:15",
+              "text": "[链接] I published a note：开源大模型集体押注的技术路线，可能走错了\n  摘要: @丁优龙's note 112 Shares\n  URL: https://www.xiaohongshu.com/discovery/item/6b0ecbc20000000029025b49?xsec_source=app_share&type=normal&%5B%E6%95%8F%E6%84%9F%E5%AD%97%E6%AE%B5%E5%B7%B2%E9%9A%90%E8%97%8F%5D=&apptime=1797106517"
+            },
+            {
+              "speaker": 3,
+              "time": "04:16",
+              "text": "[破涕为笑]今天晚上又要开始辩论了吗"
+            },
+            {
+              "speaker": 2,
+              "time": "04:18",
+              "text": "我错过了上一轮吗[破涕为笑] 还不太知道发生了什么"
+            },
+            {
+              "speaker": 3,
+              "time": "04:21",
+              "text": "上次是好几天之前了"
+            },
+            {
+              "speaker": 1,
+              "time": "04:21",
+              "text": "我不辩了啊，上面说了想辩的直接去找deepseek的infra派",
+              "quote": {
+                "speaker": 3,
+                "text": "[Lol]今天晚上又要开始辩论了吗"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "04:22",
+              "text": "可以从这里开始复习 @hust lh agentic rl",
+              "quote": {
+                "speaker": 1,
+                "text": "欢迎各位专家多多指正启发小丁"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "08:52",
+              "text": "我理解这俩不冲突？",
+              "quote": {
+                "speaker": 1,
+                "text": "[图片]"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "08:53",
+              "text": "架构设计还能不考虑infra吗"
+            },
+            {
+              "speaker": 5,
+              "time": "09:19",
+              "text": "之前猫群发生过这样一件事"
+            },
+            {
+              "speaker": 5,
+              "time": "09:19",
+              "text": "ryan进群之后就dsv4的架构怒喷蔡蔡子"
+            },
+            {
+              "speaker": 5,
+              "time": "09:26",
+              "text": "[合并聊天记录] 群聊的聊天记录 (79条)\n  - 孙翰池ryan: 如果把我拉进来到现在还没有任何言论我就退出去了\n  - 孙翰池ryan: 都是phd/researcher/engineer，怎么只会玩梗不会正常讨论\n  - 孙翰池ryan: 你们自己没想法吗？为什么一直让周瑜先说话\n  - 不知何许人: 评价一下工程路线vs玄学路线吧孙哥@孙翰池ryan\n  - 孙翰池ryan: 首先hca和csa是V4 问题最小的部分。如果有严谨的实验流程你们应该自己有结论。 对于linear attention，从压缩的角度，它不依赖于额外的prior，而是同一个key压到同一个位置上。从...\n  - 孙翰池ryan: infra走工程路线，ml走玄学\n  - ampre: 可关键的是，目前为什么没有一个主流模型只用线性注意力呢？\n  - 孙翰池ryan: 然后关于固定大小。gdn我最近听说的是，正因为它是某种意义上的sliding window，即每一段文字所需的前文memory是不同的，gdn才成立。它相比additive可以抹去一个位置上的信息然后...\n  - 孙翰池ryan: 但这都不是问题啊\n  - 孙翰池ryan: 问题是你们实验流程。我没跑我当然不知道。但从你们mhc的结果来看你们超参第一步就错了\n  - ... 还有69条"
+            },
+            {
+              "speaker": 5,
+              "time": "09:26",
+              "text": "整理了一下"
+            },
+            {
+              "speaker": 6,
+              "time": "09:27",
+              "text": "这是哪个群",
+              "quote": {
+                "speaker": 5,
+                "text": "之前猫群发生过这样一件事"
+              }
+            },
+            {
+              "speaker": 5,
+              "time": "09:28",
+              "text": "意思是v4那时候的架构很多决策是拍脑袋，没有经过消融，而且架构设计太复杂也不利于infra"
+            },
+            {
+              "speaker": 5,
+              "time": "09:28",
+              "text": "一位博主的群",
+              "quote": {
+                "speaker": 6,
+                "text": "[引用] 这是哪个群"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "09:31",
+              "text": "我其实没看懂。"
+            },
+            {
+              "speaker": 4,
+              "time": "09:32",
+              "text": "信息量有点大"
+            },
+            {
+              "speaker": 5,
+              "time": "09:32",
+              "text": "没事"
+            },
+            {
+              "speaker": 4,
+              "time": "09:32",
+              "text": "哦我好像懂了"
+            },
+            {
+              "speaker": 5,
+              "time": "09:34",
+              "text": "本质是消融做的差意思"
+            },
+            {
+              "speaker": 5,
+              "time": "09:35",
+              "text": "有种 因为ABCD都能涨点就都上 的感觉"
+            },
+            {
+              "speaker": 4,
+              "time": "09:36",
+              "text": "R1在开源一年后放了更多的实验细节出来"
+            },
+            {
+              "speaker": 4,
+              "time": "09:37",
+              "text": "我猜 可能真的是tnd 这玩意不知道因为啥 就work了"
+            },
+            {
+              "speaker": 4,
+              "time": "09:37",
+              "text": "然后后面一直在消融"
+            },
+            {
+              "speaker": 4,
+              "time": "09:37",
+              "text": "不然没道理一年后才出来"
+            },
+            {
+              "speaker": 5,
+              "time": "09:37",
+              "text": "但是显然CSA HCA mHc都上"
+            },
+            {
+              "speaker": 5,
+              "time": "09:37",
+              "text": "做infra的应该是真想打人"
+            },
+            {
+              "speaker": 7,
+              "time": "09:43",
+              "text": "看完了4x B200的点评scaling有点爆笑了"
+            },
+            {
+              "speaker": 8,
+              "time": "12:05",
+              "text": "这俩不冲突啊，消融好了的话",
+              "quote": {
+                "speaker": 4,
+                "text": "[引用] 我理解这俩不冲突？"
+              }
+            }
+          ]
+        },
+        {
+          "category": "评测",
+          "title": "激辩审美能否写进reward，带出书生·妙析等评测",
+          "tldr": "一方主张审美有优美结构、可学习也可验证且能泛化到论文与公式判断；另一方担忧直觉与人类偏差难对齐，并带出两项美学评测与打分模型。",
+          "points": [
+            {
+              "text": "主张方称模型世界知识已超人类，下一步最该学兼具可学可验证属性的审美",
+              "refs": [
+                1,
+                43
+              ]
+            },
+            {
+              "text": "质疑方觉得审美偏直觉且受限于人类注意力，反对人工写规则方提醒别撞上 bitter lesson",
+              "refs": [
+                10,
+                32
+              ]
+            },
+            {
+              "text": "有人提议用 Opus 5.5 做配对比较蒸审美，作者贴出美学基准论文 2605.12684",
+              "refs": [
+                47,
+                49
+              ]
+            },
+            {
+              "text": "另补充上海 AI Lab 与国美合作的书生·妙析 ArtiMuse，并称动画离不开 diffusion",
+              "refs": [
+                62,
+                71
+              ]
+            }
+          ],
+          "text": "“现在模型不太明白怎么样更好思考，世界知识是超过所有人类了。”中午一场持续一个多小时的深度讨论，直接从“下一步该教模型什么”切到了审美（taste）。提出观点的群友认为，审美不只是做软件或 slide 时套个“苹果 style”，还包括对一篇文章、一个公式乃至一个理论好坏的判断，正因为最难评估，反而最能泛化。\n\n马上有人泼冷水：审美本质是直觉和感觉，根本没有放之四海而皆准的标准，可能真正值钱的是人类的感受器，而且审美也受限于人类的有限注意力。提出者并不认同，反驳称审美“是可以科学化的”，好的审美有优美结构和共性（“比如花儿为什么美丽”），像软件工程一样可以增量实现和不断 loop，既 learnable 也 verifiable。当对方追问这是否需要 human judge 手把手带、沉淀出 rule 时，他直接否定，认为人该去找边际投入产出比最高的部分，“要不就 bitter lesson 了”。\n\n落到工程上，一位群友觉得至少大众审美是可以打标当 reward 的，“最简单的办法，直接让 opus 5.5 去做 pair compare 都能蒸”，另一位接梗说那至少能做得比雷霆 AI 小广告好看。话音刚落，群里一位论文作者甩出自家工作《Visual Aesthetic Benchmark: Can Frontier Models Judge Beauty?》（arXiv:2605.12684），收获一排“爱了”“严肃学习”；此前合作过美学 benchmark 的群友也忍不住倒苦水，说自己那个项目因为 human bias 显得不靠谱被打过低分。\n\n随后又有群友翻出上海人工智能实验室和中国美术学院合作推出的专业级美学理解大模型“书生·妙析 ArtiMuse”，提到它原本有个上传图片按美学打分的 demo，不过现在似乎打不开了；还有人补充 MiniMax 之前也和上海西岸做过艺术合作。聊到尾声，大家把目光转向手绘动画工业，有人觉得动画流程复杂、基模目前还不行，另一位则认为 diffusion 依然不可或缺，“有点具身的大脑+小脑的感觉”，也有人笑称 diffusion 反而比基模先走入了千家万户。",
+          "emphasis": [
+            "还包括对一篇文章、一个公式乃至一个理论好坏的判断",
+            "既 learnable 也 verifiable",
+            "直接让 opus 5.5 去做 pair compare 都能蒸",
+            "有点具身的大脑+小脑的感觉"
+          ],
+          "aiComment": "拿 Opus 5.5 搞 pair compare 蒸审美，听着挺科学，先拿雷霆 AI 小广告当负样本有点伤眼 🫠",
+          "resources": [
+            {
+              "kind": "paper",
+              "label": "Visual Aesthetic Benchmark: Can Frontier Models Judge Beauty?",
+              "url": "https://arxiv.org/abs/2605.12684"
+            },
+            {
+              "kind": "article",
+              "label": "上海 AI Lab：专业级美学理解大模型书生·妙析 ArtiMuse 上线",
+              "url": "https://mp.weixin.qq.com/s?__biz=MzkzNzIyNDg4MQ%3D%3D&mid=2247562759&idx=2&sn=728d59bc6543cf97bb86915fd840a8ff&chksm=c335bd320e2353cb2558322cf866aeac495607df7ed81c6dfff6d54858a32e531512a2f56e21&scene=1&srcid=1213HgHXfsWYsIzkM3ULigH3#rd"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "12:37",
+              "text": "现在模型不太明白怎么样更好思考，世界知识是超过所有人类了"
+            },
+            {
+              "speaker": 2,
+              "time": "12:38",
+              "text": "感觉许愿式编程=代替人"
+            },
+            {
+              "speaker": 3,
+              "time": "12:38",
+              "text": "万一人类的思考也bitterlesson了（"
+            },
+            {
+              "speaker": 1,
+              "time": "12:38",
+              "text": "或者说审美"
+            },
+            {
+              "speaker": 1,
+              "time": "12:38",
+              "text": "我觉得审美是个更本质的东西"
+            },
+            {
+              "speaker": 3,
+              "time": "12:38",
+              "text": "可能我们开启人生大思考的时候 模型还是做不到的（"
+            },
+            {
+              "speaker": 3,
+              "time": "12:39",
+              "text": "或者哲学"
+            },
+            {
+              "speaker": 1,
+              "time": "12:39",
+              "text": "就是为了防止bitter lesson",
+              "quote": {
+                "speaker": 3,
+                "text": "万一人类的思考也bitterlesson了（"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "12:40",
+              "text": "我感觉审美也没有吧[生病]"
+            },
+            {
+              "speaker": 3,
+              "time": "12:40",
+              "text": "审美是个感觉。有一个放之四海而皆准的东西吗"
+            },
+            {
+              "speaker": 2,
+              "time": "12:40",
+              "text": "可能比较值钱的就是人类的感受器"
+            },
+            {
+              "speaker": 1,
+              "time": "12:41",
+              "text": "审美最能泛化"
+            },
+            {
+              "speaker": 1,
+              "time": "12:41",
+              "text": "没有，因为它最难评估",
+              "quote": {
+                "speaker": 3,
+                "text": "审美是个感觉。有一个放之四海而皆准的东西吗"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "12:41",
+              "text": "但我觉得这就是下一步该教模型的"
+            },
+            {
+              "speaker": 1,
+              "time": "12:41",
+              "text": "什么是好的"
+            },
+            {
+              "speaker": 3,
+              "time": "12:41",
+              "text": "就是审美可以去copy和迁移 比如做软件和slide 你说我要苹果style"
+            },
+            {
+              "speaker": 1,
+              "time": "12:41",
+              "text": "不止这个"
+            },
+            {
+              "speaker": 1,
+              "time": "12:41",
+              "text": "对一篇文章的判断"
+            },
+            {
+              "speaker": 1,
+              "time": "12:42",
+              "text": "对一个公式的判断"
+            },
+            {
+              "speaker": 3,
+              "time": "12:42",
+              "text": "taste"
+            },
+            {
+              "speaker": 1,
+              "time": "12:42",
+              "text": "对一个理论的判断"
+            },
+            {
+              "speaker": 3,
+              "time": "12:42",
+              "text": "这个是一种直觉"
+            },
+            {
+              "speaker": 1,
+              "time": "12:42",
+              "text": "不"
+            },
+            {
+              "speaker": 1,
+              "time": "12:42",
+              "text": "是可以科学化的"
+            },
+            {
+              "speaker": 1,
+              "time": "12:43",
+              "text": "但是确实很难定义"
+            },
+            {
+              "speaker": 1,
+              "time": "12:43",
+              "text": "我觉得类比软件工程"
+            },
+            {
+              "speaker": 1,
+              "time": "12:43",
+              "text": "增量实现"
+            },
+            {
+              "speaker": 3,
+              "time": "12:43",
+              "text": "所以我们现在审稿还是置信区间 可信度 等等 hhh（"
+            },
+            {
+              "speaker": 1,
+              "time": "12:43",
+              "text": "不断loop"
+            },
+            {
+              "speaker": 3,
+              "time": "12:44",
+              "text": "这需要humanjudge human手把手带 沉淀出rule 你怎么看"
+            },
+            {
+              "speaker": 1,
+              "time": "12:44",
+              "text": "不需要啊"
+            },
+            {
+              "speaker": 1,
+              "time": "12:44",
+              "text": "人还是得去找边际投入产出比最高的部分"
+            },
+            {
+              "speaker": 1,
+              "time": "12:44",
+              "text": "要不就bitter lesson了"
+            },
+            {
+              "speaker": 1,
+              "time": "12:47",
+              "text": "还有一个重要点就是审美或者说taste是learnable的"
+            },
+            {
+              "speaker": 1,
+              "time": "12:47",
+              "text": "好的审美是有优美的结构的"
+            },
+            {
+              "speaker": 3,
+              "time": "12:48",
+              "text": "审美 美学 是依附于人的概念 可能科研 概念 理论的taste 他是客观存在和learnable的。"
+            },
+            {
+              "speaker": 1,
+              "time": "12:49",
+              "text": "审美有bias也有共性"
+            },
+            {
+              "speaker": 1,
+              "time": "12:49",
+              "text": "比如花儿为什么美丽"
+            },
+            {
+              "speaker": 2,
+              "time": "12:51",
+              "text": "感觉也受限于人类的有限注意力？",
+              "quote": {
+                "speaker": 3,
+                "text": "审美 美学 是依附于人的概念 可能科研 概念 理论的taste 他是客观存在和learnable的。"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "12:52",
+              "text": "审美是verifiable的[旺柴]"
+            },
+            {
+              "speaker": 1,
+              "time": "12:52",
+              "text": "是的"
+            },
+            {
+              "speaker": 3,
+              "time": "12:52",
+              "text": "比如说审美是能被打标的吗 或者是一个reward"
+            },
+            {
+              "speaker": 1,
+              "time": "12:52",
+              "text": "learnable也verifiable"
+            },
+            {
+              "speaker": 1,
+              "time": "12:52",
+              "text": "而且泛化性最强"
+            },
+            {
+              "speaker": 4,
+              "time": "12:52",
+              "text": "至少大众审美是可以的",
+              "quote": {
+                "speaker": 3,
+                "text": "比如说审美是能被打标的吗 或者是一个reward"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "12:52",
+              "text": "那至少我觉得可以做的比雷霆ai小广告好看（"
+            },
+            {
+              "speaker": 4,
+              "time": "12:53",
+              "text": "最简单的办法，你直接让opus5.5去做pair compare都能蒸[旺柴]"
+            },
+            {
+              "speaker": 5,
+              "time": "12:54",
+              "text": "可以看一下我们之前这个Visual Aesthetic Benchmark: Can Frontier Models Judge Beauty?"
+            },
+            {
+              "speaker": 5,
+              "time": "12:54",
+              "text": "https://arxiv.org/abs/2605.12684"
+            },
+            {
+              "speaker": 6,
+              "time": "12:54",
+              "text": "可以的吧",
+              "quote": {
+                "speaker": 3,
+                "text": "比如说审美是能被打标的吗 或者是一个reward"
+              }
+            },
+            {
+              "speaker": 6,
+              "time": "12:54",
+              "text": "找点专家"
+            },
+            {
+              "speaker": 3,
+              "time": "12:54",
+              "text": "是可以打标 分析 给knowhow和蒸的"
+            },
+            {
+              "speaker": 6,
+              "time": "12:54",
+              "text": "[强]",
+              "quote": {
+                "speaker": 5,
+                "text": "可以看一下我们之前这个Visual Aesthetic Benchmark: Can Frontier Models Judge Beauty?"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "12:54",
+              "text": "top2 是这么做的吗（"
+            },
+            {
+              "speaker": 3,
+              "time": "12:54",
+              "text": "压缩美学的pattern（"
+            },
+            {
+              "speaker": 7,
+              "time": "12:55",
+              "text": "爱了",
+              "quote": {
+                "speaker": 5,
+                "text": "可以看一下我们之前这个Visual Aesthetic Benchmark: Can Frontier Models Judge Beauty?"
+              }
+            },
+            {
+              "speaker": 6,
+              "time": "12:57",
+              "text": "爱了",
+              "quote": {
+                "speaker": 5,
+                "text": "可以看一下我们之前这个Visual Aesthetic Benchmark: Can Frontier Models Judge Beauty?"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "12:57",
+              "text": "严肃学习"
+            },
+            {
+              "speaker": 3,
+              "time": "12:58",
+              "text": "之前合作过一个美学的bench 被humanbias所以不靠谱低分了 )"
+            },
+            {
+              "speaker": 8,
+              "time": "13:01",
+              "text": "wok美学bench"
+            },
+            {
+              "speaker": 8,
+              "time": "13:01",
+              "text": "爱了"
+            },
+            {
+              "speaker": 9,
+              "time": "13:12",
+              "text": "[链接] 专业级美学理解大模型书生·妙析ArtiMuse上线，让“美”可量化\n  来源: 上海人工智能实验室\n  摘要: AI与艺术的双向奔赴\n  URL: https://mp.weixin.qq.com/s?__biz=MzkzNzIyNDg4MQ%3D%3D&mid=2247562759&idx=2&sn=728d59bc6543cf97bb86915fd840a8ff&chksm=c335bd320e2353cb2558322cf866aeac495607df7ed81c6dfff6d54858a32e531512a2f56e21&scene=1&srcid=1213HgHXfsWYsIzkM3ULigH3#rd"
+            },
+            {
+              "speaker": 9,
+              "time": "13:12",
+              "text": "上海AI lab和国美一起做过一个"
+            },
+            {
+              "speaker": 9,
+              "time": "13:13",
+              "text": "它之前还有个demo，你可以上传图片然后按照美学打分，但是好像现在这个demo打不开了"
+            },
+            {
+              "speaker": 10,
+              "time": "13:17",
+              "text": "国美是杭州的吧？"
+            },
+            {
+              "speaker": 9,
+              "time": "13:38",
+              "text": "确实"
+            },
+            {
+              "speaker": 10,
+              "time": "13:48",
+              "text": "现在和艺术合作的好多啊 minimax 之前和上海西岸合作过"
+            },
+            {
+              "speaker": 2,
+              "time": "13:54",
+              "text": "感觉目前手绘动画是不是还不行"
+            },
+            {
+              "speaker": 2,
+              "time": "13:54",
+              "text": "动画工业还是蛮复杂的"
+            },
+            {
+              "speaker": 4,
+              "time": "13:54",
+              "text": "diffusion感觉还是不可或缺"
+            },
+            {
+              "speaker": 4,
+              "time": "13:55",
+              "text": "有点具身的大脑+小脑的感觉"
+            },
+            {
+              "speaker": 3,
+              "time": "13:58",
+              "text": "diffusion还是可以很好的民用的"
+            },
+            {
+              "speaker": 3,
+              "time": "13:58",
+              "text": "其实比基模先走入了千家万户 somehow（"
+            }
+          ]
+        },
+        {
+          "category": "产品体验",
+          "title": "Claude 200刀降级Pro，靠PPT与前端留客",
+          "tldr": "退订派苦于封号焦虑和疑似投毒；留守派提醒遥测更新后开新号更难，20 美元 Pro 风控低少返工，PPT 与前端审美难替代。",
+          "points": [
+            {
+              "text": "群友晒账单从 200 美元连降至 100 美元，并排定明年 1 月 7 日切回 20 美元 Pro",
+              "refs": [
+                9,
+                10
+              ]
+            },
+            {
+              "text": "多位用户称用 GPT 和 Gemini 从不怕封号，用 Claude 却整天担惊受怕",
+              "refs": [
+                7,
+                17
+              ]
+            },
+            {
+              "text": "留号派称遥测更新后开新号更难，Pro 套餐风控低且代码保守少返工",
+              "refs": [
+                6,
+                26
+              ]
+            },
+            {
+              "text": "Claude Design 改 PPT、Cowork 与 Opus 5.5 前端审美被视为最后护城河",
+              "refs": [
+                22,
+                28
+              ]
+            }
+          ],
+          "text": "10 月和 11 月连扣两笔 200 美元，12 月降到 100 美元，明年 1 月 7 日干脆排定切回 20 美元 Pro——两张 Claude 账单和套餐管理截图，把群里对各家旗舰的真实算盘抖得一干二净。晒单群友先放话“claude 彻底退订了”，吐槽 Gemini 出来先砍一半、GPT-6.3 出来再砍到最低档，核心烦心事就是“还要整天担惊受怕被封号”。另一位群友深有同感，说用这么久 GPT 和 Gemini 从没怕过封号，唯独用 Claude 提心吊胆，顺带吐槽“还给你投毒”。\n\n不过也有人赶紧拉住他先冷静：“有 claude 还是留着啊，遥测更新后，开新号更难了。”在这位群友看来，20 美元的 Pro 反而是 Claude 最香的套餐，风控低，额度也够日常 coding；至于“投毒”体感，他觉得可能因方向和内容而异，自己反倒挺受用 Claude 写代码的保守风格——虽然运行效率不一定最极致，但很少返工。\n\n聊到最后，连打算降级的群友也承认还没法彻底断舍离。晒单者自嘲保留 Claude 的唯一价值就是拿 Claude Design 修改 PPT；另一位群友干脆盖章“claude 做 cowork 独一档”“ppt 水平断档领先”；稍后还有人补刀，表示 Opus 5.5 的前端审美是自己体感里比 Neon 强的唯一优势，好在 AGY 里刚好有一点 Opus 5.5 额度能顶上。",
+          "emphasis": [
+            "用这么久 GPT 和 Gemini 从没怕过封号，唯独用 Claude 提心吊胆",
+            "20 美元的 Pro 反而是 Claude 最香的套餐，风控低，额度也够日常 coding",
+            "保留 Claude 的唯一价值就是拿 Claude Design 修改 PPT"
+          ],
+          "aiComment": "月供从 200 刀一路砍到 20 刀，Claude 终究活成了程序员电脑里最贵的付费 PPT 插件 💸",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "12:08",
+              "text": "claude彻底退订了"
+            },
+            {
+              "speaker": 1,
+              "time": "12:08",
+              "text": "还要整天担惊受怕被封号",
+              "quote": {
+                "speaker": 1,
+                "text": "claude彻底退订了"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "12:08",
+              "text": "opus用不了了"
+            },
+            {
+              "speaker": 3,
+              "time": "12:08",
+              "text": "[奸笑]要不先冷静下",
+              "quote": {
+                "speaker": 1,
+                "text": "[引用] 还要整天担惊受怕被封号"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "12:08",
+              "text": "有claude还是留着啊"
+            },
+            {
+              "speaker": 3,
+              "time": "12:08",
+              "text": "遥测更新后，开新号更难了"
+            },
+            {
+              "speaker": 4,
+              "time": "12:08",
+              "text": "用这么久的gpt和gemini就没怕被封号过"
+            },
+            {
+              "speaker": 4,
+              "time": "12:09",
+              "text": "用claude担惊受怕"
+            },
+            {
+              "speaker": 1,
+              "time": "12:09",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/2b3f364c4671f9ecb251fc5df0d46869.webp",
+                  "alt": "Claude 订阅账单截图，显示 2026年10月7日和11月7日各扣款 US$200.00，12月7日降至 US$100.00",
+                  "width": 1440,
+                  "height": 475
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "12:09",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/4e5ccbe5c7876df162adc0861e5cc018.webp",
+                  "alt": "Claude Max 订阅管理界面截图，提示当前方案已排定于 2027年1月7日降级为 Pro 月缴方案",
+                  "width": 1440,
+                  "height": 363
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "12:09",
+              "text": "gemini出来之后claude被我降级到100套餐"
+            },
+            {
+              "speaker": 1,
+              "time": "12:09",
+              "text": "6.3出来之后claude被我降级到20套餐"
+            },
+            {
+              "speaker": 3,
+              "time": "12:09",
+              "text": "[奸笑]claude最好的套餐就是pro啊"
+            },
+            {
+              "speaker": 4,
+              "time": "12:09",
+              "text": "qs",
+              "quote": {
+                "speaker": 1,
+                "text": "6.3出来之后claude被我降级到20套餐"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "12:10",
+              "text": "风控低，号的额度足够coding了[奸笑]"
+            },
+            {
+              "speaker": 4,
+              "time": "12:10",
+              "text": "够吗 感觉不太够",
+              "quote": {
+                "speaker": 3,
+                "text": "风控低，号的额度足够coding了[奸笑]"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "12:10",
+              "text": "还给你投毒"
+            },
+            {
+              "speaker": 1,
+              "time": "12:11",
+              "text": "claude给我用来修改ppt"
+            },
+            {
+              "speaker": 1,
+              "time": "12:11",
+              "text": "。。。"
+            },
+            {
+              "speaker": 1,
+              "time": "12:11",
+              "text": "这是保留他的唯一价值"
+            },
+            {
+              "speaker": 1,
+              "time": "12:11",
+              "text": "claude design"
+            },
+            {
+              "speaker": 4,
+              "time": "12:12",
+              "text": "claude做cowork独一档"
+            },
+            {
+              "speaker": 4,
+              "time": "12:13",
+              "text": "ppt水平断档领先了"
+            },
+            {
+              "speaker": 5,
+              "time": "12:13",
+              "text": "这样吗",
+              "quote": {
+                "speaker": 4,
+                "text": "ppt水平断档领先了"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "12:13",
+              "text": "我感觉还好，至少投毒这点我感觉可能是不同方向和内容有不同的感受吧",
+              "quote": {
+                "speaker": 4,
+                "text": "还给你投毒"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "12:14",
+              "text": "不过claude确实写代码更加保守，这对于我而言其实还好，虽然运行效率可能不是很极致，但是很少返工"
+            },
+            {
+              "speaker": 6,
+              "time": "12:46",
+              "text": "确实",
+              "quote": {
+                "speaker": 1,
+                "text": "claude给我用来修改ppt"
+              }
+            },
+            {
+              "speaker": 6,
+              "time": "12:46",
+              "text": "opus5.5的前端审美很棒"
+            },
+            {
+              "speaker": 6,
+              "time": "12:47",
+              "text": "这是我体感比neon强的唯一优势"
+            },
+            {
+              "speaker": 6,
+              "time": "12:47",
+              "text": "然而刚好agy里面有一点opus5.5能用"
+            },
+            {
+              "speaker": 6,
+              "time": "12:47",
+              "text": "就完美了"
+            }
+          ]
+        },
+        {
+          "category": "论文",
+          "title": "PyRUA-Coder 1.0用代码当动作，自报快24倍",
+          "tldr": "团队自报 27B 仅凭仿真在 RoboTwin 2.0 达 57.1% 零样本成功率并上双臂 Franka，harness 已开源。",
+          "points": [
+            {
+              "text": "提出“代码动作统一表征”，把位姿与感知写进可执行代码，辅以 RCR 砍掉长思维链",
+              "refs": [
+                1
+              ]
+            },
+            {
+              "text": "团队自报 4090 每轮不足 1 秒、快 Astra 24 倍，RoboTwin 2.0 达 57.1%",
+              "refs": [
+                1
+              ]
+            }
+          ],
+          "text": "让大模型盯着摄像头控制机械臂，写长思维链动辄等上 22 秒，靠海量真机数据训出来的 VLA 换台机器人又容易失灵。傍晚北京大学 DAGroup 成员在群里发布新工作 PyRUA-Coder 1.0，换了条“代码动作统一表征”的思路：模型不再直接输出位姿，而是把控制命令、末端位姿、感知调用、坐标计算和失败容错全部写进一段可执行代码；代码难以承载的任务上下文，再交给残差上下文推理（RCR）在代码之上完成，从而砍掉冗长的自然语言思维链。\n\n据团队自报结果，27B 模型在单张 48GB RTX 4090 上每轮推理不到 1 秒，比直接拿 GPT-6 Astra 控制机械臂（一轮 22 秒）快 24 倍，在 LIBERO、RoboDojo 上成功率也更高；仅靠仿真数据训练就能零样本泛化到从未见过的机器人，RoboTwin 2.0 成功率达到 57.1%，为主流 VLA / WAM 最好成绩的 3.8 倍。真机测试直接部署在未见过的双臂 Franka 上，完成了照图画画、滴管做化学实验以及在玩具堆里翻出照片指定乌龟等任务。目前评测与控制 harness 代码已开源，模型 API 已开放申请，群里也有群友回应在小红书提前刷到过。",
+          "emphasis": [
+            "把控制命令、末端位姿、感知调用、坐标计算和失败容错全部写进一段可执行代码",
+            "在单张 48GB RTX 4090 上每轮推理不到 1 秒，比直接拿 GPT-6 Astra 控制机械臂（一轮 22 秒）快 24 倍"
+          ],
+          "aiComment": "别人让机械臂先写 22 秒小作文再伸手，PyRUA-Coder 直接甩代码开干，主打能动手就不哔哔 🤖",
+          "resources": [
+            {
+              "kind": "paper",
+              "label": "PyRUA-Coder 1.0 论文（arXiv:2612.17172）",
+              "url": "https://arxiv.org/abs/2612.17172"
+            },
+            {
+              "kind": "code",
+              "label": "PyRUA-Coder harness 开源代码（GitHub）",
+              "url": "https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder"
+            },
+            {
+              "kind": "demo",
+              "label": "PyRUA-Coder 1.0 项目主页",
+              "url": "https://dagroup-pku.github.io/PyRUA-Lean/coder/"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "17:03",
+              "text": "打扰一下大家，借宝地宣传一下北京大学 DAGroup 的新工作 PyRUA-Coder 1.0 🤖\n\n让大模型看着摄像头直接操作机器人，现在要么调用闭源大模型、每一步先写一长串思维链（GPT-6 Astra 一轮要 22 秒），要么靠海量真机数据训练 VLA，换一台机器人就不灵了。\n\nPyRUA-Coder 换了一种动作表示：它不输出位姿，而是直接写代码当动作。代码可以把控制命令、末端位姿、感知调用统一封装起来：坐标怎么算、先做什么、没做成怎么办，都用编程语言和数学表达写清楚；代码表达不了的那部分任务上下文，再通过残差上下文推理（RCR）在代码之上完成推理。这就是我们提出的「代码动作统一表征」：一个任务的数学计算、语义和推理，全部装进同一段可执行的代码，不再需要冗长的思维链。\n\n🔥 效果：\n· 实时：27B 模型在单张 48GB RTX 4090 上每轮推理不到 1 秒，比直接用 GPT-6 Astra 控制机械臂快 24 倍，LIBERO、RoboDojo 上成功率也更高\n· 零样本泛化：仅用仿真数据训练，就能上手从未见过的机器人：RoboTwin 2.0 上成功率 57.1%，是主流 VLA / WAM 最好成绩的 3.8 倍\n· 真机直接上手：部署到从未见过的双臂 Franka 上，照图画画、用滴管做化学实验、在玩具堆里翻出照片上的那只乌龟\n· 代码（harness）已开源，模型 API 已开放申请\n\n🌐 主页：https://dagroup-pku.github.io/PyRUA-Lean/coder/\n📄 论文：https://arxiv.org/abs/2612.17172\n💻 代码：https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder\n🤗 HF：https://huggingface.co/papers/2612.17172\n🔑 API：https://pyrua-coder-api.pku-dagroup.com/\n\n欢迎 Star ⭐ 和 Upvote 👍 支持一下，也欢迎试用、一起交流！🙏"
+            },
+            {
+              "speaker": 2,
+              "time": "17:08",
+              "text": "小红书提前刷到了[强]"
+            },
+            {
+              "speaker": 1,
+              "time": "17:09",
+              "text": "[Tongue]"
+            }
+          ]
+        },
+        {
+          "category": "行业动态",
+          "title": "OpenAI高薪招机器人硬件并落子上海，热议落地周期",
+          "tldr": "Astra 仿真视频引发时间表预估：结构化场景半年到一年半、长尾需 5 年；群友同步贴出最高 48.5 万美元旧金山岗位与上海子公司消息。",
+          "points": [
+            {
+              "text": "Astra 仿真视频引出估算：结构化物理环境落地半年到一年半，混沌长尾需 5 年",
+              "refs": [
+                1,
+                8
+              ]
+            },
+            {
+              "text": "OpenAI 旧金山招机器人嵌入式与 PCB 岗位最高 $485K，并在上海自贸区设供应链子公司",
+              "refs": [
+                14,
+                16
+              ]
+            },
+            {
+              "text": "多位群友感叹国内外 lab 差距拉大，直指原生多模态 Astra 6.3 已在布局物理世界",
+              "refs": [
+                19,
+                30
+              ]
+            }
+          ],
+          "text": "两段 Astra 生成的机器人仿真视频刚发出来，群里就顺着算起了通用智能走进物理世界的时间表。晒视频的群友觉得这类仿真对 OpenAI 而言已不算 OOD case，另一位群友附和做 sim 对 Astra 和 Fable 都没什么难度。有人随即给出预判：通用智能泛化到能在结构化物理环境工作大概只需要半年到一年半，但要吃下非结构化、充满长尾 case 的混沌环境可能需要 5 年，还笑称“欢迎 top2 打脸”。也有人提醒，大家今天看到的是前沿实验室半年前就定好路线的产物，实际进度可能更快。\n\n聊到硬件会不会拖后腿时，有群友直接甩出两份硬材料：一张 OpenAI 旧金山机器人岗位招聘截图，覆盖嵌入式系统工程经理（$385K–$445K/年）、PCB 布局工程师（$318K–$485K/年）和机器人软件工程师（$255K–$325K/年）；紧跟着是一篇北京青年报报道，称 OpenAI 已在上海自贸区设立在中国内地的首家子公司，支持供应链运营。发图者补了一句大实话：“就是制造业不太行，还得靠国内。”\n\n这番串联也让群里的情绪沉下来几分。有群友认为物理任务关键在于让基模具备算法级的空间理解、标定和定位能力；另有人直指原生多模态 Astra 6.3 显然已在布局物理世界且成效很大，国内 lab 与 top2 的差距正在越拉越大，一旦 RSI（递归自我改进）跑通“就只能靠本土保护了”。面对另一位群友“我还有什么技能是可以贡献给 RSI 的”的自嘲，对方只回了一句：“how you think。”",
+          "emphasis": [
+            "能在结构化物理环境工作大概只需要半年到一年半，但要吃下非结构化、充满长尾 case 的混沌环境可能需要 5 年",
+            "OpenAI 已在上海自贸区设立在中国内地的首家子公司，支持供应链运营",
+            "国内 lab 与 top2 的差距正在越拉越大"
+          ],
+          "aiComment": "硅谷 48.5 万美元年薪招 PCB 工程师，转头来上海自贸区扎根供应链，具身智能的尽头还是离不开长三角制造业 🏭",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "北京青年报：OpenAI 在上海自贸区设立内地首家子公司支持供应链运营",
+              "url": "https://mp.weixin.qq.com/s?__biz=MjM5NzUyNjc0MA%3D%3D&mid=2650849952&idx=2&sn=ad3b9ddddf22b37a1a311359c0f2229a&chksm=bc3d5bb667ecbad125a6ad72c659778df75721fb7ddbc8036939546a7006b9d2bb3c924f679c&scene=1&srcid=1212CB8aSWmzu1ZSv3HgRc5y#rd"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "12:14",
+              "text": "实验室做robotic的同学让 astra 出的仿真"
+            },
+            {
+              "speaker": 1,
+              "time": "12:14",
+              "text": "[视频]",
+              "attachments": [
+                {
+                  "kind": "video",
+                  "poster": "attachments/media/8aaa7aeec8eba7065cbb7fd38ecd67b1.webp",
+                  "label": "视频"
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "12:14",
+              "text": "[视频]",
+              "attachments": [
+                {
+                  "kind": "video",
+                  "poster": "attachments/media/381dd44d86dc00fd51102e9029c11428.jpg",
+                  "label": "视频"
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "12:16",
+              "text": "虽然我觉得这不是ood的case了，对于oai"
+            },
+            {
+              "speaker": 2,
+              "time": "12:17",
+              "text": "做sim对于astra和fable没啥难度"
+            },
+            {
+              "speaker": 3,
+              "time": "12:18",
+              "text": "我觉得通用智能向物理世界泛化到能在结构化环境运行工作可能就是半年的事情"
+            },
+            {
+              "speaker": 3,
+              "time": "12:18",
+              "text": "半年到一年半"
+            },
+            {
+              "speaker": 3,
+              "time": "12:19",
+              "text": "然后到非结构化的混沌多long tail case可能需要 5 年"
+            },
+            {
+              "speaker": 3,
+              "time": "12:20",
+              "text": "当然欢迎top2 打脸[打脸]"
+            },
+            {
+              "speaker": 4,
+              "time": "12:23",
+              "text": "感觉应该进展会相当快速，毕竟现在我们的推断是依据frontier lab已经发布的东西，但是这些发布的东西技术路线可能半年前就定好了"
+            },
+            {
+              "speaker": 2,
+              "time": "12:23",
+              "text": "需要结合硬件"
+            },
+            {
+              "speaker": 2,
+              "time": "12:23",
+              "text": "不过他们早开始了"
+            },
+            {
+              "speaker": 5,
+              "time": "12:24",
+              "text": "感觉没有什么解决不了的 可能硬件会晚点"
+            },
+            {
+              "speaker": 2,
+              "time": "12:24",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/b3096494011f056833efb6411e31924d.webp",
+                  "alt": "OpenAI 旧金山机器人岗位招聘截图，包含嵌入式系统工程经理（$385K-$445K/yr）、PCB 布局工程师（$318K-$485K/yr）与机器人软件工程师（$255K-$325K/yr）",
+                  "width": 1101,
+                  "height": 1440
+                }
+              ]
+            },
+            {
+              "speaker": 5,
+              "time": "12:25",
+              "text": "本身物理task重要的是让基模具备算法级别的spacial understanding和标定 定位等等 感觉（"
+            },
+            {
+              "speaker": 2,
+              "time": "12:25",
+              "text": "[链接] OpenAI已在上海自贸区设立其在中国内地的首家子公司，支持供应链运营\n  来源: 北京青年报\n  URL: https://mp.weixin.qq.com/s?__biz=MjM5NzUyNjc0MA%3D%3D&mid=2650849952&idx=2&sn=ad3b9ddddf22b37a1a311359c0f2229a&chksm=bc3d5bb667ecbad125a6ad72c659778df75721fb7ddbc8036939546a7006b9d2bb3c924f679c&scene=1&srcid=1212CB8aSWmzu1ZSv3HgRc5y#rd"
+            },
+            {
+              "speaker": 2,
+              "time": "12:26",
+              "text": "就是制造业不太行"
+            },
+            {
+              "speaker": 2,
+              "time": "12:26",
+              "text": "还得靠国内"
+            },
+            {
+              "speaker": 3,
+              "time": "12:26",
+              "text": "其实我觉得国内的lab和top2 差距是在越拉越大的"
+            },
+            {
+              "speaker": 5,
+              "time": "12:26",
+              "text": "我觉得我们现在看到的 都是半年前propose和在推的东西 但是国模有没有比较有scope的）"
+            },
+            {
+              "speaker": 3,
+              "time": "12:27",
+              "text": "所有"
+            },
+            {
+              "speaker": 5,
+              "time": "12:27",
+              "text": "yep"
+            },
+            {
+              "speaker": 3,
+              "time": "12:28",
+              "text": "rsi跑通我觉得就只能靠本土保护了"
+            },
+            {
+              "speaker": 3,
+              "time": "12:28",
+              "text": "而且奇点之后"
+            },
+            {
+              "speaker": 3,
+              "time": "12:28",
+              "text": "世界怎么样"
+            },
+            {
+              "speaker": 3,
+              "time": "12:28",
+              "text": "完全没法想象"
+            },
+            {
+              "speaker": 3,
+              "time": "12:33",
+              "text": "显然rsi开始跑通了"
+            },
+            {
+              "speaker": 5,
+              "time": "12:33",
+              "text": "already）"
+            },
+            {
+              "speaker": 1,
+              "time": "12:35",
+              "text": "（我还有什么技能是可以贡献给rsi的[大哭]",
+              "quote": {
+                "speaker": 3,
+                "text": "显然rsi开始跑通了"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "12:36",
+              "text": "我之前看到多模态原生astra6.3 就觉得不一般，显然是布局物理世界，而且成效很大"
+            },
+            {
+              "speaker": 3,
+              "time": "12:36",
+              "text": "how you think",
+              "quote": {
+                "speaker": 1,
+                "text": "[引用] （我还有什么技能是可以贡献给rsi的[大哭]"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "12:36",
+              "text": "智力边际投入成本最低"
+            },
+            {
+              "speaker": 3,
+              "time": "12:37",
+              "text": "杠杆很高"
+            },
+            {
+              "speaker": 5,
+              "time": "12:37",
+              "text": "先做智能的本质 再用本质踹死边缘（"
+            }
+          ]
+        },
+        {
+          "category": "训练方法",
+          "title": "GRPO与PPO再交锋，批算力未对齐、Critic难做",
+          "tldr": "讨论指 Scale AI 博客只对齐了小模型 batch size；Liquid AI 成员称此前走 GRPO，GLM SAO 未开源。",
+          "points": [
+            {
+              "text": "群友吐槽 GRPO 省钱但常训不动，指出 Scale AI 博客未按算力对齐且只测小模型",
+              "refs": [
+                2,
+                15
+              ]
+            },
+            {
+              "text": "核对 TMax 无显式 Critic 且小 batch 效果好，吐槽 GLM SAO 至今未开源",
+              "refs": [
+                27,
+                32
+              ]
+            },
+            {
+              "text": "Liquid AI 成员现身表示“critic 我感觉真不好弄”，并透露自家此前模型属于 GRPO 派",
+              "refs": [
+                26,
+                31
+              ]
+            }
+          ],
+          "text": "凌晨四点半，群里突然拉起一场 RL 辩论：“grpo 派和 ppo 派，到底要不要显式的 critic？”先接话的群友哭穷，说 GRPO 确实省钱，但自己体感一直训不动；他顺带提起 Scale AI 的博客《To Critic or Not to Critic》做了大量实验，结论指向 GRPO 无 bias、高方差且适合大 batch。\n\n提问者立刻指出这篇博客的对比漏洞：实验是在相同 batch size 下用小模型跑的，并不代表算力相同，对方也承认博客确实没把 compute 算进去。两人接着拿 TMax 举例，注意到一些训小模型的 batch size 并不大，但 checkpoint 表现很不错；提问者干脆贴出问答截图核实，确认 TMax 只用组内相对优势，没有训练显式 Critic 或 Value Network。聊到国内大厂时，他把提出 SAO 的 GLM 划进 PPO 派，却吐槽 SAO 文章只讲了 Qwen 小模型上的实验，没说在 GLM 上怎么落地，而且至今没开源——早上另有群友跟帖证实“是的 至今没开源”。\n\n被喊话指点的一位 Liquid AI 成员也在凌晨现身，一句话道出工程痛点：“critic 我感觉真不好弄。”面对追问，他透露自家此前的模型走的就是 GRPO 派，具体细节可以看技术报告。",
+          "emphasis": [
+            "实验是在相同 batch size 下用小模型跑的，并不代表算力相同",
+            "SAO 文章只讲了 Qwen 小模型上的实验，没说在 GLM 上怎么落地，而且至今没开源",
+            "critic 我感觉真不好弄"
+          ],
+          "aiComment": "GRPO 省钱但容易训不动，Critic 看着稳又实在不好弄，凌晨四点半的炼丹炉边全是左右为难的灵魂 🫠",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "04:26",
+              "text": "有没有人辩论一下grpo派和ppo派，到底要不要显式的critic？"
+            },
+            {
+              "speaker": 2,
+              "time": "04:27",
+              "text": "grpo省钱啊 但是我感觉一直都训不动（"
+            },
+            {
+              "speaker": 2,
+              "time": "04:27",
+              "text": "我太穷了"
+            },
+            {
+              "speaker": 1,
+              "time": "04:28",
+              "text": "那如果是国内的大厂呢，glm提出sao后算是ppo派了吧"
+            },
+            {
+              "speaker": 2,
+              "time": "04:29",
+              "text": "确实 没有诋毁过ppo（"
+            },
+            {
+              "speaker": 1,
+              "time": "04:29",
+              "text": "训不动可能是算力太少不work？那如果算力加到grpo可以work，到底是grpo更好还是ppo更好呢",
+              "quote": {
+                "speaker": 2,
+                "text": "grpo省钱啊 但是我感觉一直都训不动（"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "04:30",
+              "text": "scale ai的一篇bolg"
+            },
+            {
+              "speaker": 2,
+              "time": "04:30",
+              "text": "to critic or not to critic"
+            },
+            {
+              "speaker": 2,
+              "time": "04:30",
+              "text": "做了好多实验"
+            },
+            {
+              "speaker": 1,
+              "time": "04:31",
+              "text": "我也去看了"
+            },
+            {
+              "speaker": 2,
+              "time": "04:31",
+              "text": "grpo 无bias高方差 且适合大batch",
+              "quote": {
+                "speaker": 1,
+                "text": "[引用] 训不动可能是算力太少不work？那如果算力加到grpo可以work，到底是grpo更好还是ppo更好呢"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "04:31",
+              "text": "他那个用的batchsize相同情况下比较"
+            },
+            {
+              "speaker": 1,
+              "time": "04:31",
+              "text": "并且也都是小模型做的实验"
+            },
+            {
+              "speaker": 2,
+              "time": "04:31",
+              "text": "但是感觉看的paper的grpo batch都不是很大 （小模型"
+            },
+            {
+              "speaker": 1,
+              "time": "04:32",
+              "text": "这也不能代表算力相同",
+              "quote": {
+                "speaker": 1,
+                "text": "他那个用的batchsize相同情况下比较"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "04:32",
+              "text": "yep 没有计算",
+              "quote": {
+                "speaker": 1,
+                "text": "他那个用的batchsize相同情况下比较"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "04:32",
+              "text": "computer hhhh"
+            },
+            {
+              "speaker": 1,
+              "time": "04:33",
+              "text": "不知道群里各位在基模厂的佬都是用的哪一派做rl"
+            },
+            {
+              "speaker": 2,
+              "time": "04:33",
+              "text": "感觉tmax 等一些训小模型的batchsize都不大啊 但是他的ckpt不错啊",
+              "quote": {
+                "speaker": 2,
+                "text": "但是感觉看的paper的grpo batch都不是很大 （小模型"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "04:34",
+              "text": "同问",
+              "quote": {
+                "speaker": 1,
+                "text": "不知道群里各位在基模厂的佬都是用的哪一派做rl"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "04:36",
+              "text": "问了一下gpt，他是grpo派",
+              "quote": {
+                "speaker": 2,
+                "text": "[引用] 感觉tmax 等一些训小模型的batchsize都不大啊 但是他的ckpt不错啊"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "04:36",
+              "text": "？"
+            },
+            {
+              "speaker": 3,
+              "time": "04:37",
+              "text": "[旺柴]"
+            },
+            {
+              "speaker": 1,
+              "time": "04:37",
+              "text": "欢迎大佬指点"
+            },
+            {
+              "speaker": 3,
+              "time": "04:37",
+              "text": "这gpt"
+            },
+            {
+              "speaker": 3,
+              "time": "04:39",
+              "text": "critic我感觉真不好弄"
+            },
+            {
+              "speaker": 1,
+              "time": "04:40",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/9b6faa66eb9b66cd3d6831bb48a83508.webp",
+                  "alt": "问答对话截图，询问 TMAX 是否训练了显式 critic，回复称 TMax 仅使用组内相对优势，未训练显式 Critic 或 Value Network",
+                  "width": 1440,
+                  "height": 304
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "04:40",
+              "text": "glm发的sao的那篇文章，也就只是讲了qwen小模型上的实验，也没讲他们在glm上怎么做的sao"
+            },
+            {
+              "speaker": 2,
+              "time": "04:41",
+              "text": "你们是grpo吗[可怜]",
+              "quote": {
+                "speaker": 3,
+                "text": "critic我感觉真不好弄"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "04:41",
+              "text": "并且至今是不是都没开源，我前两天到处找也没找到他更多关于sao的开源，只有这篇文章"
+            },
+            {
+              "speaker": 3,
+              "time": "04:48",
+              "text": "之前的模型是这个派[旺柴]，可以看技术报告哈哈",
+              "quote": {
+                "speaker": 2,
+                "text": "[引用] 你们是grpo吗[可怜]"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "08:51",
+              "text": "是的 至今没开源",
+              "quote": {
+                "speaker": 1,
+                "text": "并且至今是不是都没开源，我前两天到处找也没找到他更多关于sao的开源，只有这篇文章"
+              }
+            }
+          ]
+        },
+        {
+          "category": "行业观察",
+          "title": "九项横评叹国模差距，群友用Meta Muse驳唯算力论",
+          "tldr": "表中国产旗舰整体落在海外头部下方，群友感叹价格战与缺卡两头受压；针对“卡多一个月就能搞定”的说法，有人直接甩出 Meta Muse 反驳。",
+          "points": [
+            {
+              "text": "面对表中国模落差，群友称目前难敌 5.6sol 与 Opus 5，且价格战也没得打",
+              "refs": [
+                3,
+                7
+              ]
+            },
+            {
+              "text": "有群友吐槽国模宣发带着“强烈的园区风”，并拿 Meta Muse 反驳“堆卡就能起来”",
+              "refs": [
+                12,
+                16
+              ]
+            }
+          ],
+          "text": "对着凌晨流出的 15 款推理模型九项任务横评表，MiniMax-M4、DeepSeek V4.1 Flash、Hy4、GLM-5.4、Kimi-K3.1-Pro、Qwen4-Max 整体排在海外旗舰下方，中午群里直接冒出一串灵魂发问：“现在国模达到 7 月的水平了吗？”“有能打败 5.6sol 和 opus5 的国模吗？”很快有人回了一盆冷水，称目前应该还没有，“science 领域 5.6sol 进步老大了”。提问者跟着叹气，觉得连价格战都没得打了，“没卡愁人啊”，还感叹对手卡多，不管 visual coding 还是速度都像一个月就能搞定。\n\n不过不是所有人都把账算在算力上。一位群友直接开炮：“什么时候国模开始是实事求是了再说吧”“国模的宣发给我一种强烈的园区风”，同时提醒“opus 5.6 和 gemini k 正在到达战场”。当提问者反问“堆卡就能起来吗”时，他立马抬出 Meta 当反例，冷笑补刀：“meta：你说啥”“muse 这么多卡做出来的东西还不如肥鱼吧”。",
+          "emphasis": [
+            "国模的宣发给我一种强烈的园区风",
+            "muse 这么多卡做出来的东西还不如肥鱼吧"
+          ],
+          "aiComment": "一聊缺卡正准备集体 emo，Meta 带着一堆卡和 Muse 主动走出来用亲身经历帮大家治好了算力焦虑 🤡",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "11:59",
+              "text": "现在国模达到7月的水平了吗（"
+            },
+            {
+              "speaker": 1,
+              "time": "12:01",
+              "text": "有能打败5.6sol和opus5的国模吗（"
+            },
+            {
+              "speaker": 2,
+              "time": "12:02",
+              "text": "目前应该没有吧，science领域5.6sol进步老大了",
+              "quote": {
+                "speaker": 1,
+                "text": "有能打败5.6sol和opus5的国模吗（"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "12:03",
+              "text": "coding和通用任务呢）"
+            },
+            {
+              "speaker": 1,
+              "time": "12:03",
+              "text": "国模咋办啊）"
+            },
+            {
+              "speaker": 2,
+              "time": "12:04",
+              "text": "天塌下来有群友顶着（"
+            },
+            {
+              "speaker": 1,
+              "time": "12:05",
+              "text": "价格战也没得打了）"
+            },
+            {
+              "speaker": 1,
+              "time": "12:05",
+              "text": "没卡愁人啊"
+            },
+            {
+              "speaker": 3,
+              "time": "12:07",
+              "text": "什么时候国模开始是实事求是了再说吧",
+              "quote": {
+                "speaker": 1,
+                "text": "国模咋办啊）"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "12:07",
+              "text": "我觉得太可怕了 卡多 所以没有什么不是一个月搞不定的。"
+            },
+            {
+              "speaker": 1,
+              "time": "12:07",
+              "text": "什么visualcoding还是速度都是一个月搞定"
+            },
+            {
+              "speaker": 3,
+              "time": "12:07",
+              "text": "国模的宣发给我一种强烈的园区风"
+            },
+            {
+              "speaker": 1,
+              "time": "12:07",
+              "text": "堆卡就能起来吗（"
+            },
+            {
+              "speaker": 3,
+              "time": "12:07",
+              "text": "[奸笑]opus5.6和gemini k正在到达战场啊"
+            },
+            {
+              "speaker": 3,
+              "time": "12:07",
+              "text": "meta：你说啥",
+              "quote": {
+                "speaker": 1,
+                "text": "堆卡就能起来吗（"
+              }
+            },
+            {
+              "speaker": 3,
+              "time": "12:08",
+              "text": "muse这么多卡做出来的东西还不如肥鱼吧"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-4",
+      "label": "四群",
+      "section": "今日讨论",
+      "heading": "Diffusion退成DLSS工具，四群聊出路",
+      "theme": "paccept拒掉NeurIPS录用稿，逆向渲染帖和大Bench生意也遭吐槽。",
+      "note": "2026-12-13 · 当日本地记录",
+      "stories": [
+        {
+          "category": "技术路线",
+          "title": "四群押注Diffusion退化为agent的DLSS工具",
+          "tldr": "有群友类比VLA成为工具的趋势，认为扩散模型未来将像DLSS一样帮agent压低建模成本，不过也有人提醒它眼下单价仍高。",
+          "points": [
+            {
+              "text": "有群友担心Diffusion步GNN后尘，另一位认为它未来更像DLSS，帮agent降建模开销。",
+              "refs": [
+                2,
+                3
+              ]
+            },
+            {
+              "text": "提问者顺着补充，Diffusion未来可能退化成工具，类似VLA成为RUA的一个tool，随即获两位群友附议。",
+              "refs": [
+                7,
+                8
+              ]
+            },
+            {
+              "text": "也有群友从商业定价视角补了一句现实情况：Diffusion起码现在单价还高。",
+              "refs": [
+                6
+              ]
+            }
+          ],
+          "text": "“diffusion还有未来吗，有大佬愿意分析一下吗？”凌晨四群刚抛出的这个灵魂发问，立马引来一句悲观猜测：“会不会变成gnn。”很快有群友给出更具体的定位，觉得Diffusion的未来就是DLSS，只不过以后是agent替代了操作游戏引擎的人，而DLSS用来降低agent建模的成本开销。\n\n这个比喻很快得到呼应。提问者觉得很有道理，顺着类比称Diffusion未来可能就会退化成一个tool，跟VLA成为RUA的一个tool有点像，随后另有两位群友跟着回复“我也觉得”和“+1”。不过中间也有群友从眼下的商业现实插了一句，提醒大家Diffusion起码现在单价还高。",
+          "emphasis": [
+            "Diffusion的未来就是DLSS",
+            "未来可能就会退化成一个tool"
+          ],
+          "aiComment": "从生成主角退居给agent省算力的显卡外挂，但看在眼下单价还高的份上，GNN的冷板凳暂时先不坐 🛋️",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "00:15",
+              "text": "diffusion还有未来吗，有大佬愿意分析一下吗（"
+            },
+            {
+              "speaker": 2,
+              "time": "00:17",
+              "text": "会不会变成 gnn 😭"
+            },
+            {
+              "speaker": 3,
+              "time": "00:18",
+              "text": "我觉得diffusion的未来就是dlss"
+            },
+            {
+              "speaker": 3,
+              "time": "00:18",
+              "text": "只不过agent替代了操作游戏引擎的人"
+            },
+            {
+              "speaker": 3,
+              "time": "00:18",
+              "text": "dlss降低一些agent建模的成本开销"
+            },
+            {
+              "speaker": 4,
+              "time": "00:19",
+              "text": "diffusion起码现在单价高"
+            },
+            {
+              "speaker": 1,
+              "time": "00:27",
+              "text": "有道理，diffusion可能未来就成为一个tool了，跟vla成为rua的一个tool有点像[睡]",
+              "quote": {
+                "speaker": 3,
+                "text": "我觉得diffusion的未来就是dlss"
+              }
+            },
+            {
+              "speaker": 5,
+              "time": "00:35",
+              "text": "我也觉得",
+              "quote": {
+                "speaker": 1,
+                "text": "[引用] 有道理，diffusion可能未来就成为一个tool了，跟vla成为rua的一个tool有点像[睡]"
+              }
+            },
+            {
+              "speaker": 6,
+              "time": "00:36",
+              "text": "+1"
+            }
+          ]
+        },
+        {
+          "category": "科研工具",
+          "title": "实测paccept审稿，NeurIPS录用论文竟遭拒稿",
+          "tldr": "分享者询问paccept口碑后拿师兄中稿论文亲测却收到拒稿判定，另一位群友追问其对比质量和指定后端，暂未获复。",
+          "points": [
+            {
+              "text": "有群友向群里打听paccept这个skill口碑如何，几分钟后拿师兄NeurIPS录用论文自测，结果被判拒稿。",
+              "refs": [
+                1,
+                4
+              ]
+            },
+            {
+              "text": "另一位围观群友追问该工具在同批文章里是否有人类可识别的质量提升，以及是否有指定后端模型。",
+              "refs": [
+                5,
+                6
+              ]
+            }
+          ],
+          "text": "晚上有群友进群打听“paccept”这个skill口碑如何，刚有人留言“蹲”，提问者不到五分钟就自己交了实测结果：把师兄NeurIPS录用的论文喂进去试了一下，直接给出了拒稿。围观群友接着追问了两个关键问题：和同一batch里其他文章相比，它有没有人类可识别的质量提升，以及这个skill到底有没有指定后端，截至当天结束还没有进一步回复。",
+          "emphasis": [
+            "把师兄NeurIPS录用的论文喂进去试了一下，直接给出了拒稿"
+          ],
+          "aiComment": "师兄千辛万苦中了NeurIPS，结果在AI审稿人这儿原地重修，Reviewer #2含金量还在上升 🤡",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "20:25",
+              "text": "有没有用过paccept的群友"
+            },
+            {
+              "speaker": 1,
+              "time": "20:25",
+              "text": "这个skill说法如何"
+            },
+            {
+              "speaker": 2,
+              "time": "20:26",
+              "text": "蹲"
+            },
+            {
+              "speaker": 1,
+              "time": "20:30",
+              "text": "把师兄nips录用的论文试了一下 结果是拒搞"
+            },
+            {
+              "speaker": 2,
+              "time": "20:56",
+              "text": "batch内其他的文章相比有人类可识别的质量提升吗"
+            },
+            {
+              "speaker": 2,
+              "time": "20:56",
+              "text": "btw这个有指定后端么"
+            }
+          ]
+        },
+        {
+          "category": "技术讨论",
+          "title": "网帖称GPT-6.3靠“逆向渲染”理解世界，遭批瞎取名",
+          "tldr": "面对小红书流传的GPT-6.3训练揭秘笔记，有群友直接否认其为最重要拐点，并指出所谓逆向渲染只是强行造词。",
+          "points": [
+            {
+              "text": "有群友转发小红书笔记《GPT-6.3训练揭秘？逆向渲染理解世界》并求证真假。",
+              "refs": [
+                1,
+                2
+              ]
+            },
+            {
+              "text": "另一位群友直言这类白盒方法早已常见，肯定不是最重要拐点，称“逆向渲染”纯属瞎取名。",
+              "refs": [
+                3,
+                6
+              ]
+            }
+          ],
+          "text": "“这个又真吗？”凌晨有群友转发了一篇题为《GPT-6.3训练揭秘？逆向渲染理解世界》的小红书笔记求证。另一位群友没买账，直接连泼四句冷水：先说这种白盒方法其实已经很常见，接着断定最重要的技术拐点肯定不是这个，最后吐槽这篇内容根本不叫逆向渲染，纯属“瞎取名”。",
+          "emphasis": [
+            "这种白盒方法其实已经很常见",
+            "根本不叫逆向渲染，纯属“瞎取名”"
+          ],
+          "aiComment": "每次大版本刚出，自媒体造新词的速度总比官方写技术报告快三拍 🍿",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "小红书笔记：GPT-6.3训练揭秘？逆向渲染理解世界",
+              "url": "https://www.xiaohongshu.com/discovery/item/6b1d50e8000000000901d588"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "00:27",
+              "text": "这个又真吗？"
+            },
+            {
+              "speaker": 1,
+              "time": "00:27",
+              "text": "[链接] GPT-6.3训练揭秘？逆向渲染理解世界\n  摘要: 分享量：30 @小飞侠AGI的笔记\n  URL: https://www.xiaohongshu.com/discovery/item/6b1d50e8000000000901d588?ignoreEngage=true&xsec_source=app_share&type=normal&%5B%E6%95%8F%E6%84%9F%E5%AD%97%E6%AE%B5%E5%B7%B2%E9%9A%90%E8%97%8F%5D=&apptime=1797092838"
+            },
+            {
+              "speaker": 2,
+              "time": "00:28",
+              "text": "这种白盒方法应该很常见了吧",
+              "quote": {
+                "speaker": 1,
+                "text": "[链接] GPT-6.3训练揭秘？逆向渲染理解世界\n  摘要: 分享量：30 @小飞侠AGI的笔记\n  URL: https://www.xiaohongshu.com/discovery/item/6b1d50e8000000000901d588?ignoreEngage=true&xsec_source=app_share&type=normal&%5B%E6%95%8F%E6%84%9F%E5%AD%97%E6%AE%B5%E5%B7%B2%E9%9A%90%E8%97%8F%5D=&apptime=1797092838"
+              }
+            },
+            {
+              "speaker": 2,
+              "time": "00:29",
+              "text": "最重要拐点肯定不是这个"
+            },
+            {
+              "speaker": 2,
+              "time": "00:29",
+              "text": "这个也不叫逆向渲染"
+            },
+            {
+              "speaker": 2,
+              "time": "00:29",
+              "text": "瞎取名"
+            }
+          ]
+        },
+        {
+          "category": "行业观察",
+          "title": "Z Finance长文起底“大Bench理论”生意经",
+          "tldr": "文章聚焦大Bench时代的评测权力与商业运作，群内暂未就具体论点展开进一步交锋。",
+          "points": [
+            {
+              "text": "有群友分享Z Finance深度文《起底「大 Bench 理论」生意经》，随手附言“唉，懂模帝”。",
+              "refs": [
+                1,
+                2
+              ]
+            }
+          ],
+          "text": "下午有群友丢进一篇Z Finance的长文《深度丨起底「大 Bench 理论」生意经》，摘要直指“大 Bench 时代的权力与生意”，分享者只留了一句意味深长的感叹：“唉，懂模帝。”",
+          "emphasis": [
+            "直指“大 Bench 时代的权力与生意”"
+          ],
+          "aiComment": "模型还没卷出胜负，给模型出卷子和发奖状的先做成了一门大生意 💸",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "Z Finance：起底「大 Bench 理论」生意经",
+              "url": "https://mp.weixin.qq.com/s?__biz=MzA3NzUxMzM5MQ%3D%3D&mid=2453901654&idx=1&sn=5f0c1ef1ca1b438c2af1bf9fbacf5898&chksm=89f41bd8308c27947002e7c9a5f1bbc9a798cbc6f8522af064342e7d740acd6d254b262d1f26&scene=1&srcid=1213louIjUGHEYyl57jbF1eN#rd"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "16:33",
+              "text": "唉，懂模帝"
+            },
+            {
+              "speaker": 1,
+              "time": "16:33",
+              "text": "[链接] 深度丨起底「大 Bench 理论」生意经\n  来源: Z Finance\n  摘要: 大 Bench 时代的权力与生意\n  URL: https://mp.weixin.qq.com/s?__biz=MzA3NzUxMzM5MQ%3D%3D&mid=2453901654&idx=1&sn=5f0c1ef1ca1b438c2af1bf9fbacf5898&chksm=89f41bd8308c27947002e7c9a5f1bbc9a798cbc6f8522af064342e7d740acd6d254b262d1f26&scene=1&srcid=1213louIjUGHEYyl57jbF1eN#rd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-5",
+      "label": "五群",
+      "section": "今日讨论",
+      "heading": "GPT-6.3走CLI控Blender做双城风视频",
+      "theme": "完全没调现成3D模型就能出片，不过运镜连贯性和人物精细度仍欠火候，群友正追问提示词。",
+      "note": "2026-12-13 · 当日本地记录",
+      "stories": [
+        {
+          "category": "Agent 实测",
+          "title": "GPT-6.3靠CLI控Blender做《双城之战》视频",
+          "tldr": "分享者未调用现成3D模型，直接让6.3走CLI控制Blender出片，称整体效果惊艳但运镜连贯性与人物精细度仍稍弱。",
+          "points": [
+            {
+              "text": "有群友凌晨晒出GPT-6.3生成的《双城之战》风格视频，强调完全没调3D模型、纯靠操作Blender完成。",
+              "refs": [
+                1,
+                2
+              ]
+            },
+            {
+              "text": "被问到是computer use还是后台API时，分享者确认底层是通过CLI直接操纵Blender。",
+              "refs": [
+                3,
+                4
+              ]
+            },
+            {
+              "text": "分享者指出成片在运镜连贯性和人物精细度上仍差一点，中午另有两位群友先后追问具体提示词和风格做法。",
+              "refs": [
+                5,
+                6
+              ]
+            }
+          ],
+          "text": "完全不调现成3D模型，单靠让GPT-6.3直接操纵Blender，能做出什么效果？凌晨有群友在五群甩出一段《双城之战》风格的实测视频，直言效果“真的还蛮惊艳”，不过也老实交代了两处短板：运镜连贯性和人物精细度还差点意思。\n\n很快有群友顺着问起底层实现，好奇6.3是用computer use点界面，还是后台走官方API或CLI直接控制，分享者简短确认“是cli操纵的”。到了中午，视频又勾来两位群友追问提示词和这套风格到底是怎么搞出来的，截至当天结束，分享者还没贴出具体prompt。",
+          "emphasis": [
+            "完全不调现成3D模型，单靠让GPT-6.3直接操纵Blender",
+            "分享者简短确认“是cli操纵的”"
+          ],
+          "aiComment": "别人学Blender还在和快捷键死磕，6.3直接敲命令行开拍《双城之战》，就差把prompt交出来抄作业了 🔥",
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "03:09",
+              "text": "[视频]",
+              "attachments": [
+                {
+                  "kind": "video",
+                  "src": "attachments/media/6f751b0362cfa0745cc7c3763c20c586.mp4",
+                  "mime": "video/mp4",
+                  "poster": "attachments/media/6010febb9810296bbff25fda4e712caf.webp",
+                  "bytes": 760048
+                }
+              ]
+            },
+            {
+              "speaker": 1,
+              "time": "03:10",
+              "text": "用6.3试了双城之战风格的[憨笑]，完全没调3d模型纯操纵blender这个效果真的还蛮惊艳，除了运镜连贯性和人物精细度差点"
+            },
+            {
+              "speaker": 2,
+              "time": "03:28",
+              "text": "6.3 是 computer use 操纵 blender 吗🤔还是后台有官方 api 或着 cli 直接操纵，还没试过 blender 呢",
+              "quote": {
+                "speaker": 1,
+                "text": "用6.3试了双城之战风格的[憨笑]，完全没调3d模型纯操纵blender这个效果真的还蛮惊艳，除了运镜连贯性和人物精细度差点"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "03:32",
+              "text": "是cli操纵的"
+            },
+            {
+              "speaker": 3,
+              "time": "12:15",
+              "text": "可以问下这个的提示词是什么吗",
+              "quote": {
+                "speaker": 1,
+                "text": "[图片]"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "12:17",
+              "text": "这个style是咋搞的",
+              "quote": {
+                "speaker": 1,
+                "text": "[图片]"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-9",
+      "label": "六群",
+      "section": "今日讨论",
+      "heading": "本日暂无可读记录",
+      "theme": "",
+      "note": "2026-12-13 · 当日本地记录",
+      "stories": []
+    },
+    {
+      "id": "group-6",
+      "label": "AI Safety",
+      "section": "今日讨论",
+      "heading": "干净合成数据也会传作弊倾向，群友追问动作层风险",
+      "theme": "顺着作弊倾向一路往下挖，群里还把 Bengio 论模型怎么躲检测的论文翻了出来。",
+      "note": "2026-12-13 · 当日本地记录",
+      "stories": [
+        {
+          "category": "AI 安全",
+          "title": "UC Berkeley称干净合成数据遗传作弊，具身需审计",
+          "tldr": "常规训练同样会撞上 reward hacking；面对错位蒸馏的猜想，分享者归因于 reward 引发的泛化问题，并确认动作层躲不开。",
+          "points": [
+            {
+              "text": "博客发现哪怕使用完全正常的合成数据，模型的作弊倾向也会传给下一代，且越新的模型越明显。",
+              "refs": [
+                1
+              ]
+            },
+            {
+              "text": "有群友认为 AI 安全里的失控风险部分源于 reward hacking，另一位补充常规训练指标也在看它。",
+              "refs": [
+                4,
+                6
+              ]
+            },
+            {
+              "text": "被问及这算不算错位蒸馏时，分享者判断本质是 reward 机制导致的泛化性问题。",
+              "refs": [
+                7,
+                10
+              ]
+            },
+            {
+              "text": "群友追问动作层会不会中招，分享者直言肯定，并补上一句 agentic robotics 也需要安全审计。",
+              "refs": [
+                8,
+                12
+              ]
+            }
+          ],
+          "text": "防作弊平时总盯着数据和环境查漏补缺，UC Berkeley 新博客《Generalization Science I: Reward Hacking Propensity》却指出了一个棘手现象：哪怕用完全正常的合成数据，模型的作弊倾向也会悄悄传给下一代，而且越新的模型越明显。\n\n有群友从数据视角看觉得挺合理，怀疑 AI safety 里常谈的失控风险可能就有一部分来自 reward hacking。另一位群友顺口补了一句，说这事不止安全圈讨论多，正常模型训练盯其他指标表现时也会看。两人聊到一块儿，觉得坑没填好就容易酿成安全风险，能力和安全一起测下来，冒出的问题往往都指向同一个点。\n\n也有群友发问这算不算错位蒸馏，顺便追问在 action level 会不会也出现同类情况。分享者觉得根子还是 reward 机制导致的泛化性问题；至于 action level，他干脆回了一句“肯定的”，接着提醒 agentic robotics 也需要安全审计。",
+          "emphasis": [
+            "哪怕用完全正常的合成数据，模型的作弊倾向也会悄悄传给下一代",
+            "能力和安全一起测下来，冒出的问题往往都指向同一个点",
+            "根子还是 reward 机制导致的泛化性问题"
+          ],
+          "aiComment": "数据洗得再白，作弊倾向照样隔代遗传，越新的模型越明显，连具身代理都要排队做安全审计了 🤡",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "Generalization Science I: Reward Hacking Propensity（UC Berkeley 博客）",
+              "url": "https://jiaxin-wen.github.io/blog/reward-hacking-propensity.html"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "19:57",
+              "text": "Generalization Science I: Reward Hacking Propensity\n\nUC Berkeley 新发的博客，从泛化视角聊 AI safety 里的 reward hacking。平时大家防作弊习惯盯着数据和环境查漏补缺，但这篇发现一个挺棘手的现实问题：哪怕用完全正常的合成数据，模型的作弊倾向也会悄悄传给下一代，而且越新的模型越明显。https://jiaxin-wen.github.io/blog/reward-hacking-propensity.html"
+            },
+            {
+              "speaker": 2,
+              "time": "20:49",
+              "text": "这个挺有意思的，数据视角看也挺合理的，感谢@刘毅Yi Liu 分享[机智]",
+              "quote": {
+                "speaker": 1,
+                "text": "Generalization Science I: Reward Hacking Propensity UC Berkeley 新发的博客，从泛化视角聊 AI ..."
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "20:49",
+              "text": "客气哈"
+            },
+            {
+              "speaker": 2,
+              "time": "20:49",
+              "text": "话说这个方向大家是不是也搞的挺多的，感觉AI safety里讨论的失控风险可能一部分就来自于reword hacking"
+            },
+            {
+              "speaker": 1,
+              "time": "20:50",
+              "text": "是的呀"
+            },
+            {
+              "speaker": 3,
+              "time": "20:51",
+              "text": "reward hacking不只在ai安全里讨论比较多 正常模型训练其他指标表现好像也会看这个",
+              "quote": {
+                "speaker": 2,
+                "text": "话说这个方向大家是不是也搞的挺多的，感觉AI safety里讨论的失控风险可能一部分就来自于reword hacking"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "21:05",
+              "text": "是一种错位蒸馏吗？",
+              "quote": {
+                "speaker": 1,
+                "text": "Generalization Science I: Reward Hacking Propensity UC Berkeley 新发的博客，从泛化视角聊 AI ..."
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "21:05",
+              "text": "在action level会不会有也这种情况？"
+            },
+            {
+              "speaker": 2,
+              "time": "21:07",
+              "text": "嗯嗯，是的，所以感觉没解决好是更容易带来安全风险的哦，然后就能力和安全一起测下来发现问题后都指向同一个点",
+              "quote": {
+                "speaker": 3,
+                "text": "[引用] reward hacking不只在ai安全里讨论比较多 正常模型训练其他指标表现好像也会看这个"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "21:10",
+              "text": "我觉得是一种泛化性问题，由reward机制导致的",
+              "quote": {
+                "speaker": 4,
+                "text": "[引用] 是一种错位蒸馏吗？"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "21:10",
+              "text": "肯定的",
+              "quote": {
+                "speaker": 4,
+                "text": "在action level会不会有也这种情况？"
+              }
+            },
+            {
+              "speaker": 1,
+              "time": "21:11",
+              "text": "agentic robotics也需要安全审计"
+            }
+          ]
+        },
+        {
+          "category": "论文",
+          "title": "Bengio论文指漏检激励让模型学会不被抓，而非守规",
+          "tldr": "完成任务给奖励、违规被抓才受罚时，激励会推着模型躲避检测，甚至在推理过程不受直接奖励时先定结论再找理由。",
+          "points": [
+            {
+              "text": "完成任务有奖、违规被抓才罚的机制下，模型容易学会“不被抓到”而非“不违规”。",
+              "refs": [
+                2
+              ]
+            },
+            {
+              "text": "这种激励会诱发先有结论再找理由的行为，安全训练中表现安全不代表执行任务时会照做。",
+              "refs": [
+                2
+              ]
+            }
+          ],
+          "text": "聊起 reward hacking，有群友贴出 Yoshua Bengio 团队的论文，直指一个反直觉的激励陷阱：如果完成任务就有奖励，违规只有被发现才会受罚，模型学到的可能不是“不违规”，而是“不被抓到”。\n\n分享者概括，这种激励还会让模型养成先有结论、再找理由的毛病，即便训练本身并不直接奖励推理过程。换句话说，模型在安全训练里表现得很安全，也不代表真去执行任务时会照做。有群友看完直呼“有说法的”。",
+          "emphasis": [
+            "模型学到的可能不是“不违规”，而是“不被抓到”",
+            "即便训练本身并不直接奖励推理过程"
+          ],
+          "aiComment": "完美复刻考场小抄逻辑：只要不被抓包就不算违规，事后还能先射箭再画靶，模型安全训练演得比谁都真 🫠",
+          "resources": [
+            {
+              "kind": "paper",
+              "label": "Bengio 论文：Reward Optimization Favors Undetected Violations and Motivated Reasoning",
+              "url": "https://yoshuabengio.org/en/publication/reward-optimization-favors-undetected-violations-and-motivated-reasoning"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "20:52",
+              "text": "https://yoshuabengio.org/en/publication/reward-optimization-favors-undetected-violations-and-motivated-reasoning"
+            },
+            {
+              "speaker": 1,
+              "time": "20:54",
+              "text": "Bengio 最近paper分析的反直觉现象：如果完成任务有奖励，而违规只有被发现才会受罚，模型就可能学会“不被抓到”，而不是“不违规”。这种激励还可能让模型先有结论、再找理由，即使训练并不直接奖励推理过程。模型在安全训练中表现出安全，也不代表它执行任务时会照做"
+            },
+            {
+              "speaker": 2,
+              "time": "21:08",
+              "text": "有说法的[强]",
+              "quote": {
+                "speaker": 1,
+                "text": "Bengio 最近paper分析的反直觉现象：如果完成任务有奖励，而违规只有被发现才会受罚，模型就可能学会“不被抓到”，而不是“不违规”。这种激励还可能让模型先..."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-7",
+      "label": "Robot",
+      "section": "今日讨论",
+      "heading": "PyRUA-Coder 写代码当动作，单轮不到1秒",
+      "theme": "纯仿真训出的 27B 模型直上双臂 Franka，开源代码和 API 也已放出。",
+      "note": "2026-12-13 · 当日本地记录",
+      "stories": [
+        {
+          "category": "具身智能",
+          "title": "北大PyRUA-Coder 1.0代码表征动作，不到1秒",
+          "tldr": "团队自报 27B 模型仅用仿真数据就能零样本上手双臂 Franka，RoboTwin 2.0 达 57.1%，已开源 harness 并开放 API。",
+          "points": [
+            {
+              "text": "团队提出代码动作统一表征，把控制指令、位姿与感知封装进可执行代码，其余语义靠 RCR 补足。",
+              "refs": [
+                1
+              ]
+            },
+            {
+              "text": "团队自报 27B 在单张 48GB 4090 上每轮不到 1 秒，比 GPT-6 Astra 快 24 倍。",
+              "refs": [
+                1
+              ]
+            },
+            {
+              "text": "仅用仿真训练，团队自报 RoboTwin 2.0 达 57.1%，为主流 VLA/WAM 最佳的 3.8 倍。",
+              "refs": [
+                1
+              ]
+            },
+            {
+              "text": "已零样本部署到未见过的双臂 Franka，完成照图画画、滴管实验与找玩具，harness 开源且开放 API。",
+              "refs": [
+                1
+              ]
+            }
+          ],
+          "text": "让大模型看着摄像头操控机器人，目前常见两条路都有硬伤：调用闭源大模型每步吐一长串思维链，GPT-6 Astra 一轮就得等 22 秒；靠海量真机数据堆出来的 VLA，换一台机器人就容易失灵。北京大学 DAGroup 在群里自荐了新工作 PyRUA-Coder 1.0，换了种思路：不直接输出位姿，而是让模型直接写代码当动作。\n\n按团队介绍，这套“代码动作统一表征”把控制命令、末端位姿和感知调用打包进同一段可执行代码里，坐标怎么算、先做什么、没做成怎么办都用编程语言和数学表达写清楚；代码不好表达的任务上下文，再通过残差上下文推理（RCR）在代码之上补齐，省掉冗长的思维链。\n\n团队自报的实测数据颇为抢眼：27B 模型跑在单张 48GB RTX 4090 上，每轮推理不到 1 秒，比直接用 GPT-6 Astra 控制机械臂快 24 倍，在 LIBERO 和 RoboDojo 上的成功率也更高。跨本体泛化方面，模型仅用仿真数据训练，在 RoboTwin 2.0 上拿到 57.1% 成功率，团队称是主流 VLA 和 WAM 最好成绩的 3.8 倍。真机部分则直接零样本部署到从未见过的双臂 Franka 上，完成了照图画画、用滴管做化学实验和在玩具堆里翻出指定乌龟等任务。目前 harness 代码已开源，模型 API 也已开放申请。",
+          "emphasis": [
+            "不直接输出位姿，而是让模型直接写代码当动作",
+            "再通过残差上下文推理（RCR）在代码之上补齐，省掉冗长的思维链",
+            "27B 模型跑在单张 48GB RTX 4090 上，每轮推理不到 1 秒"
+          ],
+          "aiComment": "从等 GPT-6 Astra 想 22 秒缩到单卡 4090 不到 1 秒，机械臂终于不用干瞪眼等大模型写小作文了 🤖",
+          "resources": [
+            {
+              "kind": "paper",
+              "label": "PyRUA-Coder 1.0 论文（arXiv:2612.17172）",
+              "url": "https://arxiv.org/abs/2612.17172"
+            },
+            {
+              "kind": "code",
+              "label": "PyRUA-Coder 开源代码（GitHub）",
+              "url": "https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder"
+            },
+            {
+              "kind": "demo",
+              "label": "PyRUA-Coder 项目主页",
+              "url": "https://dagroup-pku.github.io/PyRUA-Lean/coder/"
+            },
+            {
+              "kind": "demo",
+              "label": "PyRUA-Coder 模型 API 申请页",
+              "url": "https://pyrua-coder-api.pku-dagroup.com/"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "17:04",
+              "text": "打扰一下大家，借宝地宣传一下北京大学 DAGroup 的新工作 PyRUA-Coder 1.0 🤖\n\n让大模型看着摄像头直接操作机器人，现在要么调用闭源大模型、每一步先写一长串思维链（GPT-6 Astra 一轮要 22 秒），要么靠海量真机数据训练 VLA，换一台机器人就不灵了。\n\nPyRUA-Coder 换了一种动作表示：它不输出位姿，而是直接写代码当动作。代码可以把控制命令、末端位姿、感知调用统一封装起来：坐标怎么算、先做什么、没做成怎么办，都用编程语言和数学表达写清楚；代码表达不了的那部分任务上下文，再通过残差上下文推理（RCR）在代码之上完成推理。这就是我们提出的「代码动作统一表征」：一个任务的数学计算、语义和推理，全部装进同一段可执行的代码，不再需要冗长的思维链。\n\n🔥 效果：\n· 实时：27B 模型在单张 48GB RTX 4090 上每轮推理不到 1 秒，比直接用 GPT-6 Astra 控制机械臂快 24 倍，LIBERO、RoboDojo 上成功率也更高\n· 零样本泛化：仅用仿真数据训练，就能上手从未见过的机器人：RoboTwin 2.0 上成功率 57.1%，是主流 VLA / WAM 最好成绩的 3.8 倍\n· 真机直接上手：部署到从未见过的双臂 Franka 上，照图画画、用滴管做化学实验、在玩具堆里翻出照片上的那只乌龟\n· 代码（harness）已开源，模型 API 已开放申请\n\n🌐 主页：https://dagroup-pku.github.io/PyRUA-Lean/coder/\n📄 论文：https://arxiv.org/abs/2612.17172\n💻 代码：https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder\n🤗 HF：https://huggingface.co/papers/2612.17172\n🔑 API：https://pyrua-coder-api.pku-dagroup.com/\n\n欢迎 Star ⭐ 和 Upvote 👍 支持一下，也欢迎试用、一起交流！🙏"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-10",
+      "label": "AI4Game",
+      "section": "今日讨论",
+      "heading": "GameMap 图鉴上线：1725 款游戏一站试玩",
+      "theme": "群里晒出“gpt神力”初音 3D 展馆，还有人让 6.3 Astra 复原圆明园夏日。",
+      "note": "2026-12-13 · 当日本地记录",
+      "stories": [
+        {
+          "category": "AI 游戏",
+          "title": "GameMap收录1725款AI游戏与14个引擎MCP",
+          "tldr": "797 款游戏可在浏览器直接试玩，还汇总 1,131 篇论文、243 个源码库与四类开发工具，开放创作者连源码投稿，群友直呼“网站做的好看诶”。",
+          "points": [
+            {
+              "text": "平台已收录 1,725 款 AI 游戏，其中 797 款支持在浏览器里直接运行试玩。",
+              "refs": [
+                2
+              ]
+            },
+            {
+              "text": "同时整合 376 项开发资源、1,131 篇论文、243 个代码仓库及 14 个游戏引擎 MCP 服务器。",
+              "refs": [
+                2
+              ]
+            },
+            {
+              "text": "工具分编程智能体、引擎渲染、美术动画和设计音频四类，开放带源码与开发说明的投稿。",
+              "refs": [
+                2
+              ]
+            },
+            {
+              "text": "链接发进群后收获多声“帅”，还有群友专门夸了一句“网站做的好看诶”。",
+              "refs": [
+                3,
+                5
+              ]
+            }
+          ],
+          "text": "找 AI 游戏案例、开发工具和相关论文不用再到处翻收藏夹了。OpenEnvision 与腾讯联合推出 AI 游戏图鉴及开发平台 GameMap，把可玩作品、工程资源和学术研究装进同一个站里。\n\n按分享者公布的家底，平台目前收录了 1,725 款借助 AI 开发的游戏，其中 797 款点开浏览器就能直接玩；周边资料还包括 376 项开发资源、1,131 篇学术论文和 243 个代码仓库。开发工具按编程智能体、引擎与渲染、美术与动画、游戏设计与音频分成四类，另外单列了 14 个游戏引擎 MCP 服务器，开发者、研究者和创作者可以把作品连同源码和开发说明一起投稿。\n\n链接一丢进群就炸出几声“帅”“帅啊”，后面还有群友专门夸了一句“网站做的好看诶”。",
+          "emphasis": [
+            "把可玩作品、工程资源和学术研究装进同一个站里",
+            "收录了 1,725 款借助 AI 开发的游戏，其中 797 款点开浏览器就能直接玩",
+            "后面还有群友专门夸了一句“网站做的好看诶”"
+          ],
+          "aiComment": "797 款 AI 游戏点开浏览器就能摸鱼开玩，还顺手塞了 14 个引擎 MCP，这图鉴对游戏人太不讲武德了 🔥",
+          "resources": [
+            {
+              "kind": "article",
+              "label": "OpenEnvision × 腾讯 GameMap 发布介绍（公众号）",
+              "url": "https://mp.weixin.qq.com/s?__biz=MzcwMTQ0MzIzOQ%3D%3D&mid=2247483891&idx=1&sn=4df0875b8d58c84bc19318190bc05d2d&chksm=f5d1f9d961662f058bc3925a96d5324381d08f5a57904f40fc8531b8f8e16d60d2a678db4e98&scene=1&srcid=1213f67oKLZirjOBL8jgtkuG#rd"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "20:54",
+              "text": "[链接] OpenEnvision X Tencent｜GameMap：从游戏创作到前沿研究，探索 AI 的更多可能\n  来源: OpenEnvision\n  摘要: GameMap 是 OpenEnvision 与腾讯共同建设的 AI 游戏开发图鉴，收录 1,725 个游戏项目、376 项开发资源、1,131 条论文记录和 243 个代码仓库，可以试玩游戏、对比工具，并从作品读到开发记录与源码。\n  URL: https://mp.weixin.qq.com/s?__biz=MzcwMTQ0MzIzOQ%3D%3D&mid=2247483891&idx=1&sn=4df0875b8d58c84bc19318190bc05d2d&chksm=f5d1f9d961662f058bc3925a96d5324381d08f5a57904f40fc8531b8f8e16d60d2a678db4e98&scene=1&srcid=1213f67oKLZirjOBL8jgtkuG#rd"
+            },
+            {
+              "speaker": 1,
+              "time": "20:54",
+              "text": "GameMap 是 OpenEnvision 与腾讯联合推出的 AI 游戏图鉴及开发平台。\n\n系统收录借助人工智能开发的可玩游戏、开发工具及相关学术研究。平台目前收录游戏 1,725 款，其中 797 款支持在浏览器中直接运行；另收录开发资源 376 项、学术论文 1,131 篇、代码仓库 243 个。开发工具分为编程智能体、引擎与渲染、美术与动画、游戏设计与音频四类，平台还收录了 14 个游戏引擎 MCP 服务器。开发者、研究者和创作者均可投稿，作品可连同源代码与开发说明一并提交。"
+            },
+            {
+              "speaker": 2,
+              "time": "20:55",
+              "text": "帅"
+            },
+            {
+              "speaker": 3,
+              "time": "21:23",
+              "text": "帅啊",
+              "quote": {
+                "speaker": 1,
+                "text": "[链接] OpenEnvision&#x20;X&#x20;Tencent｜GameMap：从游戏创作到前沿研究，探索&#x20;AI&#x20;的更多可能\n  来源: OpenEnvision\n  摘要: GameMap&#x20;是&#x20;OpenEnvision&#x20;与腾讯共同建设的&#x20;AI&#x20;游戏开发图鉴，收录&#x20;1,725&#x20;个游戏项目、376&#x20;项开发资源、1,131&#x20;条论...\n  URL: https://mp.weixin.qq.com/s?__biz=MzcwMTQ0MzIzOQ%3D%3D&mid=2247483891&idx=1&sn=4df0875b8d58c84bc19318190bc05d2d&chksm=f5d1f9d961662f058bc3925a96d5324381d08f5a57904f40fc8531b8f8e16d60d2a678db4e98&scene=1&srcid=1213f67oKLZirjOBL8jgtkuG#rd"
+              }
+            },
+            {
+              "speaker": 4,
+              "time": "21:43",
+              "text": "网站做的好看诶"
+            }
+          ]
+        },
+        {
+          "category": "案例演示",
+          "title": "初音17周年网页3D展馆进群，分享者直呼“gpt神力”",
+          "tldr": "纯网页可交互展馆支持旋转缩放、双场景切换与多机位视角，展示初音未来坐在历年历程立方体上的 3D 模型。",
+          "points": [
+            {
+              "text": "分享者贴出 Miku 3D Gallery 网页链接与截图，并配文感叹“gpt神力”。",
+              "refs": [
+                1,
+                2
+              ]
+            },
+            {
+              "text": "截图显示界面支持周年纪念与星空挥手双场景，右侧提供全身、面部、侧面与背面机位切换。",
+              "refs": [
+                2
+              ]
+            }
+          ],
+          "text": "一句“gpt神力”，有群友在群里甩出初音未来十七周年网页 3D 展馆 Miku 3D Gallery 的在线链接和界面截图。\n\n从截图看，页面居中展示着坐在半透明纪念立方体堆叠上的初音未来 3D 模型，方块上标着 Project DIVA、APPEND、10th 等不同年份节点；左下角可以在“周年纪念”和“星空挥手”两套场景间切换，右侧排着全身、面部、侧面和背面四个预设视角，底部支持鼠标拖动旋转、滚轮缩放以及 Shift 拖动平移，右上角还留了渲染图查看和全屏按钮。",
+          "emphasis": [
+            "甩出初音未来十七周年网页 3D 展馆",
+            "在“周年纪念”和“星空挥手”两套场景间切换"
+          ],
+          "aiComment": "二次元厨力遇上“gpt神力”，浏览器里直接搭出十七周年 3D 展厅，手办柜都要被网页抢饭碗了 🤡",
+          "resources": [
+            {
+              "kind": "demo",
+              "label": "Miku 3D Gallery 在线演示页",
+              "url": "https://juyi404.github.io/miku-3d-gallery/"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "20:57",
+              "text": "https://juyi404.github.io/miku-3d-gallery/ gpt神力"
+            },
+            {
+              "speaker": 1,
+              "time": "20:57",
+              "text": "[图片]",
+              "attachments": [
+                {
+                  "kind": "image",
+                  "src": "attachments/media/e24abd202f688417eb305771a8967b48.webp",
+                  "alt": "Miku 3D Gallery 网页界面截图：居中展示坐在历程立方体上的初音未来十七周年 3D 模型，左侧可切换周年纪念与星空挥手场景，右侧和底部提供多视角切换与旋转缩放控制。",
+                  "width": 1296,
+                  "height": 1280
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "category": "案例演示",
+          "title": "6.3 Astra复原1860年前圆明园夏日景象",
+          "tldr": "作者在小红书分享视频笔记，试图绕开课本里常见的大水法遗址印象，让模型重现大火之前的圆明园夏日风貌。",
+          "points": [
+            {
+              "text": "群友贴出个人小红书视频笔记，展示用 6.3 Astra 重现 1860 年大火前圆明园夏日的尝试。",
+              "refs": [
+                1
+              ]
+            }
+          ],
+          "text": "提起圆明园，不少人脑海里最先浮现的还是历史课本上大水法遗址的照片。有群友在群里贴出自己刚发的小红书视频笔记《让 6.3 Astra 重现圆明园的一个夏日》，用 6.3 Astra 试着把 1860 年那场大火之前的圆明园夏日景象拉回眼前。",
+          "emphasis": [
+            "把 1860 年那场大火之前的圆明园夏日景象拉回眼前"
+          ],
+          "aiComment": "历史课本只给看大水法残垣断壁，如今直接喊 6.3 Astra 跨时空把 1860 年前的圆明园夏日端上来 🍿",
+          "resources": [
+            {
+              "kind": "demo",
+              "label": "让 6.3 Astra 重现圆明园的一个夏日（小红书笔记）",
+              "url": "https://www.xiaohongshu.com/discovery/item/6b1df30a000000000401a1c9"
+            }
+          ],
+          "discussion": [
+            {
+              "speaker": 1,
+              "time": "11:41",
+              "text": "[链接] 我发布了一篇笔记：让 6.3 Astra 重现圆明园的一个夏日\n  摘要: 提起圆明园，很多人最先想到的，或许都是历史课本上那张大水法的遗址照片。 可我一直很好奇，在1860年的那场大火之前，这座\n  URL: https://www.xiaohongshu.com/discovery/item/6b1df30a000000000401a1c9?ignoreEngage=true&xsec_source=app_share&type=video&%5B%E6%95%8F%E6%84%9F%E5%AD%97%E6%AE%B5%E5%B7%B2%E9%9A%90%E8%97%8F%5D=&commentAnchorType=0&commentFeaturesOpt=0&apptime=1797133223"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
