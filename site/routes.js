@@ -24,19 +24,19 @@
   }
   function href(mode, id, page) {
     const route = mode === 'weekly'
-      ? `weekly/${encodeURIComponent(id.split('_')[0])}/${encodeURIComponent(id.split('_')[1])}/${encodeURIComponent(page || 'group-3')}/`
+      ? `weekly/${encodeURIComponent(id.split('_')[0])}/${encodeURIComponent(id.split('_')[1])}/${encodeURIComponent(page || 'overview')}/`
       : mode === 'rank'
       ? `rank/${encodeURIComponent(id)}/${page ? `${encodeURIComponent(page)}/` : ''}`
       // Without a page, the issue's own path forwards to its overview (lib/redirect-pages.mjs).
       : `daily/${encodeURIComponent(id)}/${page ? `${encodeURIComponent(page)}/` : ''}`;
     return new URL(route, root).href;
   }
-  function write(mode, id, page, { replace = false, anchor = '' } = {}) {
+  function write(mode, id, page, { replace = false, anchor = '', state = null } = {}) {
     // file:// cannot pushState across files. Keep its offline preview usable.
     const url = localFile
       ? `${location.pathname}${location.search}#${mode}/${encodeURIComponent(id)}${page ? `/${page}` : ''}`
       : `${href(mode, id, page)}${location.search}${anchor}`;
-    if (new URL(url, location.href).href !== location.href) history[replace ? 'replaceState' : 'pushState'](null, '', url);
+    if (new URL(url, location.href).href !== location.href) history[replace ? 'replaceState' : 'pushState'](state, '', url);
   }
   window.AgentHubRoutes = { root: root.href, read, write, href, asset: file => new URL(file, root).href, legacy };
 })();

@@ -9,10 +9,15 @@ import { contentAPIBase, contentBase, librarySearchUrl, readingBase } from '../l
 const rootGuide = `AgentHub public reader API: published daily and weekly digests and the resource library of the AgentHub
 WeChat groups for AI agent researchers. No login. Percent-encode Chinese and spaces in query strings.
 
+Machine-readable entry:     ${contentBase}agents/start.json
+Batch read by IDs:          ${contentAPIBase}items?ids=ID1,ID2
 Search topics and resources: ${contentAPIBase}search?q=%E7%A7%91%E7%A0%94%E7%BB%8F%E9%AA%8C&limit=5
-Latest daily edition:        ${contentAPIBase}edition
+Latest daily edition:        ${contentAPIBase}edition?view=linked
 Published editions:          ${contentAPIBase}editions
-Filter the library:          ${librarySearchUrl}?type=benchmark&limit=5
+Filter the library:          ${librarySearchUrl}?type=benchmark&limit=5&view=compact&facets=1
+Both search endpoints support view=compact and facets=1. Follow next_url for more results,
+detail_url to read one result, and web_url (or url if absent) to cite the source.
+Use from/to and group together to find actual shares on matching dates in that group.
 Full guide (llms.txt):       ${readingBase}llms.txt
 Agent skill:                 ${readingBase}agents/SKILL.md
 Website:                     ${contentBase}

@@ -1,0 +1,10 @@
+@media(prefers-reduced-motion:no-preference){
+  .news-header {view-transition-name:masthead}
+  .lead-continuity h1 {view-transition-name:headline}
+  .lead-continuity :is(.front-art,.score) {view-transition-name:illustration}
+  ::view-transition-group(headline),::view-transition-group(illustration) {animation-duration:320ms;animation-timing-function:cubic-bezier(.22,.75,.25,1)}
+  :root:has(.lead-continuity)::view-transition-old(root),:root:has(.lead-continuity)::view-transition-new(root) {animation-duration:160ms}
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*) {animation-duration:0s}
+}

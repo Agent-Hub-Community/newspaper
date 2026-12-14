@@ -1,0 +1,51 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { parseHTML } from 'linkedom';
+import { ILLUSTRATIONS, illustrationKind, storyArt } from '../lib/news-art.mjs';
+
+test('illustrations track the subject of each community story before its broader summary',()=>{
+  const titles=['评测游戏 Agent','计划如何交接','用户历史与点屏幕','写代码的问题','五类世界模型','电网调度与数学研究','论文质量','自我调优的成本','服务器负载','机械臂','团队招募','基准','学术会议','隐私','模型训练','工具','数学','无特定主题'];
+  assert.deepEqual(titles.map(title=>illustrationKind({title})),[...ILLUSTRATIONS]);
+  assert.equal(illustrationKind({title:'交接',summary:'游戏'}),'handoff');
+  assert.equal(illustrationKind({category:'社区机会'}),'team');
+  assert.equal(illustrationKind({rows:[{story:{title:'CUDA'}}]}),'server');
+  assert.equal(illustrationKind({title:'游戏',illustration:'world'}),'world');
+});
+
+test('scenes are self-contained and accessible as decorative art for both themes',()=>{
+  for(const illustration of ILLUSTRATIONS){
+    const item={title:'示例',illustration,rows:[{}]};
+    const markup=storyArt(item);
+    const {document}=parseHTML(markup);
+    const svg=document.querySelector('svg.story-art');
+    assert.equal(svg.getAttribute('viewBox'),'0 0 180 140');
+    assert.equal(svg.getAttribute('aria-hidden'),'true');
+    assert.equal(svg.getAttribute('data-illustration'),illustration);
+    assert.ok(svg.querySelectorAll('path').length);
+    assert.match(markup,/var\(--accent/);
+    assert.doesNotMatch(markup,/NaN|undefined|<image|<script|<style|\sid=|href=|url\(/);
+    assert.equal(markup,storyArt(item));
+  }
+  assert.notEqual(storyArt({title:'游戏 A'}),storyArt({title:'游戏 B'}));
+});
+
+test('unrecognized art hints fall back to local drawings without serializing story data',()=>{
+  const injected='</svg><script>alert(1)</script>';
+  const markup=storyArt({title:injected,illustration:injected,rows:[{story:{text:injected}}]});
+  assert.match(markup,/data-illustration="discussion"/);
+  assert.doesNotMatch(markup,/script|alert/);
+});
+
+test('specific events take precedence over generic topics and honor literal measurements',()=>{
+  const draw=title=>storyArt({title});
+  const headlines=['RUA 框架落地','OpenPhysics Bench 招募合作者','60 毫秒的推理延迟','预训练数据配比和规模实验','OpenPhysics Bench 征集难题','AAAWorld 排名相关系数只有 0.174'];
+  const scenes=headlines.map(title=>draw(title).match(/data-illustration="([^"]+)"/)[1]);
+  assert.equal(new Set(scenes).size,6);
+  assert.match(draw('135 毫秒的推理延迟'),/>135 ms</);
+  assert.match(draw('AAAWorld 排名相关系数只有 0.352'),/>ρ = 0.352</);
+  assert.doesNotMatch(draw('AAAWorld 开放游戏试玩'),/0\.174|979/);
+  assert.doesNotMatch(draw('6000 毫秒的推理延迟'),/60 ms/);
+  assert.match(draw('Qwen-SVG 让代码有了画面和声音'),/&lt;svg&gt;/);
+  assert.doesNotMatch(draw('40 毫秒的推理延迟 <script>'),/<script>/);
+  assert.match(storyArt({title:headlines[2],illustration:'game'}),/data-illustration="game"/);
+});

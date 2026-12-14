@@ -138,3 +138,27 @@ test('writer emits bounded single-topic files linked by each catalog result', as
     }
   } finally { await rm(out, { recursive: true, force: true }); }
 });
+
+test('the small directory resolves one edition and one cited item without exposing discussion or full text', async t => {
+  const out = await mkdtemp(path.join(tmpdir(), 'agent-directory-'));
+  t.after(() => rm(out, { recursive:true, force:true }));
+  const result = catalog({ ...source(), directLinks:true });
+  await writeContentFiles(out, result);
+  const load = async name => JSON.parse(await readFile(path.join(out, name), 'utf8'));
+  const manifest = await load('agents/manifest.json');
+  assert.equal(manifest.revision, result.revision);
+  assert.equal(manifest.coverage.library.count, 1);
+  assert.equal(manifest.editions.length, 2);
+  for (const kind of ['daily','weekly']) {
+    const outline = await load(manifest.latest[kind].path);
+    assert.equal(outline.kind, kind);
+    assert.equal(outline.items.length, 1);
+    assert.equal(outline.revision, manifest.revision);
+    const item = outline.items[0];
+    assert.equal((await load(item.json)).id, item.id);
+    assert.match(item.url, kind === 'daily' ? /\/article\// : /\/weeks\//);
+    assert.ok((await readFile(path.join(out,item.markdown),'utf8')).includes(item.url));
+    assert.doesNotMatch(JSON.stringify(outline), /PRIVATE_|群友讨论选题的边界/);
+  }
+  assert.ok(result.entries.find(e=>e.kind==='library').web_url.endsWith('?item=research-guide'));
+});

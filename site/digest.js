@@ -120,6 +120,7 @@
     : [page?.stories, page?.papers, page?.id === 'external' ? page.trends : []]
       .some(items => items?.some(entry => typeof entry.text === 'string' && entry.text.trim()));
   window.digestPageHasContent = hasContent;
+  let topicObserver;
   window.renderDigest = (issue, navigate, archive, pageId, mode = 'digest') => {
     const weekly = mode === 'weekly';
     if (!weekly) {
@@ -200,10 +201,11 @@
         ${externalPage.trends?.length ? `<div class="daily-overview-trends" aria-label="动向观察概览"><span class="overview-trends-label">动向观察</span><div class="overview-trends-items">${externalPage.trends.map(t => `<span class="overview-trend-chip">${esc(t.title)}</span>`).join('')}</div></div>` : ''}
         <a class="daily-overview-enter" href="${esc(pageHref('external'))}" data-overview-target="external">阅读外部资讯全文 (${externalCount}) <span aria-hidden="true">→</span></a>
       </article>` : '';
-      overviewBody = `<div class="daily-overview-grid" aria-label="本日各版概览">
+      const front = window.DailyFront?.render(groupPages, externalCard, pageHref, esc, issue.desk, externalPage);
+      overviewBody = `${front || ''}<div class="daily-overview-grid" aria-label="本日各版概览">
         ${mainGroupPages.map(renderGroupCard).join('')}
         ${topicalGroupPages.map(renderGroupCard).join('')}
-        ${externalCard}
+        ${front ? '' : externalCard}
       </div>`;
     }
 
@@ -239,7 +241,7 @@
       const href = window.AgentHubRoutes?.href('digest', entry.date, target) || '';
       const date = esc(entry.date.replaceAll('-', '.'));
       return `<a class="day-link is-${direction}" href="${esc(href)}" data-jump="digest" data-id="${esc(entry.date)}" data-jump-page="${esc(target)}">` +
-        (direction === 'prev' ? `<span class="day-dir">← 前一天</span><span class="day-date">${date}</span>` : `<span class="day-date">${date}</span><span class="day-dir">后一天 →</span>`) + '</a>';
+        (direction === 'prev' ? `<span class="day-dir">← 上一期</span><span class="day-date">${date}</span>` : `<span class="day-date">${date}</span><span class="day-dir">下一期 →</span>`) + '</a>';
     };
     const dayNav = dayIndex >= 0 && days.length > 1
       ? `<nav class="day-pager" aria-label="相邻日期">${dayLink(days[dayIndex - 1], 'prev')}${dayLink(days[dayIndex + 1], 'next')}</nav>` : '';
@@ -269,12 +271,23 @@
       </div>
     </dialog>` : '';
     const hasTldr = !isOverview && !weekly && stories.some(s => typeof s.tldr === 'string' && s.tldr.trim());
-    const tldrStrip = !isOverview && !weekly && stories.length >= 2 ? `<nav class="digest-tldr-strip${hasTldr ? ' has-tldr' : ''}" aria-label="本版速览目录">
+    const hasReader = !isOverview && !weekly && stories.length > 0;
+    const leadIndex = window.history?.state?.lead;
+    const feature = hasReader && Number.isInteger(leadIndex) ? issue.desk?.features.filter(f=>f.art)[leadIndex] : null;
+    const [leadPage,leadNumber] = feature?.refs[0] || [];
+    const lead = leadPage===page.id && stories[leadNumber-1] ? feature : null;
+    const readerLabel = external ? '外部资讯' : page.label;
+    const tldrStrip = hasReader ? `<nav class="digest-tldr-strip${hasTldr ? ' has-tldr' : ''}" aria-label="本版速览目录">
       <div class="tldr-strip-head">
-        <span class="tldr-strip-title">本版速览 · ${stories.length} ${external ? '条资讯' : '个话题'}</span>
+        ${availablePages.length>1 ? `<a class="reader-return" href="${esc(pageHref('overview'))}" data-overview-target="overview" aria-label="返回本日总览">← 总览</a>` : ''}
+        <span class="tldr-strip-title">${esc(readerLabel)} · ${stories.length} ${external ? '条资讯' : '个话题'}</span>
+        <label class="reader-picker">
+          <span>${esc(readerLabel)} · <span data-topic-position>1</span>/${stories.length} ﹀</span>
+          <select aria-label="跳转到本版话题">${stories.map((story, index) => `<option value="${index}">${index + 1}  ${esc(story.title)}</option>`).join('')}</select>
+        </label>
         ${hasTldr ? `<div class="tldr-mode-switch" role="group" aria-label="阅读模式">
-          <button type="button" class="tldr-mode-btn" data-view-mode="tldr" aria-pressed="true">速览卡片</button>
-          <button type="button" class="tldr-mode-btn" data-view-mode="full" aria-pressed="false">全文展开</button>
+          <button type="button" class="tldr-mode-btn" data-view-mode="tldr" aria-pressed="true">速览</button>
+          <button type="button" class="tldr-mode-btn" data-view-mode="full" aria-pressed="false">全文</button>
         </div>` : ''}
       </div>
       <ol class="tldr-strip-list">${stories.map((s, i) => `<li><a href="#topic-${i + 1}" data-topic-jump="topic-${i + 1}"><span class="tldr-strip-num">${String(i + 1).padStart(2, '0')}</span><span class="tldr-strip-text">${esc(s.title)}</span></a></li>`).join('')}</ol>
@@ -289,6 +302,15 @@
         </div>
       </nav>
       <section id="digest-panel" role="tabpanel"${isOverview ? ' aria-label="本日总览"' : ` aria-labelledby="group-${pageIndex}"`}>
+        ${lead ? `<div class="front lead-reader">
+          <div class="front-lead">
+            <div class="front-copy">
+              <div class="front-meta"><a href="${esc(pageHref('overview'))}" data-overview-target="overview">← 返回头版</a><span>／</span><b>${esc(lead.category)}</b>${esc(page.label)}原文</div>
+              <h1>${esc(lead.title)}</h1>
+            </div>
+            ${lead.art==='tests'?window.DailyFront.scorecard():window.DailyFront.artwork(lead.art==='optics')}
+          </div>
+        </div>` : ''}
         ${isOverview ? `<header class="digest-heading is-overview-heading">
           <div class="overview-bar">
             <div class="overview-bar-main">
@@ -299,7 +321,7 @@
           </div>
         </header>` : `<header class="digest-heading">
           <div class="digest-heading-top">
-            <p class="digest-kicker">${esc(page.section)}${!weekly && availablePages.length > 1 ? `<a class="overview-inline-switch" href="${esc(pageHref('overview'))}" data-overview-target="overview">本日总览 ↗</a>` : ''}</p>
+            <p class="digest-kicker">${hasReader ? `<strong class="reader-name">${esc(readerLabel)}</strong>` : esc(page.section)}${!weekly && availablePages.length > 1 ? `<a class="overview-inline-switch" href="${esc(pageHref('overview'))}" data-overview-target="overview">本日总览 ↗</a>` : ''}</p>
             ${weekly ? `<a class="ranking-link" href="${esc(rankingHref)}" aria-label="打开${external ? '社区' : page.label}周榜">${external ? '社区周榜' : '本群周榜'}<i data-lucide="arrow-up-right"></i></a>` : ''}
             ${weekly || page.papers || external || (!daily && isTopicalGroup(page.id)) ? '' : `<div class="daily-ranking" aria-label="${esc(issue.date)} ${esc(page.label)}活跃榜" data-group="${esc(page.id)}">
               <span id="daily-ranking-title">本群活跃榜</span>
@@ -309,12 +331,13 @@
           <h1>${esc(page.heading)}</h1>
           <p class="digest-deck">${esc(page.theme || '等待收录')}</p>
         </header>`}
+        ${hasReader ? '<div class="reader-spread">' : ''}
         ${tldrStrip}
         ${isOverview ? overviewBody : stories.length ? `<section class="digest-stories${!external && !weekly ? ' discussion-stories' : ''}${hasTldr ? ' is-tldr-mode' : ''}" aria-label="${external ? '本期外部资讯' : '本期讨论观点'}">${stories.map((s, i) => {
           const storyHasTldr = Boolean(typeof s.tldr === 'string' && s.tldr.trim());
           const canOpenDetail = (!external && !weekly && hasDiscussion(s)) || (external && !weekly);
-          return `<article class="brief${storyHasTldr ? ' has-tldr' : ''}" id="topic-${i + 1}">
-          <div class="brief-copy"><header class="brief-title"><div class="brief-category"><span>${String(i + 1).padStart(2, '0')}</span>${esc(s.category)}</div>
+          return `<article class="brief${lead && i===leadNumber-1?' lead-story':''}${storyHasTldr ? ' has-tldr' : ''}" id="topic-${i + 1}">
+          <div class="brief-copy"><header class="brief-title"><div class="brief-category"><span>${String(i + 1).padStart(2, '0')}</span>${esc(external ? s.sources?.[0]?.publisher || s.category : s.category)}</div>
           <h2>${canOpenDetail && hasTldr ? `<button type="button" class="brief-title-btn" data-discussion-index="${i}">${esc(s.title)}</button>` : esc(s.title)}</h2></header><div class="brief-body">
           ${storyHasTldr ? `<p class="brief-tldr"><span class="brief-tldr-tag">TL;DR</span>${esc(s.tldr)}</p>` : ''}
           ${storyPoints(s, i, external)}
@@ -326,6 +349,7 @@
         </article>`;
         }).join('')}
         </section>
+          ${hasReader ? '</div>' : ''}
           ${page.figure ? `<figure class="lead-figure" aria-labelledby="evidence-heading"><figcaption><h2 id="evidence-heading">论文依据</h2><a href="${esc(page.figure.url)}" target="_blank" rel="noopener noreferrer">${esc(page.figure.credit)}<i data-lucide="arrow-up-right"></i></a></figcaption><div class="evidence-body">${page.figure.src ? `<a href="${esc(page.figure.url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(page.figure.src)}" alt="${esc(page.figure.alt)}" width="4086" height="1930" loading="lazy" decoding="async"></a>` : `<p>${esc(page.figure.alt)}</p>`}<p class="evidence-note">${esc(page.figure.caption)}</p></div></figure>` : ''}
         ` : papers.length ? `<div class="paper-list">${papers.map((p, i) => `<article>
           <div class="brief-category"><span>${String(i + 1).padStart(2, '0')}</span>${esc(p.topic)}</div>
@@ -338,6 +362,8 @@
         ${dayNav}
       </section>
       ${switcherDialog}`;
+    if (isOverview) window.DailyFront?.bind(main, issue.desk);
+
     for (const image of main.querySelectorAll('.lead-figure img')) image.src = asset(image.getAttribute('src'));
     const storyMessages = index => {
       const story = stories[index];
@@ -351,7 +377,7 @@
     const hasReaderPanel = (!isOverview && !external && !weekly && stories.some(hasDiscussion)) || (!isOverview && external && !weekly && stories.length > 0);
     const discussionConfig = hasReaderPanel ? {
       mode: external ? 'external' : 'group',
-      section: page.label, back: '日报', total: stories.length,
+      section: page.label, back: page.label, total: stories.length,
       ...(external && page.trends?.length ? { trends: page.trends } : {}),
       ...(needsLazyDiscussions ? {
         prefetch: () => loadIssueDiscussions(issue).catch(() => {}),
@@ -370,6 +396,7 @@
         };
       },
     } : null;
+    const mountedPanel = main.querySelector('#digest-panel');
     if (window.AgentHubDiscussion?.configure) {
       window.AgentHubDiscussion.configure(discussionConfig);
     } else if (discussionConfig) {
@@ -380,7 +407,7 @@
           const loads = [loadLazyScript('discussion-panel.js', panelVer)];
           if (needsLazyDiscussions) loads.push(loadIssueDiscussions(issue).catch(() => {}));
           panelPromise = Promise.all(loads).then(() => {
-            if (main.dataset.page === page.id) window.AgentHubDiscussion?.configure(discussionConfig);
+            if (mountedPanel?.isConnected) window.AgentHubDiscussion?.configure(discussionConfig);
           }).catch(() => { panelPromise = null; });
         }
         return panelPromise;
@@ -395,20 +422,56 @@
           event.stopImmediatePropagation();
           const idx = Number(btn.dataset.discussionIndex);
           const citeIdx = btn.dataset.citeIndex ? Number(btn.dataset.citeIndex) : null;
-          warmPanel().then(() => window.AgentHubDiscussion?.open(idx, 'push', citeIdx));
+          warmPanel().then(() => { if (btn.isConnected) window.AgentHubDiscussion?.open(idx, 'push', citeIdx); });
         });
       }
     }
     const storiesContainer = main.querySelector('.digest-stories');
+    topicObserver?.disconnect();
+    const picker = main.querySelector('.reader-picker select');
+    const jumps = [...main.querySelectorAll('[data-topic-jump]')];
+    let activeIndex = 0;
+    if (picker) {
+      picker.onchange = () => jumps[picker.selectedIndex]?.click();
+      const list = main.querySelector('.tldr-strip-list');
+      const position = main.querySelector('[data-topic-position]');
+      const cards = [...storiesContainer.querySelectorAll('.brief')];
+      function highlight(index) {
+        jumps[activeIndex].removeAttribute('aria-current');
+        activeIndex = index;
+        const link = jumps[index];
+        link.setAttribute('aria-current', 'location');
+        picker.selectedIndex = index;
+        position.textContent = String(index + 1);
+        // Scroll only the index. scrollIntoView here would also move the reading column.
+        if (list.clientHeight) {
+          const row = link.getBoundingClientRect(), bounds = list.getBoundingClientRect();
+          if (row.top < bounds.top || row.bottom > bounds.bottom) list.scrollTop += row.top - bounds.top - 8;
+        }
+      }
+      highlight(lead ? leadNumber-1 : 0);
+      if (window.IntersectionObserver) {
+        topicObserver = new window.IntersectionObserver(() => {
+          if (!picker.isConnected) return;
+          const next = cards.findIndex(card => card.getBoundingClientRect().bottom > 100);
+          if (next >= 0 && next !== activeIndex) highlight(next);
+        }, { rootMargin: '-100px 0px 0px 0px' });
+        cards.forEach(card => topicObserver.observe(card));
+      }
+    }
     for (const modeBtn of main.querySelectorAll('[data-view-mode]')) {
       modeBtn.addEventListener('click', () => {
         const isTldr = modeBtn.dataset.viewMode === 'tldr';
+        const current = storiesContainer?.children[activeIndex];
+        const before = current?.getBoundingClientRect().top;
         storiesContainer?.classList.toggle('is-tldr-mode', isTldr);
+        if (current && activeIndex) window.scrollBy({top: current.getBoundingClientRect().top - before, behavior: 'instant'});
         for (const other of main.querySelectorAll('[data-view-mode]')) {
           other.setAttribute('aria-pressed', String(other === modeBtn));
         }
       });
     }
+    if (lead && !window.history.state?.place) main.querySelector('[data-view-mode="full"]')?.click();
     for (const expandBtn of main.querySelectorAll('[data-expand-story]')) {
       expandBtn.addEventListener('click', () => {
         const card = expandBtn.closest('.brief');
@@ -419,12 +482,32 @@
         expandBtn.textContent = expanded ? '收起正文' : '本页展开全文';
       });
     }
+    // content-visibility:auto uses estimated heights for offscreen stories.
+    // Resolve those heights before measuring an anchor, including earlier grid rows.
+    function layoutStories() {
+      for (const story of main.querySelectorAll('.digest-stories .brief')) story.style.contentVisibility = 'visible';
+    }
+    if (hasReader) layoutStories();
     for (const jumpLink of main.querySelectorAll('[data-topic-jump]')) {
       jumpLink.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         event.preventDefault();
         const target = document.getElementById(jumpLink.dataset.topicJump);
         if (!target) return;
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (target.classList.contains('lead-story')) {
+          target.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+          return;
+        }
+        if (lead) {
+          main.querySelector('.lead-reader')?.remove();
+          main.querySelector('.lead-story')?.classList.remove('lead-story');
+        }
+        layoutStories();
+        if (routes && loc.protocol !== 'file:') {
+          const {place, directReturn, lead:previousLead, ...entry} = window.history.state || {};
+          routes.write(mode, issue.id, page.id, { replace:true, anchor:'#' + target.id, state:{...entry,directReturn} });
+        }
+        target.scrollIntoView({ block: 'start', behavior:'instant' });
       });
     }
     const sections = document.querySelector('#edition-sections');
@@ -432,7 +515,7 @@
     function flip(index, focus = false) {
       if (!availablePages.includes(index)) return;
       navigate(mode, issue.id, true, issue.pages[index].id);
-      if (focus) document.querySelector(`#group-${index}`).focus();
+      if (focus) document.querySelector(`#group-${index}`)?.focus({preventScroll:true});
     }
     window.flipDigestPage = delta => flip(isOverview
       ? (delta < 0 ? availablePages.at(-1) : availablePages[0])
@@ -459,7 +542,7 @@
       overviewPill.onclick = e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
-        navigate(mode, issue.id, true, isOverview ? firstReadableId : 'overview');
+        navigate(mode, issue.id, true, 'overview');
       };
     }
     const switcher = main.querySelector('#section-switcher');
@@ -481,9 +564,12 @@
         if (switcher?.open) switcher.close();
         const targetPage = link.dataset.overviewTarget;
         const targetTopic = link.dataset.overviewTopic;
-        navigate(mode, issue.id, !targetTopic, targetPage);
-        if (targetTopic) {
-          document.getElementById(targetTopic)?.scrollIntoView();
+        const leadCard = link.closest('.front-read,h1')?.closest('[data-lead]');
+        const leadIndex = leadCard && loc.protocol !== 'file:' ? Number(leadCard.dataset.lead) : null;
+        navigate(mode, issue.id, !targetTopic, targetPage, targetTopic ? '#' + targetTopic : '', leadIndex);
+        // The offline viewer uses its hash for the route itself.
+        if (targetTopic && loc.protocol === 'file:') {
+          document.getElementById(targetTopic)?.scrollIntoView({ behavior: 'instant' });
         }
       };
     }

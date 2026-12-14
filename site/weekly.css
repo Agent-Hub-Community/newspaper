@@ -359,3 +359,58 @@ button.issue-date { border: 0; background: none; color: inherit; font: inherit; 
 .export-sheet .discussion-entry { animation: none; }
 .export-sheet .ranks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 45px; }
 .export-sheet .leaders { gap: 24px; }
+
+body[data-weekly][data-page]:is([data-skin="default"],:not([data-skin])) {
+  --paper:#fcfcf9; --ink:#152b2b; --muted:#526966; --accent:#00736a;
+  --rule:#d6dfdb; --scheme-hover:#eaf3ef; --emphasis-marker:#d2ebe5;
+}
+:root[data-color-scheme="dark"] body[data-weekly][data-page]:is([data-skin="default"],:not([data-skin])) {
+  --paper:#101c1e; --ink:#ecf3f0; --muted:#adc1bc; --accent:#71dbca;
+  --rule:#304544; --scheme-hover:#203434; --emphasis-marker:#21504b;
+}
+.week-focus { margin-top:24px; padding:26px 34px 30px; border-radius:14px; background:var(--scheme-hover); text-align:left; }
+.week-picks, .week-picks div { display:flex; align-items:center; gap:6px; }
+.week-picks { justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.week-picks strong { display:flex; align-items:center; gap:9px; font-size:14px; color:var(--accent); }
+.week-picks strong::before { content:''; width:9px; height:9px; background:currentColor; border-radius:50%; }
+.week-picks button { font:500 14px/1.5 var(--sans); padding:9px 16px; border-radius:7px; }
+.week-picks button:hover { color:var(--accent); }
+.week-picks button[aria-pressed="true"] { background:var(--ink); color:var(--paper); }
+.week-focus h2 { font:650 clamp(26px,2.7vw,40px)/1.35 var(--sans); margin:14px 0 12px; text-wrap:balance; }
+.week-focus article>p { max-width:55em; font:400 16px/1.8 var(--sans); color:var(--muted); }
+.week-focus ol { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); list-style:none; margin:24px 0 0; padding:0; }
+.week-focus li { position:relative; border-top:1px solid color-mix(in srgb, var(--accent) 34%,transparent); }
+.week-focus li::before { content:''; position:absolute; left:0; top:-5px; width:9px; height:9px; border-radius:50%; background:var(--accent); }
+.week-focus li a { display:block; height:100%; padding:12px 24px 0 0; }
+.week-focus li:last-child a { padding-right:0; }
+.week-focus li time { font:600 14px/1.5 var(--latin); color:var(--accent); }
+.week-focus li span { margin-left:14px; font-size:13px; color:var(--muted); }
+.week-focus li h3 { font:600 18px/1.5 var(--sans); margin-top:6px; }
+.week-focus li p { font:400 14px/1.75 var(--sans); color:var(--muted); margin-top:5px; }
+.week-focus li a:hover span,.week-focus li a:hover p { color:var(--accent); }
+@media(max-width:760px) {
+  .week-focus { padding:17px; margin-top:16px; }
+  .week-picks div { width:100%; gap:0; justify-content:space-between; }
+  .week-picks button { padding:10px 5px; font-size:13px; flex:1; }
+  .week-focus h2 { font-size:23px; }
+  .week-focus article>p { font-size:14px; }
+  .week-focus ol { display:block; margin:17px 0 0 4px; }
+  .week-focus li { border-top:0; border-left:1px solid var(--rule); }
+  .week-focus li::before { left:-5px; top:10px; }
+  .week-focus li a { padding:0 0 16px 16px; }
+  .week-focus li:last-child a { padding-bottom:0; }
+  .week-focus li h3 { margin-top:2px; font-size:16px; }
+  .week-focus li p { font-size:13px; }
+}
+
+/* In-article navigation stays compact even when opening a deep link on a phone. */
+.weekly-archive nav a small { margin-left:auto; color:var(--muted); font:12px var(--sans) }
+.week-reader-nav { display:flex; align-items:center; gap:14px; position:sticky; top:0; z-index:4; background:var(--paper); border-block:1px solid var(--rule); color:var(--muted); font:500 13px/1.5 var(--sans) }
+.week-reader-nav a { display:flex; align-items:center; min-height:44px; color:var(--accent) }
+.week-reader-nav span { border-left:1px solid var(--rule); padding-left:14px }
+body[data-weekly]:has(.week-reader-nav) .edition-nav { position:static }
+body[data-weekly] .stories .story { content-visibility:visible }
+body[data-weekly] :is(.story, .timeline li, .directory, .overview-card) { scroll-margin-top:56px }
+.week-focus article { scroll-margin-top:140px }
+body[data-weekly] .timeline li:target { background:color-mix(in srgb,var(--accent) 10%,var(--paper)); outline:4px solid color-mix(in srgb,var(--accent) 10%,var(--paper)) }
+body[data-weekly] .story:target .story-number { color:var(--accent); font-weight:650 }

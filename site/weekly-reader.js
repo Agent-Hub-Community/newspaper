@@ -29,7 +29,7 @@ document.addEventListener('keydown',event=>{
   if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
   if(document.querySelector('dialog[open]'))return;
   const tag=document.activeElement?.tagName;
-  if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||document.activeElement?.isContentEditable)return;
+  if(document.activeElement?.closest('a,button,summary')||tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||document.activeElement?.isContentEditable)return;
   if(event.key==='ArrowLeft'){
     const prev=document.querySelector('.relay-card[data-relay="prev"]');
     if(prev){event.preventDefault();prev.click();}
@@ -69,3 +69,40 @@ const guideParagraphs=[...document.querySelectorAll('.story .prose > p:first-chi
 async function download(blobs){for(const [i,blob]of blobs.entries()){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`AgentHub周报-${issue.id}-${page?.label||'周榜'}-${i+1}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);await new Promise(r=>setTimeout(r,200));}}
 document.querySelector('#export-guide').onclick=async function(){this.disabled=true;this.textContent='生成中…';try{const capture=await loadScreenshot();const stories=page?.stories||[];const groups=[];for(let i=0;i<stories.length;i+=8)groups.push(stories.slice(i,i+8));if(!groups.length)groups.push([]);const blobs=[];for(const [i,chunk]of groups.entries()){const sheet=document.createElement('section');sheet.className='export-sheet';sheet.innerHTML=`<div class="sheet-top">AgentHub 周报 · ${issue.label} · ${page?.label||'周榜'} · 导览 ${i+1}/${groups.length}</div><h1>${esc(page?.title||'本期分群周榜')}</h1>${chunk.map((story,j)=>`<article class="export-story"><h2>${esc(story.title)}</h2>${guideParagraphs[i*8+j].outerHTML}</article>`).join('')}<p class="sheet-footer">完整正文、原话与资料见网页</p>`;if(!page)sheet.innerHTML+=document.querySelector('.ranks').outerHTML;document.body.append(sheet);try{blobs.push(await capture.domToBlob(sheet,{width:1080,scale:1,backgroundColor:'#fdfdfb',font:false}));}finally{sheet.remove();}}await download(blobs);this.textContent=`已下载 ${blobs.length} 张导览图`;}catch(e){this.textContent='生成失败，可重试';console.error(e);}finally{this.disabled=false;}};
 document.querySelector('#export-full').onclick=async function(){this.disabled=true;this.textContent='生成中…';try{const capture=await loadScreenshot();const articles=[...document.querySelectorAll('.story,.rank-card,.overview-card')];const blobs=[];for(const [i,article]of articles.entries()){const sheet=document.createElement('section');sheet.className='export-sheet';sheet.innerHTML=`<div class="sheet-top">AgentHub 周报 · ${issue.label} · ${page?.label||(document.body.dataset.page==='overview'?'总览':'周榜')} · 全文 ${i+1}/${articles.length}</div>`;const clone=article.cloneNode(true);clone.classList.remove('is-compact');clone.querySelector('.story-toggle')?.remove();clone.querySelector('.story-actions')?.remove();const story=page?.stories?.[Number(article.id.replace('topic-',''))-1];if(story?.discussion?.length){const source=document.createElement('section');source.className='export-discussion';source.innerHTML=`<h3>原始讨论 · ${story.discussion.length} 条</h3>${AgentHubDiscussion.renderList(story.discussion,`export-${article.id}`)}`;clone.append(source);}sheet.append(clone);document.body.append(sheet);try{blobs.push(await capture.domToBlob(sheet,{width:1080,scale:1,backgroundColor:'#fdfdfb',font:false}));}finally{sheet.remove();}}await download(blobs);this.textContent=`已下载 ${blobs.length} 张全文图`;}catch(e){this.textContent='生成失败，可重试';console.error(e);}finally{this.disabled=false;}};
+
+// Keep the selected topic when returning from a source story.
+const weekPicks = document.querySelectorAll('.week-picks button');
+function selectWeeklyFocus(active) {
+  for (const pick of weekPicks) {
+    const selected = active === pick;
+    pick.setAttribute('aria-pressed', String(selected));
+    document.getElementById(pick.getAttribute('aria-controls')).hidden = !selected;
+  }
+}
+for (const pick of weekPicks) {
+  const id = pick.getAttribute('aria-controls');
+  if ((location.hash.startsWith('#focus-') ? location.hash.slice(1) : history.state?.weeklyFocus) === id) selectWeeklyFocus(pick);
+  pick.addEventListener('click', () => {
+    selectWeeklyFocus(pick);
+    history.replaceState({ ...history.state, weeklyFocus: id }, '', '#'+id);
+  });
+}
+
+// Carry the originating focus or section through the source article, including hard reloads.
+const weekReturn = document.querySelector('.week-return');
+if (weekReturn) {
+  const source = issue.focusSources?.[location.hash.slice(1)];
+  if (source?.anchor) {
+    weekReturn.hash = source.anchor;
+    weekReturn.textContent = '← ' + source.label;
+    weekReturn.title = '返回本周追踪 · ' + source.label;
+  }
+}
+window.addEventListener('hashchange', () => {
+  const active = [...weekPicks].find(button => button.getAttribute('aria-controls') === location.hash.slice(1));
+  if (active) selectWeeklyFocus(active);
+});
+// Avoid restoring an open archive or section-switcher from the back/forward cache.
+for (const menu of [archive, switcher]) menu?.addEventListener('click', event => {
+  if (event.target.closest('a') && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) menu.close();
+});

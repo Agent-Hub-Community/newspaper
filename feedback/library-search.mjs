@@ -4,7 +4,7 @@ import { contentAPIBase, contentBase, librarySearchUrl, readingBase } from '../l
 
 const links = { search: contentAPIBase + 'search', item: contentAPIBase + 'item', library: librarySearchUrl };
 import { readerHeaders, readLimit, recordRead } from './agent-reads.mjs';
-import { relevance, searchReading, zeroResultHint } from './search-explain.mjs';
+import { relevance, searchReading, zeroResultHint, searchFacets, searchExcerpt } from './search-explain.mjs';
 import { recordSearch } from './api-searches.mjs';
 
 const { createSearcher } = globalThis.AgentHubQuery;
@@ -51,9 +51,9 @@ export function createLibrarySearch(fetchContent = fetch, now = Date.now) {
       headers: { ...readerHeaders, 'Access-Control-Allow-Methods': 'GET, OPTIONS' } });
     if (request.method !== 'GET') return json({ error: 'Use GET', code: 'method_not_allowed', links }, 405);
     const params = new URL(request.url).searchParams;
-    const allowed = new Set(['q', 'type', 'topic', 'keyword', 'has', 'group', 'discussed', 'since', 'until', 'sort', 'limit', 'offset', 'revision', 'analytics_test']);
+    const allowed = new Set(['q', 'type', 'topic', 'keyword', 'has', 'group', 'discussed', 'since', 'until', 'from', 'to', 'view', 'facets', 'sort', 'limit', 'offset', 'revision', 'analytics_test']);
     const extra = [...params.keys()].find(key => !allowed.has(key) || params.getAll(key).length !== 1);
-    if (extra) {
+    if (extra !== undefined) {
       return json({ error: allowed.has(extra) ? `Repeated parameter: ${extra}` : `Unknown parameter: ${extra}`,
         code: 'invalid_parameter', param: extra, allowed: [...allowed], links }, 400);
     }
@@ -62,17 +62,25 @@ export function createLibrarySearch(fetchContent = fetch, now = Date.now) {
     const q = get('q').normalize('NFKC').trim();
     const type = get('type'), topic = get('topic'), keyword = get('keyword').normalize('NFKC').trim(), revision = get('revision');
     const has = get('has'), group = get('group'), discussed = get('discussed'), since = get('since'), until = get('until'), sort = get('sort');
+    const from = get('from'), to = get('to'), view = get('view'), facets = get('facets');
     const limitText = get('limit') || '5', offsetText = get('offset') || '0';
     const isDay = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
     const SORTS = ['recent', 'heat', 'active', 'relevance'];
     const DEFAULT_LINK_KINDS = ['paper', 'code', 'project', 'data', 'model', 'leaderboard', 'demo', 'docs', 'article', 'post', 'video'];
     const invalid = [
+      ['view', view && view !== 'compact', 'compact'],
+      ['facets', facets && facets !== '1', '1'],
+      ['from', from && !isDay(from), 'YYYY-MM-DD'],
+      ['to', to && !isDay(to), 'YYYY-MM-DD'],
+      ['to', from && to && from > to, 'a date on or after from'],
+      ['since', since && (from || to), 'either from/to for actual shares or since/until for interval overlap'],
+      ['until', until && (from || to), 'either from/to for actual shares or since/until for interval overlap'],
       ['q', [...q].length > 120, 'at most 120 characters'],
       ['keyword', [...keyword].length > 120, 'at most 120 characters'],
       ['type', type.length > 64, 'a type id from available.types'],
       ['topic', topic.length > 64, 'a topic id from available.topics'],
       ['has', has.length > 32, 'a link kind such as code, data, model, leaderboard, or paper'],
-      ['group', group.length > 32, 'a group id such as group-1..group-8'],
+      ['group', group.length > 32, 'a group id from available.groups'],
       ['discussed', discussed && !['1', '0', 'true', 'false'].includes(discussed), '1, 0, true, or false'],
       ['since', since && !isDay(since), 'YYYY-MM-DD'],
       ['until', until && !isDay(until), 'YYYY-MM-DD'],
@@ -136,15 +144,20 @@ export function createLibrarySearch(fetchContent = fetch, now = Date.now) {
         ? item.heat
         : (new Set((item.shared || []).map(s => s.group)).size * 3 + (item.shared || []).length * 2 + (item.discussions || []).length * 4 + ((item.links || []).length > 1 ? 1 : 0));
       const discussedFilter = discussed === '1' || discussed === 'true' ? true : discussed === '0' || discussed === 'false' ? false : null;
+      // Keep the legacy since/until interval contract. from/to instead require an actual
+      // matching share, including the requested group, just like /content/search.
+      const exactShares = Boolean(from || to || group);
+      const matchedShares = item => (item.shared || []).filter(share => (!group || share.group === group)
+        && (!from || share.date >= from) && (!to || share.date <= to));
       const fits = item => (!type || item.type === type)
         && (!topic || item.topics.includes(topic))
         && (!key || item.keywords.some(k => norm(k) === norm(key)))
         && (!has || (item.links || []).some(link => link.kind === has))
-        && (!group || (item.shared || []).some(share => share.group === group))
+        && (!exactShares || matchedShares(item).length > 0)
         && (discussedFilter === null || ((item.discussions || []).length > 0) === discussedFilter)
         && (!since || lastSharedOf(item) >= since)
         && (!until || firstSharedOf(item) <= until);
-      const hasAnyFilter = Boolean(type || topic || key || has || group || discussedFilter !== null || since || until);
+      const hasAnyFilter = Boolean(type || topic || key || has || exactShares || discussedFilter !== null || since || until);
       // Filters apply inside the search, so relevance is judged among the items the reader asked for.
       const keep = hasAnyFilter ? i => fits(data.items[i]) : undefined;
       const read = q ? index.explain(q, keep) : null;
@@ -160,19 +173,27 @@ export function createLibrarySearch(fetchContent = fetch, now = Date.now) {
           return b.score - a.score || a.i - b.i;
         });
       const limit = Number(limitText), offset = Number(offsetText);
-      const items = found.slice(offset, offset + limit).map(({ item, score }) => ({
-        id: item.id, content_id: `library:${item.id}`,
-        detail_url: `${contentAPIBase}item?${new URLSearchParams({ id: `library:${item.id}` })}`, title: item.title, ...(matches ? { relevance: relevance(score, top) } : {}), summary: item.summary, type: item.type, topics: item.topics,
-        keywords: item.keywords, links: item.links, first_shared: firstSharedOf(item), last_shared: lastSharedOf(item),
-        heat: heatOf(item), discussion_count: item.discussion_count ?? (item.discussions || []).length,
-        shared: item.shared, related: item.related, url: item.url,
-        discussions: item.discussions.map(d => ({ ...d, read_url: d.read_url || (d.kind === 'weekly'
-          ? `${readingBase}weekly/${d.from}/${d.date}/index.md`
-          : `${readingBase}daily/${d.date}/${d.group}/index.md`) })),
-        // discussions list only topics that cite one of the item's links. Topics that name the work without its link,
-        // and shares from before the dailies began, are reached by searching for its name.
-        discussion_search_url: `${contentAPIBase}search?${new URLSearchParams({ q: item.title.split(/[:：]/)[0].trim().slice(0, 120) })}`,
-      }));
+      const items = found.slice(offset, offset + limit).map(({ item, score }) => {
+        const content_id = `library:${item.id}`;
+        const result = {
+          id: item.id, content_id, detail_url: `${contentAPIBase}item?${new URLSearchParams({ id: content_id })}`,
+          title: item.title, type: item.type, url: item.url, web_url: item.web_url,
+          ...(matches ? { relevance: relevance(score, top) } : {}),
+          ...(exactShares ? { matched_shared: matchedShares(item) } : {}),
+          discussion_count: item.discussion_count ?? (item.discussions || []).length,
+          first_shared: firstSharedOf(item), last_shared: lastSharedOf(item),
+        };
+        if (view === 'compact') return { ...result, summary: searchExcerpt(item.summary, q, 140) };
+        return {
+          ...result, summary: item.summary, topics: item.topics, keywords: item.keywords, links: item.links,
+          heat: heatOf(item), shared: item.shared, related: item.related,
+          discussions: item.discussions.map(d => ({ ...d, read_url: d.read_url || (d.kind === 'weekly'
+            ? `${readingBase}weekly/${d.from}/${d.date}/index.md`
+            : `${readingBase}daily/${d.date}/${d.group}/index.md`) })),
+          // Discussions list only topics citing a resource link. Search for mentions without links by name.
+          discussion_search_url: `${contentAPIBase}search?${new URLSearchParams({ q: item.title.split(/[:：]/)[0].trim().slice(0, 120) })}`,
+        };
+      });
       const next = offset + items.length < found.length ? offset + items.length : null;
       const nextUrl = new URL(request.url);
       nextUrl.searchParams.set('offset', String(next));
@@ -181,16 +202,22 @@ export function createLibrarySearch(fetchContent = fetch, now = Date.now) {
         q, type, topic, keyword: key,
         ...(has ? { has } : {}), ...(group ? { group } : {}),
         ...(discussedFilter !== null ? { discussed: discussedFilter } : {}),
+        ...(from ? { from } : {}), ...(to ? { to } : {}),
         ...(since ? { since } : {}), ...(until ? { until } : {}),
         ...(sort ? { sort: effectiveSort } : {}),
         ...(read ? searchReading(read, q) : {}),
       };
       response = json({ ...meta, query: queryInfo,
+        ...(facets ? { facets: searchFacets(found, {
+          type: item => [item.type], topic: item => item.topics,
+          group: item => matchedShares(item).map(share => share.group),
+          has: item => (item.links || []).map(link => link.kind),
+        }) } : {}),
         total: found.length, limit, offset, next_offset: next, next_url: next === null ? null : nextUrl.href,
         ...(read ? zeroResultHint(read, q, request.url, rest => index.search(rest, keep).size > 0) : {}),
-        coverage: data.coverage, ...(offset === 0 || !found.length ? { available } : {}), items });
+        coverage: data.coverage, ...(view !== 'compact' && (offset === 0 || !found.length) ? { available } : {}), items });
       await recordSearch(request, env, ctx, { endpoint: 'library/search', q,
-        filters: { type, topic, keyword: key, has, group, discussed: discussedFilter === null ? '' : String(discussedFilter), since, until, sort },
+        filters: { type, topic, keyword: key, has, group, discussed: discussedFilter === null ? '' : String(discussedFilter), from, to, since, until, sort },
         total: found.length, read });
     } catch {
       response = json({ error: 'Library temporarily unavailable; retry later', code: 'upstream_unavailable',

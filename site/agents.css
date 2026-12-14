@@ -1,0 +1,9 @@
+body[data-page=agents] .skip:not(:focus) {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.agent-setup {width:min(720px,100% - 36px);margin:clamp(46px,10vh,120px) auto 14vh;overflow-wrap:anywhere}
+.agent-setup h1 {font:650 clamp(26px,4vw,42px)/1.35 var(--sans);letter-spacing:-.04em}
+.agent-setup>p {margin:14px 0 30px;font:400 16px/1.75 var(--sans);color:var(--muted)}
+.setup-box {background:var(--wash,color-mix(in srgb,var(--ink) 6%,var(--paper)));border:1px solid var(--rule);padding:clamp(18px,3vw,32px);border-radius:16px}
+.setup-box p {margin:0;font:450 17px/1.9 var(--sans);user-select:all}
+.agent-setup .setup-box .copy {position:static;display:block;margin:26px 0 0 auto;min-height:42px;min-width:108px;padding:8px 18px;font:600 15px/1.5 var(--sans);background:var(--accent);color:var(--paper);border:0;border-radius:9px;cursor:pointer}
+.agent-setup .copy:hover {opacity:.86}
+@media(max-width:520px){.agent-setup .setup-box .copy{width:100%}.setup-box p{font-size:16px}}

@@ -63,14 +63,14 @@
       "candidateIds": ["copilot-update"]
     }
   ],
-  "trends": [{ "title": "动向观察标题", "text": "正文" }]
+  "trends": [{ "title": "动向观察标题", "text": "正文", "related": [1] }]
 }
 ```
 
 `validateExternalDraft` 会检查：
 
 - `date` 与 `selection.json` 的 `edition` 一致。
-- 至少有 1 条新闻，“动向观察”（`trends`）最多 3 条。
+- 新闻按重要性排序，至少 1 条，无固定上限。单条分析写入正文。跨报道观察（`trends`）可留空，最多 3 条。
 - 每条新闻用 `candidateIds` 指向 `selection.json` 里的候选，同一个候选不能被两条新闻重复用。
 - 每条带 1 到 3 个链接，且每个 URL 都必须在所指候选的 `sources` 或 `attention` 里逐字出现过。
 - `emphasis` 满足下划线规则（见[读者内容规则](editorial.md#重点下划线emphasis)），导入时每条都带 `aiComment`。
@@ -95,4 +95,4 @@ node scripts/import-external-report.mjs "$E/commented-reviewed.json" "$E/selecti
 - 版面页签固定叫“外部资讯”，眉题写“研究 · 产品 · 工程”，报头和副题取 `title` 和 `intro`。
 - 每条新闻头顶的小标签显示 `timing`（发布或事件时间）。
 - `links` 渲染成底部的资料卡片：`kind` 为“论文”“代码”时配对应图标，为“原帖”“讨论”时配讨论图标，其余（“官方发布”“报道”等）配文章图标。
-- `trends` 渲染在版面底部的“动向观察”区块（锚点 `#trends-heading`）。
+- 旧版在版面底部展示 `trends`。新版将观察放进关联文章，新稿的 `related` 按最终稿序从 1 编号，首项为主文，后续为相关阅读。调整稿序后须复核。详见 [新版预览](news-preview.md)。

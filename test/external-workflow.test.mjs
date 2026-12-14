@@ -104,3 +104,13 @@ test('review is invalidated by prose or evidence changes without hashes', () => 
   input.candidates[0].sources[0].text += ' Correction.';
   assert.throws(() => validateExternalReview(data, input, review), /Evidence changed/);
 });
+test('observation references survive reader export and must identify unique stories', () => {
+  const data = draft();
+  data.trends = [{ title: 'Access', text: 'Limited preview.', related: [1] }];
+  const page = mergeExternalEditions([], [readerReport(data)])[0].pages.find(p => p.id === 'external');
+  assert.deepEqual(page.trends, data.trends);
+  for (const related of [null, [], [0], [2], ['1'], [1, 1], [1.5]]) {
+    data.trends[0].related = related;
+    assert.throws(() => readerReport(data), /Invalid external trend references/);
+  }
+});

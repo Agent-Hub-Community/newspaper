@@ -108,13 +108,18 @@ test('head tags keep sections out of search until listed and escape page text', 
   assert.equal(ld.datePublished, '2026-10-13');
   assert.equal(ld.isPartOf.url, site);
 });
-test('the skill section gives agents one install prompt with the skill address and both skill folders', async () => {
+test('the only setup prompt points to discovery, which links the skill and its client folders', async () => {
   const { renderAgentsPage } = await import('../lib/agents-render.mjs');
   const { document } = parseHTML(renderAgentsPage({ latest: '2026-10-13', libraryCount: 1, dailyHref: '../', weeklyHref: '../' }));
   const prompt = document.querySelector('#install-skill').textContent;
   assert.equal(document.querySelector('.copy[data-copy="install-skill"]').textContent, '复制');
-  assert.ok(prompt.includes(`${site}agents/SKILL.md`));
-  assert.ok(prompt.includes('~/.claude/skills/agenthub/SKILL.md') && prompt.includes('~/.agents/skills/agenthub/SKILL.md'));
+  const { agentStart } = await import('../lib/agent-start.mjs');
+  assert.equal(document.querySelectorAll('main button').length, 1);
+  assert.equal(document.querySelectorAll('main form,main input,main select,main a').length, 0);
+  assert.deepEqual(prompt.match(/https?:\/\/[^\s]+/g), [`${site}agents/start.json`]);
+  assert.equal(agentStart().skill, `${site}agents/SKILL.md`);
+  const guide = siteSkill();
+  assert.ok(guide.includes('~/.claude/skills/agenthub/SKILL.md') && guide.includes('~/.agents/skills/agenthub/SKILL.md'));
   // The reader hands the agent a request; no shell command to paste into a terminal.
   assert.doesNotMatch(prompt, /curl|mkdir/);
 });

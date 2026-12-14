@@ -72,6 +72,7 @@ export async function agentReads(request, env, fetchContent = fetch) {
 export const RECORD_TIMEOUT_MS = 1000;
 
 export async function recordRead(request, env, path, response) {
+  if (env.READER_PREVIEW === true) return response;
   const hour = new Date().toISOString().slice(0, 13) + ':00:00.000Z';
   let timer;
   try {

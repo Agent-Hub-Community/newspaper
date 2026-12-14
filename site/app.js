@@ -40,6 +40,8 @@
   const published = (mode = state.mode) => entries(mode).filter(item =>
     mode !== 'digest' || item.pages.some(window.digestPageHasContent));
   const selectPage = (item, pageId, mode = 'digest') => {
+    if (mode === 'weekly' && (!pageId || pageId === 'overview')) return { id:'overview', label:'总览' };
+    if (mode === 'digest' && location.protocol !== 'file:' && pageId && !item.pages.some(page => page.id === pageId && window.digestPageHasContent(page))) pageId = 'overview';
     // An address without a page opens a daily issue on its overview when there is more than one section to survey.
     if (!pageId && mode === 'digest' && (item.pages?.filter(window.digestPageHasContent).length || 0) > 1) pageId = 'overview';
     return pageId === 'overview' && item.pages?.some(window.digestPageHasContent)
@@ -71,6 +73,7 @@
     if (!item.version || item.loaded) return true;
     if (!issues[item.date]) return false;
     item.pages = issues[item.date].pages;
+    item.desk = issues[item.date].desk;
     item.loaded = true;
     return true;
   }
@@ -115,7 +118,61 @@
     });
   }
   let archiveOpener;
-  function navigate(mode, id, scroll = true, pageId) {
+  // A history entry represents a place in a particular edition. The drawer owns
+  // its own entry, and must not cause the underlying reader to remount.
+  const savePlace = () => {
+    if (state.mode !== 'digest' || $('#discussion-dialog')?.open) return;
+    const reading = $('#reading');
+    const place = {
+      y: window.scrollY, full: Boolean(reading.querySelector('[data-view-mode="full"][aria-pressed="true"]')),
+      expanded: [...reading.querySelectorAll('.brief.is-expanded')].map(node => node.id),
+    };
+    history.replaceState({ ...history.state, place }, '');
+  };
+  // Browsers take care of cross-document scroll restoration. Store an explicit
+  // position too, since a lazy issue may not have a usable height on popstate.
+  window.addEventListener('pagehide', savePlace);
+  function positionReader() {
+    const place = history.state?.place;
+    const hash = routes.read().anchor;
+    if (place) {
+      if (place.full) $('[data-view-mode="full"]')?.click();
+      for (const id of place.expanded) document.getElementById(id)?.querySelector('[data-expand-story]')?.click();
+      window.scrollTo({ top: place.y, behavior: 'instant' });
+      return;
+    }
+    if (!hash || /^#discussion-/.test(hash)) return;
+    const target = document.getElementById(hash.slice(1));
+    if (target) {
+      if (target.matches('.lead-story')) {
+        const headline = $('.lead-reader h1');
+        headline.tabIndex = -1;
+        headline.focus({preventScroll:true});
+        window.scrollTo({top:0,behavior:'instant'});
+        return;
+      }
+      target.scrollIntoView({ behavior:'instant', block:'start' });
+      if (target.matches('.brief')) {
+        target.tabIndex = -1;
+        target.focus({preventScroll:true});
+      }
+    } else if (/^#topic-/.test(hash)) {
+      routes.write(state.mode,state.id,state.page,{replace:true});
+      const notice = document.createElement('p');
+      notice.setAttribute('role','status');
+      notice.textContent = '这条话题不在当前版面，已打开本版目录。';
+      $('#reading').prepend(notice);
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+  }
+  function renderRoute(animate) {
+    if (!animate || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      restore();
+      return;
+    }
+    document.startViewTransition(restore);
+  }
+  function navigate(mode, id, scroll = true, pageId, anchor = '', lead = null) {
     // The library and the agent page are static pages, like a weekly edition.
     if (mode === 'library' || mode === 'agents') {
       location.assign(routes.asset(location.protocol === 'file:' ? `${mode}/index.html` : `${mode}/`));
@@ -128,12 +185,33 @@
       location.assign(routes.href(mode, key(selected), selectPage(selected, pageId, mode)?.id) + location.search);
       return;
     }
-    routes.write(mode, key(selected), mode === 'rank' ? rankGroup(pageId) : selectPage(selected, pageId, mode)?.id);
-    restore();
-    if (scroll) window.scrollTo({ top: 0, behavior: 'instant' });
+    const page = mode === 'rank' ? rankGroup(pageId) : selectPage(selected, pageId, mode)?.id;
+    const sameIssue = mode === 'digest' && state.mode === mode && state.id === key(selected);
+    if (sameIssue && page === state.page && anchor === routes.read().anchor) {
+      if (anchor) document.getElementById(anchor.slice(1))?.scrollIntoView({behavior:'instant'});
+      else window.scrollTo({ top:0, behavior:'instant' });
+      return;
+    }
+    if (sameIssue && state.page === page && !anchor) {
+      routes.write(mode, key(selected), page, {replace:true, state:{...history.state, place:null}});
+      window.scrollTo({top:0,behavior:'instant'});
+      return;
+    }
+    savePlace();
+    const previous = history.state || {};
+    const fromOverview = sameIssue && state.page === 'overview';
+    const source = fromOverview ? { dailyFeed:previous.dailyFeed, place:previous.place } : previous.source;
+    if (sameIssue && page === 'overview' && previous.directReturn) {
+      history.back();
+      return;
+    }
+    const next = !sameIssue ? null : page === 'overview' ? source : { source, directReturn:fromOverview, lead };
+    routes.write(mode, key(selected), page, { anchor, state:next });
+    renderRoute(lead !== null);
+    if (scroll && !next?.place) window.scrollTo({ top: 0, behavior: 'instant' });
   }
   function restore() {
-    const { mode, id, page: pageId, anchor, legacy } = routes.read();
+    const { mode, id, page: pageId, anchor } = routes.read();
     const modes = ['digest', 'weekly', 'rank'];
     const chosen = modes.includes(mode) && entries(mode).length ? mode : 'digest';
     const selected = entries(chosen).find(item => key(item) === id) || (chosen === 'rank' ? ranks[0] : published(chosen).at(-1) || entries(chosen).at(-1));
@@ -144,9 +222,6 @@
     }
     routes.write(chosen, state.id, state.page, { replace: true, anchor });
     render();
-    if (anchor && !legacy) {
-      document.getElementById(anchor.slice(1))?.scrollIntoView();
-    }
   }
   function jumpButton(mode, item, small = false) {
     const label = mode === 'weekly' ? '周报' : mode === 'digest' ? pageAvailability(item) : title(mode, item);
@@ -165,19 +240,20 @@
       const ownLabel = item.pages.find(page => page.id === state.page)?.label || current().pages.find(page => page.id === state.page)?.label || '本版';
       const [year, mm, dd] = item.date.split('-');
       const weekday = new Intl.DateTimeFormat('zh-CN', { weekday: 'short', timeZone: 'UTC' }).format(new Date(`${item.date}T00:00:00Z`));
-      const heading = shown?.heading || `${shown?.label || ''}有稿`;
-      const label = `${Number(mm)} 月 ${Number(dd)} 日${weekday}，${own ? '' : `${ownLabel}无稿，`}${shown?.label || ''}：${heading}`;
+      const heading = ((isOverview || !own) && item.headline) || shown?.heading || `${shown?.label || ''}有稿`;
+      const label = `${Number(mm)} 月 ${Number(dd)} 日${weekday}，${own ? '' : `${ownLabel}无稿，`}${isOverview || !own ? '总览' : shown?.label}，${heading}`;
       const monthLabel = `${year}-${mm}` === month ? '' : `<p class="issue-month">${Number(year)} 年 ${Number(mm)} 月</p>`;
       month = `${year}-${mm}`;
       return `${monthLabel}<button class="issue-row" data-jump="digest" data-id="${esc(key(item))}" aria-label="${esc(label)}">
         <span class="issue-row-date"><b>${mm}.${dd}</b><small>${esc(weekday)}</small></span>
-        <span class="issue-row-main"><strong>${own ? '' : `<em>${esc(shown?.label || '')}</em>`}${esc(heading)}</strong>
+        <span class="issue-row-main"><strong>${own ? '' : `<em>总览</em>`}${esc(heading)}</strong>
           <span class="issue-row-groups">${own ? '' : `<span class="issue-row-note">${esc(ownLabel)}无稿</span>`}${pages.map(page =>
             `<span${page.id === state.page ? ' class="is-current"' : ''}>${esc(page.label)}</span>`).join('')}</span></span>
       </button>`;
     }).join('');
   }
   function render() {
+    document.querySelector('.front')?.disposeRotation?.();
     const item = current(), list = entries(state.mode), index = list.indexOf(item);
     // Weekly editions use the daily reading surface; the route mode stays separate for navigation.
     document.body.dataset.view = state.mode === 'weekly' ? 'digest' : state.mode;
@@ -239,6 +315,7 @@
       pageId: state.page || null,
     });
     if (renderedDigest && state.mode === 'digest') {
+      positionReader();
       if (typeof requestIdleCallback === 'function') requestIdleCallback(prefetchNeighbors, { timeout: 1500 });
       else setTimeout(prefetchNeighbors, 500);
     }
@@ -289,7 +366,7 @@
     tab.onclick = event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      navigate(tab.dataset.mode, undefined, true, state.page);
+      navigate(tab.dataset.mode);
     };
   }
   for (const button of document.querySelectorAll('[data-close]')) button.onclick = () => document.getElementById(button.dataset.close).close();
@@ -308,7 +385,12 @@
   window.addEventListener('hashchange', () => {
     if (routes.legacy(location.hash)) restore();
   });
-  window.addEventListener('popstate', restore);
+  window.addEventListener('popstate', () => {
+    const route = routes.read();
+    if (route.id === state.id && route.page === state.page && window.AgentHubDiscussion &&
+        ($('#discussion-dialog')?.open || /^#discussion-/.test(route.anchor))) return;
+    renderRoute(Boolean($('#reading .lead-reader')) || history.state?.lead != null);
+  });
   document.addEventListener('keydown', e => {
     if (document.querySelector('dialog[open]') || /INPUT|SELECT|TEXTAREA|BUTTON|A/.test(e.target.tagName) || e.altKey || e.ctrlKey || e.metaKey) return;
     const turn = state.mode === 'digest' ? window.flipDigestPage : flip;

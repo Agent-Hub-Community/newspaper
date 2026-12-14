@@ -192,3 +192,38 @@ test('library search supports has, group, discussed, since/until, and heat/activ
   assert.equal((await call('?has=invalid')).status, 400);
   assert.equal((await call('?since=2026-10-20&until=2026-10-10')).status, 400);
 });
+
+test('from/to requires a dated share in the requested group and reports exact matches', async () => {
+  const shared = [{ date: '2026-10-10', group: 'group-1' }, { date: '2026-10-15', group: 'group-3' }];
+  const rich = { ...data, items: [{ ...data.items[0], shared }] };
+  const { call } = fixture(async () => Response.json(rich));
+  const gap = await (await call('?from=2026-10-11&to=2026-10-14')).json();
+  assert.equal(gap.total, 0);
+  const wrong = await (await call('?from=2026-10-15&group=group-1')).json();
+  assert.equal(wrong.total, 0);
+  const yes = await (await call('?from=2026-10-15&group=group-3&facets=1')).json();
+  assert.deepEqual(yes.items[0].matched_shared, shared.slice(1));
+  assert.deepEqual(yes.facets.group, { 'group-3': 1 });
+  for (const query of ['?from=2026-10-11&until=2026-10-15', '?to=2026-02-30', '?from=2026-10-15&to=2026-10-14',
+    '?facets=2', '?view=linked', '?=x']) assert.equal((await call(query)).status, 400);
+});
+
+test('compact library search can page and count resources without repeated share or link inflation', async () => {
+  const rich = structuredClone(data);
+  rich.revision = 'a'.repeat(64);
+  rich.items[0].web_url = contentBase + 'library/?item=a';
+  rich.items[0].links.push({kind: 'code', url: 'https://example.org/other'});
+  const { call } = fixture(async () => Response.json(rich));
+  const result = await (await call('?view=compact&facets=1&limit=1')).json();
+  assert.equal(result.facets.has.code, 1);
+  assert.equal(result.facets.topic['computer-use'], 2);
+  assert.equal(result.items[0].web_url, rich.items[0].web_url);
+  assert.ok(result.items[0].detail_url);
+  assert.ok(!('discussions' in result.items[0]));
+  assert.ok(!('available' in result));
+  const next = new URL(result.next_url);
+  assert.equal(next.searchParams.get('revision'), rich.revision);
+  const second = await (await call(next.search)).json();
+  assert.deepEqual(second.facets, result.facets);
+  assert.notEqual(second.items[0].id, result.items[0].id);
+});

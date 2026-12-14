@@ -357,6 +357,9 @@ It reads the same `library/resources.json` as the website; it cannot query raw c
 | `has` | One link kind, such as `code`, `data`, `model`, `leaderboard`, or `paper` |
 | `group` | One group ID, such as `group-3` |
 | `discussed` | `1`/`true` for items with linked daily/weekly discussions, `0`/`false` for items without |
+| `from` / `to` | Inclusive dates of an actual share. When combined with `group`, both conditions must match the same record in `matched_shared`. Cannot be mixed with `since` or `until`. |
+| `view=compact` | Return a short summary (up to 140 characters), identifiers, dates, discussion count and citation links. Omit `available` and the full arrays of sources and discussions. |
+| `facets=1` | Count matching resources by `type`, `topic`, `group` and `has` before pagination. Repeated shares count once per resource per group. |
 | `since` / `until` | Optional `YYYY-MM-DD` date bounds matched against `last_shared >= since` and `first_shared <= until` |
 | `sort` | `recent` (first-share desc), `heat` (community resonance desc), `active` (last-share desc), or `relevance` (default when `q` is given) |
 | `limit` | Page size, 1 to 20; default 5 |
@@ -405,17 +408,26 @@ Use the Worker origin (the origin of `contentAPIBase` in [`lib/agent-reading.mjs
 | `GET /content/edition` | Browse the latest published daily edition | Group headings and every topic title with a read link |
 | `GET /content/edition?kind=weekly` | Browse the latest published weekly edition | Weekly group headings and topic read links |
 | `GET /content/search?q=%E7%A7%91%E7%A0%94%E7%BB%8F%E9%AA%8C&limit=5` | Find a topic across the site (`q=科研经验`) | Ranked excerpts, citations and read links |
+| `GET /content/items?ids=<id1>,<id2>` | Read 1–8 distinct full content IDs in request order, optionally pinned by revision | Full entries in `items`, unresolved IDs in `missing_ids` |
 | `GET /content/item?id=<id>` | Read a known result or related resource | One complete published entry |
 | `GET /content/editions?kind=daily&limit=3` | Find available dates | Latest edition and a paginated edition list |
 
 Send non-ASCII query text percent-encoded, or use `curl -G --data-urlencode`. Raw Chinese characters from curl or
 Python make the Cloudflare edge return HTTP 400 with an empty body.
 
+Agents can start from the site’s `agents/start.json`. It lists operations, discovery examples, citation rules, and a static fallback. To batch-read library results use `content_id` and omit the library revision. A revision from the content catalog can be used for the batch.
+
+For `/content/search`, use `view=compact` to reduce each excerpt from at most 400 characters to at most 140 and omit keywords.
+Use `facets=1` to count all matching entries by `kind` and `group` before pagination. Both searches return a
+`facets` object keyed by dimension and then value, for example `facets.kind.daily`. An entry can appear in multiple
+groups. Follow `next_url` as returned to preserve filters, options and revision.
+
 ### Edition outlines
 
 Start an edition-reading task with `/content/edition`, then follow the selected topics' `read_url` values.
 
-- The outline lists every topic title in source order, grouped by section. Each topic has only `title` and `read_url`,
+- Add `view=linked` for each topic's `id`, citation `url`, optional `web_url` and revision-pinned JSON `detail_url`.
+- The outline lists every topic title in source order, grouped by section. By default each topic has only `title` and `read_url`,
   so a client does not download excerpts just to choose what to read. Use the edition's `read_url` for the whole issue.
 - `kind` defaults to `daily` and also accepts `weekly`. `date` defaults to `latest` or accepts a real `YYYY-MM-DD`;
   a weekly date names its last day.

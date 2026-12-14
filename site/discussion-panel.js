@@ -329,12 +329,13 @@
     });
     return candidates.length === 1 ? candidates[0] : -1;
   }
-  function renderList(messages, prefix) {
+  function renderList(messages, prefix, { sameMinute = false } = {}) {
     const messageId = index => `${prefix}-message-${index + 1}`;
     const groups = [];
     for (const [index, message] of messages.entries()) {
       const previous = messages[index - 1];
-      if (!previous || previous.speaker !== message.speaker || day(previous.time) !== day(message.time)) groups.push([]);
+      if (!previous || previous.speaker !== message.speaker || day(previous.time) !== day(message.time) ||
+          (sameMinute && previous.time !== message.time)) groups.push([]);
       groups.at(-1).push({ ...message, index });
     }
     const entry = message => {
@@ -894,5 +895,5 @@
     const citeIndex = control.dataset.citeIndex ? Number(control.dataset.citeIndex) : null;
     open(Number(control.dataset.discussionIndex), 'push', citeIndex);
   });
-  Object.assign(api, { configure, open });
+  Object.assign(api, { configure, open, openForwardModal, openLightbox });
 })();

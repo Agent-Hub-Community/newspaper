@@ -1,8 +1,9 @@
+import { maxBatchItems } from '../lib/agent-start.mjs';
 import '../site/bm25.js';
 import '../site/query.js';
 import { contentBase, readingBase } from '../lib/agent-reading.mjs';
 import { readerHeaders, readLimit, recordRead } from './agent-reads.mjs';
-import { relevance, searchReading, zeroResultHint } from './search-explain.mjs';
+import { relevance, searchReading, zeroResultHint, searchFacets, searchExcerpt } from './search-explain.mjs';
 import { recordSearch } from './api-searches.mjs';
 import { createVectorStore, embedQuery, fuse, semanticRanking } from './semantic-search.mjs';
 
@@ -15,12 +16,13 @@ const groups = /^(?:group-\d{1,2}|external)$/;
 const day = value => /^\d{4}-\d{2}-\d{2}$/.test(value)
   && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 const json = (value, status = 200) => Response.json(value, { status, headers: readerHeaders });
-const outlineUrl = (kind, date, group, revision) => base + 'edition?' + new URLSearchParams({ kind, date,
-  ...(group ? { group } : {}), ...(revision ? { revision } : {}) });
-const compactEdition = (edition, revision) => edition && ({ kind: edition.kind, date: edition.date,
+const outlineUrl = (kind, date, group, revision, view) => base + 'edition?' + new URLSearchParams({ kind, date,
+  ...(group ? { group } : {}), ...(revision ? { revision } : {}), ...(view ? { view } : {}) });
+const detailUrl = (id, revision) => base + 'item?' + new URLSearchParams({ id, revision });
+const compactEdition = (edition, revision, view) => edition && ({ kind: edition.kind, date: edition.date,
   ...(edition.from ? { from: edition.from } : {}), ...(edition.groups ? { groups: edition.groups } : {}),
   ...(edition.url ? { url: edition.url } : {}), ...(edition.read_url ? { read_url: edition.read_url } : {}),
-  outline_url: outlineUrl(edition.kind, edition.date, undefined, revision) });
+  outline_url: outlineUrl(edition.kind, edition.date, undefined, revision, view) });
 const validSections = edition => kinds.slice(0, 2).includes(edition.kind) && day(edition.date)
   && (edition.kind !== 'weekly' || (day(edition.from) && edition.from <= edition.date))
   && typeof edition.url === 'string' && typeof edition.read_url === 'string'
@@ -79,15 +81,15 @@ export function createContentAPI(fetchContent = fetch, now = Date.now) {
 
   return async function contentAPI(request, env, ctx) {
     const url = new URL(request.url), route = url.pathname.slice('/content/'.length);
-    if (!['search', 'item', 'editions', 'edition'].includes(route)) return json({ error: 'Unknown endpoint', code: 'not_found', links }, 404);
+    if (!['search', 'item', 'items', 'editions', 'edition'].includes(route)) return json({ error: 'Unknown endpoint', code: 'not_found', links }, 404);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204,
       headers: { ...readerHeaders, 'Access-Control-Allow-Methods': 'GET, OPTIONS' } });
     if (request.method !== 'GET') return json({ error: 'Use GET', code: 'method_not_allowed', links }, 405);
     const p = url.searchParams;
-    const allowed = new Set(['analytics_test', 'revision', ...(route === 'edition' ? ['kind', 'date', 'group'] : route === 'item' ? ['id']
-      : ['kind', 'limit', 'offset', ...(route === 'search' ? ['q', 'group', 'from', 'to'] : [])])]);
+    const allowed = new Set(['analytics_test', 'revision', ...(route === 'edition' ? ['kind', 'date', 'group', 'view'] : route === 'items' ? ['ids'] : route === 'item' ? ['id']
+      : ['kind', 'limit', 'offset', ...(route === 'search' ? ['q', 'group', 'from', 'to', 'view', 'facets'] : [])])]);
     const extra = [...p.keys()].find(key => !allowed.has(key) || p.getAll(key).length !== 1);
-    if (extra) {
+    if (extra !== undefined) {
       const libraryOnly = ['type', 'topic', 'keyword'].includes(extra) && route === 'search';
       return json({ error: allowed.has(extra) ? `Repeated parameter: ${extra}` : `Unknown parameter: ${extra}`,
         code: 'invalid_parameter', param: extra, allowed: [...allowed],
@@ -96,11 +98,16 @@ export function createContentAPI(fetchContent = fetch, now = Date.now) {
     // An empty value means the parameter was not given, on every route and in both reader APIs.
     const get = name => p.get(name) || '';
     const q = get('q').normalize('NFKC').trim(), kind = get('kind') || (route === 'edition' ? 'daily' : ''), group = get('group');
+    const view = get('view'), facets = get('facets');
+    const supportedView = route === 'edition' ? 'linked' : 'compact';
     const date = get('date') || 'latest';
     const from = get('from'), to = get('to'), revision = get('revision');
     const limitText = get('limit') || '5', offsetText = get('offset') || '0', id = get('id');
+    const ids = get('ids').split(',');
     // Name the first invalid parameter, so an agent can fix that one value instead of rereading every rule.
     const invalid = [
+      ['view', view && view !== supportedView, supportedView],
+      ['facets', facets && facets !== '1', '1'],
       ['q', [...q].length > 120, 'at most 120 characters'],
       ['kind', kind && !(['editions', 'edition'].includes(route) ? kinds.slice(0, 2) : kinds).includes(kind),
         ['editions', 'edition'].includes(route) ? 'daily or weekly' : 'daily, weekly, library or opportunity'],
@@ -111,6 +118,8 @@ export function createContentAPI(fetchContent = fetch, now = Date.now) {
       ['limit', !/^(?:[1-9]|1[0-9]|20)$/.test(limitText), 'an integer from 1 to 20'],
       ['offset', !/^(?:0|[1-9][0-9]{0,4})$/.test(offsetText), 'an integer from 0 to 99999'],
       ['revision', revision && !/^[a-f0-9]{64}$/.test(revision), '64 lowercase hex characters from an earlier response'],
+      ['ids', route === 'items' && (ids.length > maxBatchItems || new Set(ids).size !== ids.length ||
+        ids.some(key => !key || key.trim() !== key || key.length > 200)), '1 to ' + maxBatchItems + ' distinct comma-separated content IDs'],
       ['id', route === 'item' && (!id || id.length > 200), 'required; an id from a search result (library ids start with library:, opportunities with opportunity:)'],
       ['date', route === 'edition' && date !== 'latest' && !day(date), 'latest or a real date as YYYY-MM-DD'],
       ['analytics_test', p.has('analytics_test') && p.get('analytics_test') !== '1', '1'],
@@ -135,13 +144,21 @@ export function createContentAPI(fetchContent = fetch, now = Date.now) {
         response = json({ ...meta, error: route === 'edition' ? 'Content changed; reload the edition outline'
           : route === 'item' ? 'Content changed; read the current entry at restart_url'
             : 'Content changed; restart pagination at offset 0', code: 'revision_conflict', restart_url: restart.href }, 409);
-      } else if (route === 'item') {
-        // Library search returns bare resource ids; the catalog stores them with the library: prefix.
-        const found = byId.get(id) || byId.get(`library:${id}`);
-        // The catalog's `open` is as of the last build; the worker knows today's date.
-        const item = found?.kind === 'opportunity' ? { ...found, open: found.closes >= meta.today } : found;
-        response = item ? json({ ...meta, item }) : json({ ...meta, error: 'Unknown content ID', code: 'not_found',
-          hint: 'Use an id from a search result; topic ids change when a title changes' }, 404);
+      } else if (route === 'items' || route === 'item') {
+        const current = found => found?.kind === 'opportunity' ? { ...found, open: found.closes >= meta.today } : found;
+        if (route === 'items') {
+          const items = [], missing_ids = [];
+          for (const key of ids) {
+            const match = byId.get(key);
+            if (match) items.push(current(match));
+            else missing_ids.push(key);
+          }
+          response = json({ ...meta, items, missing_ids });
+        } else {
+          const item = current(byId.get(id) || byId.get('library:' + id));
+          response = item ? json({ ...meta, item }) : json({ ...meta, error: 'Unknown content ID', code: 'not_found',
+            hint: 'Use an id from a search result; topic ids change when a title changes' }, 404);
+        }
       } else if (route === 'edition') {
         // Select the edition before applying the group. Missing groups must not select an older issue.
         const edition = date === 'latest' ? data.latest[kind]
@@ -152,10 +169,10 @@ export function createContentAPI(fetchContent = fetch, now = Date.now) {
           const week = kind === 'weekly' && same.find(item => item.from === date);
           const before = same.filter(item => item.date < date).at(-1), after = same.find(item => item.date > date);
           const near = item => item && { date: item.date, ...(item.from ? { from: item.from } : {}),
-            outline_url: outlineUrl(kind, item.date, undefined, data.revision) };
+            outline_url: outlineUrl(kind, item.date, undefined, data.revision, view) };
           response = json({ ...meta, error: week ? 'A weekly edition is addressed by its last day'
             : 'No edition was published on this date', code: 'not_found',
-            recovery_url: week ? outlineUrl(kind, week.date, undefined, data.revision) : outlineUrl(kind, 'latest'),
+            recovery_url: week ? outlineUrl(kind, week.date, undefined, data.revision, view) : outlineUrl(kind, 'latest', undefined, undefined, view),
             nearest: { before: near(before), after: near(after) } }, 404);
         } else if (!validSections(edition)) {
           response = json({ ...meta, error: 'Published edition outline temporarily unavailable; retry later',
@@ -165,20 +182,21 @@ export function createContentAPI(fetchContent = fetch, now = Date.now) {
           const sections = edition.sections.filter(section => !group || section.group === group);
           if (!sections.length) {
             response = json({ ...meta, error: 'Group not found in this edition', code: 'not_found',
-              edition: compactEdition(edition, data.revision),
-              recovery_url: outlineUrl(edition.kind, edition.date, undefined, data.revision) }, 404);
+              edition: compactEdition(edition, data.revision, view),
+              recovery_url: outlineUrl(edition.kind, edition.date, undefined, data.revision, view) }, 404);
           } else {
             const outline = sections.map(section => {
               const topics = data.entries.filter(item => !item.trend && item.kind === edition.kind && item.date === edition.date
                 && (edition.kind !== 'weekly' || item.from === edition.from) && item.group === section.group)
-                .map(item => ({ title: item.title, read_url: item.read_url }));
+                .map(item => ({ title: item.title, read_url: item.read_url,
+                  ...(view === 'linked' ? { id: item.id, url: item.url, web_url: item.web_url, detail_url: detailUrl(item.id, data.revision) } : {}) }));
               return { id: section.group, label: section.label, title: section.title,
                 summary: [...section.summary].slice(0, 160).join(''), url: section.url,
                 ...(edition.kind === 'daily' ? { read_url: section.read_url } : {}),
-                outline_url: outlineUrl(edition.kind, edition.date, section.group, data.revision),
+                outline_url: outlineUrl(edition.kind, edition.date, section.group, data.revision, view),
                 topic_count: topics.length, trend_count: section.trend_count, topics };
             });
-            const { groups: ignored, ...editionMeta } = compactEdition(edition, data.revision);
+            const { groups: ignored, ...editionMeta } = compactEdition(edition, data.revision, view);
             response = json({ ...meta, edition: editionMeta,
               topic_count: outline.reduce((count, section) => count + section.topic_count, 0), groups: outline });
           }
@@ -231,10 +249,11 @@ export function createContentAPI(fetchContent = fetch, now = Date.now) {
           ...(item.kind === 'opportunity' ? { opportunity_kind: item.opportunity_kind, first_shared: item.first_shared, open: item.closes >= meta.today, closes: item.closes,
             ...(item.deadline ? { deadline: item.deadline } : {}), ...(item.event_date ? { event_date: item.event_date } : {}) } : {}),
           ...(semantic === 'used' ? { matched_by: matches.get(i).lexical ? matches.get(i).similarity ? 'both' : 'words' : 'meaning' } : {}),
-          excerpt: [...item.text].slice(0, 400).join(''), keywords: item.keywords,
+          excerpt: searchExcerpt(item.text, q, view === 'compact' ? 140 : 400),
+          ...(view === 'compact' ? {} : { keywords: item.keywords }),
           ...(item.matched_shared ? { matched_shared: item.matched_shared } : {}),
-          url: item.url, read_url: item.read_url, revision: item.revision,
-          detail_url: base + 'item?' + new URLSearchParams({ id: item.id, revision: data.revision }) }));
+          url: item.url, web_url: item.web_url, read_url: item.read_url, revision: item.revision,
+          detail_url: detailUrl(item.id, data.revision) }));
         const nextOffset = offset + items.length < found.length ? offset + items.length : null;
         const next = new URL(url);
         next.searchParams.set('revision', data.revision);
@@ -247,6 +266,10 @@ export function createContentAPI(fetchContent = fetch, now = Date.now) {
               // A kind with no entries yet has no period, so it neither covers nor excludes the dates.
               ...(from && to && Object.values(loaded.spans).every(span => !span.from || to < span.from || from > span.to)
                 ? { note: 'The requested dates fall outside every published period' } : {}) } }),
+        ...(facets ? { facets: searchFacets(found, {
+          kind: item => [item.kind],
+          group: item => item.group ? [item.group] : (item.matched_shared ?? item.shared ?? []).map(share => share.group),
+        }) } : {}),
         total: found.length, limit, offset, next_offset: nextOffset, next_url: nextOffset === null ? null : next.href,
         ...(read ? zeroResultHint({ ...read, matches }, q, url, rest => loaded.searcher.search(rest, keep).size > 0) : {}), items });
         if (route === 'search') await recordSearch(request, env, ctx, { endpoint: 'content/search', q,

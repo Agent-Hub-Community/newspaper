@@ -34,3 +34,35 @@ export function zeroResultHint(read, q, url, retry) {
 
 // Score relative to the best match in this result set, from 0.3 (the cut) to 1.
 export const relevance = (score, top) => top ? Math.round(score / top * 100) / 100 : undefined;
+
+// Count distinct matching entries per bucket before paging. Repeated shares and links must
+// not inflate counts. Groups and topics can overlap, so their sums may exceed total.
+export function searchFacets(found, dimensions) {
+  return Object.fromEntries(Object.entries(dimensions).map(([name, values]) => {
+    const counts = new Map();
+    for (const { item } of found) {
+      for (const id of new Set(values(item))) {
+        if (id) counts.set(id, (counts.get(id) || 0) + 1);
+      }
+    }
+    return [name, Object.fromEntries([...counts].sort(([a, x], [b, y]) => y - x || a.localeCompare(b)))];
+  }));
+}
+
+// Keep a literal match in the excerpt where possible. A semantic or title-only hit
+// still gets the opening passage. Offsets must not split emoji or other surrogate pairs.
+export function searchExcerpt(text, q, limit) {
+  const chars = [...text];
+  if (chars.length <= limit) return text;
+  const terms = q ? [q, ...q.split(/\s+/).filter(t => t.length >= 2).sort((a, b) => b.length - a.length)] : [];
+  const lower = text.toLowerCase();
+  for (const term of terms) {
+    const i = lower.indexOf(term.toLowerCase());
+    if (i < 0) continue;
+    const pos = [...lower.slice(0, i)].length;
+    if (pos + [...term].length <= limit) break;
+    const start = Math.min(chars.length - limit, pos - Math.floor((limit - [...term].length) / 3));
+    return chars.slice(start, start + limit).join('');
+  }
+  return chars.slice(0, limit).join('');
+}

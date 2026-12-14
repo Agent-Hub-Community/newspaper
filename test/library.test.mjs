@@ -331,7 +331,7 @@ test('rendered library page exposes workspace landmarks, enriched cards, and saf
   assert.ok(document.querySelector('.library-sort button[data-sort-by="relevance"]').hasAttribute('hidden'));
   assert.deepEqual([...document.querySelectorAll('.view-switch button')].map(b => b.dataset.viewMode), ['cards', 'list', 'atlas']);
   assert.ok(document.querySelector('#library-export-toggle'));
-  assert.deepEqual([...document.querySelectorAll('#library-export-menu button')].map(b => b.dataset.export), ['markdown', 'bibtex', 'download-md', 'share-url']);
+  assert.deepEqual([...document.querySelectorAll('#library-export-menu button')].map(b => b.dataset.export), ['markdown', 'bibtex', 'download-md', 'download-json', 'share-url']);
   const atlas = document.querySelector('#library-atlas');
   assert.ok(atlas && atlas.hasAttribute('hidden'));
   assert.equal(atlas.nextElementSibling.tagName, 'OL');

@@ -5,11 +5,26 @@
   const $ = selector => document.querySelector(selector);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  const facets = $('.library-facets');
+  if (facets) {
+    const narrow = matchMedia('(max-width:900px)');
+    const dock = () => { facets.open = !narrow.matches; };
+    dock();
+    narrow.addEventListener('change', dock);
+    facets.addEventListener('click', event => {
+      if (narrow.matches && event.target.closest('button[data-filter], button[data-pick-kw]')) {
+        facets.open = false;
+        facets.querySelector('summary').focus({ preventScroll: true });
+      }
+    });
+  }
+
   const entries = [...document.querySelectorAll('.entry')];
   const original = entries.slice();
   const list = $('.entries');
   const atlasEl = $('#library-atlas');
   const input = $('#library-search');
+  const searchHint = input.placeholder;
   const searchClear = $('#library-search-clear');
   const suggestEl = $('#library-suggest');
   const explainEl = $('#library-explain');
@@ -23,6 +38,7 @@
 
   const data = JSON.parse(document.getElementById('library-search-data').textContent);
   const itemsById = new Map();
+  const byTitle = new Map();
   const itemMeta = new Map();
   const linkKeyMap = new Map();
   entries.forEach((entry, idx) => {
@@ -46,6 +62,9 @@
       related: raw.related || [],
     };
     itemsById.set(id, item);
+    const title = item.title.trim();
+    if (!byTitle.has(title)) byTitle.set(title, []);
+    byTitle.get(title).push(item);
     itemMeta.set(entry, item);
     for (const u of [...item.links.map(l => l.url), ...(item.aliases || [])]) {
       const k = clientResourceKey(u);
@@ -105,6 +124,7 @@
     if (!explainCache.has(freeText)) {
       const read = index.explain(freeText);
       const map = new Map([...read.matches].map(([i, result]) => [entries[i], result]));
+      if (explainCache.size >= 24) explainCache.delete(explainCache.keys().next().value);
       explainCache.set(freeText, { read, map });
     }
     return explainCache.get(freeText);
@@ -159,21 +179,43 @@
   }
 
   let parsedQuery = parseQuery(state.q);
-  const matches = (entry, selected = state.selected, query = state.q, hotOnly = state.hotOnly, savedOnly = state.savedOnly) => {
+  function predicate(selected, query, hotOnly = state.hotOnly, savedOnly = state.savedOnly) {
     const pq = query === state.q ? parsedQuery : parseQuery(query);
-    const eff = effectiveSelected(selected, pq.ops);
-    if (!Object.keys(filters).every(filter => !eff[filter].size || values.get(entry)[filter].some(value => eff[filter].has(value)))) return false;
-    if (hotOnly && entry.dataset.hot !== '1') return false;
-    if (savedOnly && !savedIds.has(entry.id)) return false;
-    if (pq.freeText) {
-      const exp = explainQuery(pq.freeText);
-      if (!exp || !exp.map.has(entry)) return false;
+    const selectedFilters = Object.entries(effectiveSelected(selected, pq.ops)).filter(([, set]) => set.size);
+    const hits = explainQuery(pq.freeText)?.map;
+    return entry => (!hotOnly || entry.dataset.hot === '1') && (!savedOnly || savedIds.has(entry.id))
+      && (!hits || hits.has(entry))
+      && selectedFilters.every(([filter, set]) => values.get(entry)[filter].some(value => set.has(value)));
+  }
+
+  // Count all options in each facet together. Other selected facets stay in effect.
+  function facetCounts() {
+    const result = new Map();
+    for (const filter of Object.keys(filters)) {
+      if (state.opportunities && filter !== 'type') continue;
+      const selected = { ...state.selected, [filter]: new Set() };
+      const pq = state.opportunities ? parseQuery('') : parsedQuery;
+      const hits = explainQuery(pq.freeText)?.map;
+      const effective = effectiveSelected(selected, pq.ops);
+      const operators = effective[filter];
+      const others = Object.entries(effective).filter(([name, set]) => name !== filter && set.size);
+      let matched = 0;
+      const counts = new Map();
+      for (const entry of entries) {
+        const facets = values.get(entry);
+        if ((hits && !hits.has(entry)) || (state.hotOnly && entry.dataset.hot !== '1') || (state.savedOnly && !savedIds.has(entry.id))) continue;
+        if (!others.every(([name,set]) => facets[name].some(v => set.has(v)))) continue;
+        if (operators.size && facets[filter].some(v => operators.has(v))) { matched++; continue; }
+        if (!operators.size) matched++;
+        for (const value of facets[filter]) counts.set(value, (counts.get(value) || 0) + 1);
+      }
+      result.set(filter, value => value ? (counts.get(value) || 0) + (operators.size ? matched : 0) : matched);
     }
-    return true;
-  };
+    return result;
+  }
   const without = (filter, value) => ({ ...state.selected, [filter]: new Set([...state.selected[filter]].filter(other => other !== value)) });
   const count = (selected, query, hotOnly = state.hotOnly, savedOnly = state.savedOnly) =>
-    entries.filter(entry => matches(entry, selected, query, hotOnly, savedOnly)).length;
+    entries.filter(predicate(selected, query, hotOnly, savedOnly)).length;
   const label = (filter, value) => labels.get(`${filter}|${value}`) || (filter === 'discussed' ? '有群聊摘要' : value);
 
   const highlightText = (text, variant) => {
@@ -291,7 +333,7 @@
       const l = btn.dataset.lens;
       let pressed = false;
       if (l === 'all') pressed = noFilters && !state.opportunities;
-      else if (l === 'recent') pressed = state.selected.when.has('7d') && !state.savedOnly;
+      else if (l === 'recent') pressed = state.selected.when.has('7d');
       else if (l === 'hot') pressed = state.hotOnly;
       else if (l === 'paper-code') pressed = state.selected.type.has('paper') && state.selected.link.has('code');
       else if (l === 'benchmarks') pressed = state.selected.type.has('benchmark');
@@ -302,6 +344,7 @@
 
   function apply({ write = true } = {}) {
     parsedQuery = parseQuery(state.q);
+    if (!parsedQuery.freeText && state.sort === 'relevance') state.sort = 'recent';
     if (searchClear) searchClear.hidden = !state.q;
     const opportunityView = state.opportunities;
     if (opportunities) opportunities.hidden = !opportunityView;
@@ -309,9 +352,10 @@
       row.hidden = opportunityView;
     }
     $('.search .visually-hidden').textContent = opportunityView ? '搜索机会' : '搜索资料';
-    input.placeholder = opportunityView ? '搜机会标题、简介或机构' : '搜标题、简介、网址，或 type:paper has:code';
+    input.placeholder = opportunityView ? '搜机会标题、简介或机构' : searchHint;
 
     let shown = 0;
+    const matches = predicate(state.selected, state.q);
     for (const entry of entries) {
       const visible = !opportunityView && matches(entry);
       entry.hidden = !visible;
@@ -337,12 +381,14 @@
     list.hidden = opportunityView || state.view === 'atlas' || shown === 0;
     list.classList.toggle('is-list-view', state.view === 'list');
 
+    const counts = facetCounts();
     for (const chip of chips) {
       const { filter, value } = chip.dataset;
+      if (!counts.has(filter)) continue;
       const selected = state.selected[filter];
       chip.setAttribute('aria-pressed', String(value === 'opportunity' ? opportunityView : !opportunityView && (value ? selected.has(value) : !selected.size)));
       const result = value === 'opportunity' ? opportunityCards.length
-        : count({ ...state.selected, [filter]: new Set(value ? [value] : []) }, opportunityView ? '' : state.q);
+        : counts.get(filter)(value);
       chip.querySelector('.chip-count').textContent = result;
       chip.classList.toggle('is-empty', !result);
     }
@@ -354,6 +400,8 @@
         ...(state.hotOnly ? [['hot', '1']] : []),
         ...(state.savedOnly ? [['saved', '1']] : []),
       ];
+    const facetCount = $('.facet-selection-count');
+    if (facetCount) facetCount.textContent = active.length ? ' · 已选 ' + active.length : '';
     applied.hidden = !active.length && !state.q;
     applied.innerHTML = active.map(([filter, value]) => {
       const text = filter === 'hot' ? '群内热议' : filter === 'saved' ? '我的收藏' : label(filter, value);
@@ -369,6 +417,7 @@
       ? (state.q ? `显示 ${shown} / ${viewTotal} 项机会` : `共 ${viewTotal} 项机会`)
       : (shown === total ? `共 ${total} 项` : `显示 ${shown} / ${total} 项`);
     empty.querySelector('p').textContent = opportunityView ? '没找到符合条件的机会。' : '没找到符合条件的资料。';
+    if (state.savedOnly && savedIds.size === 0) empty.querySelector('p').textContent = '还没有收藏。在资料标题上方点书签，即可保存在本机浏览器。';
     empty.hidden = shown > 0;
     relax.innerHTML = shown ? '' : (opportunityView ? (state.q ? [['不限搜索词', opportunityCards.length, 'q', '']] : []) : [
       ...active.map(([filter, value]) => {
@@ -407,13 +456,14 @@
       for (const [filter, param] of Object.entries(filters)) for (const value of state.selected[filter]) query.append(param, value);
       if (state.hotOnly) query.set('hot', '1');
       if (state.savedOnly) query.set('saved', '1');
-      if (state.sort !== 'recent' && !(state.sort === 'relevance' && parsedQuery.freeText)) query.set('sort', state.sort);
+      if (state.sort !== (parsedQuery.freeText ? 'relevance' : 'recent')) query.set('sort', state.sort);
       if (state.view !== 'cards') query.set('view', state.view);
     }
     if (state.q) query.set('q', state.q);
+    if (detailDialog?.open && detailStack.length) query.set('item', detailStack.at(-1));
     const hash = !opportunityView && (location.hash === '#opportunities' || document.getElementById(location.hash.slice(1))?.classList.contains('opportunity')) ? '' : location.hash;
     const url = `${location.pathname}${query.size ? `?${query}` : ''}${hash}`;
-    if (url !== `${location.pathname}${location.search}${location.hash}`) history.replaceState(null, '', url);
+    if (url !== `${location.pathname}${location.search}${location.hash}`) history.replaceState(history.state, '', url);
   }
 
   const clear = () => {
@@ -513,17 +563,18 @@
       clear();
     } else if (l === 'recent') {
       const had = state.selected.when.has('7d');
-      clear();
-      if (!had) state.selected.when.add('7d');
+      if (had) state.selected.when.delete('7d');
+      else state.selected.when.add('7d');
     } else if (l === 'hot') {
       state.hotOnly = !state.hotOnly;
     } else if (l === 'paper-code') {
       const active = state.selected.type.has('paper') && state.selected.link.has('code');
-      clear();
-      if (!active) { state.selected.type.add('paper'); state.selected.link.add('code'); }
+      state.selected.type.clear();
+      if (active) state.selected.link.delete('code');
+      else { state.selected.type.add('paper'); state.selected.link.add('code'); }
     } else if (l === 'benchmarks') {
       const active = state.selected.type.has('benchmark');
-      clear();
+      state.selected.type.clear();
       if (!active) state.selected.type.add('benchmark');
     } else if (l === 'saved') {
       state.savedOnly = !state.savedOnly;
@@ -603,19 +654,29 @@
   }
 
   let timer;
+  function submitQuery() {
+    clearTimeout(timer);
+    state.q = input.value.trim();
+    if (state.q && !state.opportunities && state.sort === 'recent') state.sort = 'relevance';
+    else if (!state.q && state.sort === 'relevance') state.sort = 'recent';
+    apply();
+  }
   input.addEventListener('input', () => {
     renderSuggestions();
     clearTimeout(timer);
-    timer = setTimeout(() => {
-      state.q = input.value.trim();
-      if (state.q && !state.opportunities && state.sort === 'recent') state.sort = 'relevance';
-      else if (!state.q && state.sort === 'relevance') state.sort = 'recent';
-      apply();
-    }, 120);
+    timer = setTimeout(submitQuery, 120);
   });
   input.addEventListener('focus', renderSuggestions);
   input.addEventListener('blur', () => setTimeout(() => { if (suggestEl) suggestEl.hidden = true; }, 160));
   input.addEventListener('keydown', event => {
+    if (event.isComposing) return;
+    if (event.key === 'Enter' && (suggestEl?.hidden || suggestIndex < 0)) {
+      event.preventDefault();
+      if (suggestEl) suggestEl.hidden = true;
+      submitQuery();
+      input.blur();
+      return;
+    }
     if (!suggestEl || suggestEl.hidden) return;
     const opts = [...suggestEl.querySelectorAll('.suggest-item')];
     if (!opts.length) return;
@@ -640,6 +701,7 @@
     const opt = event.target.closest('.suggest-item');
     if (!opt) return;
     suggestEl.hidden = true;
+    clearTimeout(timer);
     if (opt.dataset.suggestTopic) {
       state.q = ''; input.value = ''; state.sort = 'recent';
       state.selected.topic.add(opt.dataset.suggestTopic);
@@ -649,6 +711,7 @@
       state.selected.keyword.add(opt.dataset.suggestKw);
       apply();
     } else if (opt.dataset.suggestItem) {
+      submitQuery();
       openDetail(opt.dataset.suggestItem, input);
     }
   });
@@ -738,7 +801,7 @@
     const mode = btn.dataset.export;
     exportMenu.hidden = true;
     exportBtn?.setAttribute('aria-expanded', 'false');
-    const visibleItems = entries.filter(e => !e.hidden).map(e => itemMeta.get(e));
+    const visibleItems = [...list.children].filter(e => !e.hidden).map(e => itemMeta.get(e));
     if (mode === 'markdown') {
       const md = `# Agent Hub 资料库筛选清单（${visibleItems.length} 项）\n\n` +
         visibleItems.map(it => `- [${it.title}](${it.links[0]?.url || ''}) · ${data.types?.[it.type] || it.type} · ${it.first}\n  ${it.summary}`).join('\n');
@@ -747,18 +810,26 @@
       const papers = visibleItems.filter(it => it.type === 'paper' || it.links.some(l => l.url.includes('arxiv.org')));
       if (!papers.length) { showToast('当前结果中没有论文条目'); return; }
       copyText(papers.map(buildBibtex).join('\n\n'), `已复制 ${papers.length} 篇论文的 BibTeX`);
-    } else if (mode === 'download-md') {
+    } else if (mode === 'download-md' || mode === 'download-json') {
       const md = `# Agent Hub 资料库导出（${visibleItems.length} 项）\n\n` +
         visibleItems.map(it => `- [${it.title}](${it.links[0]?.url || ''}) · ${data.types?.[it.type] || it.type} · ${it.first}\n  ${it.summary}`).join('\n');
-      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const asJson = mode === 'download-json';
+      const content = asJson ? JSON.stringify(visibleItems.map(item => ({
+        id: item.id, title: item.title, summary: item.summary, type: item.type, topics: item.topics,
+        keywords: item.keywords, links: item.links, first: item.first, last: item.last, groups: item.groups,
+        discussions: item.discussions.map(d => ({ ...d, href: new URL(d.href, location.href).href })),
+        url: detailUrl(item.id),
+      })), null, 2) : md;
+      const blob = new Blob([content], { type: asJson ? 'application/json;charset=utf-8' : 'text/markdown;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `agenthub-library-${new Date().toISOString().slice(0, 10)}.md`;
+      a.download = `agenthub-library-${new Date().toISOString().slice(0, 10)}.${asJson ? 'json' : 'md'}`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       showToast(`已下载 ${visibleItems.length} 条资料`);
     } else if (mode === 'share-url') {
-      copyText(location.href, '已复制当前筛选链接');
+      if (state.savedOnly) showToast('收藏仅保存在本机，请下载清单分享');
+      else copyText(location.href, '已复制当前筛选链接');
     }
   });
 
@@ -799,20 +870,36 @@
     return `<svg class="icon link-logo" data-brand="${brand}" width="15" height="15" aria-hidden="true"><use href="#${id}"/></svg>`;
   }
 
+  const detailUrl = id => location.origin + location.pathname + '?item=' + encodeURIComponent(id);
   function renderDetail(item) {
     if (!detailDialog || !item) return;
     const isSaved = savedIds.has(item.id);
     const topicsHtml = item.topics.map(t => `<button type="button" class="tag-topic" data-drawer-filter="topic" data-value="${esc(t)}">${esc(data.topics?.[t]?.label || t)}</button>`).join('');
     const kwHtml = item.keywords.map(k => `<button type="button" class="tag-keyword" data-drawer-filter="keyword" data-value="${esc(k)}">${esc(k)}</button>`).join('');
-    const linksHtml = item.links.map(l => `<a class="drawer-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${drawerLinkIcon(l.url, l.kind)}<span class="link-kind">${esc(data.linkKinds?.[l.kind] || l.kind)}</span><span class="drawer-link-url">${esc(l.url.replace(/^https?:\/\//, ''))}</span></a>`).join('');
+    const linksHtml = item.links.map(l => `<a class="drawer-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${drawerLinkIcon(l.url, l.kind)}<span class="link-kind">${esc(data.linkKinds?.[l.kind] || l.kind)}</span><span class="drawer-link-url">${esc(facets ? new URL(l.url).hostname : l.url.replace(/^https?:\/\//, ''))}</span></a>`).join('');
     const discHtml = item.discussions?.length
       ? `<section class="drawer-section"><h3>群聊讨论脉络（${item.discussions.length}）</h3><ul class="drawer-discussions">${item.discussions.map(d =>
         `<li><a href="${esc(d.href)}"><span class="disc-badge">${d.kind === 'weekly' ? '周报' : '日报'}</span><span class="disc-date">${esc(d.date)} · ${esc(data.groups?.[d.group] || d.group)}</span><span class="disc-title">${esc(d.title)}</span></a></li>`).join('')}</ul></section>`
       : '';
-    const relatedItems = (item.related || []).map(id => itemsById.get(id)).filter(Boolean);
-    const relatedHtml = relatedItems.length
-      ? `<section class="drawer-section"><h3>相关资料推荐</h3><div class="drawer-related">${relatedItems.map(r =>
-        `<button type="button" class="related-card" data-drawer-open="${esc(r.id)}"><span class="related-type">${esc(data.types?.[r.type] || r.type)}</span><strong>${esc(r.title)}</strong><span>${esc(r.summary)}</span></button>`).join('')}</div></section>`
+    const alternatives = byTitle.get(item.title.trim()).filter(it => it.id !== item.id);
+    const sourceTabs = alternatives.length ? `<section class="drawer-section"><h3>同名资料</h3><div class="source-tabs">${alternatives.map(it =>
+      `<button type="button" data-drawer-open="${esc(it.id)}">${esc(data.types?.[it.type] || it.type)} · ${esc(new URL(it.links[0].url).hostname)} →</button>`).join('')}</div></section>` : '';
+    const relatedItems = (item.related || []).map(id => itemsById.get(id)).filter(it => it && !alternatives.includes(it));
+    const grouped = new Map();
+    for (const r of relatedItems) {
+      const key = facets ? r.title.trim() : r.id;
+      if (!grouped.has(key)) grouped.set(key, []);
+      grouped.get(key).push(r);
+    }
+    const recommendations = [...grouped.values()].map(group => {
+      const r = group[0];
+      if (group.length === 1) return `<button type="button" class="related-card" data-drawer-open="${esc(r.id)}"><span class="related-type">${esc(data.types?.[r.type] || r.type)}</span><strong>${esc(r.title)}</strong><span>${esc(r.summary)}</span></button>`;
+      return `<div class="related-group"><strong>${esc(r.title)}</strong><p>${esc(r.summary)}</p>${group.map(source =>
+        `<button type="button" data-drawer-open="${esc(source.id)}">${esc(data.types?.[source.type] || source.type)} · ${esc(new URL(source.links[0].url).hostname)} →</button>`
+      ).join('')}</div>`;
+    });
+    const relatedHtml = recommendations.length
+      ? `<section class="drawer-section"><h3>相关资料推荐</h3><div class="drawer-related">${recommendations.join('')}</div></section>`
       : '';
     const repoUrl = data.repoUrl || 'https://github.com/Agent-Hub-Community/newspaper';
     const editIssueUrl = `${repoUrl}/issues/new?title=${encodeURIComponent(`[资料纠错] ${item.title}`)}&body=${encodeURIComponent(`条目 ID: \`${item.id}\`\n页面: ${location.origin}${location.pathname}#${item.id}\n\n请说明需要补充的链接或修正内容：\n`)}`;
@@ -827,29 +914,61 @@
       `<div class="drawer-body">` +
       `<h2 id="detail-title" class="drawer-title"><a href="${esc(item.links[0]?.url || '#')}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a></h2>` +
       `<p class="drawer-summary">${esc(item.summary)}</p>` +
-      `<section class="drawer-section"><h3>直达链接</h3><div class="drawer-links">${linksHtml}</div></section>` +
+      `<section class="drawer-section"><h3>直达链接</h3><div class="drawer-links">${linksHtml}</div></section>` + sourceTabs +
       `<section class="drawer-section"><h3>主题与关键词</h3><div class="entry-tags">${topicsHtml}${kwHtml}</div></section>` +
       discHtml + relatedHtml +
       `<section class="drawer-section drawer-tools">` +
       `<button type="button" data-drawer-copy="md">复制 Markdown</button>` +
       (item.type === 'paper' || item.links.some(l => l.url.includes('arxiv.org')) ? `<button type="button" data-drawer-copy="bib">复制 BibTeX</button>` : '') +
-      `<button type="button" data-drawer-copy="link">复制深链</button>` +
+      `<button type="button" data-drawer-copy="link">复制详情链接</button>` +
       `<a class="drawer-edit-link" href="${esc(editIssueUrl)}" target="_blank" rel="noopener noreferrer">纠错 / 补充链接</a>` +
       `</section></div></div>`;
   }
 
-  function openDetail(id, opener = null) {
-    const item = itemsById.get(id);
-    if (!item || !detailDialog) return;
-    if (!detailDialog.open) { detailStack = []; detailOpener = opener || document.activeElement; }
-    detailStack.push(id);
-    renderDetail(item);
-    if (!detailDialog.open) detailDialog.showModal();
+  // One browser entry for the drawer. Following related items replaces it,
+  // so Back always reaches the filtered results in one step.
+  function writeDetail(push = false) {
+    const url = new URL(location.href);
+    url.searchParams.set('item', detailStack.at(-1));
+    url.hash = '';
+    history[push ? 'pushState' : 'replaceState']({
+      ...history.state, libraryOverlay: push || !!history.state?.libraryOverlay, libraryTrail: detailStack
+    }, '', url);
   }
 
+  function openDetail(id, opener = null, restore = false) {
+    const item = itemsById.get(id);
+    if (!item || !detailDialog) return;
+    const opening = !detailDialog.open;
+    if (opening) { detailStack = []; detailOpener = opener || document.activeElement; }
+    const trail = restore && history.state?.libraryTrail;
+    if (Array.isArray(trail) && trail.at(-1) === id && trail.every(key => itemsById.has(key))) detailStack = trail.slice();
+    else {
+      const existing = detailStack.indexOf(id);
+      if (existing >= 0) detailStack.length = existing;
+      detailStack.push(id);
+    }
+    if (!restore) writeDetail(opening);
+    renderDetail(item);
+    if (opening) detailDialog.showModal();
+    else detailDialog.querySelector('.drawer-close').focus({ preventScroll: true });
+  }
+
+  function restoreDrawer() {
+    const id = new URLSearchParams(location.search).get('item');
+    if (itemsById.has(id)) openDetail(id, null, true);
+    else {
+      if (detailDialog?.open) detailDialog.close();
+      if (id) showToast('未找到这条资料，请尝试搜索');
+    }
+  }
+  window.addEventListener('popstate', restoreDrawer);
+
   document.addEventListener('click', event => {
-    const btn = event.target.closest('.entry-detail-btn[data-detail-id]');
-    if (btn) openDetail(btn.dataset.detailId, btn);
+    const btn = event.target.closest('.entry-detail-btn[data-detail-id], .entry-title a[data-detail-id]');
+    if (!btn || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openDetail(btn.dataset.detailId, btn);
   });
 
   detailDialog?.addEventListener('click', event => {
@@ -860,7 +979,7 @@
     if (event.target.closest('[data-drawer-back]')) {
       detailStack.pop();
       const prev = itemsById.get(detailStack.at(-1));
-      if (prev) renderDetail(prev);
+      if (prev) { writeDetail(); renderDetail(prev); }
       return;
     }
     const openBtn = event.target.closest('[data-drawer-open]');
@@ -895,10 +1014,20 @@
       if (!item) return;
       if (copyBtn.dataset.drawerCopy === 'md') copyText(`- [${item.title}](${item.links[0]?.url || ''}) — ${item.summary}`, '已复制 Markdown');
       else if (copyBtn.dataset.drawerCopy === 'bib') copyText(buildBibtex(item), '已复制 BibTeX');
-      else copyText(`${location.origin}${location.pathname}#${item.id}`, '已复制条目深链');
+      else copyText(detailUrl(item.id), '已复制资料详情链接');
     }
   });
-  detailDialog?.addEventListener('close', () => { detailOpener?.focus?.(); });
+  detailDialog?.addEventListener('close', () => {
+    if (detailDialog.open) return;
+    detailOpener?.focus?.({ preventScroll: true });
+    const url = new URL(location.href);
+    if (!url.searchParams.has('item')) return;
+    if (history.state?.libraryOverlay) history.back();
+    else {
+      url.searchParams.delete('item');
+      history.replaceState(null, '', url);
+    }
+  });
 
   // Community Submit Resource Modal.
   const submitDialog = $('#library-submit');
@@ -1058,6 +1187,7 @@
   });
 
   apply({ write: false });
+  restoreDrawer();
 
   const showOpportunityTarget = () => {
     const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;

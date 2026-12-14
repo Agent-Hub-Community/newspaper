@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseHTML } from 'linkedom';
@@ -8,7 +9,7 @@ import { normalizeLibrary } from '../lib/library.mjs';
 import { renderLibraryPage } from '../lib/library-render.mjs';
 import { looksLikePosting, normalizeOpportunities, opportunitiesJson, opportunitiesMarkdown, readOpportunities } from '../lib/opportunities.mjs';
 
-const dataDir = new URL('../data/', import.meta.url).pathname;
+const dataDir = fileURLToPath(new URL('../data/', import.meta.url));
 const hiring = (overrides = {}) => ({ id: 'sensetime-code-intern', kind: 'hiring', title: '基座模型 Code 方向实习', org: '商汤科技',
   summary: '研究 Code Agent 与 Coding LLM。', roles: ['intern'], topics: ['Code Agent'], links: [],
   shares: [{ date: '2026-10-16', group: 'group-4' }], ...overrides });

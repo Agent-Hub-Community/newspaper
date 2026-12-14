@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { glossaryJson, glossaryMarkdown, mergedAliases, normalizeGlossary, readGlossary } from '../lib/glossary.mjs';
@@ -40,7 +41,7 @@ test('the public copies explain terms without review evidence', () => {
 });
 
 test('the published glossary validates against the published library', async () => {
-  const dataDir = new URL('../data/', import.meta.url).pathname;
+  const dataDir = fileURLToPath(new URL('../data/', import.meta.url));
   const normalized = normalizeGlossary(await readGlossary(dataDir), normalizeLibrary(await readLibrary(dataDir)));
   for (const term of normalized.terms) assert.doesNotMatch(term.meaning, /群友|成员|某人/, `${term.term} must explain a concept, not a member`);
 });

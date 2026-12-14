@@ -1,10 +1,11 @@
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readSynonyms, searchVocabulary, validateSynonyms } from '../lib/synonyms.mjs';
 import { mergedAliases, normalizeGlossary, readGlossary } from '../lib/glossary.mjs';
 import { normalizeLibrary, readLibrary } from '../lib/library.mjs';
 
-const dataDir = new URL('../data', import.meta.url).pathname;
+const dataDir = fileURLToPath(new URL('../data', import.meta.url));
 const entry = (term, variants, category, refersTo, keyword) => ({ term, variants, meaning: '释义。', category, refersTo, keyword });
 const glossary = (...terms) => ({ terms });
 

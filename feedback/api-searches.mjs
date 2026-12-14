@@ -6,6 +6,7 @@ import { RECORD_TIMEOUT_MS, clientCategory } from './agent-reads.mjs';
 // again. The query is redacted like site searches. No IP, User-Agent string, cookie or visitor ID is kept, and
 // the daily schedule deletes rows after 30 days.
 export function recordSearch(request, env, ctx, { endpoint, q, filters, total, read }) {
+  if (env.READER_PREVIEW === true) return;
   try {
     const url = new URL(request.url);
     const params = Object.entries(filters).filter(([, value]) => value);

@@ -180,7 +180,7 @@ try {
     assert.equal(await page.locator('.entry .heart').first().getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('.sort').isHidden(), true);
     // Agent entry points are for desktop readers only.
-    assert.equal(await page.locator('#agents').isVisible(), !hasTouch);
+    assert.equal(await page.locator('#agents, .library-agent-guide').count(), 0);
     assert.equal(await page.locator('.tabs .agents-tab:visible').isVisible(), AGENTS_PAGE && !hasTouch);
     if (hasTouch) {
       const box = await page.locator('.entry .heart').first().boundingBox();
@@ -283,15 +283,16 @@ try {
     await page.waitForURL(`${site}library/`);
     assert.equal(await page.locator('.tabs [aria-current="page"]:visible').textContent(), '资料库');
     await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(site).origin });
-    await page.locator('.copy[data-copy="ask-agent"]').click();
-    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await page.locator('#ask-agent').textContent());
+    assert.equal(await page.locator('#ask-agent, main .copy[data-copy]').count(), 0);
     if (AGENTS_PAGE) {
       await page.locator('.tabs a:visible', { hasText: '给 Agent 用' }).click();
       await page.waitForURL(`${site}agents/`);
       assert.equal(await page.locator('.tabs [aria-current="page"]:visible').textContent(), '给 Agent 用');
       await page.locator('.copy[data-copy="install-skill"]').click();
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await page.locator('#install-skill').textContent());
-      for (const href of await page.locator('.agent-files a').evaluateAll(links => links.map(link => link.href))) assert.equal(await status(href), 200, href);
+      assert.equal(await page.locator('main button').count(), 1);
+      const start = await page.locator('link[rel=alternate][type="application/json"]').evaluate(el => el.href);
+      assert.equal(await status(start), 200, start);
       await page.screenshot({ path: path.join(shots, 'agents-desktop.png'), fullPage: true });
     }
     assert.deepEqual(errors, []);

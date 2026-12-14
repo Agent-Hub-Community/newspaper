@@ -432,3 +432,60 @@ test('an exact read accepts a bare library id and an old revision points at the 
   assert.ok(!restart.searchParams.has('revision'));
   assert.equal((await call(restart.pathname.slice('/content/'.length) + restart.search)).status, 200);
 });
+
+test('linked outlines keep revision, web citations and exact reads when narrowing to a group', async () => {
+  const data = structuredClone(catalog);
+  data.entries[0].web_url = contentBase + 'article/example/';
+  const { call } = fixture(async () => Response.json(data));
+  const outline = await (await call('edition?view=linked')).json();
+  const group = await (await call(outline.groups[0].outline_url.slice(base.length))).json();
+  const topic = group.groups[0].topics[0];
+  assert.equal(topic.id, data.entries[0].id);
+  assert.equal(topic.web_url, data.entries[0].web_url);
+  assert.equal(topic.url, data.entries[0].url);
+  assert.equal(new URL(topic.detail_url).searchParams.get('revision'), revision);
+  const exact = await (await call(topic.detail_url.slice(base.length))).json();
+  assert.equal(exact.item.id, topic.id);
+});
+
+test('compact content searches keep matched passages and count distinct entries before pagination', async () => {
+  const data = structuredClone(catalog);
+  data.entries[0].text = '🌌'.repeat(500) + ' Reranker after a long introductory paragraph.';
+  data.entries[0].web_url = contentBase + 'article/example/';
+  data.entries[2].shared.push({ date: '2026-10-11', group: 'group-1' });
+  const { call } = fixture(async () => Response.json(data));
+  const first = await (await call('search?facets=1&view=compact&limit=1')).json();
+  assert.deepEqual(first.facets.kind, { daily: 1, weekly: 1, library: 1 });
+  assert.deepEqual(first.facets.group, { 'group-1': 3, 'group-2': 1 });
+  const second = await (await call(first.next_url.slice(base.length))).json();
+  assert.deepEqual(second.facets, first.facets);
+  assert.notEqual(first.items[0].id, second.items[0].id);
+  assert.ok(!('keywords' in second.items[0]));
+  const result = await (await call('search?q=reranker&view=compact')).json();
+  assert.equal(result.items[0].web_url, data.entries[0].web_url);
+  assert.equal([...result.items[0].excerpt].length, 140);
+  assert.match(result.items[0].excerpt, /Reranker/);
+  assert.doesNotMatch(result.items[0].excerpt, /[\uD800-\uDFFF]/u);
+  for (const path of ['search?=x', 'search?view=linked', 'edition?view=compact', 'search?facets=yes']) {
+    assert.equal((await call(path)).status, 400);
+  }
+});
+
+test('batch reads resolve exact IDs in order, report missing IDs and pin the catalog revision', async () => {
+  const {call} = fixture();
+  const page = await (await call('search?q=research&view=compact')).json();
+  const keys = [...page.items.map(t=>t.id).reverse(),'library:three'];
+  const req = 'items?ids=' + encodeURIComponent([...keys,'daily:missing'].join(','));
+  const batch = await (await call(req+'&revision='+page.revision)).json();
+  assert.deepEqual(batch.items.map(item=>item.id),keys);
+  assert.deepEqual(batch.missing_ids,['daily:missing']);
+  assert.equal(batch.items.at(-1).text,'Export editable SVG.');
+  const conflict = await call(req+'&revision='+'0'.repeat(64));
+  assert.equal(conflict.status,409);
+  assert.equal(new URL((await conflict.json()).restart_url).searchParams.has('revision'),false);
+  for(const ids of ['','x,x',',x','x,,z','1,2,3,4,5,6,7,8,9']) {
+    const res = await call('items?ids='+ids);
+    assert.equal(res.status,400);
+    assert.equal((await res.json()).param,'ids');
+  }
+});

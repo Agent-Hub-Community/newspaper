@@ -1,3 +1,4 @@
+import { basePath, origin } from './lib/site.mjs';
 import { existsSync } from 'node:fs';
 import { readFile, readdir, mkdir, writeFile, copyFile, cp, rm } from 'node:fs/promises';
 import path from 'node:path';
@@ -17,6 +18,7 @@ import { buildIconBundle } from './lib/icons.mjs';
 import { readerReport, validateExternalDraft } from './lib/external-workflow.mjs';
 import { validateStoryDiscussion } from './lib/story-discussion.mjs';
 import { attachmentFiles, validateAttachments } from './lib/attachments.mjs';
+import { readWeeklyDraft } from './lib/reviewed-weekly.mjs';
 import { normalizeWeeklyIssue } from './lib/weekly-editions.mjs';
 import { normalizeLibrary, readLibrary } from './lib/library.mjs';
 import { normalizeOpportunities, readOpportunities } from './lib/opportunities.mjs';
@@ -88,6 +90,20 @@ const weeklyReports = await Promise.all((await readdir(weeklyDirectory).catch(er
 }))
   .filter(name => /^\d{4}-\d{2}-\d{2}_\d{4}-\d{2}-\d{2}\.json$/.test(name)).sort()
   .map(async name => normalizeWeeklyIssue(JSON.parse(await readFile(path.join(weeklyDirectory, name), 'utf8')))));
+const weeklyIndex = process.argv.indexOf('--draft-week');
+const weeklyAssets = new Map();
+if (weeklyIndex >= 0) {
+  const directory = process.argv[weeklyIndex + 1];
+  if (publicBuild || !process.argv.includes('--news') || !directory || directory.startsWith('--')) {
+    throw new Error('--draft-week requires --news and a local reader directory');
+  }
+  const { issue, avatars } = await readWeeklyDraft(directory);
+  for (const [source, target] of avatars) weeklyAssets.set(target, path.resolve(directory, 'preview', source));
+  const prior = weeklyReports.findIndex(w => w.id === issue.id);
+  if (prior >= 0) weeklyReports.splice(prior, 1);
+  weeklyReports.push(issue);
+  weeklyReports.sort((a, b) => a.end.localeCompare(b.end));
+}
 const editions = mergeExternalEditions(draft ? mergeDraftEditions(digests, draft) : digests,
   [...externalReports.filter(report => report.date !== draftExternal?.date), ...(draftExternal ? [draftExternal] : [])]);
 for (const issue of editions) for (const page of issue.pages) for (const story of page.stories || []) {
@@ -101,7 +117,12 @@ const library = normalizeLibrary(await readLibrary(dataDir), editions, weeklyRep
 const glossary = normalizeGlossary(await readGlossary(dataDir), library);
 library.aliases = mergedAliases(library, glossary);
 if (publicBuild && localActivity) throw new Error('Public builds use the approved snapshot; do not combine --public and --local-activity.');
-const out = path.join(root, draft || localActivity ? 'dist-preview' : 'dist');
+const newsPreview = process.argv.includes('--news');
+if (newsPreview && !draft && weeklyIndex < 0 && !publicBuild) throw new Error('News preview requires a local draft');
+const newsSite = publicBuild || newsPreview;
+const newsBase = publicBuild ? basePath : '/';
+const out = newsPreview && attachmentDir ? path.join(attachmentRoot, 'news-preview') :
+  path.join(root, newsPreview && !publicBuild ? 'dist-news' : draft || localActivity ? 'dist-preview' : 'dist');
 const skins = await loadSkins();
 resolveThemeRelated(skins.data, editions);
 await rm(out, { recursive: true, force: true });
@@ -151,7 +172,7 @@ const data = { digests: editions.map(({ source, ...issue }) => ({
     return { ...page, figure };
   }),
 })), weeklies: weeklyReports, publicBuild, feedbackEndpoint, skins: skins.data, coverage: { first: dates[0], last: dates.at(-1) } };
-if ((publicBuild || draft) && !localActivity) {
+if ((publicBuild || draft || newsPreview) && !localActivity) {
   const approvedDir = draftActivityFile ? path.dirname(path.resolve(draftActivityFile)) : path.join(dataDir, 'public-activity');
   data.activity = JSON.parse(await readFile(draftActivityFile ? path.resolve(draftActivityFile) : path.join(approvedDir, 'snapshot.json'), 'utf8'));
   validatePublicActivity(data.activity, editions);
@@ -206,7 +227,7 @@ for (const plugin of data.skins.plugins) {
 for (const file of new Set(weeklyReports.flatMap(issue => issue.rank?.groups.flatMap(group =>
   group.leaders.map(leader => leader.avatar).filter(Boolean)) || []))) {
   await mkdir(path.dirname(path.join(out, file)), { recursive: true });
-  await copyFile(path.join(dataDir, file), path.join(out, file));
+  await copyFile(weeklyAssets.get(file) ?? path.join(dataDir, file), path.join(out, file));
 }
 const resolveAttachment = file => (attachmentDir && existsSync(path.join(attachmentRoot, file)))
   ? path.join(attachmentRoot, file) : path.join(dataDir, file);
@@ -288,7 +309,7 @@ for (const issue of data.digests) {
       }),
     };
   });
-  const script = `(window.AGENT_HUB_ISSUES = window.AGENT_HUB_ISSUES || {})[${JSON.stringify(issue.date)}] = ${JSON.stringify({ pages: lightPages }).replaceAll('<', '\\u003c')};\n`;
+  const script = `(window.AGENT_HUB_ISSUES = window.AGENT_HUB_ISSUES || {})[${JSON.stringify(issue.date)}] = ${JSON.stringify({ pages: lightPages, desk: issue.desk }).replaceAll('<', '\\u003c')};\n`;
   await writeFile(path.join(out, 'issues', `${issue.date}.js`), script);
   issueVersions[issue.date] = createHash('sha256').update(script).digest('hex').slice(0, 16);
   if (Object.keys(discussionsByPage).length) {
@@ -304,7 +325,7 @@ const skinBootPayload = JSON.stringify({
   e: skins.data.editions || {},
 }).replaceAll('<', '\\u003c');
 const builtAssets = new Map();
-for (const file of ['index.html', '404.html', 'app.js', 'routes.js', 'appearance.js', 'digest.js', 'ranking.js', 'share-image.js', 'style.css', 'daily.css', 'color-scheme.css', 'community.css', 'skins.js', 'weekly.css', 'weekly-reader.js', 'discussion-panel.js', 'discussion-panel.css', 'library.css', 'library.js', 'copy.js', 'bm25.js', 'query.js', 'search.js']) {
+for (const file of ['index.html', '404.html', 'app.js', 'routes.js', 'appearance.js', 'front.js', 'front.css', 'group-reader.css', 'digest.js', 'ranking.js', 'share-image.js', 'style.css', 'daily.css', 'color-scheme.css', 'community.css', 'skins.js', 'weekly.css', 'weekly-reader.js', 'discussion-panel.js', 'discussion-panel.css', 'library.css', 'library.js', 'copy.js', 'bm25.js', 'query.js', 'search.js']) {
   let content = await exists(path.join(siteDir, file));
   if (!content) continue;
   if (file === 'index.html') content = withAnalytics(content, 'analytics.js');
@@ -323,10 +344,10 @@ const themesJs = await readFile(path.join(out, 'themes.js'), 'utf8').catch(() =>
 // Single-request CSS & JS bundles per page family cut 15+ blocking requests down to 1 CSS + 1 JS.
 const joinCss = names => names.map(name => name === 'skins.css' ? skinsCssMin : (builtAssets.get(name) || '')).filter(Boolean).join('\n');
 const joinJs = names => names.map(name => name === 'themes.js' ? themesJs : (builtAssets.get(name) || '')).filter(Boolean).join('\n');
-await writeFile(path.join(out, 'daily.bundle.css'), joinCss(['style.css', 'daily.css', 'discussion-panel.css', 'color-scheme.css', 'community.css', 'skins.css']));
+await writeFile(path.join(out, 'daily.bundle.css'), joinCss(['style.css', 'daily.css', 'discussion-panel.css', 'color-scheme.css', 'community.css', 'skins.css', 'front.css', 'group-reader.css']));
 await writeFile(path.join(out, 'weekly.bundle.css'), joinCss(['weekly.css', 'discussion-panel.css', 'color-scheme.css', 'community.css', 'skins.css']));
 await writeFile(path.join(out, 'library.bundle.css'), joinCss(['weekly.css', 'library.css', 'color-scheme.css', 'community.css', 'skins.css']));
-await writeFile(path.join(out, 'app.bundle.js'), joinJs(['icons.js', 'routes.js', 'skins.js', 'digest.js', 'app.js']));
+await writeFile(path.join(out, 'app.bundle.js'), joinJs(['icons.js', 'routes.js', 'skins.js', 'front.js', 'digest.js', 'app.js']));
 await writeFile(path.join(out, 'weekly.bundle.js'), joinJs(['themes.js', 'skins.js', 'discussion-panel.js', 'weekly-reader.js']));
 await writeFile(path.join(out, 'library.bundle.js'), joinJs(['themes.js', 'skins.js', 'bm25.js', 'query.js', 'library.js', 'copy.js']));
 await writeFile(path.join(out, 'skins.bundle.js'), joinJs(['themes.js', 'skins.js']));
@@ -338,7 +359,8 @@ const index = {
   ...data,
   linkPreviewsVersion,
   lazyAssets,
-  digests: data.digests.map(({ pages, ...issue }) => ({
+  digests: data.digests.map(({ pages, desk, ...issue }) => ({
+    headline: desk?.features?.[0]?.title,
     ...issue,
     version: issueVersions[issue.date],
     ...(discussionVersions[issue.date] ? { discussionVersion: discussionVersions[issue.date] } : {}),
@@ -404,18 +426,25 @@ const vocabulary = searchVocabulary({ aliases: library.aliases, glossary, synony
 library.vocabulary = vocabulary;
 // Opportunities close on a Beijing date; the build date decides which are still open (a daily rebuild moves them).
 const opportunities = normalizeOpportunities(await readOpportunities(dataDir), { today: new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10), editions, weeklies: weeklyReports });
-await writeLibraryPages(out, { library, dataDir, weeklies: data.weeklies, publicBuild, feedbackEndpoint, vocabulary, opportunities });
-await writeAgentFiles(out, { data, library, glossary, publicBuild });
+const newsModule = newsSite ? await import('./lib/news.mjs') : null;
+if (newsModule) {
+  for (const file of newsModule.NEWS_ASSETS) {
+    await copyFile(path.join(siteDir, file), path.join(out, file));
+  }
+}
+await writeLibraryPages(out, { library, dataDir,
+  newsShell: newsModule, newsBase, weeklies: data.weeklies, publicBuild, feedbackEndpoint, vocabulary, opportunities });
+await writeAgentFiles(out, { data, library, glossary, publicBuild, feedbackEndpoint, newsShell: newsModule, newsBase });
 await writeFile(path.join(out, 'feed.json'), jsonFeed(data));
 await writeFile(path.join(out, 'feed.xml'), atomFeed(data));
 const semanticVectors = await readFile(path.join(dataDir, 'semantic-vectors.json'), 'utf8').then(JSON.parse, error => {
   if (error.code === 'ENOENT') return null;
   throw error;
 });
-await writeContentFiles(out, contentCatalog({ digests: data.digests, weeklies: data.weeklies, library, opportunities, vocabulary }), semanticVectors);
+await writeContentFiles(out, contentCatalog({ digests: data.digests, weeklies: data.weeklies, library, opportunities, vocabulary, directLinks: newsSite }), semanticVectors);
 const latestWeekly = data.weeklies.at(-1);
 const weeklyHref = latestWeekly
-  ? `../${weeklyRoute(latestWeekly, latestWeekly.pages.find(page => page.id === 'group-3')?.id || latestWeekly.pages[0].id)}` : '../';
+  ? `../${weeklyRoute(latestWeekly, 'overview')}` : '../';
 const entries = searchIndex({ digests: data.digests, weeklies: data.weeklies, library, opportunities });
 const counts = await searchCounts(entries, vocabulary, glossary.terms.map(entry => entry.term));
 // Read by the community homepage at runtime for its "latest" panel.
@@ -423,4 +452,23 @@ await writeFile(path.join(out, 'hub.json'), `${JSON.stringify(hubSummary({ data,
 await writeGlossaryFiles(out, { glossary, counts, publicBuild, feedbackEndpoint, weeklyHref });
 await writeSearchFiles(out, { entries, vocabulary, publicBuild, weeklyHref, feedbackEndpoint });
 await writeThemesPage(out, { themes: data.skins, weeklyHref, publicBuild, feedbackEndpoint });
+// A draft server mounts the paper at /, without the separate community website.
+if (draft || (newsPreview && !publicBuild)) {
+  for (const file of await readdir(out, { recursive: true })) {
+    if (!file.endsWith('.html')) continue;
+    // The news masthead already uses local routes, including / for the daily cover.
+    if (newsSite && ['library/index.html', 'agents/index.html'].includes(file)) continue;
+    const target = path.join(out, file);
+    const html = await readFile(target, 'utf8');
+    const local = html.replace(/(<a\s[^>]*?href=")(\/[^"]*)"/g, (match, prefix, href) => {
+      if (href.startsWith(basePath)) return prefix + '/' + href.slice(basePath.length) + '"';
+      if (['/', '/#join', '/#collaborate', '/news/', '/about/'].includes(href)) return prefix + origin + href + '"';
+      return match;
+    });
+    if (html !== local) await writeFile(target, local);
+  }
+}
+if (newsModule) {
+  await newsModule.writeNews({ out, editions: data.digests, weeklies: data.weeklies, base: newsBase, publicBuild, feedbackEndpoint });
+}
 console.log(JSON.stringify({ digests: editions.length, first: data.coverage.first, last: data.coverage.last }));
