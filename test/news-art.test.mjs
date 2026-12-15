@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseHTML } from 'linkedom';
 import { ILLUSTRATIONS, illustrationKind, storyArt } from '../lib/news-art.mjs';
+import { SCENE_KEYS, eventArt } from '../lib/news-scenes.mjs';
 
 test('illustrations track the subject of each community story before its broader summary',()=>{
   const titles=['评测游戏 Agent','计划如何交接','用户历史与点屏幕','写代码的问题','五类世界模型','电网调度与数学研究','论文质量','自我调优的成本','服务器负载','机械臂','团队招募','基准','学术会议','隐私','模型训练','工具','数学','无特定主题'];
@@ -48,4 +49,42 @@ test('specific events take precedence over generic topics and honor literal meas
   assert.match(draw('Qwen-SVG 让代码有了画面和声音'),/&lt;svg&gt;/);
   assert.doesNotMatch(draw('40 毫秒的推理延迟 <script>'),/<script>/);
   assert.match(storyArt({title:headlines[2],illustration:'game'}),/data-illustration="game"/);
+});
+
+test('expanded event scenes honor explicit scene keys, literal numbers, and strict SVG safety',()=>{
+  const draw=title=>storyArt({title});
+  assert.equal(new Set(SCENE_KEYS).size,SCENE_KEYS.length);
+  const dec14Leads=[
+    '“解决 JEPA”七群刷屏十小时，热捧反转后看糊图复现',
+    'DeepSeek V4.1 Flash 突袭，六群实测口碑分化',
+    'GPT-6.3 Astra 被吐槽降智，四群晒多模型分工',
+    'AGY Ultra 额度乌龙与 Colab 排队抢卡吐槽',
+  ];
+  const leadKinds=dec14Leads.map(title=>draw(title).match(/data-illustration="([^"]+)"/)[1]);
+  assert.deepEqual(leadKinds,['jepa-reverse','deepseek-flash','model-handoff-drop','quota-queue']);
+  assert.match(draw('具身推理冲向 150ms 闭环'),/>150 ms</);
+  assert.doesNotMatch(draw('具身推理冲向 2000ms 闭环'),/>200 ms</);
+  assert.match(draw('工具曝写盘Bug，写满128GB'),/>128 GB</);
+  assert.match(draw('写盘 Bug 排查'),/>FULL</);
+  assert.match(draw('发视频模型，单次直出30秒'),/>30s</);
+  assert.match(draw('快手可灵发Kling 4.5预览版，单次直出45秒'),/>45s</);
+  assert.doesNotMatch(draw('快手可灵发Kling预览版'),/>45s</);
+  assert.match(draw('Perplexity营收增4.5倍，估值达350亿美元'),/>4\.5×</);
+  assert.match(draw('营收增3.2倍'),/>3\.2×</);
+  assert.match(draw('实测分级路由，单会话省38%'),/>-38%</);
+  assert.match(draw('AI 速成 JEPA 论文遭拒，脚本揪出 88 个公式点'),/>88 pts</);
+  assert.match(draw('humanize-ml-paper 开源：检出降至 29%'),/>29%</);
+  assert.match(draw('连续潜空间对决离散 Token：去噪锚点与无损记忆之争'),/data-illustration="latent-vs-token"/);
+  assert.match(storyArt({title:'任意标题',illustration:'jepa-reverse'}),/data-illustration="jepa-reverse"/);
+  // Explicit parameterized scene key without matching number falls back cleanly without undefined.
+  const noParam=storyArt({title:'普通文章标题',illustration:'draft-price'});
+  assert.doesNotMatch(noParam,/NaN|undefined/);
+  // Validate every parameterless explicit scene renders clean, safe SVG.
+  for(const key of SCENE_KEYS){
+    const svg=eventArt({title:'测试',illustration:key});
+    if(!svg)continue;
+    assert.match(svg,new RegExp(`data-illustration="${key}"`));
+    assert.match(svg,/var\(--accent/);
+    assert.doesNotMatch(svg,/NaN|undefined|<image|<script|<style|\sid=|href=|url\(/);
+  }
 });
