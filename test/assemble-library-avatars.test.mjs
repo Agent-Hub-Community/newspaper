@@ -61,3 +61,29 @@ globalThis.fetch = async () => new Response(readFileSync(${JSON.stringify(fileUR
   assert.deepEqual(await readdir(path.join(dir, 'avatars-pending')), []);
   assert.deepEqual(await readdir(path.join(dir, 'avatar-cache')), [`${urlKey(aliceUrl)}.jpg`], 'placeholders leave the cache so a later run refetches');
 });
+
+test('returning links update a reviewed entry without losing its original credit or double counting a rerun', async t => {
+  const root = await mkdtemp(path.join(tmpdir(), 'assemble-repeats-'));
+  t.after(() => rm(root, { recursive:true, force:true }));
+  const script = path.join(root,'scripts/assemble-library.mjs');
+  await mkdir(path.dirname(script));
+  await copyFile(path.join(repo,'scripts/assemble-library.mjs'),script);
+  await symlink(path.join(repo,'lib'),path.join(root,'lib'),'dir');
+  await mkdir(path.join(root,'data'));
+  const dir = path.join(root,'review');
+  await mkdir(path.join(dir,'curated'),{recursive:true});
+  const file = path.join(root,'data/library.json');
+  const url = 'https://github.com/example/agent-kit';
+  const { resourceKey } = await import('../lib/library.mjs');
+  const original = {date:'2026-10-01',group:'group-1',avatar:null};
+  const item = {id:'agent-kit',type:'code',title:'Agent Kit',summary:'编程工具',topics:['computer-use'],
+    keywords:['agent','kit','code'],links:[{kind:'code',url}],shares:[original]};
+  await writeFile(file,JSON.stringify({version:1,through:'2026-10-02',items:[item]}));
+  const next = {date:'2026-10-04',group:'group-2',avatar:null};
+  await writeFile(path.join(dir,'candidates.json'),JSON.stringify({since:'2026-10-03',generatedFrom:{through:'2026-10-05'},
+    candidates:[{key:resourceKey(url),curated:true,url,urls:[],shares:[next,next]}]}));
+  for (let i=0;i<2;i++) {
+    await promisify(execFile)(process.execPath,[script,'--dir',dir]);
+    assert.deepEqual(JSON.parse(await readFile(file,'utf8')).items,[{...item,shares:[original,next]}]);
+  }
+});

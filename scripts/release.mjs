@@ -1,6 +1,5 @@
-// Runs the approved-release chain in one command: import reviewed batches into data/, public build, and
-// optional semantic vector embedding. Voting/D1 feedback catalog registration has been removed; GitHub Actions
-// runs the final public build with vectors and full verification on push.
+// Imports approved content, builds the current public catalog, embeds it when configured,
+// and checks the final output before optional D1 registration. --skip-build only stages imports.
 //
 //   node scripts/release.mjs --daily-batch scratch/day-2026-10-25-run1 \
 //     --external-draft scratch/external-2026-10-25-run1/reviewed-final.json \
@@ -37,7 +36,7 @@ export function parseReleaseArgs(argv) {
 export function buildReleasePlan(options, env = {}) {
   const { dailyBatch, externalDraft, externalSelection, weeklyReader, skipD1, skipEmbed, skipBuild } = options;
   if (externalSelection && !externalDraft) throw new Error('--external-selection needs --external-draft');
-  const shouldEmbed = !skipEmbed && Boolean(env.CLOUDFLARE_ACCOUNT_ID);
+  const shouldEmbed = !skipBuild && !skipEmbed && Boolean(env.CLOUDFLARE_ACCOUNT_ID);
   const shouldRegisterStories = !skipBuild && !skipD1 && Boolean(env.WRANGLER_BIN);
   const required = skipBuild ? [] : ['FEEDBACK_API_URL'];
   const missing = required.filter(name => !env[name]);
@@ -49,8 +48,18 @@ export function buildReleasePlan(options, env = {}) {
   if (externalDraft) steps.push({ name: 'import external report',
     argv: ['node', 'scripts/import-external-report.mjs', externalDraft, ...(externalSelection ? [externalSelection] : [])] });
   if (weeklyReader) steps.push({ name: 'import weekly', argv: ['node', 'scripts/import-reviewed-weekly.mjs', weeklyReader] });
-  if (!skipBuild) steps.push(build);
-  if (shouldEmbed) steps.push({ name: 'embed catalog', argv: ['node', 'scripts/embed-catalog.mjs'] });
+  // dist is a snapshot. Never embed the previous release or verify the pre-embedding snapshot.
+  if (!skipBuild) {
+    steps.push(build);
+    if (shouldEmbed) steps.push(
+      { name: 'embed catalog', argv: ['node', 'scripts/embed-catalog.mjs'] },
+      { ...build, name: 'rebuild with vectors' },
+    );
+    steps.push(
+      { name: 'check release coverage', argv: ['node', 'scripts/check-release-coverage.mjs', '--dir', 'dist'] },
+      { name: 'verify public build', argv: ['node', 'test/build.mjs', '--public'] },
+    );
+  }
   // Keep registering story IDs in D1 so POST /opens (per-topic discussion open telemetry) continues to record new stories.
   if (shouldRegisterStories) {
     steps.push(

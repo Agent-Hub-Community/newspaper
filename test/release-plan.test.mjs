@@ -12,17 +12,20 @@ const env = { FEEDBACK_API_URL: 'https://feedback.example', CLOUDFLARE_ACCOUNT_I
 const plan = (argv, overrides = env) => buildReleasePlan(parseReleaseArgs(argv), overrides);
 const names = steps => steps.map(step => step.name);
 
-test('daily, external and weekly imports run first, followed by single public build, embed and optional D1 story registration', () => {
+test('daily, external and weekly imports run first, followed by fresh build, embed, verified rebuild and optional D1 story registration', () => {
   const withWrangler = { ...env, WRANGLER_BIN: '/opt/wrangler' };
   const steps = plan(['--daily-batch', 'scratch/b', '--external-draft', 'e/draft.json', '--external-selection', 'e/sel.json',
     '--weekly-reader', 'w', '--sql-out', 'scratch/c.sql'], withWrangler);
-  assert.deepEqual(names(steps), ['import daily batch', 'import external report', 'import weekly', 'public build', 'embed catalog', 'story catalog SQL', 'check SQL', 'register D1 story IDs']);
+  assert.deepEqual(names(steps), ['import daily batch', 'import external report', 'import weekly', 'public build', 'embed catalog', 'rebuild with vectors', 'check release coverage', 'verify public build', 'story catalog SQL', 'check SQL', 'register D1 story IDs']);
   assert.deepEqual(steps.map(formatStep), [
     'node scripts/publish-reviewed-batch.mjs scratch/b',
     'node scripts/import-external-report.mjs e/draft.json e/sel.json',
     'node scripts/import-reviewed-weekly.mjs w',
     'npm run build -- --public',
     'node scripts/embed-catalog.mjs',
+    'npm run build -- --public',
+    'node scripts/check-release-coverage.mjs --dir dist',
+    'node test/build.mjs --public',
     'node scripts/feedback-catalog.mjs dist/data.js scratch/c.sql',
     '(check every line of scratch/c.sql starts with INSERT OR IGNORE INTO)',
     '/opt/wrangler d1 execute agenthub-feedback --remote --config feedback/wrangler.jsonc --file scratch/c.sql',
@@ -31,9 +34,9 @@ test('daily, external and weekly imports run first, followed by single public bu
 
 test('embed catalog is skipped when CLOUDFLARE_ACCOUNT_ID is absent or --skip-embed is set', () => {
   assert.deepEqual(names(plan(['--daily-batch', 'scratch/b'], { FEEDBACK_API_URL: 'https://feedback.example' })),
-    ['import daily batch', 'public build']);
+    ['import daily batch', 'public build', 'check release coverage', 'verify public build']);
   assert.deepEqual(names(plan(['--weekly-reader', 'w', '--skip-embed'])),
-    ['import weekly', 'public build']);
+    ['import weekly', 'public build', 'check release coverage', 'verify public build']);
   assert.deepEqual(plan(['--external-draft', 'd.json']).find(step => step.name === 'import external report').argv,
     ['node', 'scripts/import-external-report.mjs', 'd.json']);
 });
@@ -121,11 +124,34 @@ test('runSteps executes in order and stops at the first failure', () => {
     return { status: 0 };
   };
   runSteps(steps, { spawn, log: () => {} });
-  assert.equal(spawned.length, 1);
+  assert.deepEqual(spawned, [
+    ['run', 'build', '--', '--public'],
+    ['scripts/check-release-coverage.mjs', '--dir', 'dist'],
+    ['test/build.mjs', '--public'],
+  ]);
 
   const calls = [];
   assert.throws(() => runSteps(plan([]),
     { spawn: (command, args) => { calls.push(args); return { status: 3 }; }, log: () => {} }),
-  /step 1\/2 "public build" failed \(exit 3\)/);
+  /step 1\/5 "public build" failed \(exit 3\)/);
   assert.equal(calls.length, 1);
+});
+
+test('import-only stages never read stale dist or invoke Cloudflare, even with an account configured', () => {
+  assert.deepEqual(names(plan(['--daily-batch', 'b', '--skip-build'], { ...env, WRANGLER_BIN: '/opt/wrangler' })),
+    ['import daily batch']);
+});
+
+test('failed coverage validation blocks D1 even when embedding is disabled', () => {
+  for (const args of [[], ['--skip-embed']]) {
+    const steps = plan(args, { ...env, WRANGLER_BIN: '/opt/wrangler' });
+    const ran = [];
+    const spawn = (command, argv) => {
+      ran.push(argv);
+      return { status: argv.includes('scripts/check-release-coverage.mjs') ? 1 : 0 };
+    };
+    assert.throws(() => runSteps(steps, { spawn, log: () => {} }), /"check release coverage" failed/);
+    assert.deepEqual(ran.at(-1), ['scripts/check-release-coverage.mjs', '--dir', 'dist']);
+    assert.ok(!ran.some(argv => argv.includes('scripts/feedback-catalog.mjs') || argv.includes('d1')));
+  }
 });

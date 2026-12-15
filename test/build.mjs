@@ -63,7 +63,11 @@ assert.doesNotMatch(await readFile(path.join(root, 'index.html'), 'utf8'), /id="
 if (data.activity) {
   assert.doesNotMatch(JSON.stringify(data.activity), /"(?:count|counted|media|activeDays|policy|excluded|raw|participants)"/);
 }
-if (process.argv.includes('--public')) assert.equal(data.publicBuild, true, 'Deployment requires a public build');
+if (process.argv.includes('--public')) {
+  assert.equal(data.publicBuild, true, 'Deployment requires a public build');
+  const { checkRelease } = await import('../scripts/check-release-coverage.mjs');
+  await checkRelease(root);
+}
 assert.ok(data.digests.length > 0);
 assert.equal('weeks' in data, false);
 assert.equal('topics' in data, false);

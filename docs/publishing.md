@@ -76,48 +76,24 @@ node scripts/import-reviewed-weekly.mjs <审好的周报 reader 目录>
 
 ### 资料库、机会与黑话（每周随周报更新）
 
+周报必须核对三份数据各自的 `through`，从各自次日逐日补至该周日。缺输入先补采。记录核实范围、新增与合并数、没有新增的依据，不能只改日期。采集候选和私有审查记录只放在 `scratch/`。
+
 1. 资料库：按[资料库审核规范](review/library.md)把审核结果写进 `scratch/library/curated/*.json`，跑 `node scripts/check-library-review.mjs` 确认无遗漏；跑 `node scripts/assemble-library.mjs`，逐张看完 `scratch/library/avatars-pending/` 里的新头像并填好 `avatar-review.json` 后，再跑一次 `assemble-library.mjs`。
 2. 机会：按[机会审核规范](review/opportunities.md)写好 `scratch/opportunities/reviewed.json`，跑 `node scripts/assemble-opportunities.mjs`。
 3. 黑话：按[黑话审核规范](review/glossary.md)合并新词条，写入 `data/glossary.json`。
 
 ## 3. 推送前的四步操作
 
-入库完成后，按顺序跑完下面四步再提交推送：
+1. 设置已有的 `FEEDBACK_API_URL`，在入库后运行 `npm run build -- --public`，确保使用本次内容生成的公开目录。
+2. 用已配置的 `CLOUDFLARE_ACCOUNT_ID` 和认证执行 `node scripts/embed-catalog.mjs`。只有新条目和正文哈希变化的条目需要计算。随后再运行 `npm run build -- --public`，将本轮向量打包进 `dist/`。不要传入私有聊天数据。若额度不足，停止发布并报告缺口，不自动升级或付费。
+3. 执行 `npm test`、`node scripts/check-release-coverage.mjs --dir dist` 和 `node test/build.mjs --public`。三项数据都要覆盖最新周报周日，向量须完整并与公开内容一致。失败时修复后重新构建检查。
+4. 获准登记 D1 时，运行 `node scripts/feedback-catalog.mjs dist/data.js scratch/feedback-catalog.sql`。确认所有语句都是 `INSERT OR IGNORE` 后执行 `npx wrangler d1 execute agenthub-feedback --remote --config feedback/wrangler.jsonc --file scratch/feedback-catalog.sql`。
 
-1. 跑公开构建：
-
-   ```sh
-   FEEDBACK_API_URL=<反馈 Worker 地址> npm run build -- --public
-   ```
-
-2. 往 Cloudflare D1 登记新条目的赞踩与点心 ID（未登记的条目在线上会返回 404、显示“—”）：
-
-   ```sh
-   node scripts/feedback-catalog.mjs dist/data.js scratch/feedback-catalog.sql
-   npx wrangler d1 execute agenthub-feedback --remote --config feedback/wrangler.jsonc --file scratch/feedback-catalog.sql
-   ```
-
-   SQL 里用的是 `INSERT OR IGNORE`，重跑不会冲掉已有票数。
-
-3. 为新条目生成语义检索向量，并再跑一次公开构建让新向量打进 `dist/`：
-
-   ```sh
-   CLOUDFLARE_ACCOUNT_ID=<账号 ID> node scripts/embed-catalog.mjs
-   FEEDBACK_API_URL=<反馈 Worker 地址> npm run build -- --public
-   ```
-
-4. 跑单元测试与公开构建检查：
-
-   ```sh
-   npm test
-   node test/build.mjs --public
-   ```
-
-全部通过后，提交 `data/` 下的改动并推送到 `main`。
+全部通过后，提交本期授权的 `data/` 改动并推送到 `main`。
 
 ### 用 `release.mjs` 一条命令跑完
 
-[`scripts/release.mjs`](../scripts/release.mjs) 把第 2 节的入库和上面四步串成一条命令，顺序与手动执行相同：
+[`scripts/release.mjs`](../scripts/release.mjs) 串联第 2 节的入库、构建、向量、覆盖检查、公开产物测试及可选的 D1 登记。提交前另跑 `npm test`。
 
 ```text
 入库（日报+榜单 → 外部资讯 → 周报） → 公开构建 → 语义向量 → 再次公开构建
@@ -133,11 +109,12 @@ node scripts/release.mjs --daily-batch "$B" \
 
 - 三个入库参数都可省略，省略的栏目不入库。`--external-selection` 要与 `--external-draft` 一起给。
 - `--sql-out` 默认写到 `<daily-batch>/feedback-catalog.sql`；没给日报批次时写到 `scratch/feedback-catalog.sql`。
-- 开始前脚本检查环境变量和输入路径：缺 `FEEDBACK_API_URL`、`CLOUDFLARE_ACCOUNT_ID`，或在未加 `--skip-d1` 时缺 `WRANGLER_BIN`，直接报错退出，一步都不执行。
+- 完整构建需要 `FEEDBACK_API_URL`。只有提供 `CLOUDFLARE_ACCOUNT_ID` 且未指定 `--skip-embed` 时才调用向量服务，跳过计算仍会校验向量。
+- `--skip-build` 仅用于多日暂存导入，跳过构建、补算、覆盖检查和 D1。暂存完成后必须用完整流程统一检查才能发布。
 - 任何一步失败，脚本立即停止，并打印失败的步骤序号和名称。
 - 登记 D1 前，脚本检查 SQL 文件每行都以 `INSERT OR IGNORE INTO` 开头，否则拒绝执行。
-- `--skip-d1` 照常生成并检查 SQL，只跳过 `wrangler d1 execute`。
-- `--dry-run` 只打印步骤列表，不执行任何命令。
+- 仅配置了 `WRANGLER_BIN` 且未传 `--skip-d1` 时才生成、核对并执行 D1 登记 SQL。
+- `--dry-run` 只打印步骤列表，不执行任何命令。缺少账号或接近额度时可先预检，未通过覆盖检查不得发布。
 - 跑完后，脚本按目录汇总 `git status --short` 的改动条数。脚本不提交也不推送；核对汇总里只有本期授权的 `data/` 目录后，再手动提交推送。
 
 ### 如果只改了脚本、测试或文档

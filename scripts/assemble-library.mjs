@@ -135,6 +135,25 @@ const ids = new Set(existing.items.map(item => item.id));
 const existingByKey = new Map(existing.items.flatMap(item => [...item.links.map(link => link.url), ...(item.aliases || [])]
   .map(url => [resourceKey(url), item])));
 const items = [...existing.items];
+// Existing URLs bypass editorial review. Preserve earlier credits and add this window's
+// shares once, even when the same paper was shared via more than one alias.
+let refreshed = 0;
+const repeats = new Map();
+for (const { key, curated, exclude } of candidates) {
+  if (!curated || exclude) continue;
+  const item = existingByKey.get(key);
+  if (!item) throw new Error('Reviewed library changed since collection. Recollect before assembling.');
+  if (!repeats.has(item)) repeats.set(item, []);
+  repeats.get(item).push(key);
+}
+for (const [item, keys] of repeats) {
+  const known = new Set(item.shares.map(share => share.date + '/' + share.group));
+  const extra = (await shares(keys)).filter(share => share.date >= since && !known.has(share.date + '/' + share.group));
+  if (!extra.length) continue;
+  item.shares.push(...extra);
+  item.shares.sort((a,b) => a.date.localeCompare(b.date) || a.group.localeCompare(b.group));
+  refreshed++;
+}
 let added = 0, merged = 0;
 for (const file of (await readdir(path.join(dir, 'curated'))).filter(name => name.endsWith('.json')).sort()) {
   for (const curated of (await read(path.join(dir, 'curated', file))).items) {
@@ -178,5 +197,5 @@ await writeFile(path.join(root, 'data/library.json'), `${JSON.stringify(library,
 const used = new Set(items.flatMap(item => item.shares.map(share => share.avatar)).filter(Boolean));
 for (const name of await readdir(path.join(root, 'data/library-avatars'))) if (!used.has(name)) await rm(path.join(root, 'data/library-avatars', name));
 await writeFile(path.join(dir, 'avatar-pending.json'), `${JSON.stringify([...pending].sort(), null, 2)}\n`);
-console.log(JSON.stringify({ items: items.length, added, merged, through, avatars: used.size, pendingAvatars: pending.size, placeholderAvatars: placeholders }, null, 2));
+console.log(JSON.stringify({ items: items.length, added, merged, refreshed, through, avatars: used.size, pendingAvatars: pending.size, placeholderAvatars: placeholders }, null, 2));
 if (pending.size) console.log(`Review ${path.relative(root, pendingDir)}/ and list each file in avatar-review.json, then run again.`);
