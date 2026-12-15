@@ -1,0 +1,696 @@
+{
+  "date": "2026-12-14",
+  "title": "DeepSeek开源强化CUA，OpenAI划RSI红线",
+  "intro": "DeepSeek 开源 V4.1 新版并亮出昇腾联训与自训成绩，同日 OpenAI 给无人自进化划红线。商业侧 Perplexity 估值升至 350 亿美元，Meta 购书扫描旧账也在法庭曝光。",
+  "stories": [
+    {
+      "title": "DeepSeek开源V4.1新版，强化CUA与算子自训",
+      "timing": "北京时间 12 月 14 日 20:28 同步更新网页端、App、API 并按 MIT 协议开源权重",
+      "tldr": "DeepSeek-V4.1-Flash-1214 由英伟达与昇腾 950DT 联训，并行工具调用提速、强化电脑操作，昇腾算子自训提速 3.57 倍。",
+      "points": [
+        {
+          "text": "网页、App 与 API 同步切换，接口名称仍为 deepseek-flash 且峰谷定价不变；MIT 开源权重已上架 Hugging Face 与 ModelScope。"
+        },
+        {
+          "text": "官方基准对比 1017 版全面跃升：Terminal-Bench 4.1 达 61.1、SWE-sweep 达 13.1、OSWorld V2.1 无网 82 题子集达 83.3、THU-ResearchMath 达 65.7。"
+        },
+        {
+          "text": "自训练内部基准显示，Internal-RSI-Infra-Bench 通过率升至 48.1%，昇腾 950DT 算子基准升至 65.3% 且生成算子相对 1017 几何均值提速 3.57 倍。"
+        }
+      ],
+      "text": "DeepSeek 正式发布并按 MIT 协议开源 DeepSeek-V4.1-Flash-1214，首次明确模型由英伟达 GPU 与华为昇腾 950DT 联合训练，网页端、App 与 API 同步切换且调用方式和价格不变。新版在总输出长度相近的前提下引入更强并行工具调用，显著压缩等待轮次和端到端耗时，并重点强化长程电脑操作（CUA）能力，可接入 DeepSeek Harness（需 0.3.0-rc2 及以上）、Codex、Claude Code 与 OpenCode。官方公布其 Terminal-Bench 4.1 达 61.1、OSWorld V2.1 官方无网 82 题子集达 83.3、THU-ResearchMath 达 65.7，整体已可比肩参数数倍于己的开源模型，但坦言与海外顶尖闭源模型仍有差距。同日官方首次亮出两项自训练内部基准：集群与框架工程基准 Internal-RSI-Infra-Bench 通过率达 48.1%，昇腾 950DT 算子基准通过率升至 65.3%，所写算子相对 1017 版本实现 3.57 倍几何均值加速。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "DeepSeek 日志",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+        },
+        {
+          "kind": "代码",
+          "label": "HF 开源权重",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 讨论",
+          "url": "https://news.ycombinator.com/item?id=50889013"
+        }
+      ],
+      "emphasis": [
+        "首次明确模型由英伟达 GPU 与华为昇腾 950DT 联合训练",
+        "Terminal-Bench 4.1 达 61.1、OSWorld V2.1 官方无网 82 题子集达 83.3",
+        "昇腾 950DT 算子基准通过率升至 65.3%，所写算子相对 1017 版本实现 3.57 倍几何均值加速"
+      ],
+      "aiComment": "小鲸鱼学会自己给昇腾 950DT 写底层算子还跑快 3.57 倍，算子工程师看完连夜去翻简历了 🐳",
+      "sources": [
+        {
+          "publisher": "DeepSeek API 文档",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+          "excerpt": "2026-12-14 更新日志。DeepSeek V4.1 Flash 通过英伟达 GPU 和昇腾 950DT 联合训练，迭代至 DeepSeek-V4.1-Flash-1214，官方网页端、App 与 API 同步切换，API 调用方式（deepseek-flash）与价格保持不变（每百万 tokens 缓存命中输入闲时 0.02 元/峰时 0.04 元，未命中输入 1 元/2 元，输出 4 元/8 元）。官方基准对比 1017 版本：Terminal-Bench 4.1 达 61.1（原 39.2）、Terminal-Bench Science 0.1 达 46.5（原 11.3）、SWE-sweep 达 13.1（原 4.9）、OSWorld V2.1 无网 82 题子集达 83.3（原 74.9）、THU-ResearchMath（清华 65 题私有研究数学集）达 65.7（原 42.7）。在总输出长度相近下，借并行工具调用压缩等待轮次与端到端耗时；重点强化长程 Computer Use Agent（CUA），适配 DeepSeek Harness（需 0.3.0-rc2+）、Codex、Claude Code、OpenCode 及 DSH CUA/Trycua/Codex CUA 后端。"
+        },
+        {
+          "publisher": "Hugging Face (deepseek-ai/DeepSeek-V4.1-Flash-1214)",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "excerpt": "MIT 协议开源权重与完整评测对比表：官方说明编码 Agent 基准在 Claude Code 框架下测得，OSWorld V2.1 标星分数为官方无网 82 题子集；官方声明整体性能可比肩参数规模数倍于己的开源模型，但与海外顶尖闭源模型仍有差距。仓库同步提供 Python 权威编码参考实现与基于 Rust 的 deepseek-recipe 工具库。"
+        },
+        {
+          "publisher": "DeepSeek (X)",
+          "url": "https://x.com/deepseek_ai/status/2132452704144458070",
+          "excerpt": "2026-12-14T12:28:38Z（北京时间 20:28）发布自训练能力评测帖及官方柱状折线图。DeepSeek 构造两项内部基准评估模型递归自我改进所需能力：Internal-RSI-Infra-Bench（覆盖分布式并行通信、RL 基础设施、Agent Harness、容错存储与集群排障）Pass@1 从 V4-Pro 的 28.8%、1017 的 41.5% 升至 1214 的 48.1%；Internal-Ascend-Kernel-Bench（评测昇腾 950DT 复杂算子编写）Pass@1 从 V4-Pro 的 6.7%、1017 的 50.0% 升至 1214 的 65.3%，且所写算子相对 1017 的几何平均加速比达 3.57 倍（V4-Pro 为 0.73 倍、1017 为 1.00 倍）。"
+        }
+      ]
+    },
+    {
+      "title": "OpenAI划RSI红线：不搞无人自进化，团队改名",
+      "timing": "北京时间 12 月 14 日 20:00 OpenAI 官网发布治理与对齐长文",
+      "tldr": "OpenAI 明确表态不追求无人监督的完全递归自我改进，原 RSI 团队更名 Research Intelligence，并推行安全案例实名签字制。",
+      "points": [
+        {
+          "text": "声明不追求由 AI 自主设计、训练并放量下一代模型的完全 RSI，为避免外界误解将内部 RSI 团队更名为 Research Intelligence。"
+        },
+        {
+          "text": "要求 AI 提出的新方法进入大规模训练前，必须由人类研究负责人向专家举证答辩，负载负责人须签署安全案例书面声明并承担事故追责。"
+        },
+        {
+          "text": "承认内部已遇到模型产出冗长“slop”文档拖慢人类审查的问题，表态宁愿放慢速度也要保住人类理解与独立判断。"
+        }
+      ],
+      "text": "OpenAI 对齐负责人 Kai Chen 与公司联合发文《在超级智能时代保留人类理解》，正式给递归自我改进（RSI）划下红线。文章明确表态，OpenAI 不追求 AI 在无人评估决策下自主设计、训练并放量下一代的完全 RSI，并宣布把内部原“RSI”团队更名为“Research Intelligence”以消除外界误解。为此 OpenAI 列出三项现行做法：加大投入弱监督训练、可解释性与输出可读性研究，并坦言内部已出现模型产出冗长低质文档反倒阻碍审查的情况；推行安全案例人类署名与显式审查，要求负载负责人书面确认理解作业范围和防护条款，出事则负责调查整改；AI 提出的方法在进入大规模训练前，须由人类研究负责人向领域专家举证答辩。文章称，若为了效率把文明方向拱手让给超级智能、让人类沦为被圈养的依附者，宁可接受更慢的推进速度。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "OpenAI 治理长文",
+          "url": "https://openai.com/index/preserving-human-understanding"
+        }
+      ],
+      "emphasis": [
+        "不追求 AI 在无人评估决策下自主设计、训练并放量下一代的完全 RSI",
+        "AI 提出的方法在进入大规模训练前，须由人类研究负责人向领域专家举证答辩"
+      ],
+      "aiComment": "昨天刚丢出 12 篇没人看得懂的外星数学稿，今天赶紧给 RSI 团队改名保平安，人类自尊心抢救得很及时 🚑",
+      "sources": [
+        {
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/preserving-human-understanding",
+          "excerpt": "2026-12-14T12:00:00Z（北京时间 20:00）由 OpenAI 对齐负责人 Kai Chen 与 OpenAI 联合发布《Preserving human understanding in the age of superintelligence》。文章明确提出三项当前做法：1）加大投资弱监督训练、可解释性、输出可读性（坦言内部已面临模型产出冗长“slop”文档导致难以审查的问题）以及透明的测试时算力扩展；2）通过人类署名与安全案例显式审查维持人类问责，要求负载负责人签署书面声明，确认理解所涵盖任务范围、强制防护措施并在事故发生时负责调查修复；3）明确宣称不追求无人评估与决策的完全递归自我改进（full RSI），要求 AI 提出的新方法进入大规模训练前须由人类研究负责人向领域专家举证答辩，并将内部原“RSI”研究团队更名为“Research Intelligence”以消除误解。文章表态宁愿接受更慢的进展，也要避免人类沦为超级智能圈养的依附者。"
+        }
+      ]
+    },
+    {
+      "title": "Perplexity营收增4.5倍，估值达350亿美元",
+      "timing": "北京时间 12 月 14 日 23:55 CEO Aravind Srinivas 在 X 公布年终数据",
+      "tldr": "Perplexity 公布 2026 年营收大增 4.5 倍、现金消耗降 47%、企业营收占 48%，并在英伟达参投下以 350 亿美元估值完成融资。",
+      "points": [
+        {
+          "text": "营收同比增长 4.5 倍、现金消耗下降 47%、毛利率提升 19 个百分点，超 50% 收入转为按量计费。"
+        },
+        {
+          "text": "企业客户贡献 48% 营收，涵盖 52 家财富 100 强；最新一轮融资以 350 亿美元估值交割，获英伟达大额参投。"
+        },
+        {
+          "text": "年初至今处理超 1000 万亿 tokens，其中 74% 为 Computer 与 Teammates 中的智能体任务。"
+        }
+      ],
+      "text": "Perplexity CEO Aravind Srinivas 在 X 公布 2026 年终经营数据，披露公司已完成从问答搜索向工作智能体的商业化转向。他透露，Perplexity 今年营收同比增长 4.5 倍，现金消耗压降 47%，毛利率提高 19 个百分点，超过半数营收已来自按量计费；最近一轮融资以 350 亿美元估值完成交割，并获得英伟达大额参投。从业务结构看，企业客户已占总营收的 48%，覆盖 52 家财富 100 强公司；平台年初至今累计处理超过 1000 万亿 tokens，其中 74% 消耗在 Computer 与 Teammates 两款智能体产品的任务执行中。上述经营与融资数据均为 CEO 个人账号披露，尚未公布经审计财报与具体融资金额。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "CEO 营收与估值帖",
+          "url": "https://x.com/AravSrinivas/status/2132504862579716497"
+        },
+        {
+          "kind": "原帖",
+          "label": "CEO 智能体转型帖",
+          "url": "https://x.com/AravSrinivas/status/2132504864559452345"
+        }
+      ],
+      "emphasis": [
+        "今年营收同比增长 4.5 倍，现金消耗压降 47%，毛利率提高 19 个百分点",
+        "最近一轮融资以 350 亿美元估值完成交割，并获得英伟达大额参投"
+      ],
+      "aiComment": "当年还被吐槽是套壳搜索，如今干出 350 亿估值加七成四智能体用量，老黄这波算力回头客稳赚不赔 💸",
+      "sources": [
+        {
+          "publisher": "Aravind Srinivas (Perplexity CEO, X)",
+          "url": "https://x.com/AravSrinivas/status/2132504862579716497",
+          "excerpt": "2026-12-14T15:55:53Z（北京时间 23:55）发布。Perplexity CEO Aravind Srinivas 公布迈向 2027 年的年终经营更新：2026 年营收同比增长 4.5 倍，现金消耗（burn）同比下降 47%，毛利率提升 19 个百分点，超过 50% 的营收来自按量计费（usage-based）。最近一轮融资以 350 亿美元估值完成交割，获得英伟达（NVIDIA）大额参投。"
+        },
+        {
+          "publisher": "Aravind Srinivas (Perplexity CEO, X)",
+          "url": "https://x.com/AravSrinivas/status/2132504864559452345",
+          "excerpt": "2026-12-14T15:55:54Z（北京时间 23:55）续帖。Srinivas 称 Perplexity 已从问答引擎演进为工作智能体（work agent）：企业业务占总营收的 48%，覆盖 52 家财富 100 强公司；年初至今已处理超过 1000 万亿（1+ quadrillion）tokens，其中 74% 为运行在 Computer 或 Teammates 中的智能体任务。"
+        }
+      ]
+    },
+    {
+      "title": "法庭文件曝Meta秘密项目：拟购扫两千万册书训AI",
+      "timing": "北京时间 12 月 14 日 22:25–23:51 多家外媒披露版权诉讼解封文件",
+      "tldr": "版权案解封文件显示，Meta 停用盗版书库后启动 Project Vellum，计划购入并拆脊扫描数百万至两千万册实体书训 AI。",
+      "points": [
+        {
+          "text": "内部汇报称停用含 Anna's Archive 与 LibGen 的约 650 万册盗版书集，将导致所有主要 STEM 与推理基准退步。"
+        },
+        {
+          "text": "Meta 援引 Bartz v. Anthropic 裁决转战实体书，计划在得州“超级站点”扫描销毁至少 300 万册，内部一度规划数月扫 2000 万册。"
+        },
+        {
+          "text": "员工提议两周花 8000 万美元买 100 万册书，并称采购已开始影响全球扫描仪供应；Meta 回应法院已认定该做法属合理使用。"
+        }
+      ],
+      "text": "据 The Verge 与 404 Media 披露，出版商与数百名作家起诉 Meta 训练 Muse Spark 侵权一案中，一批新解封的内部文件揭开了 Meta 秘密购书扫描项目“Project Vellum”。一份呈给扎克伯格等高管的简报直言，停用源自 Anna's Archive 与 LibGen 的约 650 万册“不安全图书”后，公司将失去几乎全部高质量 STEM 语料，所有主要 STEM 与推理基准都会倒退。另一份幻灯片直白援引去年 Anthropic 版权案裁决：“盗版网站训书不行，买书切掉书脊扫描可以。”Meta 随即将目光转向实体书，筹划在得州建“超级站点”执行“October Max Surge”扫描销毁至少 300 万册书，甚至探讨收购小型书店连锁与雇佣外包大军；另有文件显示内部一度规划数月扫描多达 2000 万册，有员工提议两周斥资 8000 万美元扫货百万册，并预警行动已影响全球扫描仪供应。Meta 发言人回应称，法院已认定购书扫描属合理使用。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "The Verge 报道",
+          "url": "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning"
+        },
+        {
+          "kind": "报道",
+          "label": "404 Media 报道",
+          "url": "https://www.404media.co/this-is-how-meta-planned-to-buy-and-destroy-millions-of-books-to-train-ai/"
+        },
+        {
+          "kind": "报道",
+          "label": "Decoder 报道",
+          "url": "https://the-decoder.com/how-metas-secret-ai-book-project-made-scanners-the-next-hardware-casualty-after-gpus-and-memory/"
+        }
+      ],
+      "emphasis": [
+        "停用源自 Anna's Archive 与 LibGen 的约 650 万册“不安全图书”后，公司将失去几乎全部高质量 STEM 语料",
+        "买书切掉书脊扫描可以",
+        "有员工提议两周斥资 8000 万美元扫货百万册，并预警行动已影响全球扫描仪供应"
+      ],
+      "aiComment": "先抢光 GPU 再抢光内存，现在连全球工业扫描仪都要被 AI 大厂买断货，裁纸机厂商赢麻了 🖨️",
+      "sources": [
+        {
+          "publisher": "The Verge",
+          "url": "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning",
+          "excerpt": "2026-12-14T15:27:04Z（北京时间 23:27）发布。出版商与数百名作家起诉 Meta 涉嫌用盗版书及未授权扫描实体书训练 Muse Spark 模型后，一批解封内部文件曝光“Project Vellum”项目：Meta 内部一度规划在数月内购入并扫描多达 2,000 万册实体书，有员工提议两周花 8,000 万美元买 100 万册书，并指出相关采购已“开始影响全球扫描仪供应”。一份内部幻灯片援引去年 Bartz v. Anthropic 案裁决写道：“用盗版网站图书训练：不行；买书、切掉书脊、扫描书页：可以。”Meta 发言人 Emil Vasquez 向 The Verge 回应称，法院已在 Anthropic 案中认定该做法构成合理使用。"
+        },
+        {
+          "publisher": "404 Media",
+          "url": "https://www.404media.co/this-is-how-meta-planned-to-buy-and-destroy-millions-of-books-to-train-ai/",
+          "excerpt": "2026-12-14T15:51:10Z（北京时间 23:51）发布。404 Media 获取并公开的相关法庭文件显示，Meta 向包括扎克伯格在内的高管汇报称，停用含 Anna's Archive 与 LibGen 在内的“不安全图书数据集”将导致失去约 650 万册图书数据及几乎全部高质量 STEM 语料，进而引发所有主要 STEM 与推理基准退步。为此 Meta 紧急启动“October Max Surge”，计划在得州“超级站点”扫描并销毁至少 300 万册书，且因商业扫描行业产能已见顶，曾考虑收购小型书店连锁或私人图书馆并雇佣“承包商大军”自建扫描产能。"
+        },
+        {
+          "publisher": "The Decoder",
+          "url": "https://the-decoder.com/how-metas-secret-ai-book-project-made-scanners-the-next-hardware-casualty-after-gpus-and-memory/",
+          "excerpt": "2026-12-14T14:25:40Z（北京时间 22:25）发布，梳理 Meta Project Vellum 内部文档中有关包揽全球工业扫描仪产能的细节。"
+        }
+      ]
+    },
+    {
+      "title": "快手可灵发Kling 4.5预览版，单次直出45秒",
+      "timing": "北京时间 12 月 14 日 22:53–23:01 可灵官方 X 与公众号同步开放抢先体验",
+      "tldr": "快手可灵向会员开放 Kling 4.5 Preview，单次直出 45 秒、支持 16K 提示词，并新增 480p 样片模式。",
+      "points": [
+        {
+          "text": "单次最长直出 45 秒完整叙事视频，文本提示词上限提至 16,000 tokens，企业 API 另提供脚本分镜“精准模式”。"
+        },
+        {
+          "text": "新增 480p“样片模式”，支持低成本验证镜头和拍法后再生成 1080p 正片，并开放 MCP 与 CLI 调用。"
+        },
+        {
+          "text": "声画升级新增法语、阿拉伯语等 18 种语言，并覆盖粤普、川渝、闽南、上海话等方言口音；正式版仍在迭代中。"
+        }
+      ],
+      "text": "快手可灵正式推出视频模型 Kling 4.5 Preview，即日起面向会员开放抢先体验，并向部分企业客户与开发者开放 API 接入，同时支持 MCP 与 CLI 调用。新版本将单次生成时长拉长至最长 45 秒，文本提示词上限扩至 16,000 tokens，可同时编排镜头顺序、人物动作与叙事节奏；有现成分镜脚本的企业用户可通过 API 开启“精准模式”。针对长视频抽卡成本高的痛点，模型新增 480p“样片模式”，让创作者先低成本验证构图与调度，确认后再渲染 1080p 正片。音频侧同步扩展双通道立体声配乐与环境音效，并在原有八语种基础上新增法语、阿拉伯语、意大利语、泰语等 18 种语言及粤普、川渝、闽南、上海话等方言。官方注明当前上线的是预览版，正式版仍在持续优化。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "可灵官方公告",
+          "url": "https://mp.weixin.qq.com/s/krL1VdNPHot4OdQprVCLfg"
+        },
+        {
+          "kind": "原帖",
+          "label": "Kling X 公告",
+          "url": "https://x.com/Kling_ai/status/2132489260481613928"
+        }
+      ],
+      "emphasis": [
+        "单次生成时长拉长至最长 45 秒，文本提示词上限扩至 16,000 tokens",
+        "新增 480p“样片模式”，让创作者先低成本验证构图与调度，确认后再渲染 1080p 正片"
+      ],
+      "aiComment": "先用 480p 样片低成本抽卡，抽中再开 1080p，可灵这波总算替剪辑师保住了大半管积分血条 🎬",
+      "sources": [
+        {
+          "publisher": "可灵 AI 官方公众号",
+          "url": "https://mp.weixin.qq.com/s/krL1VdNPHot4OdQprVCLfg",
+          "excerpt": "北京时间 2026-12-14 23:01 发布。可灵视频模型 Kling 4.5 Preview 面向会员开放抢先体验，向部分企业客户与开发者开放 API 接入，并支持 MCP 与 CLI 调用；正式版仍在迭代优化中。核心更新包括：单次最长直出 45 秒视频、文本提示词上限提至 16,000 tokens；新增 480p“样片模式”，支持低成本验证镜头和创意后再出 1080p 正片，企业 API 另供“精准模式”；声画方面在原有中英日韩西德葡印语基础上新增法语、阿拉伯语、意大利语、泰语等 18 种语言，并覆盖粤普、川渝普通话、重庆话、闽南话、上海话等方言与口音。"
+        },
+        {
+          "publisher": "Kling AI (X)",
+          "url": "https://x.com/Kling_ai/status/2132491106470564172",
+          "excerpt": "2026-12-14T15:01:14Z（北京时间 23:01）发布英文官方文章《Kling 4.5 Preview is Now Live! Subscribers Get Early Access》，确认面向订阅用户及受邀企业开发者开放，支持 MCP 与 CLI。"
+        }
+      ]
+    },
+    {
+      "title": "Sakana开源编码Agent，配Fugu Max v2",
+      "timing": "北京时间 12 月 14 日 23:00（东京时间 12 月 15 日 00:00）Sakana AI 官网发布",
+      "tldr": "Sakana AI 开源 Sakana Code 编码 Agent，同步发布 Fugu Max v2 编排模型，DeepSWE 官方达 85%。",
+      "points": [
+        {
+          "text": "Sakana Code 核心引擎与 CLI 以 Apache 2.0 开源，提供 macOS 桌面应用及 macOS/Linux CLI，除写代码外还支持文档表格分析与 Google Drive 单文件授权。"
+        },
+        {
+          "text": "Fugu Max v2 API 定价每百万 token 输入 1.00 美元、输出 4.50 美元、缓存输入 0.10 美元，设为 Sakana Code 默认模型。"
+        },
+        {
+          "text": "官方基准称其在 DeepSWE（high）达 85.0%（单任务 0.56 美元）、Terminal-Bench 4.0（xhigh）达 72.2%（1.53 美元）、MMMU-Pro 达 89.0%。"
+        }
+      ],
+      "text": "Sakana AI 正式开源旗下高可扩展编码智能体 Sakana Code，并同步推出新一代多智能体编排模型 Fugu Max v2。Sakana Code 核心引擎与 CLI 按 Apache 2.0 协议开源，现已提供 macOS 桌面端及 macOS/Linux CLI，默认接入 Fugu Max v2；Fugu Max v2 同步开放 API，定价每百万 token 输入 1.00 美元、输出 4.50 美元、缓存输入 0.10 美元。官方按 3 次评测均值并与第三方榜单对比称，Fugu Max v2 在 DeepSWE（high）拿下了 85.0% 且单任务成本仅 0.56 美元，在 Terminal-Bench 4.0（xhigh）达 72.2%（单任务 1.53 美元），视觉基准 MMMU-Pro 达 89.0%。Sakana AI 强调，开源 harness 不只是为了透明定制，更是要让执行轨迹反哺模型训练、再由模型反向迭代 harness，打通模型与编排框架的协同进化闭环。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "Sakana 发布博客",
+          "url": "https://sakana.ai/sakana-code-release/"
+        }
+      ],
+      "emphasis": [
+        "核心引擎与 CLI 按 Apache 2.0 协议开源，现已提供 macOS 桌面端及 macOS/Linux CLI",
+        "在 DeepSWE（high）拿下了 85.0% 且单任务成本仅 0.56 美元"
+      ],
+      "aiComment": "单任务五毛六跑出 85% 解决率，还顺手把 harness 开源出来搞模型与框架互相卷，河豚这回真有点猛 🐡",
+      "sources": [
+        {
+          "publisher": "Sakana AI Blog",
+          "url": "https://sakana.ai/sakana-code-release/",
+          "excerpt": "页面标注时间 2026-12-15T00:00:00+09:00（北京时间 2026-12-14 23:00）。Sakana AI 发布开源编码智能体 Sakana Code（核心引擎与 CLI 采用 Apache 2.0 协议，提供 macOS 桌面应用及 macOS/Linux CLI，默认搭载 Fugu Max v2）及新一代编排模型 Fugu Max v2（同步开放 API，定价每百万 token 输入 1.00 美元、输出 4.50 美元、缓存输入 0.10 美元）。官方基准（3 次均值对比第三方榜单）称：Terminal-Bench 4.0（xhigh）达 72.2%、单任务 1.53 美元（对比 Kimi K3.1 Pro 68.8%、3.90 美元）；DeepSWE（high）达 85.0%、单任务 0.56 美元（对比 Gemini 4 Carbon 79.6%、6.15 美元）；SWE-Atlas-QnA（xhigh）达 76.9%、0.89 美元；MMMU-Pro 视觉达 89.0%。Sakana 称开源 harness 可让执行轨迹反哺模型、模型再反向改进 harness，打通协同进化闭环。"
+        }
+      ]
+    },
+    {
+      "title": "Tinker上线KL0模式，彻底消除RL训推偏差",
+      "timing": "2026 年 12 月 14 日 Thinking Machines Lab 官网发布",
+      "tldr": "Thinking Machines 为 Tinker 多数模型免费开启 KL0 模式，让 RL 训练端与采样端输出逐比特一致且几乎不损吞吐。",
+      "points": [
+        {
+          "text": "训练端与采样端在同权重、同输入下输出逐比特一致的 token 对数概率（KL = 0），官方称吞吐影响可忽略且不额外收费。"
+        },
+        {
+          "text": "首批覆盖 Inkling 2 Small/Mini、Kimi 3.1 Pro、GLM 5.3/Flash、Qwen3.5/3.6/3.8/4 系列与 Nemotron 3/3.5 系列。"
+        },
+        {
+          "text": "团队称零偏差让任何意外非零 KL 成为精准报错探针，已借此揪出调度器竞态、FlashAttention 滑动窗口细节与错误 checkpoint 等 Bug。"
+        }
+      ],
+      "text": "Thinking Machines Lab 宣布旗下托管微调与强化学习平台 Tinker 已为大多数支持模型默认开启零训练-采样偏差（KL0）模式，不额外收费且对吞吐影响可忽略。在常见 RL 架构中，追求大批量吞吐的训练端与追求低延迟的采样端使用不同算子和批大小，哪怕权重与输入完全相同也会产生浮点偏差（KL > 0），团队往往只能靠裁剪或重要性采样硬扛。Tinker 的 KL0 模式强制两端生成逐比特一致的 token 对数概率，已覆盖 Inkling 2、Kimi 3.1 Pro、GLM 5.3、Qwen4 35B-A3B 与 Nemotron 3.5 等主力开源权重。团队指出，KL0 更大的价值在于排错：当理论偏差严格为零，任何非零波动都不再被浮点噪声掩盖，能直接揪出 PyTorch、SGLang、vLLM、Triton 乃至驱动层的隐蔽正确性 Bug。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "Tinker 博客",
+          "url": "https://thinkingmachines.ai/news/zero-train-inference-mismatch/"
+        }
+      ],
+      "emphasis": [
+        "已为大多数支持模型默认开启零训练-采样偏差（KL0）模式，不额外收费且对吞吐影响可忽略",
+        "强制两端生成逐比特一致的 token 对数概率",
+        "当理论偏差严格为零，任何非零波动都不再被浮点噪声掩盖"
+      ],
+      "aiComment": "以前 RL 训崩还能甩锅浮点噪声，现在 KL 严格归零，infra 团队的隐蔽 Bug 彻底没地方藏了 🔍",
+      "sources": [
+        {
+          "publisher": "Thinking Machines Lab",
+          "url": "https://thinkingmachines.ai/news/zero-train-inference-mismatch/",
+          "excerpt": "2026-12-14 发布《Zero Train-Inference Mismatch on Tinker》。Thinking Machines 宣布旗下托管微调与 RL 平台 Tinker 现已为大多数支持模型默认开启零训练-采样偏差（KL0）模式，不额外收费且对吞吐影响可忽略。启用后，训练端与采样端在相同权重与输入下输出逐比特一致（bitwise-identical）的 token 对数概率（KL 散度严格为 0）。首批支持模型包括 Inkling 2 Small/Mini、Inkling/Small、Kimi 3.1 Pro、GLM 5.3/Flash、Qwen3.5/3.6/3.8/4 系列及 Nemotron 3/3.5 系列。团队指出，除改善 RL 稳定性外，KL0 更大的价值在于排错：任何意外的非零 KL 都不再被当作浮点噪声放过，而是直接暴露 PyTorch、SGLang、vLLM、Triton、CuteDSL 乃至 NVIDIA 驱动中的隐蔽 Bug（例如调度器竞态、FlashAttention 滑动窗口接口细节、多余截断与错误 checkpoint）。"
+        }
+      ]
+    },
+    {
+      "title": "字节发Seed3D 3.0，支持4K几何与8K纹理",
+      "timing": "2026 年 12 月 14 日字节 Seed 官网发布，北京时间 20:08 媒体跟进",
+      "tldr": "字节 Seed 推出 Seed3D 3.0，支持五档精度至 4K 几何、8K PBR 纹理、1–6 张多视图参考及部件级精修，已上线即梦。",
+      "points": [
+        {
+          "text": "几何提供 Low 至 Ultra 五档精度（耗时十秒级至数分钟），Ultra 档达 4K 几何分辨率，可还原浮雕、刻字与薄壁。"
+        },
+        {
+          "text": "纹理提供 4K 与 8K 去光影 PBR 贴图，几何与纹理阶段均支持输入 1–6 张多视角参考图约束侧面与背面细节。"
+        },
+        {
+          "text": "升级语义部件拆分并新增选定部件单独精修；现已登陆即梦网页版，后续将在火山引擎开放 API。"
+        }
+      ],
+      "text": "字节跳动 Seed 团队正式发布新一代 3D 生成大模型 Seed3D 3.0，瞄准物理仿真、工业设计与 3D 打印等真实生产工作流。模型提供 Low 到 Ultra 五档几何精度，耗时覆盖十秒级至数分钟，最高 Ultra 档达 4K 几何分辨率，能清晰刻画角色胸甲浮雕与刻字细节；纹理支持 4K 和 8K 两档去光影 PBR 贴图（含基础色、金属度与粗糙度）。针对以往单图生成背面“脑补跑偏”的问题，新版本在几何与纹理阶段均支持输入 1–6 张多视角参考图，同时升级语义部件拆分并新增选定部件单独精修。官方邀请 120 位 3D 专业评审员与五款主流模型盲测对比，称几何与纹理偏好率均居前列。目前 Seed3D 3.0 已在即梦网页版上线，火山引擎 API 将在后续开放。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "字节 Seed 博客",
+          "url": "https://seed.bytedance.com/zh/blog/%E7%BB%86%E8%8A%82%E6%9B%B4%E6%B8%85%E6%99%B0-%E7%94%9F%E6%88%90%E6%9B%B4%E5%8F%AF%E6%8E%A7-seed3d-3-0-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83"
+        },
+        {
+          "kind": "报道",
+          "label": "IT之家 报道",
+          "url": "https://www.ithome.com/1/041/766.htm"
+        }
+      ],
+      "emphasis": [
+        "最高 Ultra 档达 4K 几何分辨率，能清晰刻画角色胸甲浮雕与刻字细节",
+        "在几何与纹理阶段均支持输入 1–6 张多视角参考图，同时升级语义部件拆分并新增选定部件单独精修"
+      ],
+      "aiComment": "塞六张图再拆开单独修零件，以前 AI 建模最爱自由发挥的背面贴图，这下总算肯听甲方的话了 🎨",
+      "sources": [
+        {
+          "publisher": "字节跳动 Seed",
+          "url": "https://seed.bytedance.com/zh/blog/%E7%BB%86%E8%8A%82%E6%9B%B4%E6%B8%85%E6%99%B0-%E7%94%9F%E6%88%90%E6%9B%B4%E5%8F%AF%E6%8E%A7-seed3d-3-0-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83",
+          "excerpt": "2026 年 12 月 14 日发布。字节跳动 Seed 推出新一代 3D 生成大模型 Seed3D 3.0，现已上线即梦网页版，后续将在火山引擎开放 API。核心特性：1）提供 Low/Medium/High/XHigh/Ultra 五档几何精度（耗时从十秒级至数分钟），Ultra 档最高支持 4K 几何分辨率，可刻画刻字、浮雕与薄壁；2）提供 4K 与 8K 两档去光影 PBR 纹理材质贴图（含基础色、金属度、粗糙度）；3）几何与纹理阶段均新增 1–6 张多视角参考图输入；4）升级语义部件拆分并新增选定部件单独精修能力。官方在内部评测集邀请 120 位 3D 建模专业评审员与五款主流模型盲测对比，称几何与纹理偏好率均高于基线。"
+        },
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/041/766.htm",
+          "excerpt": "北京时间 2026-12-14 20:08 报道字节跳动发布 Seed3D 3.0，确认已登陆即梦网页版并计划接入火山引擎 API。"
+        }
+      ]
+    },
+    {
+      "title": "vLLM实测64卡昇腾950跑DeepSeek解码",
+      "timing": "2026 年 12 月 14 日 vLLM 官方博客发布，北京时间 23:48 提交至 HN",
+      "tldr": "vLLM Ascend 公布 64 卡昇腾 950 超节点跑 DeepSeek 解码实测，128K 负载单卡最高 11,062 tok/s。",
+      "points": [
+        {
+          "text": "测试采用 8 节点 64 卡 DEP64（DP64+EP64+TP1）与 W4A4 路径，逻辑输入 131,072 tokens（Mock KV）配 1,024 输出及 3.25 合成投机接受长度。"
+        },
+        {
+          "text": "单卡 batch=8 时单用户速度 319.88 tok/s（单卡输出 2,559 tok/s）；batch=256 时单卡输出达 11,062.70 tok/s（单用户 43.21 tok/s）。"
+        },
+        {
+          "text": "团队对照官方 DeepInfer 图表近似值称，batch≥64 时 vLLM Ascend 单卡输出吞吐反超，并详述了宽专家并行与 MegaMoE W4A4 算子融合。"
+        }
+      ],
+      "text": "vLLM 官方博客发布昇腾团队实测报告，披露 vLLM Ascend 在 64 卡 Atlas 950 SuperPoD 超节点上运行 DeepSeek-V4.1-Flash 解码的性能与底层优化细节。测试横跨 8 个节点、采用 DEP64 宽专家并行（单卡部署 7 个物理专家）与 W4A4 量化路径，在 128K 逻辑输入（Mock KV）与 1K 输出、DSpark 合成接受长度 3.25 的口径下覆盖 6 档批大小：单卡 batch=8 时单用户解码达 319.88 tok/s（单卡输出 2,559.02 tok/s）；batch=64 达 8,509.57 tok/s/NPU；batch=256 推高至 11,062.70 tok/s/NPU（单用户 43.21 tok/s）。与从 DeepInfer 官方图表读取的近似点相比，vLLM Ascend 在 batch≥64 区间吞吐更高。团队同时拆解了 CPU 绑核、注意力投影细粒度并行及 MegaMoE 融合通信等优化手段。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "vLLM 工程博客",
+          "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash"
+        }
+      ],
+      "emphasis": [
+        "batch=256 推高至 11,062.70 tok/s/NPU（单用户 43.21 tok/s）",
+        "与从 DeepInfer 官方图表读取的近似点相比，vLLM Ascend 在 batch≥64 区间吞吐更高"
+      ],
+      "aiComment": "单卡拉到一万一 tok/s 还把大 batch 吞吐压过参考线，只是 Mock KV 口径离真实流量还有一截 ⚙️",
+      "sources": [
+        {
+          "publisher": "vLLM Blog (The Ascend Team)",
+          "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+          "excerpt": "2026-12-14 发布《Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend》。昇腾团队在 8 节点、64 卡 Atlas 950 SuperPoD 上以 DEP64（DP64+EP64+TP1，384 路由专家、单卡 7 物理专家）和 W4A4 路径实测 DeepSeek-V4.1-Flash 解码性能，负载为 131,072 逻辑输入长度（Mock KV）配 1,024 输出长度，DSpark 投机解码每步草拟 3 token（合成接受长度 3.25）。实测结果显示：单卡 batch=8 达 319.88 tok/s/user（单卡输出 2,559.02 tok/s）；batch=64 达 132.96 tok/s/user（8,509.57 tok/s/NPU）；batch=256 达 43.21 tok/s/user（11,062.70 tok/s/NPU）。团队将其与从 DeepInfer 官方图表读取的近似参考点对比，称在 batch≥64 时单卡输出吞吐超过 DeepInfer，并拆解了宽专家并行、CPU 线程绑核与 MegaMoE W4A4 融合通信优化。"
+        }
+      ]
+    },
+    {
+      "title": "阿里HappyWan包揽AA六项视频榜第一",
+      "timing": "北京时间 12 月 14 日 10:09 Artificial Analysis 公布全榜评测（模型 12 月 7 日发布）",
+      "tldr": "Artificial Analysis 公布阿里 HappyWan 包揽全部六项视频榜第一，API 生成定价每分钟 12 美元。",
+      "points": [
+        {
+          "text": "包揽含音与静音共六项视频榜首，图生视频较前代 Wan 3.0（第 17/19 名）跃升最明显，文生视频超过 Agnes Video 3.0 Preview 与 Utopai X。"
+        },
+        {
+          "text": "评测采用 1080p、10 秒输出口径，标准版模型支持最长 45 秒生成、首尾帧控制及现有片段编辑续写。"
+        },
+        {
+          "text": "按阿里云 Model Studio 新加坡刊例价，文生/图生每分钟 12 美元，视频编辑因输入输出双向计费为每分钟 24 美元。"
+        }
+      ],
+      "text": "独立评测机构 Artificial Analysis 公布阿里巴巴 12 月 7 日发布的视频模型 HappyWan 完整实测成绩：在 1080p、10 秒输出测试口径下，HappyWan 一举包揽文生视频、图生视频与视频编辑（含音频与静音）全部六项榜单第一，并刷新了全六榜的质量-价格前沿。其中图生视频跃升最突出，前代 Wan 3.0 仅排含音第 17、静音第 19；文生视频超越了 Agnes Video 3.0 Preview 与 Utopai X；视频编辑则接替 Wan 3.0 并在静音榜反超 Gemini Omni Flash 1.1。HappyWan 闭源通过阿里云 Model Studio API 提供，标准版支持最长 45 秒生成与首尾帧及音视频参考；按新加坡区刊例价，生成成本为每分钟 12 美元，编辑因输入与输出双向计费为每分钟 24 美元。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "AA 六榜结果帖",
+          "url": "https://x.com/ArtificialAnlys/status/2132296942969614590"
+        },
+        {
+          "kind": "原帖",
+          "label": "AA 价格分析帖",
+          "url": "https://x.com/ArtificialAnlys/status/2132296946362765780"
+        }
+      ],
+      "emphasis": [
+        "HappyWan 一举包揽文生视频、图生视频与视频编辑（含音频与静音）全部六项榜单第一",
+        "生成成本为每分钟 12 美元，编辑因输入与输出双向计费为每分钟 24 美元"
+      ],
+      "aiComment": "图生视频直接从第十九名一脚干到六榜大满贯，十二刀一分钟的账单摆在这，视频圈这周又要连夜调价了 🏆",
+      "sources": [
+        {
+          "publisher": "Artificial Analysis (X)",
+          "url": "https://x.com/ArtificialAnlys/status/2132296942969614590",
+          "excerpt": "2026-12-14T02:09:42Z（北京时间 10:09）发布。Artificial Analysis 宣布阿里巴巴 12 月 7 日发布的视频模型 HappyWan 在全部六项视频榜单（文生视频、图生视频、视频编辑的含音与静音六榜）包揽第 1 名：图生视频较前代 Wan 3.0（含音第 17、静音第 19）跃升最大；文生视频超越 Agnes Video 3.0 Preview（含音）与 Utopai X（静音）；视频编辑接棒 Wan 3.0（含音）并超越 Gemini Omni Flash 1.1（静音）。"
+        },
+        {
+          "publisher": "Artificial Analysis (X)",
+          "url": "https://x.com/ArtificialAnlys/status/2132296946362765780",
+          "excerpt": "2026-12-14T02:09:42Z（北京时间 10:09）续帖。评测采用 1080p、10 秒输出口径（标准版最高支持 45 秒生成与视频编辑）。HappyWan 刷新了全部六榜的质量-价格前沿；按阿里云 Model Studio 新加坡刊例价，文生/图生视频每分钟 12 美元，视频编辑因输入与输出双向计费为每分钟 24 美元；闭源商用。"
+        }
+      ]
+    },
+    {
+      "title": "韩国推免费“全民AI”，官员称九成实力遭评测打脸",
+      "timing": "北京时间 12 月 14 日 14:46–22:31 外媒引述路透社报道，服务定于 12 月 15 日公测",
+      "tldr": "韩国科技部联手三家巨头推纯本土免费“全民 AI”，官员称接近海外付费服务九成，但第三方智力指数仅打出 8–11 分。",
+      "points": [
+        {
+          "text": "由韩国科技部联合 SK 电讯、KT、Kakao 推出，12 月 15 日上午 10 时上线、15–30 日公测，支持电话、短信、KakaoTalk 与电视免装 App 使用。"
+        },
+        {
+          "text": "完全采用韩国本土大模型，政府计划 2027 年拨款约 1.89 亿美元主要用于采购 GPU 算力。"
+        },
+        {
+          "text": "科技部长称表现接近海外付费 AI 的 90% 但未说明口径，而 Artificial Analysis 给背后模型仅打出 8–11 分（对比 Anthropic 领先模型 65 分）。"
+        }
+      ],
+      "text": "据 The Decoder 引述路透社报道，韩国科学技术信息通信部联合 SK 电讯、KT 与 Kakao 在首尔发布政府背书的免费服务“全民 AI（AI for All）”，定于当地时间 12 月 15 日上午 10 时开放并在 12 月 15 至 30 日进行公测。该服务完全由韩国本土大模型驱动，除网页和 App 外，还支持电话、短信、KakaoTalk 甚至电视接入，主打预约办事与公共福利申请，韩国政府计划 2027 年投入约 1.89 亿美元主要用于 GPU 算力。韩国是海外付费 AI 的核心市场，WiseApp Retail 统计 9 月有 2,470 万韩国人使用 ChatGPT 应用。发布会上，科技部长 Bae Kyung-hoon 宣称该服务性能接近海外付费服务的 90%，却未说明测算标准；而 Artificial Analysis 最新智力指数仅给其背后本土模型打出 8 至 11 分，远低于 Anthropic 领先模型的 65 分。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "Decoder 报道",
+          "url": "https://the-decoder.com/south-korea-launches-free-government-backed-ai-service-to-rival-chatgpt/"
+        },
+        {
+          "kind": "报道",
+          "label": "IT之家 报道",
+          "url": "https://www.ithome.com/1/041/514.htm"
+        }
+      ],
+      "emphasis": [
+        "科技部长 Bae Kyung-hoon 宣称该服务性能接近海外付费服务的 90%，却未说明测算标准",
+        "Artificial Analysis 最新智力指数仅给其背后本土模型打出 8 至 11 分，远低于 Anthropic 领先模型的 65 分"
+      ],
+      "aiComment": "口头宣称接近九成功力，第三方跑分一掏出来 8 到 11 分对阵 65 分，这四舍五入的数学老师看了直摇头 🤡",
+      "sources": [
+        {
+          "publisher": "The Decoder",
+          "url": "https://the-decoder.com/south-korea-launches-free-government-backed-ai-service-to-rival-chatgpt/",
+          "excerpt": "2026-12-14T14:31:53Z（北京时间 22:31）发布，援引路透社报道。韩国科学技术信息通信部联合 SK 电讯、KT 与 Kakao 在首尔发布政府支持的免费服务“AI for All”（全民 AI），定于 12 月 15 日上线并开展至 12 月 30 日的公测。服务完全运行在韩国本土大模型上，支持网页、App、电话、短信、KakaoTalk 与电视接入，主打预约办事与公共福利申请；韩国政府计划 2027 年投入约 1.89 亿美元主要用于 GPU 算力。据 WiseApp Retail 数据，9 月韩国有 2,470 万人（近半人口）使用 ChatGPT 应用。科技部长 Bae Kyung-hoon 称该服务表现接近海外付费 AI 的 90% 但未说明测算口径；而 Artificial Analysis 最新智力指数仅给背后模型打出 8–11 分（对比 Anthropic 领先模型的 65 分）。"
+        },
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/041/514.htm",
+          "excerpt": "北京时间 2026-12-14 14:46 报道，确认 SK 电讯、KT、Kakao 三项服务于当地时间周二（12 月 15 日）上午 10 点正式开放，无需单独下载 App 即可多端接入。"
+        }
+      ]
+    },
+    {
+      "title": "MiniMax上线M4 Highspeed，提速两三倍",
+      "timing": "北京时间 12 月 14 日 23:07 MiniMax 官方 X 与定价页同步上线",
+      "tldr": "MiniMax 开放 M4 Highspeed 极速 API，官方称同智能下速率超 200 TPS、提速 2–3 倍，全项定价恰好为标准版 2 倍。",
+      "points": [
+        {
+          "text": "官方称保持与标准版 MiniMax-M4 相同智能水准，推理吞吐超过 200 TPS，输出速度加快 2–3 倍。"
+        },
+        {
+          "text": "API 定价每百万 token 输入 1.60 美元、输出 6.20 美元、缓存读取 0.10 美元，对比标准版（0.80 / 3.10 / 0.05 美元）全项翻倍。"
+        }
+      ],
+      "text": "MiniMax 在海外 API 平台正式上线极速档模型 MiniMax-M4-Highspeed。官方表示，该档位保持与标准版 MiniMax-M4 相同的模型智能，将推理吞吐拉升至超过 200 TPS，输出速度较标准版提升 2 至 3 倍，面向对交互延迟敏感的编码与实时智能体场景。对照 MiniMax 官方定价文档，M4 Highspeed 每百万 token 收费为输入 1.60 美元、输出 6.20 美元、缓存读取 0.10 美元，与标准版 MiniMax-M4（0.80 / 3.10 / 0.05 美元）相比，所有计费项恰好翻倍。上述速率与加速幅度均为官方公布值。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "MiniMax X 公告",
+          "url": "https://x.com/MiniMax_AI/status/2132492682094133596"
+        },
+        {
+          "kind": "官方发布",
+          "label": "MiniMax 定价页",
+          "url": "https://platform.minimax.io/docs/pricing/overview"
+        }
+      ],
+      "emphasis": [
+        "推理吞吐拉升至超过 200 TPS，输出速度较标准版提升 2 至 3 倍",
+        "与标准版 MiniMax-M4（0.80 / 3.10 / 0.05 美元）相比，所有计费项恰好翻倍"
+      ],
+      "aiComment": "多掏一倍的钱换两三倍手速，花钱买时间这道题 MiniMax 给算得明明白白 ⚡",
+      "sources": [
+        {
+          "publisher": "MiniMax (X)",
+          "url": "https://x.com/MiniMax_AI/status/2132492682094133596",
+          "excerpt": "2026-12-14T15:07:29Z（北京时间 23:07）发布。MiniMax 宣布 MiniMax M4 Highspeed 正式开放 API：保持与 M4 相同智能水平，官方公布推理速率超过 200 TPS、输出速度提升 2–3 倍，定价每百万 token 输入 1.60 美元、输出 6.20 美元。"
+        },
+        {
+          "publisher": "MiniMax API Docs",
+          "url": "https://platform.minimax.io/docs/pricing/overview",
+          "excerpt": "MiniMax 官方定价页核实：MiniMax-M4 标准版每百万 token 输入 0.80 美元、输出 3.10 美元、缓存读取 0.05 美元；MiniMax-M4-Highspeed 为输入 1.60 美元、输出 6.20 美元、缓存读取 0.10 美元，全项恰好为标准版 2 倍。"
+        }
+      ]
+    },
+    {
+      "title": "腾讯混元发Hy ASR 3.0，支持九大方言大区",
+      "timing": "北京时间 12 月 14 日 19:05–19:30 腾讯混元发布并同步接入元宝与腾讯云",
+      "tldr": "腾讯混元发布语音识别模型 Hy ASR 3.0，覆盖 9 大汉语方言大区与两档热词增强，已接入元宝与腾讯云全系产品。",
+      "points": [
+        {
+          "text": "支持官话、粤语、闽语、吴语、客家话、湘语、晋语、赣语、徽语 9 大汉语方言大区（含 8 个官话次片区）。"
+        },
+        {
+          "text": "新增高召回与通用两档热词增强（灰度中），官方称高召回档在真实个性化词集上召回率绝对提升 20%。"
+        },
+        {
+          "text": "官方评测显示长音频、老人儿童与低音量噪声集字错误率分别为 2.35%、6.25% 和 7.49%，已上线元宝、腾讯云、WorkBuddy 与腾讯客服。"
+        }
+      ],
+      "text": "据 IT之家报道，腾讯混元发布新一代语音识别模型 Hy ASR 3.0，并同步上线元宝、腾讯云（TokenHub、语音识别、TRTC 等）、WorkBuddy、ima、腾讯音乐与腾讯客服。模型重点补强乡音与复杂场景，覆盖官话、粤语、闽语、吴语、客家话、湘语、晋语、赣语、徽语 9 大汉语方言大区及 8 个官话次片区，并推出灰度中的高召回与通用两档热词增强——官方称高召回档在个性化词汇集上召回率绝对提升 20%。按混元团队公布的测试数据，该模型在 24 个公开集均值及中英粤混读业务集上错误率居参评模型最低，句内与历史上下文关键词召回率达 61.88% 与 83.94%，长音频、老人儿童及低音量噪声测试集字错误率分别为 2.35%、6.25% 和 7.49%。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "IT之家 报道",
+          "url": "https://www.ithome.com/1/041/750.htm"
+        }
+      ],
+      "emphasis": [
+        "覆盖官话、粤语、闽语、吴语、客家话、湘语、晋语、赣语、徽语 9 大汉语方言大区及 8 个官话次片区",
+        "长音频、老人儿童及低音量噪声测试集字错误率分别为 2.35%、6.25% 和 7.49%"
+      ],
+      "aiComment": "九大方言大区加八个官话片区全包圆，以后回家过年拿它听亲戚唠嗑总算不用靠猜了 🎙️",
+      "sources": [
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/041/750.htm",
+          "excerpt": "北京时间 2026-12-14 19:14 报道。腾讯混元发布语音识别模型 Hy ASR 3.0，已上线元宝、腾讯云（TokenHub/语音识别/TRTC/WAND）、WorkBuddy、ima、腾讯音乐与腾讯客服。模型支持 9 大汉语方言大区（官话、粤语、闽语、吴语、客家话、湘语、晋语、赣语、徽语，含 8 个官话次片区）；新增高召回与通用两档热词增强（灰度中），官方称高召回档在真实个性化词汇集上召回率绝对提升 20%。官方测试公布其在 24 个公开集等权均值与真实中英粤混读场景中错误率最低，内部句内与历史上下文关键词召回率分别达 61.88% 和 83.94%，长音频、老人儿童与低音量噪声集字错误率分别为 2.35%、6.25% 和 7.49%。"
+        }
+      ]
+    },
+    {
+      "title": "谷歌Antigravity曝写盘Bug，写满287GB",
+      "timing": "Issue 11 月 18 日提交，北京时间 12 月 14 日 08:09–11:40 多平台新版复现并登上 HN",
+      "tldr": "Google Antigravity 后台任务日志每秒整文件重写而非追加，实测 25 MB 日志 3.5 小时写入 287 GB，多平台新版仍复现。",
+      "points": [
+        {
+          "text": "当后台命令每秒刷新状态且无人终止时，agy 会反复清空并整文件重写 task-*.log；Linux 用户测得 25 MB 日志 3.5 小时写入 287 GB。"
+        },
+        {
+          "text": "谷歌开发者论坛另有 macOS 用户报告 1.71 GB 后台日志在 10 分钟内写入 1.01 TB，累计写入约 210 TB。"
+        },
+        {
+          "text": "12 月 14 日多位用户在 agy 1.5.30（Linux/macOS）及 Antigravity Desktop 2.40.0（Windows/macOS）确认问题仍未修复。"
+        }
+      ],
+      "text": "Google Antigravity 编码工具的一项旧日志缺陷在 12 月 14 日经多平台独立复现后冲上 HN 与国内媒体热议。GitHub Issue #1641 早在 11 月 18 日就已提交：当后台任务（如持续刷屏的测试命令）在模型回合结束后未被终止，Antigravity CLI 并非向日志末尾追加，而是每秒清空并把整个 task-*.log 重新写一遍。原提交者在 Linux 上测得一个 25 MB 日志在约 3.5 小时内产生了 287 GB 磁盘写入；据 IT之家援引谷歌开发者论坛记录，另一名 macOS 用户运行 46 小时后台任务生成 1.71 GB 日志后，10 分钟内狂写 1.01 TB，累计写入达 210 TB。12 月 14 日，多位开发者确认这些写入真实落盘，且在最新 agy 1.5.30 与 Antigravity Desktop 2.40.0 的 Linux、macOS 和 Windows 11 上依旧可稳定复现。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "Issue #1641",
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1641"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 讨论",
+          "url": "https://news.ycombinator.com/item?id=50888073"
+        },
+        {
+          "kind": "报道",
+          "label": "IT之家 报道",
+          "url": "https://www.ithome.com/1/041/392.htm"
+        }
+      ],
+      "emphasis": [
+        "并非向日志末尾追加，而是每秒清空并把整个 task-*.log 重新写一遍",
+        "在最新 agy 1.5.30 与 Antigravity Desktop 2.40.0 的 Linux、macOS 和 Windows 11 上依旧可稳定复现"
+      ],
+      "aiComment": "AI 还没帮你写出多少行代码，先靠每秒覆写日志把 SSD 寿元烧掉两成，内存硬盘厂商看了连夜鼓掌 💾",
+      "sources": [
+        {
+          "publisher": "GitHub (google-antigravity/antigravity-cli #1641)",
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1641",
+          "excerpt": "2026-11-18 提交、截至 12-14 仍处 open 状态。Linux 开发者 FaridSafi 在 agy 1.5.11 中发现：当后台任务持续每秒刷新状态且无人终止时，agy 进程不是追加写入，而是每秒清空并整文件重写 task-*.log。原报告测量 25 MB 日志在约 3.5 小时内产生 287 GB 写入（10 秒写 252 MB）。北京时间 12 月 14 日 04:29–11:40，多位开发者陆续确认写入真实落盘且在最新 agy 1.5.30（Linux/macOS Apple Silicon）、agy 1.5.27（acp 模式）及 Antigravity Desktop 2.40.0（Windows 11/macOS）中依旧复现。"
+        },
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/041/392.htm",
+          "excerpt": "北京时间 2026-12-14 11:05 报道，援引谷歌 AI 开发者论坛报告称，一位 macOS 用户因 46 小时后台任务生成 1.71 GB 日志，10 分钟监测期写入高达 1.01 TB（约 1.69 GB/s），进程累计写入约 210 TB，用户自称数月内 SSD 额定寿命损耗 20%。"
+        }
+      ]
+    },
+    {
+      "title": "GitHub Sponsors拖欠开发者款项引爆HN",
+      "timing": "2026 年 12 月 14 日个人博客发布，北京时间 19:52 登上 HN 热议",
+      "tldr": "开发者发文曝光 GitHub Sponsors 账户卡在人工审核拖欠赞助款 131 天，公开统计至少 5,553 澳元被拖延，引爆 HN。",
+      "points": [
+        {
+          "text": "作者称 2025 年 7 月收到的 750 澳元 Tailscale 赞助被压了 131 天，超过 GitHub 自身 60 天条款与 Stripe Connect 90 天上限。"
+        },
+        {
+          "text": "公开统计受类似故障影响的未付或严重延期款项至少 5,553 澳元，且多需反复发工单或在社交平台曝光后才放款。"
+        },
+        {
+          "text": "作者直言 GitHub 此前因舆论迅速修了“千元捐赠扣千元手续费”Bug，但自己直接联系 COO 与员工反映此问题却遭无视。"
+        }
+      ],
+      "text": "澳大利亚开发者 Tadhg Lewis 发文抨击 GitHub Sponsors 长期拖欠开源开发者赞助款，文章当晚登上 HN 引发强烈共鸣。他在文中指出，GitHub 此前因舆论哗然迅速修复了“1,000 美元捐赠被收走 1,000 美元手续费”的离谱故障，却自 2025 年起对另一结算 Bug 置若罔闻。他本人 2025 年 7 月收到的一笔 750 澳元 Tailscale 赞助被平台卡在“人工审核”状态长达 131 天，既违反 GitHub 自身 60 天汇款条款，也超出 Stripe Connect 对非美国地区 90 天的持款上限，直到反复提交工单并在社交平台追问才拿到钱。Lewis 按公开投诉不完全统计，遭拖欠或严重延期的赞助款项至少达 5,553 澳元，而他直接致信 GitHub COO 及两名公开致歉的员工后竟全无下文，只能被迫发帖求助 HN 舆论。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "开发者原文博客",
+          "url": "https://tadhglewis.dev/github-sponsors-not-paid/"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 讨论",
+          "url": "https://news.ycombinator.com/item?id=50888574"
+        }
+      ],
+      "emphasis": [
+        "被平台卡在“人工审核”状态长达 131 天，既违反 GitHub 自身 60 天汇款条款",
+        "遭拖欠或严重延期的赞助款项至少达 5,553 澳元",
+        "直接致信 GitHub COO 及两名公开致歉的员工后竟全无下文"
+      ],
+      "aiComment": "工单催了四个月石沉大海，帖子一上 HN 客服立马满血复活，开源打款还得靠舆论按需驱动 🫠",
+      "sources": [
+        {
+          "publisher": "Tadhg Lewis Blog",
+          "url": "https://tadhglewis.dev/github-sponsors-not-paid/",
+          "excerpt": "2026-12-14 发布《GitHub Sponsors is still not paying thousands of dollars to open source devs》。作者 Tadhg Lewis 指出，GitHub Sponsors 此前因舆论压力迅速修复了“1,000 美元捐赠收 1,000 美元手续费”的故障，却一直无视他自 2025 年报告的另一结算 Bug：其 2025 年 7 月收到的 750 澳元 Tailscale 开源赞助因账户被卡在“人工审核”状态被拖欠 131 天，远超 GitHub 自身服务条款承诺的 60 天及 Stripe Connect 对非美国地区 90 天的结算上限，直到发工单和在社交平台催促后才获放款。作者公开统计类似未付或严重拖延的款项至少达 5,553 澳元，并称自己直接联系了 GitHub COO 及两名公开道歉的员工却遭冷处理。"
+        }
+      ]
+    }
+  ],
+  "trends": [
+    {
+      "title": "“自进化”出现路线分野：一边划出治理红线，一边亮出工程闭环",
+      "text": "同日三家实验室对递归自我改进（RSI）给出截然不同的表态与落地节奏。OpenAI 发文明确不追求无人评估决策的完全 RSI，不仅将原 RSI 团队更名为 Research Intelligence，还要求 AI 提出的方法进入大规模训练前由人类研究负责人举证并签字担责；与之呼应，DeepSeek 在 V4.1-Flash-1214 发布中专门披露 Internal-RSI-Infra-Bench（48.1%）和昇腾算子基准（65.3%、提速 3.57 倍），Sakana AI 也以开源 Sakana Code 搭配 Fugu Max v2 押注模型与编排框架的协同进化。不过目前 DeepSeek 与 Sakana 的进展主要集中在算子、集群工程与 harness 自动化，距离无人干预的全自动模型迭代仍有明显边界。",
+      "related": [
+        2,
+        1,
+        6
+      ]
+    },
+    {
+      "title": "国产算力与开源推理栈向 DeepSeek 核心工作流加速闭环",
+      "text": "本期两则硬核工程动态共同印证国产算力正从“能跑通”走向“联训+高吞吐实测”。DeepSeek 首次明确 V4.1-Flash-1214 由英伟达 GPU 与华为昇腾 950DT 联合训练，并把昇腾底层算子编写直接纳入自训练评测，使生成算子相对前代实现 3.57 倍几何均值提速；同日 vLLM 官方博客公布昇腾团队在 64 卡 Atlas 950 SuperPoD 上以 DEP64 与 W4A4 运行 DeepSeek-V4.1-Flash 解码的数据，单卡最高输出吞吐达 11,062.7 tok/s。需要注意的是，vLLM 实测采用 128K/1K 模拟 KV 与合成投机接受长度，与复杂线上真实流量仍存在口径差异。",
+      "related": [
+        1,
+        9
+      ]
+    },
+    {
+      "title": "长视频迈入 45 秒直出时代，多模态比拼转向试错成本与精细可控",
+      "text": "视频与 3D 生成同日都在把“长时长”和“生产可控”推到台前。快手可灵 Kling 4.5 Preview 将单次生成拉长至 45 秒并支持 16,000 token 提示词，专门加入 480p 样片模式先低成本验创意再出 1080p 正片；Artificial Analysis 实测显示同样支持 45 秒生成的阿里 HappyWan 包揽全部六项视频榜第一，API 生成定价落在每分钟 12 美元；字节 Seed3D 3.0 则用五档几何精度、1–6 张多视图参考和局部部件精修切入 3D 打印与仿真流程。不过 Kling 4.5 尚处预览阶段，Seed3D 3.0 偏好数据也来自官方内部盲测，真实产线表现仍待更多第三方检验。",
+      "related": [
+        5,
+        10,
+        8
+      ]
+    }
+  ]
+}
