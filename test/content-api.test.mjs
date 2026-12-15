@@ -489,3 +489,75 @@ test('batch reads resolve exact IDs in order, report missing IDs and pin the cat
     assert.equal((await res.json()).param,'ids');
   }
 });
+
+const repo = 'https://github.com/org/tool';
+function sourceFixture() {
+  const entries = [
+    { ...catalog.entries[0], resources: [{ url: repo }, { url: repo }, { url: 'bad-url' }] },
+    { ...catalog.entries[1], resources: [{ url: repo + '/blob/main/README.md' }] },
+    { ...catalog.entries[2], links: [{ url: 'https://arxiv.org/pdf/2605.01234v2.pdf' }],
+      discussions: [{ id: 'daily:one' }, { id: 'unknown' }], related: ['four'] },
+    { ...catalog.entries[2], id: 'library:four', links: [{ url: repo }, { url: repo + '/issues/2' }] },
+    { ...catalog.entries[0], id: 'daily:five', resources: [{ url: repo + '/issues/2' }] },
+  ];
+  return fixture(async path => {
+    assert.equal(path, contentBase + 'search/catalog.json');
+    return Response.json({ ...catalog, entries });
+  });
+}
+
+test('reverse lookup uses published resource identity, intersects filters and never logs URL parameters', async () => {
+  const { call, recorded } = sourceFixture();
+  const url = encodeURIComponent('https://github.com/ORG/Tool.git?utm_source=private-note#overview');
+  const result = await (await call('search?url=' + url + '&facets=1')).json();
+  assert.equal(result.total, 3);
+  assert.deepEqual(result.facets.kind, { daily: 1, weekly: 1, library: 1 });
+  assert.deepEqual(result.items[0].matched_urls, [repo]);
+  assert.deepEqual((await (await call('search?q=research&kind=daily&url=' + url)).json()).items.map(item => item.id), ['daily:one']);
+  assert.equal((await (await call('search?url=' + repo + '/issues/1')).json()).total, 0);
+  assert.equal((await (await call('search?url=https://huggingface.co/papers/2605.01234')).json()).items[0].id, 'library:three');
+  assert.doesNotMatch(JSON.stringify(recorded), /private-note|github.com|research|huggingface/);
+});
+
+test('timeline keeps phrases together, sorts editions and shares ascending, and pins paging', async () => {
+  const { call } = sourceFixture();
+  const first = await (await call('timeline?url=' + repo + '&limit=1&view=compact')).json();
+  assert.equal(first.total, 3);
+  assert.equal(first.items[0].id, 'library:four');
+  assert.equal(first.items[0].matched_shared.length, 2);
+  const next = new URL(first.next_url);
+  assert.equal(next.searchParams.get('revision'), revision);
+  assert.equal(next.searchParams.get('url'), repo);
+  const second = await (await call(first.next_url.slice(base.length))).json();
+  assert.equal(second.items[0].id, 'weekly:two');
+  assert.equal(second.items[0].from, '2026-10-05');
+  assert.equal((await (await call('timeline?url=' + repo + '&from=2026-10-08&group=group-2')).json()).total, 0);
+  const phrase = await (await call('timeline?q=Ｒesearch-Question&url=' + repo)).json();
+  assert.equal(phrase.query.match, 'phrase');
+  assert.deepEqual(phrase.items.map(item => item.id), ['daily:one']);
+  assert.equal((await (await call('timeline?q=search')).json()).total, 0);
+  assert.equal((await (await call('timeline?q=research&to=2026-10-08')).json()).items[0].id, 'weekly:two');
+});
+
+test('related follows exact sources and explicit links in both directions with evidence and no seed or missing IDs', async () => {
+  const { call } = sourceFixture();
+  const result = await (await call('related?id=daily:one')).json();
+  assert.deepEqual(result.items.map(item => [item.id, item.reasons]), [
+    ['weekly:two', ['shared_source']], ['library:four', ['shared_source']], ['library:three', ['linked_discussion']],
+  ]);
+  assert.deepEqual(result.items[0].matched_urls, [repo + '/blob/main/README.md']);
+  const reverse = await (await call('related?id=library:four&kind=library')).json();
+  assert.deepEqual(reverse.items.map(item => [item.id, item.reasons]), [['library:three', ['similar_resource']]]);
+  assert.equal((await call('related?id=missing')).status, 404);
+  assert.equal((await call('related?id=daily:one&revision=' + 'c'.repeat(64))).status, 409);
+});
+
+test('malformed source, timeline and related queries fail before loading any catalog', async () => {
+  let loads = 0;
+  const { call } = fixture(async () => { loads++; return Response.json(catalog); });
+  for (const path of ['timeline', 'timeline?q=%00', 'related', 'related?id=daily:one&q=x', 'search?url=file:///etc',
+    'search?url=https://a:b@site.test', 'timeline?url=relative', 'search?url=' + repo + '&url=' + repo]) {
+    assert.equal((await call(path)).status, 400, path);
+  }
+  assert.equal(loads, 0);
+});

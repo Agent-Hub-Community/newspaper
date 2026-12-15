@@ -116,8 +116,10 @@ test('the only setup prompt points to discovery, which links the skill and its c
   const { agentStart } = await import('../lib/agent-start.mjs');
   assert.equal(document.querySelectorAll('main button').length, 1);
   assert.equal(document.querySelectorAll('main form,main input,main select,main a').length, 0);
-  assert.deepEqual(prompt.match(/https?:\/\/[^\s]+/g), [`${site}agents/start.json`]);
-  assert.equal(agentStart().skill, `${site}agents/SKILL.md`);
+  assert.deepEqual(prompt.match(/https?:\/\/[^\s]+/g), [`${site}skill.md`]);
+  assert.equal(agentStart().skill, `${site}skill.md`);
+  assert.ok(siteSkill().includes(`${site}agents/start.json`));
+  assert.equal(agentStart().legacy_skill, `${site}agents/SKILL.md`);
   const guide = siteSkill();
   assert.ok(guide.includes('~/.claude/skills/agenthub/SKILL.md') && guide.includes('~/.agents/skills/agenthub/SKILL.md'));
   // The reader hands the agent a request; no shell command to paste into a terminal.

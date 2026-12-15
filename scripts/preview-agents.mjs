@@ -48,7 +48,8 @@ export async function previewAgents(directory, port) {
       if (!req.url.startsWith('/') || req.url.startsWith('//')) return fail(400);
       const url = new URL('http://' + authority + req.url);
       const route = decodeURIComponent(url.pathname);
-      if (route.includes('\\') || route.includes('\0') || route.split('/').some(s => s.startsWith('.'))) return fail(404);
+      if (route.includes('\\') || route.includes('\0') || (route.split('/').some(s => s.startsWith('.')) &&
+          !['/.well-known/skills/index.json', '/.well-known/skills/agenthub/SKILL.md'].includes(route))) return fail(404);
       if (route === '/agents/start.json' || route === '/read/agents/start.json') {
         res.writeHead(200, { 'Content-Type':'application/json' });
         return res.end(req.method === 'HEAD' ? undefined : JSON.stringify(agentStart({site:url.origin+'/', api:url.origin})));
@@ -72,6 +73,12 @@ export async function previewAgents(directory, port) {
       }
       const name = route.replace(/^\/read\//, '/');
       const file = await localFile(name.endsWith('/') ? name + 'index.html' : name);
+      if (['/skill.md', '/agents/SKILL.md', '/.well-known/skills/agenthub/SKILL.md'].includes(name)) {
+        const skill = (await readFile(file, 'utf8')).replaceAll(contentBase, url.origin + '/')
+          .replaceAll(new URL(contentAPIBase).origin, url.origin);
+        res.writeHead(200, { 'Content-Type':'text/markdown; charset=utf-8' });
+        return res.end(req.method === 'HEAD' ? undefined : skill);
+      }
       const info = await stat(file);
       if (info.isDirectory()) {
         url.pathname += '/';

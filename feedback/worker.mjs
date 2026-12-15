@@ -13,6 +13,10 @@ Machine-readable entry:     ${contentBase}agents/start.json
 Batch read by IDs:          ${contentAPIBase}items?ids=ID1,ID2
 Search topics and resources: ${contentAPIBase}search?q=%E7%A7%91%E7%A0%94%E7%BB%8F%E9%AA%8C&limit=5
 Latest daily edition:        ${contentAPIBase}edition?view=linked
+Trace a phrase:              ${contentAPIBase}timeline?q=Self-Context
+Lookup a public source:      ${contentAPIBase}search?url=ENCODED_URL
+Related evidence:            ${contentAPIBase}related?id=ID
+Changes by month:            ${contentBase}agents/updates.json
 Published editions:          ${contentAPIBase}editions
 Filter the library:          ${librarySearchUrl}?type=benchmark&limit=5&view=compact&facets=1
 Both search endpoints support view=compact and facets=1. Follow next_url for more results,

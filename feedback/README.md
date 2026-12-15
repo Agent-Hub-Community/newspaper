@@ -277,7 +277,7 @@ Verification:
 
 ## API Search Records
 
-The two search endpoints (`/content/search` and `/library/search`) write one row per first-page search to the D1
+For requests without a source URL, the two search endpoints (`/content/search` and `/library/search`) write one row per first-page search to the D1
 table `api_searches`, so the editors can see what readers' agents look for and which words the site lacks.
 
 - A row holds the endpoint, the query, the filters, the result count, the words the site never uses (unknown, dropped
@@ -446,11 +446,21 @@ Start an edition-reading task with `/content/edition`, then follow the selected 
 
 ### Search
 
+### Source lookup, timelines and updates
+
+Start at the public site's `skill.md` and follow `agents/start.json`. The same reader is available at `agents/SKILL.md` and via `.well-known/skills/index.json`. From newspaper, run `node scripts/sync-reader-skill.mjs` to check the sibling skills checkout against the public template. Review changes before using `--write`.
+
+- Pass a public URL through URLSearchParams as `url` to `/content/search`. The Worker matches the catalog's normalized links without fetching the address. Omit credentials and private parameters. Adding `q` narrows the results.
+- Use `/content/timeline?q=Self-Context` for chronological phrase matches or pass `url`. Dates indicate publication or sharing, not first discovery. Search aliases separately.
+- Use `/content/related?id=CONTENT_ID` to inspect `reasons` and `matched_urls`. A similar library item alone cannot establish a shared source.
+- Compare `agents/updates.json` revisions, then retrieve only shards with changed digests using site-relative paths. Verify each returned key and digest against the index. Compare all affected IDs together before treating a missing ID as a removal, since entries may move between months. Keep the old checkpoint if any read fails. The snapshot describes current membership, not an event log.
+
 `/content/search` accepts:
 
 | Parameter | Meaning |
 |---|---|
 | `q` | Search text, at most 120 characters |
+| `url` | Public HTTP(S) source, at most 2048 characters |
 | `kind` | `daily`, `weekly`, `library` or `opportunity` |
 | `group` | `group-N` or `external` |
 | `from`, `to` | Inclusive `YYYY-MM-DD` range; weekly periods match when they overlap it |

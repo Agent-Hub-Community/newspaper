@@ -38,7 +38,22 @@ try {
   // Follow the single URL the user actually copied. No HTML or preset API host needed.
   const links = prompt.match(/https?:\/\/[^\s]+/g);
   assert.equal(links.length,1);
-  const start = await get(links[0]);
+  assert.equal(links[0], base+'/skill.md');
+  const skill = await (await fetch(links[0])).text();
+  assert.match(skill, /^---\nname: agenthub\n/);
+  const index = await get(base+'/.well-known/skills/index.json');
+  assert.equal(index.skills[0].name,'agenthub');
+  for (const alias of ['/agents/SKILL.md','/.well-known/skills/agenthub/SKILL.md']) {
+    assert.equal(await (await fetch(base+alias)).text(),skill);
+  }
+  assert.equal((await fetch(base+'/.well-known/other')).status,404);
+  const start = await get(skill.match(/https?:\/\/[^\s]+\/agents\/start\.json/)[0]);
+  assert.equal(start.skill, links[0]);
+  const updates = await get(start.operations.updates.url);
+  const shard = updates.shards[0];
+  assert.equal((await get(new URL(shard.path,start.fallback.base))).digest,shard.digest);
+  const timeline = await get(start.operations.timeline.example);
+  assert.ok(timeline.items.length);
   const {edition,search,read,library} = start.operations;
   const current = await get(edition.example);
   const first = current.groups.flatMap(g=>g.topics)[0];
@@ -52,6 +67,12 @@ try {
   assert.ok(batch.items.every(i=>i.text && (i.web_url || i.url) && !('discussion' in i)));
   const resources = await get(library.url+'?'+new URLSearchParams({...library.defaults,q:'computer use'}));
   assert.ok(resources.items[0].content_id);
+  const resource = resources.items[0];
+  const source = (await get(resource.detail_url)).item.links[0].url;
+  const reverse = await get(search.url+'?'+new URLSearchParams({url:source,kind:'library'}));
+  assert.ok(reverse.items.some(i=>i.id===resource.content_id));
+  const related = await get(start.operations.related.url+'?'+new URLSearchParams({id:resource.content_id}));
+  assert.ok(related.items.every(i=>i.reasons.length && i.id!==resource.content_id));
   const manifest = await get(start.fallback.manifest);
   const outline = await get(new URL(manifest.latest.daily.path,start.fallback.base));
   assert.equal((await get(new URL(outline.items[0].json,start.fallback.base))).id,outline.items[0].id);

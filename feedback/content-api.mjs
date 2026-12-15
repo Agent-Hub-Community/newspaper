@@ -5,10 +5,12 @@ import { contentBase, readingBase } from '../lib/agent-reading.mjs';
 import { readerHeaders, readLimit, recordRead } from './agent-reads.mjs';
 import { relevance, searchReading, zeroResultHint, searchFacets, searchExcerpt } from './search-explain.mjs';
 import { recordSearch } from './api-searches.mjs';
+import { createPhraseIndex, createSourceIndex, sourceKey } from './source-index.mjs';
 import { createVectorStore, embedQuery, fuse, semanticRanking } from './semantic-search.mjs';
 
 const base = new URL('/content/', readingBase).href;
-const links = { search: base + 'search', editions: base + 'editions', edition: base + 'edition',
+const links = { search: base + 'search', timeline: base + 'timeline', related: base + 'related',
+  editions: base + 'editions', edition: base + 'edition',
   library: new URL('/library/search', base).href };
 const kinds = ['daily', 'weekly', 'library', 'opportunity'];
 // Any group-N passes syntax; the published catalog decides which groups exist, so a new group needs no worker change.
@@ -81,13 +83,14 @@ export function createContentAPI(fetchContent = fetch, now = Date.now) {
 
   return async function contentAPI(request, env, ctx) {
     const url = new URL(request.url), route = url.pathname.slice('/content/'.length);
-    if (!['search', 'item', 'items', 'editions', 'edition'].includes(route)) return json({ error: 'Unknown endpoint', code: 'not_found', links }, 404);
+    if (!['search', 'timeline', 'related', 'item', 'items', 'editions', 'edition'].includes(route)) return json({ error: 'Unknown endpoint', code: 'not_found', links }, 404);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204,
       headers: { ...readerHeaders, 'Access-Control-Allow-Methods': 'GET, OPTIONS' } });
     if (request.method !== 'GET') return json({ error: 'Use GET', code: 'method_not_allowed', links }, 405);
     const p = url.searchParams;
     const allowed = new Set(['analytics_test', 'revision', ...(route === 'edition' ? ['kind', 'date', 'group', 'view'] : route === 'items' ? ['ids'] : route === 'item' ? ['id']
-      : ['kind', 'limit', 'offset', ...(route === 'search' ? ['q', 'group', 'from', 'to', 'view', 'facets'] : [])])]);
+      : ['kind', 'limit', 'offset', ...(route === 'editions' ? [] : ['group', 'from', 'to', 'view', 'facets',
+        ...(route === 'related' ? ['id'] : ['q', 'url'])])])]);
     const extra = [...p.keys()].find(key => !allowed.has(key) || p.getAll(key).length !== 1);
     if (extra !== undefined) {
       const libraryOnly = ['type', 'topic', 'keyword'].includes(extra) && route === 'search';
@@ -104,10 +107,14 @@ export function createContentAPI(fetchContent = fetch, now = Date.now) {
     const from = get('from'), to = get('to'), revision = get('revision');
     const limitText = get('limit') || '5', offsetText = get('offset') || '0', id = get('id');
     const ids = get('ids').split(',');
+    const resourceUrl = get('url'), key = resourceUrl && sourceKey(resourceUrl);
     // Name the first invalid parameter, so an agent can fix that one value instead of rereading every rule.
     const invalid = [
       ['view', view && view !== supportedView, supportedView],
       ['facets', facets && facets !== '1', '1'],
+      ['url', resourceUrl && !key, 'a complete HTTP(S) source URL without credentials, up to 2048 characters'],
+      ['q', route === 'timeline' && !q && !key, 'a search query or a source URL in url'],
+      ['q', q.includes('\0'), 'text without null characters'],
       ['q', [...q].length > 120, 'at most 120 characters'],
       ['kind', kind && !(['editions', 'edition'].includes(route) ? kinds.slice(0, 2) : kinds).includes(kind),
         ['editions', 'edition'].includes(route) ? 'daily or weekly' : 'daily, weekly, library or opportunity'],
@@ -120,7 +127,7 @@ export function createContentAPI(fetchContent = fetch, now = Date.now) {
       ['revision', revision && !/^[a-f0-9]{64}$/.test(revision), '64 lowercase hex characters from an earlier response'],
       ['ids', route === 'items' && (ids.length > maxBatchItems || new Set(ids).size !== ids.length ||
         ids.some(key => !key || key.trim() !== key || key.length > 200)), '1 to ' + maxBatchItems + ' distinct comma-separated content IDs'],
-      ['id', route === 'item' && (!id || id.length > 200), 'required; an id from a search result (library ids start with library:, opportunities with opportunity:)'],
+      ['id', (route === 'item' || route === 'related') && (!id || id.length > 200), 'required; an id from a search result (library ids start with library:, opportunities with opportunity:)'],
       ['date', route === 'edition' && date !== 'latest' && !day(date), 'latest or a real date as YYYY-MM-DD'],
       ['analytics_test', p.has('analytics_test') && p.get('analytics_test') !== '1', '1'],
     ].find(([, bad]) => bad);
@@ -144,6 +151,9 @@ export function createContentAPI(fetchContent = fetch, now = Date.now) {
         response = json({ ...meta, error: route === 'edition' ? 'Content changed; reload the edition outline'
           : route === 'item' ? 'Content changed; read the current entry at restart_url'
             : 'Content changed; restart pagination at offset 0', code: 'revision_conflict', restart_url: restart.href }, 409);
+      } else if (route === 'related' && !byId.has(id)) {
+        response = json({ ...meta, error: 'Unknown content ID', code: 'not_found',
+          hint: 'Use a full id from a search result', recovery_url: links.search }, 404);
       } else if (route === 'items' || route === 'item') {
         const current = found => found?.kind === 'opportunity' ? { ...found, open: found.closes >= meta.today } : found;
         if (route === 'items') {
@@ -203,24 +213,30 @@ export function createContentAPI(fetchContent = fetch, now = Date.now) {
         }
       } else {
         const limit = Number(limitText), offset = Number(offsetText);
-        if (route === 'search' && q && !loaded.searcher) {
-          // Stored on the cache entry itself (a stale view reads through to it), so it is built once per catalog.
-          (Object.getPrototypeOf(loaded) === cached ? cached : loaded).searcher = globalThis.AgentHubQuery.createSearcher(data.entries, data.vocabulary);
-        }
+        // A stale view reads through to the same indexes. Each is built only on first use.
+        const indexes = Object.getPrototypeOf(loaded) === cached ? cached : loaded;
+        const timeline = route === 'timeline';
+        if (q && timeline) indexes.phrases ??= createPhraseIndex(data.entries);
+        if (q && !timeline) indexes.searcher ??= globalThis.AgentHubQuery.createSearcher(data.entries, data.vocabulary);
+        if (key || route === 'related') indexes.sources ??= createSourceIndex(data.entries, byId);
+        const linked = key ? indexes.sources.lookup(key) : null;
+        const related = route === 'related' ? indexes.sources.related(id) : null;
+        const phrase = timeline && q ? indexes.phrases(q) : null;
         // A library resource may be shared in several groups on different dates.
         // Group and time constraints must match the same share, not unrelated rows.
         const shares = item => (item.shared || []).filter(share => (!group || share.group === group)
           && (!from || share.date >= from) && (!to || share.date <= to));
-        const fits = item => (!kind || item.kind === kind) && (item.kind === 'library' || item.kind === 'opportunity'
+        const fits = item => (!linked || linked.has(item.id)) && (!related || related.has(item.id))
+          && (!kind || item.kind === kind) && (item.kind === 'library' || item.kind === 'opportunity'
           ? !(group || from || to) || shares(item).length > 0
           : (!group || item.group === group) && (!from || item.date >= from) && (!to || (item.from || item.date) <= to));
         // Filters apply inside the search, so relevance is judged among the items the reader asked for.
-        const keep = kind || group || from || to ? i => fits(data.entries[i]) : undefined;
-        const read = route === 'search' && q ? loaded.searcher.explain(q, keep) : null;
+        const keep = kind || group || from || to || linked ? i => fits(data.entries[i]) : undefined;
+        const read = q && !timeline ? loaded.searcher.explain(q, keep) : null;
         let matches = read?.matches || null, semantic;
         // With Workers AI bound, a query is also ranked by embedding similarity and fused with BM25. A name with a
         // version the site never wrote has no answer, so it is not sent. Failure falls back to BM25 and says so.
-        if (read && env.AI) {
+        if (read && !linked && env.AI) {
           semantic = 'unavailable';
           if (!read.missing_versions.length) {
             // The model gets the query as typed; NFKC would turn full-width punctuation into ASCII it never saw.
@@ -234,14 +250,17 @@ export function createContentAPI(fetchContent = fetch, now = Date.now) {
         const top = matches ? Math.max(0, ...[...matches.values()].map(match => match.score)) : 0;
         const source = route === 'editions' ? data.editions : data.entries;
         const found = source.map((item, i) => {
-          if ((item.kind === 'library' || item.kind === 'opportunity') && (group || from || to)) {
+          const score = related?.get(item.id)?.score || matches?.get(i)?.score || 0;
+          if ((item.kind === 'library' || item.kind === 'opportunity') && (timeline || group || from || to)) {
             const shared = shares(item);
             return { item: { ...item, matched_shared: shared,
-              date: shared.map(share => share.date).sort().at(-1) || item.date }, i, score: matches?.get(i)?.score || 0 };
+              date: shared.map(share => share.date).sort().at(-1) || item.date }, i, score };
           }
-          return { item, i, score: matches?.get(i)?.score || 0 };
-        }).filter(({ item, i }) => (!matches || matches.has(i)) && fits(item))
-          .sort((a, b) => b.score - a.score || b.item.date.localeCompare(a.item.date) || a.i - b.i);
+          return { item, i, score };
+        }).filter(({ item, i }) => (!matches || matches.has(i)) && (!phrase || phrase(i)) && fits(item))
+          .sort((a, b) => timeline
+            ? a.item.date.localeCompare(b.item.date) || b.score - a.score || a.i - b.i
+            : b.score - a.score || b.item.date.localeCompare(a.item.date) || a.i - b.i);
         const selected = found.slice(offset, offset + limit);
         const items = route === 'editions' ? selected.map(({ item }) => compactEdition(item, data.revision)) : selected.map(({ item, score, i }) => ({ id: item.id, kind: item.kind,
           date: item.date, ...(item.from ? { from: item.from } : {}), ...(item.group ? { group: item.group } : {}),
@@ -251,6 +270,8 @@ export function createContentAPI(fetchContent = fetch, now = Date.now) {
           ...(semantic === 'used' ? { matched_by: matches.get(i).lexical ? matches.get(i).similarity ? 'both' : 'words' : 'meaning' } : {}),
           excerpt: searchExcerpt(item.text, q, view === 'compact' ? 140 : 400),
           ...(view === 'compact' ? {} : { keywords: item.keywords }),
+          ...(linked ? { matched_urls: linked.get(item.id) } : {}),
+          ...(related ? { reasons: related.get(item.id).reasons, matched_urls: related.get(item.id).matched_urls } : {}),
           ...(item.matched_shared ? { matched_shared: item.matched_shared } : {}),
           url: item.url, web_url: item.web_url, read_url: item.read_url, revision: item.revision,
           detail_url: detailUrl(item.id, data.revision) }));
@@ -260,7 +281,9 @@ export function createContentAPI(fetchContent = fetch, now = Date.now) {
         if (nextOffset !== null) next.searchParams.set('offset', String(nextOffset));
         response = json({ ...meta, ...(route === 'editions' ? { latest: {
           daily: compactEdition(data.latest.daily, data.revision), weekly: compactEdition(data.latest.weekly, data.revision) } }
-          : { query: { q, kind, group, from, to, ...(read ? searchReading(read, q) : {}), ...(semantic ? { semantic } : {}) },
+          : { query: { q, kind, group, from, to, ...(related ? { id } : {}),
+              ...(linked ? { url: resourceUrl } : {}), ...(timeline ? { order: 'date_asc', ...(phrase ? { match: 'phrase' } : {}) } : {}),
+              ...(read ? searchReading(read, q) : {}), ...(semantic ? { semantic } : {}) },
             coverage: { indexed: ['story_summaries', 'ai_commentary', 'library_entries', 'opportunities', 'edition_trends'],
               not_indexed: ['raw_chat'], edition_reader: links.editions, ...loaded.spans,
               // A kind with no entries yet has no period, so it neither covers nor excludes the dates.
@@ -271,8 +294,9 @@ export function createContentAPI(fetchContent = fetch, now = Date.now) {
           group: item => item.group ? [item.group] : (item.matched_shared ?? item.shared ?? []).map(share => share.group),
         }) } : {}),
         total: found.length, limit, offset, next_offset: nextOffset, next_url: nextOffset === null ? null : next.href,
+        ...(!found.length && phrase ? { hint: 'No matching phrase in published content. Try a shorter name or use search for related words.' } : {}),
         ...(read ? zeroResultHint({ ...read, matches }, q, url, rest => loaded.searcher.search(rest, keep).size > 0) : {}), items });
-        if (route === 'search') await recordSearch(request, env, ctx, { endpoint: 'content/search', q,
+        if (route === 'search' && !linked) await recordSearch(request, env, ctx, { endpoint: 'content/search', q,
           filters: { kind, group, from, to }, total: found.length, read });
       }
     } catch {

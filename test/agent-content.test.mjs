@@ -162,3 +162,29 @@ test('the small directory resolves one edition and one cited item without exposi
   }
   assert.ok(result.entries.find(e=>e.kind==='library').web_url.endsWith('?item=research-guide'));
 });
+
+test('incremental reading detects corrections, backfills and removals without churn from ordering', async t => {
+  const { writeAgentDirectory, contentRevision } = await import('../lib/agent-content.mjs');
+  const out = await mkdtemp(path.join(tmpdir(), 'agent-updates-'));
+  t.after(() => rm(out, { recursive:true, force:true }));
+  const result = catalog(source());
+  async function snapshot(entries) {
+    await writeAgentDirectory(out, { ...result, entries });
+    const index = JSON.parse(await readFile(path.join(out, 'agents/updates.json')));
+    assert.equal(index.revision, contentRevision(index.shards));
+    for (const shard of index.shards) {
+      const { items } = JSON.parse(await readFile(path.join(out, shard.path)));
+      assert.equal(contentRevision(items), shard.digest);
+      assert.equal(items.length, shard.count);
+      assert.ok(items.every(item => !('discussion' in item || 'text' in item)));
+    }
+    return index;
+  }
+  const entries = result.entries, before = await snapshot(entries);
+  assert.deepEqual(await snapshot([...entries].reverse()), before);
+  const changed = await snapshot(entries.map((e,i) => i ? e : {...e,revision:'edited'}));
+  assert.equal(changed.shards.filter((s,i) => s.digest !== before.shards[i].digest).length, 1);
+  const added = await snapshot([...entries,{...entries[0],id:'earlier',date:'2020-01-02'}]);
+  assert.equal(added.shards.length,before.shards.length+1);
+  assert.deepEqual(await snapshot(entries),before);
+});

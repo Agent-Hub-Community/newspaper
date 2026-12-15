@@ -74,7 +74,7 @@ assert.equal('sourceCounts' in data, false);
 assert.doesNotMatch(await readFile(path.join(root, 'index.html'), 'utf8'), /data-mode="(?:day|week|topic)"|id="calendar-dialog"/);
 const paths = await readdir(root, { recursive: true });
 // Agent copies are the only published files this source-leak guard would otherwise catch.
-const agentCopy = /^(?:index\.md|agents\/SKILL\.md|agents\/topics\/[a-z0-9:-]{1,200}\.(?:md|json)|library\/resources\.(?:json|md|schema\.json)|library\/opportunities\.(?:json|md)|glossary\/glossary\.(?:json|md)|daily\/\d{4}-\d{2}-\d{2}\/(?:(?:group-\d+|external)\/)?index\.md|weekly\/\d{4}-\d{2}-\d{2}\/\d{4}-\d{2}-\d{2}\/index\.md)$/;
+const agentCopy = /^(?:skill\.md|\.well-known\/skills\/agenthub\/SKILL\.md|index\.md|agents\/SKILL\.md|agents\/topics\/[a-z0-9:-]{1,200}\.(?:md|json)|library\/resources\.(?:json|md|schema\.json)|library\/opportunities\.(?:json|md)|glossary\/glossary\.(?:json|md)|daily\/\d{4}-\d{2}-\d{2}\/(?:(?:group-\d+|external)\/)?index\.md|weekly\/\d{4}-\d{2}-\d{2}\/\d{4}-\d{2}-\d{2}\/index\.md)$/;
 assert.ok(paths.every(p => {
   const rel = p.split(path.sep).join('/');
   return rel.startsWith('attachments/') || agentCopy.test(rel) || !/messages|audit|\.md$|sources/.test(p);
@@ -212,6 +212,12 @@ assert.equal(feed.version, 'https://jsonfeed.org/version/1.1');
 assert.ok(feed.items.length > 0 && feed.items.every(item => item.id && item.url && item.date_published));
 assert.match(await readFile(path.join(root, 'feed.xml'), 'utf8'), /^<\?xml[^]*<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom"/);
 assert.match(await readFile(path.join(root, 'index.html'), 'utf8'), /type="application\/feed\+json" href="\.\/feed\.json"/);
+const discovery = JSON.parse(await readFile(path.join(root, '.well-known/skills/index.json')));
+assert.equal(discovery.skills[0].name, 'agenthub');
+assert.deepEqual(discovery.skills[0].files, ['SKILL.md']);
+for (const alias of ['agents/SKILL.md', '.well-known/skills/agenthub/SKILL.md']) {
+  assert.deepEqual(await readFile(path.join(root, alias)), await readFile(path.join(root, 'skill.md')));
+}
 assert.match(await readFile(path.join(root, 'agents/SKILL.md'), 'utf8'), /^---\nname: agenthub\n/);
 // Discussion fields must not affect machine-readable copies. A reviewed summary may quote
 // the same phrase as a message, so substring matching cannot establish a leak.
