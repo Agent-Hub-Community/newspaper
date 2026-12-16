@@ -14,6 +14,7 @@ try {
     };
     await p.goto(base+'archive/');
     for(const week of [false,true]){
+      await p.waitForLoadState('domcontentloaded');
       const search=p.locator('.history-heading input');
       await search.fill('Self-Context');
       await check('matches');
@@ -67,6 +68,8 @@ try {
       for(const kind of ['daily','weekly']){
         const prior=p.url();
         await p.locator('.entry:visible .entry-discussion[href*="/'+kind+'/"]').first().click();
+        // Deferred reader scripts set the return link from navigation history.
+        await p.waitForLoadState('domcontentloaded');
         const back=p.locator(kind==='daily'?'.news-back':'.nw-crumb a');
         assert.match(await back.textContent(),/资料库/);
         await back.click();

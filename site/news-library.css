@@ -10,19 +10,7 @@ body[data-page=library] [hidden],.lens[data-lens=saved] {display:none!important}
 .heading-action {min-height:36px;font-size:14px;border-radius:8px}
 .rank-link:hover {color:var(--accent)}
 .library-layout {display:grid;grid-template-columns:clamp(244px,20vw,280px) minmax(0,1fr);gap:clamp(26px,4vw,60px);align-items:start}
-.library-facets {position:sticky;top:18px;max-height:calc(100dvh - 36px);overflow:auto;scrollbar-width:thin;padding-right:12px}
-/* Keep the drag target stable while the visible thumb stays narrow. */
-@media (min-width:901px) and (hover:hover) and (forced-colors:none) {
-  .library-facets {--facet-thumb:transparent;scrollbar-color:var(--facet-thumb) transparent}
-  .library-facets:is(:hover,:focus-within) {--facet-thumb:color-mix(in srgb,var(--muted) 52%,transparent)}
-  @supports selector(::-webkit-scrollbar) {
-    .library-facets {scrollbar-width:auto;scrollbar-color:auto}
-    .library-facets::-webkit-scrollbar {width:12px;background:transparent}
-    .library-facets::-webkit-scrollbar-track {background:transparent}
-    .library-facets::-webkit-scrollbar-thumb {background:var(--facet-thumb);border:4px solid transparent;background-clip:padding-box;border-radius:12px}
-    .library-facets::-webkit-scrollbar-thumb:hover {background-color:var(--muted);border-width:3px}
-  }
-}
+.library-facets {position:sticky;top:18px;max-height:calc(100dvh - 36px);overflow:auto;padding-right:12px}
 .library-facets>summary {display:none}
 .library-facets .filter-row {flex-direction:column;gap:8px;margin-bottom:20px}
 .library-facets .filter-label {font:600 15px/1.6 var(--sans);color:var(--ink);width:auto}

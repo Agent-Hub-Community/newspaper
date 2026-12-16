@@ -53,12 +53,6 @@ html.discussion-reader-open { overflow: hidden; }
 .discussion-dialog-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px 28px max(32px, env(safe-area-inset-bottom)); }
 .discussion-dialog-body:focus { outline: none; }
 
-/* Both columns scroll; default bars drew two heavy stripes through the spread. */
-#discussion-dialog :is(.discussion-lead, .discussion-dialog-body) { scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
-#discussion-dialog :is(.discussion-lead, .discussion-dialog-body)::-webkit-scrollbar { width: 8px; }
-#discussion-dialog :is(.discussion-lead, .discussion-dialog-body)::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 8px; background: var(--rule); background-clip: padding-box; }
-#discussion-dialog :is(.discussion-lead, .discussion-dialog-body)::-webkit-scrollbar-track { background: transparent; }
-
 /* Editorial summary: TL;DR, key points with jumpable citations, full text, Bot comment and links. */
 .discussion-lead-tldr {
   margin: 0 0 18px; padding: 12px 14px; border-radius: 8px;

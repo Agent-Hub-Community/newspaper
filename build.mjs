@@ -328,6 +328,7 @@ const builtAssets = new Map();
 for (const file of ['index.html', '404.html', 'app.js', 'routes.js', 'appearance.js', 'front.js', 'front.css', 'group-reader.css', 'digest.js', 'ranking.js', 'share-image.js', 'style.css', 'daily.css', 'color-scheme.css', 'community.css', 'skins.js', 'weekly.css', 'weekly-reader.js', 'discussion-panel.js', 'discussion-panel.css', 'library.css', 'library.js', 'copy.js', 'bm25.js', 'query.js', 'search.js']) {
   let content = await exists(path.join(siteDir, file));
   if (!content) continue;
+  if (file === 'color-scheme.css') content += '\n' + await readFile(path.join(siteDir, 'scrollbars.css'), 'utf8');
   if (file === 'index.html') content = withAnalytics(content, 'analytics.js');
   else if (file === 'appearance.js') content = minifyJs(`window.__AH_SKIN_BOOT__=${skinBootPayload};\n${content}`);
   else if (file === 'community.css') content = minifyCss(content.replace("@import url('brand/fonts.css');", brandFontsCss));
@@ -427,11 +428,7 @@ library.vocabulary = vocabulary;
 // Opportunities close on a Beijing date; the build date decides which are still open (a daily rebuild moves them).
 const opportunities = normalizeOpportunities(await readOpportunities(dataDir), { today: new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10), editions, weeklies: weeklyReports });
 const newsModule = newsSite ? await import('./lib/news.mjs') : null;
-if (newsModule) {
-  for (const file of newsModule.NEWS_ASSETS) {
-    await copyFile(path.join(siteDir, file), path.join(out, file));
-  }
-}
+if (newsModule) await newsModule.copyNewsAssets(out);
 await writeLibraryPages(out, { library, dataDir,
   newsShell: newsModule, newsBase, weeklies: data.weeklies, publicBuild, feedbackEndpoint, vocabulary, opportunities });
 await writeAgentFiles(out, { data, library, glossary, publicBuild, feedbackEndpoint, newsShell: newsModule, newsBase });

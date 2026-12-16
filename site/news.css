@@ -136,7 +136,7 @@ summary {cursor:pointer}
 .article-next>* {flex:1}
 .article-next a:last-child {text-align:right}
 .article-next small,.read-aside small {font-size:13px;color:var(--accent);display:block;margin-bottom:5px}
-.read-aside {align-self:start;position:sticky;top:20px;max-height:calc(100dvh - 40px);overflow:auto;scrollbar-width:thin}
+.read-aside {align-self:start;position:sticky;top:20px;max-height:calc(100dvh - 40px);overflow:auto}
 .read-aside h2 {font-size:18px;border-bottom:2px solid var(--ink);padding:0 0 12px}
 .read-aside a {display:block;padding:14px 0;font:500 15px/1.65 var(--sans);border-bottom:1px solid var(--rule)}
 @media(max-width:900px){
@@ -203,7 +203,7 @@ summary {cursor:pointer}
 
 .has-toc {grid-template-columns:minmax(230px,1fr) minmax(0,var(--measure));gap:36px 4%}
 .has-toc .read-aside {grid-column:2;position:static;max-height:none;overflow:visible}
-.in-this {position:sticky;top:76px;align-self:start;max-height:calc(100dvh - 96px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.in-this {position:sticky;top:76px;align-self:start;max-height:calc(100dvh - 96px);overflow:auto;overscroll-behavior:contain}
 .in-this h2 {font-size:17px;padding:0 0 14px;border-bottom:1px solid var(--rule);margin-bottom:8px}
 .in-this a {display:flex;align-items:baseline;gap:12px;padding:10px 12px;border-left:2px solid transparent;font:500 14px/1.6 var(--sans);border-radius:0 6px 6px 0}
 .in-this a span {flex:none;white-space:nowrap}

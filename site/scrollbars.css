@@ -1,0 +1,28 @@
+/* Keep a quiet reading position on the page. Nested panes reveal their thumb on interaction. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  :root {
+    --scroll-ink: var(--muted, var(--color-muted, #8993a1));
+    --scroll-rest: color-mix(in srgb, var(--scroll-ink) 38%, transparent);
+    --scroll-active: color-mix(in srgb, var(--scroll-ink) 55%, transparent);
+  }
+  :where(*) { --scroll-thumb: transparent; }
+  html { --scroll-thumb: var(--scroll-rest); }
+  :where(body, body *):is(:hover, :focus-within) { --scroll-thumb: var(--scroll-active); }
+  @supports selector(::-webkit-scrollbar) {
+    ::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      border: 4px solid transparent;
+      border-radius: 12px;
+      background: var(--scroll-thumb);
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active {
+      border-width: 3px;
+      background-color: var(--scroll-ink);
+    }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    :where(*) { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+  }
+}
