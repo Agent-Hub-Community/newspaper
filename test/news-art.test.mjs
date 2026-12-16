@@ -75,6 +75,13 @@ test('expanded event scenes honor explicit scene keys, literal numbers, and stri
   assert.match(draw('AI 速成 JEPA 论文遭拒，脚本揪出 88 个公式点'),/>88 pts</);
   assert.match(draw('humanize-ml-paper 开源：检出降至 29%'),/>29%</);
   assert.match(draw('连续潜空间对决离散 Token：去噪锚点与无损记忆之争'),/data-illustration="latent-vs-token"/);
+  assert.match(draw('Skydive 实测刷屏七群：接管微信被踢、当晚跑通真机'),/data-illustration="skydive-stream"/);
+  assert.match(draw('深夜连环实测破文字马赛克，6.3 还原而 Opus 想作弊'),/data-illustration="mosaic-decode"/);
+  assert.match(draw('SENS 千题九轮自进化涨至 68%'),/>68%</);
+  assert.match(draw('WB-RSI 开源，宇树 G1 冻结权重跑出 85%'),/>85%</);
+  assert.doesNotMatch(draw('普通测试成功率 85%'),/data-illustration="humanoid-wb"/);
+  assert.match(draw('PixVerse V7开放45秒直出，登顶AA文生视频榜'),/>45s</);
+  assert.match(draw('海光发深算四号DCU-4G，曙光推单柜192卡超节点'),/>192卡</);
   assert.match(storyArt({title:'任意标题',illustration:'jepa-reverse'}),/data-illustration="jepa-reverse"/);
   // Explicit parameterized scene key without matching number falls back cleanly without undefined.
   const noParam=storyArt({title:'普通文章标题',illustration:'draft-price'});
