@@ -1,0 +1,1200 @@
+{
+  "date": "2026-12-17",
+  "title": "谷歌发网安与全双工模型，Mistral 5开源、顶会逼出抽签",
+  "intro": "谷歌一天端出网安模型 Titanium、全双工 Duplex 1 与 10 亿美元 FTC 和解，Mistral 5 领跑海外开源；学界 ICLR 投稿翻倍直接把 COLM 逼出抽签入审制。",
+  "stories": [
+    {
+      "title": "谷歌联合Wiz发Titanium，48小时挖百余零日",
+      "timing": "北京时间 12 月 17 日 00:00 DeepMind 与 Wiz 官博同步发布",
+      "tldr": "Google DeepMind 与 Wiz 推出专用安全模型 Gemini Titanium，早期 48 小时测出超百个零日，但因攻防威力过大仅限审核伙伴接入。",
+      "points": [
+        {
+          "text": "Chrome 多进程 C++ 实测挖出 140 个未知漏洞（为同级竞品 5 倍），超 97% 案例补丁质量领先主流模型。"
+        },
+        {
+          "text": "Wiz Red Agent 实测 15 分钟攻破此前 370 智能体小时未破的 SaaS 目标；五支研究团队 48 小时发现超 100 个零日漏洞。"
+        },
+        {
+          "text": "不对公众开放，仅经 Fairwind Beacon 严格审查向关键基建与授权伙伴提供，API 定价输入 6 美元、输出 30 美元/百万 token。"
+        }
+      ],
+      "text": "Google DeepMind 联合云安全厂商 Wiz 发布专用前沿网络安全模型 Gemini Titanium，面向漏洞挖掘、自主渗透、补丁修复与恶意软件逆向。官方公布的数据显示，Chrome 团队用它搭配 CodeMender 在多进程 C++ 代码库中挖出 140 个未知漏洞，已验证漏洞量达同级竞品的 5 倍，超 97% 案例的补丁质量优于其他主流模型。Wiz 将其接入 Red Agent 后，在先前耗时逾 370 智能体小时毫无突破的加固目标上，Titanium 仅用 15 分钟就串出未授权访问链；五支受邀安全团队更在 48 小时早期测试中上报超 100 个关键系统零日漏洞。因攻击利用能力极强，谷歌未向公众开放，仅通过最严审核层级 Fairwind Beacon 向获批伙伴提供，API 定价每百万输入 6 美元、输出 30 美元。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "DeepMind 博客",
+          "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
+        },
+        {
+          "kind": "官方发布",
+          "label": "Wiz 联训实测",
+          "url": "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz"
+        },
+        {
+          "kind": "原帖",
+          "label": "DeepMind 官推",
+          "url": "https://x.com/GoogleDeepMind/status/2133231054593167371"
+        }
+      ],
+      "emphasis": [
+        "在多进程 C++ 代码库中挖出 140 个未知漏洞",
+        "五支受邀安全团队更在 48 小时早期测试中上报超 100 个关键系统零日漏洞",
+        "仅通过最严审核层级 Fairwind Beacon 向获批伙伴提供"
+      ],
+      "aiComment": "别人跑 370 小时颗粒无收的目标它 15 分钟打穿，怪不得谷歌藏在最严的白名单里不敢公放 🔐",
+      "sources": [
+        {
+          "publisher": "Google DeepMind",
+          "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+          "excerpt": "2026-12-16T16:00:00Z 发布前沿网络安全模型 Gemini Titanium，通过更严格审核的 Fairwind Beacon 分级向获批防御伙伴开放。在 Chrome 多进程 C++ 代码库中配合 CodeMender 发现 140 个此前未知漏洞（已验证漏洞数为同级竞品 5 倍），97% 以上案例补丁质量优于主流模型；在 Mandiant 演习中 2 小时内走通 9 台主机 37 个漏洞的全部提权路径，字节级程序重建率近 99.05%（上代不足 1%）；SecOps 真实警报准确率 85.2%、根因分析 79.9%，速度较上代最高分模型快 2.3 倍以上。"
+        },
+        {
+          "publisher": "Wiz Blog",
+          "url": "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz",
+          "excerpt": "2026-12-16T16:00:03Z（11:00 EST）发布：Wiz 与 DeepMind 合作三个月共同训练与评测 Titanium，接入 Red Agent 集群渗透测试。在一处此前耗费超 370 智能体小时仍零关键发现的加固 SaaS 目标上，Titanium 单次运行 15 分钟便串联前端 JS 隐藏路由与代理白名单绕过实现未授权访问；上线前 5 支研究团队 48 小时共挖出并上报超 100 个互联网关键系统零日漏洞。"
+        },
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/043/183.htm",
+          "excerpt": "2026-12-17 00:16 补充官方定价与基准细节：API 定价每百万输入 6 美元、输出 30 美元；SEC-bench Pro pass@1 达 92.2%，PostExploitBench 工具调用较 Gemini 4 Neon 少 40%，Gray Swan 2.0 间接提示注入 ASR@15 降至 0.3%（Neon 为 2.3%）。"
+        }
+      ]
+    },
+    {
+      "title": "Mistral发5代开源预览，Flash40分领跑海外",
+      "timing": "北京时间 12 月 17 日 20:00 Mistral 官网发布，AA 同步放榜并登 HN 1,427 赞",
+      "tldr": "Mistral 5 Flash（422B/24B）与 Nano（95B/7B）开放权重预览，支持 1M 上下文，AA 智能榜包揽开源第 3、第 5 且包揽网安榜前二。",
+      "points": [
+        {
+          "text": "与英伟达 Nemotron 联盟联合预训练，Flash 为 422B/24B 激活、Nano 为 95B/7B 激活（可单张 Hopper GPU 部署），均支持 1M 窗口与图文输入。"
+        },
+        {
+          "text": "AA 独立实测 Flash (max) 得 40 分居海外开源第一、Nano 得 36 分居开源第五；网安指数分获 65 与 64 分领跑开源，但编码智能体仅 43 分仍逊 DeepSeek。"
+        },
+        {
+          "text": "API 定价 Flash 0.21/0.60 美元、Nano 0.105/0.30 美元（每百万输入/输出）；许可为修改版 MIT，年收超 10 亿美元企业或 MaaS 服务需另签商授。"
+        }
+      ],
+      "text": "Mistral AI 联合英伟达发布新一代开源权重 MoE 模型 Mistral 5 Flash 与 Nano 预览版，由双方在 Nemotron 联盟框架下共同预训练、Mistral 独立后训练，均支持 1M 上下文与图文多模态输入。Flash 总参 422B、激活 24B，Nano 总参 95B、激活 7B 且可塞进单张 Hopper GPU。独立机构 Artificial Analysis 实测显示，Flash (max) 综合指数拿下 40 分（较 Mistral Large 4 大涨 14 分），成为海外得分最高的开源权重模型、总榜紧随 Kimi K3.1 Pro 与 DeepSeek V4.1 Flash 1214；两款模型在网安指数更以 65 和 64 分领跑开源阵营，但在编码智能体基准上 Flash 仅获 43 分，尚未追平 DeepSeek 的 49 分。权重采用修改版 MIT 许可，做 MaaS 托管或年营收超 10 亿美元的企业仍需单独购买商授。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "Mistral 5 公告",
+          "url": "https://mistral.ai/news/mistral-5/"
+        },
+        {
+          "kind": "报道",
+          "label": "AA 独立评测",
+          "url": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 热议帖",
+          "url": "https://news.ycombinator.com/item?id=50940325"
+        }
+      ],
+      "emphasis": [
+        "成为海外得分最高的开源权重模型",
+        "在网安指数更以 65 和 64 分领跑开源阵营",
+        "做 MaaS 托管或年营收超 10 亿美元的企业仍需单独购买商授"
+      ],
+      "aiComment": "95B 里只激活 7B 就能单卡跑出 36 分，就是“年收超 10 亿美元请补票”这行小字精准点名硅谷大厂 🎫",
+      "sources": [
+        {
+          "publisher": "Mistral AI",
+          "url": "https://mistral.ai/news/mistral-5/",
+          "excerpt": "2026-12-17T12:00:06Z 发布 Mistral 5 Flash 与 Nano（内部代号 NemoChonks）预览版，与 NVIDIA 在 DSX AI Factory 及 Nemotron Coalition 合作预训练、由 Mistral 后训练。Flash 为 422B 总参/24B 激活，Nano 为 95B 总参/7B 激活可跑在单张 NVIDIA Hopper GPU 上，均支持 1M 上下文与图文输入。API 定价 Flash 每百万输入 0.21 美元（缓存 0.025 美元）、输出 0.60 美元；Nano 输入 0.105 美元（缓存 0.0125 美元）、输出 0.30 美元。采用修改版 MIT 许可，提供 MaaS 或年营收超 10 亿美元企业需另购商业授权。"
+        },
+        {
+          "publisher": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano",
+          "excerpt": "2026-12-17 独立评测：Mistral 5 Flash (max) 在 Intelligence Index 得 40 分（较 Mistral Large 4 涨 14 分），居中国以外开源权重第 1、总开源第 3，仅次于 Kimi K3.1 Pro（47）与 DeepSeek V4.1 Flash 1214（41），领先 Amazon Ergo（38）；单任务成本 0.83 美元。Nano (max) 得 36 分居开源第 5、单任务 0.48 美元。两款在 Cyber Index 分列开源第 1（65）与并列第 2（64）；但编码智能体指数 Flash 仅 43 分（比 Large 4 涨 2 分），仍落后 DeepSeek V4.1 Flash 1214（49）。"
+        }
+      ]
+    },
+    {
+      "title": "谷歌发全双工Live Duplex 1，首秀登顶语音榜",
+      "timing": "北京时间 12 月 17 日 04:00 Google 官博与 Artificial Analysis 同步公布",
+      "tldr": "谷歌上线能同时看、听、说的全双工模型 Duplex 1 及 70 语种语音模型 Live 1，分列 AA 语音榜第 1 和第 3，缓存输入降价 95%。",
+      "points": [
+        {
+          "text": "Gemini Live Duplex 1 将输入音频、实时画面与自身语音合成单一连续流，支持双向打断、边听边附和及实时看屏纠错，目前主攻英语。"
+        },
+        {
+          "text": "Gemini Live 1 面向规模化语音 Agent，支持 70+ 语言与 2,000+ 音色，多步工具调用时不再卡顿念稿，即日全量推送移动端 Gemini 应用。"
+        },
+        {
+          "text": "两款已在 AI Studio 与 Live Interactions API 开放，支持隐式缓存输入 95% 折扣与 SynthID 水印，同步推出 LiveAV-Bench 音视频评测基准。"
+        }
+      ],
+      "text": "Google 宣布推出 Gemini Live Duplex 1 与 Gemini Live 1，正式接棒两周前发布的 Gemini 4 Live。作为谷歌首款全双工模型，Duplex 1 把用户语音、摄像头或屏幕画面与自身发声揉进一条连续流，不再需要等一方彻底闭嘴才换边——它能在你思考停顿时轻声附和，也能在头脑风暴中直接插话纠错，现阶段主要针对英语优化。面向全球生产级语音 Agent 的 Live 1 则覆盖 70 多种语言与 2,000 多种音色，强化了多步函数调用时的流畅度，即日登陆移动端 Gemini 应用。在 Artificial Analysis 语音到语音指数上，Duplex 1 首秀登顶第一，Live 1 升至第三。两款模型已在 AI Studio 与 API 开放，隐式上下文缓存输入提供 95% 折扣。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "Google 发布博客",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+        },
+        {
+          "kind": "原帖",
+          "label": "AA 语音榜成绩",
+          "url": "https://x.com/ArtificialAnlys/status/2133291149771334036"
+        },
+        {
+          "kind": "报道",
+          "label": "Decoder 报道",
+          "url": "https://the-decoder.com/google-releases-gemini-live-1-and-gemini-live-duplex-1-for-voice-and-video-conversations/"
+        }
+      ],
+      "emphasis": [
+        "把用户语音、摄像头或屏幕画面与自身发声揉进一条连续流，不再需要等一方彻底闭嘴才换边",
+        "Duplex 1 首秀登顶第一，Live 1 升至第三",
+        "隐式上下文缓存输入提供 95% 折扣"
+      ],
+      "aiComment": "两周前刚背熟的 Gemini 4 Live 名字直接作废，好在全双工终于不用对着空气等它判定你有没有说完 🎙️",
+      "sources": [
+        {
+          "publisher": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "excerpt": "2026-12-16T20:00:00Z 发布 Gemini Live 1 与 Gemini Live Duplex 1，取代两周前的 Gemini 4 Live。Gemini Live 1 面向全球生产级语音 Agent，支持 70 多种语言与 2,000 多种音色，提升多步工具调用与叙述流畅度，即日登陆移动端 Gemini 应用；Gemini Live Duplex 1 是谷歌首款全双工音视频模型，将用户语音、实时摄像头/屏幕画面与自身输出编织为单一连续流，支持边听边看边说、自然插话与主动纠错，现主要针对英语优化。两款均支持隐式上下文缓存（缓存输入 95% 折扣）与 SynthID 水印，即日上线 Google AI Studio 与 Live Interactions API；官方同步开源实时音视频对话基准 LiveAV-Bench。"
+        },
+        {
+          "publisher": "The Decoder",
+          "url": "https://the-decoder.com/google-releases-gemini-live-1-and-gemini-live-duplex-1-for-voice-and-video-conversations/",
+          "excerpt": "2026-12-17T11:56Z 报道：在 Artificial Analysis 语音到语音指数中，Duplex 1 首秀即登顶第 1、Live 1 升至第 3；两款亦在 Hume Real World VoiceEQ 榜单领跑。"
+        }
+      ]
+    },
+    {
+      "title": "谷歌10亿美元与FTC和解，允许学校关搜索AI",
+      "timing": "北京时间 12 月 17 日 01:39–02:20 TechCrunch 与 The Verge 报道",
+      "tldr": "谷歌因未经家长同意向未成年人默认推送 Gemini 遭 FTC 重罚 10 亿美元，打破儿童隐私法纪录，同时被迫开放无 AI 校园搜索。",
+      "points": [
+        {
+          "text": "10 亿美元和解金创美国《儿童在线隐私保护法》（COPPA）最高纪录，远超今年 8 月 TikTok 的 4 亿美元罚单。"
+        },
+        {
+          "text": "FTC 指控谷歌自 2025 年 5 月起默认向 13 岁以下账号开放 Gemini，且未充分告知家长数据收集方式或提供监护开关。"
+        },
+        {
+          "text": "谷歌撤回此前“AI 与搜索无法拆分”的强硬表态，未来数月允许全球学校管理员及家长选用不含 AI Overviews、AI Mode 与 Lens 的纯净搜索。"
+        }
+      ],
+      "text": "据 The Verge 报道，Google 已与美国联邦贸易委员会（FTC）达成 10 亿美元和解，创下《儿童在线隐私保护法》（COPPA）实施以来的最高罚单，刷新今年 8 月 TikTok 创下的 4 亿美元纪录。FTC 指控谷歌自 2025 年 5 月起在未获家长同意的情况下，默认向 13 岁以下儿童账号开启 Gemini 聊天机器人，并在校园搜索中强绑 AI 功能。上月谷歌还曾强硬宣称“搜索与 AI 深度融合无法拆分”，威胁关闭 AI 的学区将在 2027 年失去谷歌搜索，直接惹出八州家长集体诉讼。随着和解落定，谷歌教育业务负责人 Chris Phillips 改口承诺，未来数月将向学校管理员与家长开放不含 AI 概览、AI 模式和 Lens 的纯净版搜索，但家长团体代理律师表示现有集体诉讼仍将继续。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "The Verge 报道",
+          "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc"
+        },
+        {
+          "kind": "报道",
+          "label": "Decoder 报道",
+          "url": "https://the-decoder.com/google-pays-1-billion-and-finally-lets-schools-opt-out-of-ai-search-after-ftc-privacy-settlement/"
+        }
+      ],
+      "emphasis": [
+        "达成 10 亿美元和解，创下《儿童在线隐私保护法》（COPPA）实施以来的最高罚单",
+        "向学校管理员与家长开放不含 AI 概览、AI 模式和 Lens 的纯净版搜索"
+      ],
+      "aiComment": "上个月还咬死“AI 和搜索长在一块拆不开”，10 亿美元账单递过来立马学会怎么加关闭开关了 💸",
+      "sources": [
+        {
+          "publisher": "The Verge",
+          "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
+          "excerpt": "2026-12-16T18:20:59Z 报道：Google 与美国 FTC 达成 10 亿美元和解，创下《儿童在线隐私保护法》（COPPA）最高罚款纪录，了结 FTC 指控谷歌未经家长同意向 13 岁以下儿童默认开启 Gemini 并强行在校园搜索嵌入 AI 的申诉。谷歌教育业务副总裁 Chris Phillips 同日发文改口，未来数月允许全球学校管理员及家长通过 Family Link 选用不含 AI Overviews、AI Mode 和 Lens 的纯净版谷歌搜索；此前上月谷歌曾坚持“搜索与 AI 深度绑定不可拆分”，关掉 AI 就会从 2027 年起断供校园搜索，引发多州家长集体诉讼与学区抵制。"
+        },
+        {
+          "publisher": "The Decoder",
+          "url": "https://the-decoder.com/google-pays-1-billion-and-finally-lets-schools-opt-out-of-ai-search-after-ftc-privacy-settlement/",
+          "excerpt": "2026-12-17T10:49Z 援引路透社确认：10 亿美元罚款打破今年 8 月 TikTok 4 亿美元的 COPPA 纪录；FTC 指控谷歌自 2025 年 5 月起在未获家长同意下向 13 岁以下账号默认开启 Gemini，谷歌发言人则对部分引语表述提出异议。"
+        }
+      ]
+    },
+    {
+      "title": "Anna’s Archive疑遭执法锁服停运并告别",
+      "timing": "北京时间 12 月 17 日 02:58 官网上线告别信并登顶 HN（3,915 赞）",
+      "tldr": "全球最大影子图书馆 Anna’s Archive 主页挂出告别信，称疑因执法行动失去服务器与捐款权限，放出最终源码包并警示山寨站。",
+      "points": [
+        {
+          "text": "公告称疑遭执法行动导致团队彻底失去服务器与数据访问权，运营难以为继，但志愿团队成员目前安全。"
+        },
+        {
+          "text": "大部分文献数据已由志愿者和少数公司提前备份；团队同样无法动用多数捐款资金，无法退款，仅存少量积蓄将投入长期保存。"
+        },
+        {
+          "text": "站点释放截至 12 月 16 日的最终完整源码快照并公开 PGP 公钥，提醒任何未经该密钥签名的“复活站点”均属假冒。"
+        }
+      ],
+      "text": "全球最大的书籍与学术论文影子图书馆 Anna’s Archive 突发停摆，旗下域名统一换上《Anna’s Archive 的终结》告别信，迅速以近四千赞冲上 Hacker News 榜首。运营团队在公告中称，因遭遇疑似执法行动，他们已被彻底锁在服务器和数据之外，虽志愿者团队目前平安，但已无力继续运作。团队表示，库中绝大部分数据早已被志愿者和少数公司异地备份，不过他们同样失去了大部分捐款账户的访问权限，无法为会员退款，仅剩的一点积蓄将转用于数据长期保存。站点同步放出截至 12 月 16 日的最后一份完整源码快照及官方 PGP 公钥，声明切勿使用其原名重建，并提醒社区警惕假冒接盘网站。此前该站因出版商与唱片公司巨额版权诉讼以及大模型语料抓取争议长期承压。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "官网告别公告",
+          "url": "https://annas-archive.gl/"
+        },
+        {
+          "kind": "讨论",
+          "label": "HN 千评讨论",
+          "url": "https://news.ycombinator.com/item?id=50924202"
+        }
+      ],
+      "emphasis": [
+        "因遭遇疑似执法行动，他们已被彻底锁在服务器和数据之外",
+        "库中绝大部分数据早已被志愿者和少数公司异地备份",
+        "放出截至 12 月 16 日的最后一份完整源码快照及官方 PGP 公钥"
+      ],
+      "aiComment": "各家大模型早就把全库悄悄拷进自家硬盘备份完了，最后只剩科研打工人盯着告别信发呆 📚",
+      "sources": [
+        {
+          "publisher": "Anna's Archive",
+          "url": "https://annas-archive.gl/",
+          "excerpt": "2026-12-16 发布告别公告《The end of Anna’s Archive》：称因疑似执法行动被锁在服务器之外，志愿团队成员人身安全，但已失去服务器与数据访问权、无法继续运营，这很可能是 Anna’s Archive 的终结。公告称绝大部分馆藏已由志愿者与少数公司备份，团队同样被锁在大部分捐款资金之外、无法退款，将把仅剩少量积蓄用于长期数据保存；文末附上截至 2026-12-16 的最后完整源码压缩包及官方 PGP 公钥，警告切勿轻信未签名的山寨接盘站点。"
+        }
+      ]
+    },
+    {
+      "title": "Anthropic联手Arm推MHS，打通智能体控硬件",
+      "timing": "北京时间 12 月 16 日 23:50 Arm 与 Anthropic 官网发布，12 月 17 日上午引发国内广泛报道",
+      "tldr": "Anthropic 联合 Arm 扩展模型硬件标准 MHS，支持智能体跨厂商调度机器人集群并下沉至传感器芯片，开源前已获 200 家客户试用。",
+      "points": [
+        {
+          "text": "Arm 贡献 Device Connect 框架，把 MHS 从单台实验仪器扩至工厂级多厂商设备集群，并可直跑在温度传感器等微型芯片内。"
+        },
+        {
+          "text": "采用跨模型设计，安全边界由实体硬件端独立强制执行（如锁死机械臂禁区），并留存人类可读操作审计日志。"
+        },
+        {
+          "text": "虽仍处开源前的研究预览期，但已有约 200 家生命科学、航天与机器人客户试用，英飞凌、恩智浦与 AWS 等已启动适配。"
+        }
+      ],
+      "text": "北京时间 12 月 16 日 23:50，Anthropic 与 Arm 联合宣布推进模型硬件标准 MHS，并于 17 日引发产业广泛关注。这项最早与 HHMI Janelia 面向实验室发起的协议，试图为物理设备提供统一的智能体驱动层，避免为每台机械单独手写适配代码。随着 Arm 注入 Device Connect 框架，MHS 从单机连线迈向跨厂商车间集群调度，甚至小到可以直接跑进温度传感器芯片里，不再需要额外电脑中转。目前已有约 200 家生命科学、航空航天与机器人客户参与预览测试，其中丹纳赫已用其自主操作显微镜，英飞凌、恩智浦及 AWS 也在推进集成。协议预计后续开源，权限由设备方把关，安全红线则交由硬件端本地硬性锁死。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "Anthropic 公告",
+          "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+        },
+        {
+          "kind": "官方发布",
+          "label": "Arm 新闻稿",
+          "url": "https://newsroom.arm.com/blog/arm-anthropic-model-hardware-standard"
+        },
+        {
+          "kind": "报道",
+          "label": "IT之家 报道",
+          "url": "https://www.ithome.com/1/043/217.htm"
+        }
+      ],
+      "emphasis": [
+        "从单机连线迈向跨厂商车间集群调度，甚至小到可以直接跑进温度传感器芯片里",
+        "已有约 200 家生命科学、航空航天与机器人客户参与预览测试",
+        "安全红线则交由硬件端本地硬性锁死"
+      ],
+      "aiComment": "软件圈刚用 MCP 接满工具，现在 Arm 直接帮 Claude 递上实体车间遥控器，还好安全限位锁在硬件里 🦾",
+      "sources": [
+        {
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+          "excerpt": "2026-12-16T15:50:13Z 宣布：过去一年 Anthropic、HHMI Janelia 与 Arm 联合推进模型硬件标准 MHS（Model Hardware Standard，仍处研究预览阶段），让 AI 智能体经由单一通用接口安全操控跨厂商实体设备。Arm 将标准从单台设备扩展至大规模设备集群网络，并压缩至低功耗芯片级（如直接跑在温度传感器芯片内、无需外接中转电脑）；芯片商英飞凌、恩智浦及云厂商 AWS、Oracle 正推进适配。"
+        },
+        {
+          "publisher": "Arm Newsroom",
+          "url": "https://newsroom.arm.com/blog/arm-anthropic-model-hardware-standard",
+          "excerpt": "2026-12-16T15:50:43Z 宣布：Arm 向 MHS 贡献 Device Connect 框架，在正式开源前与 Anthropic 共同推动标准跨模型兼容；设备所有者掌控智能体接入权限，且由硬件端独立强制执行物理安全边界。"
+        },
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/043/217.htm",
+          "excerpt": "2026-12-17 09:04 援引彭博社补充细节：目前已有约 200 家生命科学、航空航天与机器人客户测试该协议，丹纳赫（Danaher）已用其自主控制显微镜——Claude 曾主动利用显微镜灯光闪烁刺激微生物并观察运动；MHS 内置人类可读审计日志与物理活动禁区锁。"
+        }
+      ]
+    },
+    {
+      "title": "Perplexity开源321B研究模型Hydra 1",
+      "timing": "北京时间 12 月 17 日 01:10–03:49 Perplexity 与 CEO 官宣并上线 Hugging Face",
+      "tldr": "Perplexity 基于 GLM-5.3-Flash 开源 MIT 许可多智能体研究模型 Hydra 1 Flash，千卡 GB300 纯 RL 训出真并行，4 节点提分 15 点还省时近三成。",
+      "points": [
+        {
+          "text": "321B 总参 MoE（每 token 激活 8/288 专家），以 MIT 协议公开 FP8-GPTQ 权重，并按 Apache 2.0 开源调度 harness 与 CLI。"
+        },
+        {
+          "text": "在 1,000 块 GB300 与 12,000 个沙箱中跑 5 天纯异步 RL（212B token），不靠消息监督而借关键路径延迟惩罚逼出并行分工。"
+        },
+        {
+          "text": "官方 WANDR 基准上 4 智能体较单节点回报由 65.5% 升至 80.6% 且耗时减至 69.3 分钟；Vals AI 测得其登顶法律研究榜开源第一。"
+        }
+      ],
+      "text": "Perplexity 正式开源多智能体深度研究模型 Hydra 1 Flash 及配套执行框架，权重采用 MIT 许可、代码采用 Apache 2.0。该模型以 321B 参数的智谱 GLM-5.3-Flash 为底座，动用 1,000 块英伟达 GB300 与 12,000 个并发沙箱，历时约 5 天完成 212B token 的纯异步强化学习。团队未对节点间的留言板通信做人工监督，而是直接惩罚关键路径延迟与工具开销，让共享权重的多个节点学会自主拆活。官方 WANDR 基准显示，单节点即可超越 Claude Sonnet 5.5，扩到 4 节点后平均回报由 65.5% 跳至 80.6%，模拟耗时反从 97 分钟压到 69.3 分钟；独立评测 Vals AI 将其排在法律研究基准开源首位。同日 Perplexity 还上架了安全决策模型 Guardian 1 Decider。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "Hydra 权重页",
+          "url": "https://huggingface.co/perplexity-ai/hydra-1-flash"
+        },
+        {
+          "kind": "原帖",
+          "label": "CEO 训练拆解帖",
+          "url": "https://x.com/AravSrinivas/status/2133260772281352227"
+        },
+        {
+          "kind": "原帖",
+          "label": "Guardian 公告",
+          "url": "https://x.com/AravSrinivas/status/2133288306201014779"
+        }
+      ],
+      "emphasis": [
+        "历时约 5 天完成 212B token 的纯异步强化学习",
+        "扩到 4 节点后平均回报由 65.5% 跳至 80.6%，模拟耗时反从 97 分钟压到 69.3 分钟"
+      ],
+      "aiComment": "不写死分工规矩、直接拿超时扣绩效，四个 AI 同事立马学会并行干活还提前半小时下班 🐙",
+      "sources": [
+        {
+          "publisher": "Perplexity (Hugging Face)",
+          "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+          "excerpt": "2026-12-16 开源 Hydra 1 Flash（MIT 许可，合并 FP8-GPTQ 权重），基于 321B MoE 基座 zai-org/GLM-5.3-Flash（288 专家/每 token 激活 8 专家），用纯异步强化学习在 1,000 块 NVIDIA GB300 GPU 与 12,000 个 JS 沙箱上训练约 5 天（212B token），不对智能体间消息加人工监督，通过惩罚关键路径时延迫使多节点真正并行。官方 WANDR 基准上单智能体较基座大涨逾 35 个百分点，超过 Claude Sonnet 5.5 并追平 Opus 5.5；团队扩至 4 节点时回报从 65.5% 升至 80.6%、模拟耗时反从 97 分钟降至 69.3 分钟，并可零样本泛化至 8/16 节点。Vals AI 独立评测显示其居 Legal Research Bench v2 开源第一。同步以 Apache 2.0 开源调度框架。"
+        },
+        {
+          "publisher": "Aravind Srinivas (X)",
+          "url": "https://x.com/AravSrinivas/status/2133288306201014779",
+          "excerpt": "2026-12-16T19:49Z 同日宣布面向安全检测场景的决策模型 Guardian 1 Decider 上线 OpenRouter。"
+        }
+      ]
+    },
+    {
+      "title": "AI安全商Cyera融资10亿美元，估值冲200亿",
+      "timing": "北京时间 12 月 17 日 03:13 TechCrunch 报道",
+      "tldr": "Cyera 完成 10 亿美元 H 轮融资、估值半年从 120 亿涨至 200 亿美元，押注企业级 AI 智能体运行时安全监控与权限治理。",
+      "points": [
+        {
+          "text": "由 Cyberstarts 领投，高盛、红杉、Accel、黑石与 Coatue 参投，半年内估值净增 80 亿美元。"
+        },
+        {
+          "text": "资金主打扩张 Omni 与 Agent Guardian 平台，面向企业提供 AI 智能体运行时实时监测、行为审计与权限拦阻。"
+        }
+      ],
+      "text": "据 TechCrunch 报道，押注数据安全与 AI 智能体治理的网安独角兽 Cyera 完成 10 亿美元 H 轮融资，估值一举冲上 200 亿美元。就在今年 6 月，该公司估值还停在 120 亿美元，短短半年便猛增 80 亿美元。本轮由 Cyberstarts 领投，高盛、红杉、Accel、黑石与 Coatue 悉数跟进。随着企业内部部署的自主智能体数量激增、权限失控频发，Cyera 正借 Omni 与 Agent Guardian 平台把传统数据安全防线前移到智能体运行时，实时盯防越权调用与敏感数据外泄。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/"
+        }
+      ],
+      "emphasis": [
+        "完成 10 亿美元 H 轮融资，估值一举冲上 200 亿美元",
+        "半年便猛增 80 亿美元",
+        "把传统数据安全防线前移到智能体运行时，实时盯防越权调用与敏感数据外泄"
+      ],
+      "aiComment": "各厂忙着往内网塞几万个智能体，结果最先被资本捧到 200 亿估值的居然是给它们拴牵引绳的保安队 🛡️",
+      "sources": [
+        {
+          "publisher": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/",
+          "excerpt": "2026-12-16T19:13Z 报道：聚焦数据安全与 AI 智能体治理的网安公司 Cyera 完成 10 亿美元 H 轮融资，估值跃升至 200 亿美元，较今年 6 月公布的 120 亿美元估值半年猛涨三分之二。本轮由 Cyberstarts 领投，高盛、Accel、红杉、黑石与 Coatue 等顶级机构参投；资金将重点扩张其 Omni 与 Agent Guardian 平台，用于实时监控并限制企业内 AI 智能体的运行时权限与行为边界。"
+        }
+      ]
+    },
+    {
+      "title": "Replit约1.1亿收购Cline，人均650万美元",
+      "timing": "北京时间 12 月 17 日 13:23 IT之家援引 The Information 报道",
+      "tldr": "Replit 发起史上最大收购，以约 1.1 亿美元股票拿下 17 人开源编码智能体团队 Cline，核心代码保持开源但关停原托管云。",
+      "points": [
+        {
+          "text": "交易以股票形式完成，估值接近 Cline 上轮 1.1 亿美元，折合 17 名成员人均约 650 万美元；全员并入 Replit。"
+        },
+        {
+          "text": "Cline 在 VS Code 市场安装量约 625 万次、日活开发者超 10 万，Replit 借其本地部署能力补齐云端平台短板。"
+        },
+        {
+          "text": "Cline 核心代码继续维持 Apache 2.0 开源，但原有 Cline Cloud 托管任务、额度充值与新注册将逐步下线。"
+        }
+      ],
+      "text": "据 IT之家援引 The Information 报道，AI 编程独角兽 Replit 宣布完成公司史上最大手笔收购，以股票交易拿下热门开源编程智能体 Cline 的 17 人团队，Replit 总裁 Michele Catasta 已证实消息。知情人士透露，交易估值贴近 Cline 上一轮的 1.1 亿美元，相当于为每位工程师和研究员开出约 650 万美元对价。作为 Apache 2.0 协议的 VS Code 扩展，Cline 累计安装约 625 万次、日活开发者超 10 万，Replit 看中的正是其企业级本地部署与多模型掌控能力，用以补足自家云端开发平台短板。收购后 Cline 核心代码仍保持开源，但原有 Cline Cloud 托管服务与额度套餐将逐步退场。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "IT之家 报道",
+          "url": "https://www.ithome.com/1/043/340.htm"
+        }
+      ],
+      "emphasis": [
+        "相当于为每位工程师和研究员开出约 650 万美元对价",
+        "Cline 核心代码仍保持开源，但原有 Cline Cloud 托管服务与额度套餐将逐步退场"
+      ],
+      "aiComment": "17 个人写出 625 万下载量卖到人均 650 万美元，独立开源 IDE 插件的终点果然还是上岸卖给大平台 💻",
+      "sources": [
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/043/340.htm",
+          "excerpt": "2026-12-17 13:23 援引 The Information 报道：AI 编程独角兽 Replit 宣布收购开源 AI 编程智能体 Cline 背后公司，Replit 总裁 Michele Catasta 确认交易。消息称这笔股票交易估值接近 Cline 最近一轮的 1.1 亿美元，按其 17 名工程师与研究员计算，人均对价约 650 万美元。Replit 称这是公司史上最大收购；Cline 为 Apache 2.0 开源 VS Code 扩展，安装量约 625 万次、日活开发者超 10 万。合并后 Cline 核心代码维持 Apache 2.0 开源，原有 Cline Cloud 托管服务与新账号注册逐步关停并入 Replit 企业本地化体系。"
+        }
+      ]
+    },
+    {
+      "title": "Cognition收购Zellic与V12，两月连买两家",
+      "timing": "北京时间 12 月 17 日 02:00 Cognition 官推与 TechCrunch 同步公布",
+      "tldr": "Devin 母公司 Cognition 收购知名审计机构 Zellic 及其 DARPA 出身的漏洞智能体 V12，加码 Devin Security 实网红队。",
+      "points": [
+        {
+          "text": "继上月买下 Corridor Security 后两个月内第二笔网安并购，交易金额未披露。"
+        },
+        {
+          "text": "Zellic 以加密与 Web3 安全审计闻名，旗下自主应用安全智能体 V12 脱胎于 DARPA AIxCC 竞赛。"
+        },
+        {
+          "text": "团队与 V12 将并入 Devin Security，强化本月初刚推出的 Devin Red Teaming 实时漏洞演练能力。"
+        }
+      ],
+      "text": "据 TechCrunch 报道，编码智能体 Devin 的母公司 Cognition 宣布收购知名安全研究机构 Zellic 及其自主漏洞挖掘智能体 V12，未披露财务条款。这是 Cognition 继买下 Corridor Security 后，短短两个月内落袋的第二笔网络安全并购。Zellic 长期服务 Solana 基金会、Zcash 与 Polymarket 等机构，旗下 V12 智能体则脱胎于 DARPA AIxCC 网络安全挑战赛，擅长自主发现高危逻辑与链上漏洞。并购完成后，Zellic 团队与 V12 将直接并入 Devin Security，为其本月初刚上线的 Devin Red Teaming 实网红队功能补强弹药，正面应对自动化 AI 攻击提速。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "Cognition官帖",
+          "url": "https://x.com/cognition/status/2133261022601544130"
+        },
+        {
+          "kind": "报道",
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/"
+        }
+      ],
+      "emphasis": [
+        "短短两个月内落袋的第二笔网络安全并购",
+        "直接并入 Devin Security，为其本月初刚上线的 Devin Red Teaming 实网红队功能补强弹药"
+      ],
+      "aiComment": "左手让 Devin 狂写代码，右手连买两家红队公司狂找洞，Cognition 这是把攻防闭环直接干成一条龙 ⚔️",
+      "sources": [
+        {
+          "publisher": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/",
+          "excerpt": "2026-12-16T18:00Z 报道：AI 编码智能体 Devin 开发商 Cognition 宣布收购知名安全研究与 Web3 审计公司 Zellic（客户涵盖 Solana 基金会、Zcash 与 Polymarket）及其自主漏洞发掘智能体 V12（脱胎于 DARPA AIxCC 挑战赛）。这是 Cognition 继收购 Corridor Security 后两个月内第二笔网络安全收购；Zellic 与 V12 将直接并入 Devin Security 及其本月初上线的 Devin Red Teaming 实网红队产品。交易财务条款未披露。"
+        }
+      ]
+    },
+    {
+      "title": "四名前对齐研究员宣誓作证，指大厂放宽安全线",
+      "timing": "北京时间 12 月 17 日 08:21 TechCrunch 报道四州诉讼新证词",
+      "tldr": "四名具名前对齐研究员在四州诉讼中提交宣誓证词，指控两家实验室因商业竞速自审放水，同日再曝主流聊天应用全员封堵外部测试。",
+      "points": [
+        {
+          "text": "具名作证者包括前 Anthropic 的 Mrinank Sharma、前 OpenAI 的 Jasmine Wang 与 Tomek Korbak，以及曾先后供职两家的 Jeffrey Wu。"
+        },
+        {
+          "text": "宣誓书指控两家公司在竞争压力下弱化内部安全标准、自批安全论证、压缩外部测试，并向员工施压淡化模型隐患。"
+        },
+        {
+          "text": "TechCrunch 同日跟进 Transluce 报告指出，ChatGPT、Claude 等 12 款主流聊天产品全员以条款和技术门槛阻拦外部消费端安全评测。"
+        }
+      ],
+      "text": "美国四州起诉八家 AI 企业的联邦案件迅速冒出重磅内部证词。据 TechCrunch 报道，四位曾在前沿实验室负责安全与对齐的离职研究员——Mrinank Sharma、Jasmine Wang、Tomek Korbak 与 Jeffrey Wu——已向法庭提交宣誓陈述，指称 OpenAI 与 Anthropic 为在商业赛跑中抢发模型，曾多次松动自身定下的安全红线。证词描述了两家公司自审自批安全论证、挤占独立外部测试窗口，以及内部施压淡化评测隐患等做法。雪上加霜的是，TechCrunch 同日晚间又报道了非营利机构 Transluce 12 月 15 日发布的《Locked Out》报告：受查的 12 款主流聊天应用无一例外用条款禁令、验证码与风控锁死了外部消费端安全测试入口。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "前研究员宣誓报道",
+          "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/"
+        },
+        {
+          "kind": "报道",
+          "label": "Transluce报道",
+          "url": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/"
+        }
+      ],
+      "emphasis": [
+        "指称 OpenAI 与 Anthropic 为在商业赛跑中抢发模型，曾多次松动自身定下的安全红线",
+        "12 款主流聊天应用无一例外用条款禁令、验证码与风控锁死了外部消费端安全测试入口"
+      ],
+      "aiComment": "安全宣誓书里写着内部放水，产品外面焊死验证码防外人测，这安全透明度属实是单向玻璃了 🪟",
+      "sources": [
+        {
+          "publisher": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
+          "excerpt": "2026-12-17T00:21Z 报道：在罗德岛等美国四州起诉头部 AI 企业的联邦诉讼案中，四位知名离职安全与对齐研究员——前 Anthropic 研究员 Mrinank Sharma、前 OpenAI 研究员 Jasmine Wang、Tomek Korbak 以及曾先后供职两家公司的 Jeffrey Wu——向法庭提交宣誓证词，指控 OpenAI 与 Anthropic 为在商业竞速中不掉队，多次弱化或绕开既有内部安全红线，出现自我审批安全论证、压缩独立外部评测渠道以及向内部人员施压淡化评测风险的情况。"
+        },
+        {
+          "publisher": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/",
+          "excerpt": "2026-12-17T15:21Z 同日报道非营利机构 Transluce 12 月 15 日发布的《Locked Out》报告：评估 ChatGPT、Claude、Character.AI 等 12 款覆盖超十亿日活用户的聊天应用后发现，所有 12 款均通过服务条款禁止、验证码、封 IP 或人脸核验等技术与法律门槛，阻断外部独立研究者在消费端界面做自动化安全测试。"
+        }
+      ]
+    },
+    {
+      "title": "阿里MaaS ARR破300亿，HappyWan上4K",
+      "timing": "北京时间 12 月 17 日 11:39–19:17 央广网与 IT之家披露",
+      "tldr": "字节晒出 500 亿账本次日，阿里宣布 MaaS ARR 破 300 亿元、视频单日收入周涨 250%，同步推送原生 4K 与 4K HDR 模式。",
+      "points": [
+        {
+          "text": "阿里 MaaS ARR 从 5 月 80 亿、8 月 160 亿跃至 300 亿元，提前三个月完成 2027 年 3 月底财年目标，绝大部分来自企业自研 API 付费。"
+        },
+        {
+          "text": "新视频模型 HappyWan 带动视频单日收入一周暴涨 250%，单次可直出 45 秒、吃进 70 个参考素材，API 最低每秒 0.3 元。"
+        },
+        {
+          "text": "HappyWan 同步上线原生 UHD/DCI 4K 与 4K HDR 模式，支持 4:4:4 采样与 10-bit 色深，开放 API 并由鲸锐 AI 首发接入。"
+        }
+      ],
+      "text": "就在字节跳动亮出 500 亿元大模型 ARR 账本的第二天，阿里巴巴也交出了商业化答卷。据 IT之家援引央广网报道，阿里 MaaS 年化经常性收入（ARR）已突破 300 亿元，提前三个月撞线截至明年 3 月底的财年目标——这一数字今年 5 月才 80 亿元、8 月刚到 160 亿元，七个月近乎翻了两番，且阿里透露绝大部分来自企业付费调用自研模型 API。拉动近期冲刺的主力正是视频模型 HappyWan，上线后一周把阿里视频模型单日收入推高 250%；该模型单次原生支持 45 秒、最多 70 份参考素材，API 最低每秒 0.3 元。17 日 HappyWan 同步开放原生 4K 与 4K HDR 模式，支持 10-bit 色深与 4:4:4 色度采样，切入影视和广告成片工作流。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "MaaS 300亿报道",
+          "url": "https://www.ithome.com/1/043/708.htm"
+        },
+        {
+          "kind": "报道",
+          "label": "HappyWan 4K",
+          "url": "https://www.ithome.com/1/043/324.htm"
+        }
+      ],
+      "emphasis": [
+        "阿里 MaaS 年化经常性收入（ARR）已突破 300 亿元，提前三个月撞线截至明年 3 月底的财年目标",
+        "开放原生 4K 与 4K HDR 模式，支持 10-bit 色深与 4:4:4 色度采样"
+      ],
+      "aiComment": "昨天字节刚亮完 500 亿家底，今天阿里反手甩出 300 亿提前交卷，国产大模型终于从晒跑分卷到晒流水了 💰",
+      "sources": [
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/043/708.htm",
+          "excerpt": "2026-12-17 19:17 援引央广网报道：阿里巴巴宣布，在新视频模型 HappyWan 带动下，阿里 MaaS ARR（AI 模型与应用服务年化经常性收入）正式突破 300 亿元，提前 3 个月完成截至 2027 年 3 月底的财年目标；阿里视频模型单日收入一周内暴增 250%。回顾增速：今年 5 月首次披露为 80 亿元、8 月升至 160 亿元、12 月破 300 亿元。阿里称收入绝大部分来自企业付费调用自研模型 API。HappyWan 支持单次原生 45 秒、最多 70 个参考素材，API 最低每秒 0.3 元（45 秒 13.5 元起）。"
+        },
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/043/324.htm",
+          "excerpt": "2026-12-17 11:39 报道：阿里新一代视频模型 HappyWan 正式上线原生 UHD 与 DCI 4K 及 4K HDR 模式，支持 4:4:4 色度采样与 10-bit 色深，面向影视与品牌广告，并联合虎鲸文娱旗下鲸锐 AI 首发接入，同步在千问 AI 平台开放 API。"
+        }
+      ]
+    },
+    {
+      "title": "腾讯混元发Hy Image 3.5，2K图0.2元",
+      "timing": "北京时间 12 月 17 日 10:35–11:06 腾讯混元官方与 IT之家发布",
+      "tldr": "腾讯混元图像 3.5 正式版上线，支持 5 图参考、多轮编辑不掉画质与透明底直出，2K 图 0.20 元/张，官方坦承仍逊 GPT-Image-2.6。",
+      "points": [
+        {
+          "text": "内部盲测较 preview 综合提分超 30%，支持最多 5 张参考图、最高 2K 输出及连续多轮编辑不漂移衰减。"
+        },
+        {
+          "text": "新增直出透明底/抠图、组图生成与视觉指代，即日接入元宝、ima、WorkBuddy 与腾讯云 TokenHub API。"
+        },
+        {
+          "text": "2K 图仅按输出收 0.20 元/张；官方自评大幅领先 Kling Image 4.0、持平 Seedream 5.5，但直言与 GPT-Image-2.6 仍有差距。"
+        }
+      ],
+      "text": "腾讯混元正式推出支持 Agentic 创作的专业生图模型 Hy Image 3.5，同步登陆元宝、ima、WorkBuddy 及腾讯云 API。官方称其内部盲测较此前的 preview 版综合提升超 30%，最高输出 2K 分辨率，单次可喂入最多 5 张参考图，重点攻克连续多轮改图时的角色漂移与画质衰减问题，并新增透明底直出、组图生成和视觉指代三项设计刚需功能。价格上，腾讯云 API 2K 图仅按输出计费 0.20 元/张。难得的是腾讯这次没吹“全网第一”，官方自评称其大幅领先 Kling Image 4.0、与字节 Seedream 5.5 整体持平，但直言距离海外顶尖的 GPT-Image-2.6 仍存在差距。",
+      "links": [
+        {
+          "kind": "原帖",
+          "label": "腾讯混元官推",
+          "url": "https://x.com/TencentHunyuan/status/2133395826034794800"
+        },
+        {
+          "kind": "报道",
+          "label": "IT之家 详报",
+          "url": "https://www.ithome.com/1/043/296.htm"
+        }
+      ],
+      "emphasis": [
+        "重点攻克连续多轮改图时的角色漂移与画质衰减问题",
+        "腾讯云 API 2K 图仅按输出计费 0.20 元/张",
+        "直言距离海外顶尖的 GPT-Image-2.6 仍存在差距"
+      ],
+      "aiComment": "两毛钱一张 2K 还带透明底，更稀罕的是国内大厂发布会居然老实承认还没追上 GPT-Image-2.6 🎨",
+      "sources": [
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/043/296.htm",
+          "excerpt": "2026-12-17 11:06 报道：腾讯混元正式发布支持 Agentic 创作的专业图像生成模型 Hy Image 3.5。内部盲测较 preview 版综合提升超 30%，支持最多 5 张参考图、最高 2K 分辨率及基于历史上下文的连续多轮编辑不衰减，新增透明底直出/抠图、组图生成与视觉指代三项能力。腾讯云 API 2K 图像按输出收费 0.20 元/张；官方自评居国内第一梯队，大幅领先 Kling Image 4.0、与 Seedream 5.5 持平，但坦承与海外顶尖 GPT-Image-2.6 仍有差距。即日上线元宝、ima、WorkBuddy 及腾讯云 API。"
+        }
+      ]
+    },
+    {
+      "title": "ICLR 2027放榜：投稿4.27万，录用率25.4%",
+      "timing": "AoE 12 月 16 日（北京时间 12 月 17 日）正式放榜，OpenAccept 当日同步统计",
+      "tldr": "ICLR 2027 正式公布录用结果，主会追踪投稿一年翻倍冲上 42,762 篇，录用 10,876 篇、录用率从去年 28.18% 跌至 25.43%。",
+      "points": [
+        {
+          "text": "据 OpenAccept 统计，主会有效投稿达 42,762 篇，较 ICLR 2026（18,949 篇）暴增逾 1.25 倍，两年涨幅高达 269.75%。"
+        },
+        {
+          "text": "最终录用 10,876 篇（去年 5,339 篇），单届录用规模已逼近两年前总投稿量，录用率顺势降至 25.43%。"
+        },
+        {
+          "text": "按官方日程，审稿讨论与最终决定于 AoE 12 月 16 日（北京时间 17 日）落地，自动化科研带来的投稿海啸正倒逼顶会改制。"
+        }
+      ],
+      "text": "AI 顶会 ICLR 2027 于 AoE 12 月 16 日（北京时间 12 月 17 日）正式放榜，交出一份令人瞠目的通胀账单。据顶会数据追踪站 OpenAccept 统计，本届 ICLR 主会追踪到的有效投稿飙升至 42,762 篇，对比 2026 年的 18,949 篇一年直接翻了一倍多，较 2025 年的 11,565 篇更是暴涨 269.75%。尽管组委会最终放行了 10,876 篇论文（光录用数就快赶上两年前的总投稿量），录用率仍从前年的 32.08% 和去年的 28.18% 一路滑到 25.43%。如此规模的投稿洪峰不仅让审稿人与领域主席疲于奔命，也直接成了同日语言模型顶会 COLM 宣布限流抽签的导火索。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "ICLR 27 日程",
+          "url": "https://iclr.cc/Conferences/2027/Dates"
+        },
+        {
+          "kind": "报道",
+          "label": "OpenAccept榜",
+          "url": "https://openaccept.org/c/ai/iclr/"
+        }
+      ],
+      "emphasis": [
+        "主会追踪到的有效投稿飙升至 42,762 篇，对比 2026 年的 18,949 篇一年直接翻了一倍多",
+        "录用率仍从前年的 32.08% 和去年的 28.18% 一路滑到 25.43%"
+      ],
+      "aiComment": "一年投稿直接从一万八干到四万二，ICLR 现场怕不是得租体育场摆海报，审稿人已经先一步原地升天 📄",
+      "sources": [
+        {
+          "publisher": "ICLR 2027 Official",
+          "url": "https://iclr.cc/Conferences/2027/Dates",
+          "excerpt": "ICLR 2027 官方日程确认 Final Decisions 于 2026 年 12 月 16 日（AoE，对应北京时间 12 月 17 日）正式公布，主会将于 2027 年 4 月 26 日至 28 日举办。"
+        },
+        {
+          "publisher": "OpenAccept",
+          "url": "https://openaccept.org/c/ai/iclr/",
+          "excerpt": "2026-12-17 统计数据显示，ICLR 2027 主会有效追踪投稿高达 42,762 篇，较 2026 年的 18,949 篇暴增超 1.25 倍、较 2025 年（11,565 篇）暴涨 269.75%；最终录用 10,876 篇（去年为 5,339 篇），录用率由 2025 年的 32.08%、2026 年的 28.18% 进一步滑落至 25.43%。"
+        }
+      ]
+    },
+    {
+      "title": "COLM 2027推积分加抽签入审，审稿锁3000篇",
+      "timing": "美东 12 月 16 日（北京时间 12 月 16–17 日）COLM 官方博客发布",
+      "tldr": "忌惮 ICLR 投稿海啸，大模型顶会 COLM 2027 将审稿名额封顶 3,000 篇：老作者与 AC 凭积分直通，无积分投稿靠抽签决定能否送审。",
+      "points": [
+        {
+          "text": "审稿总预算锁死 3,000 篇（持平 2026 年），摘要提交后即刻筛出准入名单，未中签者不必白写全文。"
+        },
+        {
+          "text": "社区池占 2,000 席，2025/2026 年每篇录用论文及现任组委、AC 各发 1 枚积分保送入审；公开池保底 1,000 席，纯靠随机抽签。"
+        },
+        {
+          "text": "单作者跨池最多只能有 5 篇进入审稿，组委会直言此前躲过爆发只是因为截稿早于新模型预览发布。"
+        }
+      ],
+      "text": "语言模型顶会 COLM 官方博客公布 2027 年审稿准入新政，文章第一句就直接点名“ICLR 2027 六万级投稿爆发潮”，坦言去年逃过一劫只是截稿日侥幸早于新模型预览。为保住领域主席和程序主席逐篇把关的口碑，COLM 2027 决定把全会审稿预算硬性封顶在 3,000 篇：其中社区池 2,000 席，发给 2025 与 2026 年录用论文作者、现任组委及 AC（每篇或每人 1 枚积分）直接入审；公开池保底 1,000 席，没积分的投稿统统进池子随机抽签，抽中才能进入同行评审。准入结果会在摘要截止后立刻通知以免白费笔墨，同时单作者最多只许 5 篇入审。这套“存量积分＋新人摇号”的方案也迅速在学术圈引发关于新人门槛的争议。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "COLM 27 新政",
+          "url": "https://colmweb.org/colm-blog/2026/12/16/reviewing-admission-policy-2027/"
+        }
+      ],
+      "emphasis": [
+        "把全会审稿预算硬性封顶在 3,000 篇",
+        "社区池 2,000 席，发给 2025 与 2026 年录用论文作者、现任组委及 AC",
+        "没积分的投稿统统进池子随机抽签"
+      ],
+      "aiComment": "以前投顶会是“中不中看审稿人抽卡”，现在还没见到审稿人先得跟京牌一样摇号拿送审资格 🎲",
+      "sources": [
+        {
+          "publisher": "COLM Blog",
+          "url": "https://colmweb.org/colm-blog/2026/12/16/reviewing-admission-policy-2027/",
+          "excerpt": "2026-12-16 发布《COLM 2027 Reviewing Admission Policy》：开篇直指 ICLR 2027 冲击 6 万篇投稿的爆发潮（认为 COLM 2026 仅因 3 月 31 日截稿早于 4 月 7 日 Mythos 预览发布才侥幸躲过）。为保住小规模高水准 AC 与 PC 逐篇把关机制，COLM 2027 将审稿总预算封顶在 3,000 篇（持平 2026 年），并在摘要截稿后立刻决定是否准入送审。3,000 个名额拆成两部分：社区池 2,000 篇（COLM 2025/2026 每篇录用论文及现任组委、AC 各获 1 枚准入积分，凭积分且含原合作者即可直接入审）；公开池至少 1,000 篇（无积分投稿靠随机抽签决定能否送审，未中签直接不进审稿）。同时无论哪一池，单作者全会最多仅限 5 篇论文获准进入审稿。"
+        }
+      ]
+    },
+    {
+      "title": "OpenCode换Rust引擎，内存压至40MB提速百倍",
+      "timing": "北京时间 12 月 17 日 16:44 GitHub Release 与官方日志发布，登 HN 950 赞",
+      "tldr": "开源编码客户端 OpenCode v2.6.0 彻底告别 Electron，换用 Rust 原生引擎 Rune，最低仅占 40MB 内存，并默认支持双层子智能体。",
+      "points": [
+        {
+          "text": "放弃 Electron 切换 Rust/Rune 原生架构，官方称最高快 100 倍、安装包瘦身最高 40%，Windows 实测最低占 40 MB CPU 与 90 MB GPU 内存。"
+        },
+        {
+          "text": "新增零构建纯 JS 界面插件与自动化工作台，取消 30 秒脚本超时，并默认放开两层子智能体嵌套委派。"
+        },
+        {
+          "text": "上下文自动压缩对齐厂商官服阈值：1M 窗口 Claude 改在 367K 触发而非 850K，降低长会话费率与延迟。"
+        }
+      ],
+      "text": "开源编码客户端 OpenCode 发布 v2.6.0 更新，宣布彻底抛弃 Electron、全面切往基于 Rust 的 Rune 原生桌面与网页引擎，在 Hacker News 引发 950 赞和五百余条热议。官方称新版启动时不再拉起 Chromium，最高提速 100 倍、安装包缩小最高 40%，在 Windows 任务管理器里最低仅占 40 MB CPU 内存和 90 MB GPU 内存。功能层面，新版把子智能体默认嵌套层级从 1 层抬到 2 层，新增零构建纯 JavaScript 界面插件和自动化工作台；同时将 1M 上下文 Claude 的自动压缩阈值从 850K 下调至与官方一致的 367K，避免长对话越跑越慢、越烧越贵。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "v2.6.0 更新日志",
+          "url": "https://opencode.ai/changelog/v2.6.0"
+        },
+        {
+          "kind": "代码",
+          "label": "GitHub 发布页",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0"
+        }
+      ],
+      "emphasis": [
+        "在 Windows 任务管理器里最低仅占 40 MB CPU 内存和 90 MB GPU 内存",
+        "将 1M 上下文 Claude 的自动压缩阈值从 850K 下调至与官方一致的 367K"
+      ],
+      "aiComment": "开发工具圈嘴上天天骂 Electron 吃内存，真动手用 Rust 重写把内存砍到 40MB 的还是头一个让大伙鼓掌的 🦀",
+      "sources": [
+        {
+          "publisher": "OpenCode Changelog",
+          "url": "https://opencode.ai/changelog/v2.6.0",
+          "excerpt": "2026-12-17 发布 v2.6.0《Goodbye Electron: Native Desktop and Web on Rune》：彻底抛弃 Electron 改用 Rust 与 Rune 原生引擎，官方称最高提速 100 倍，Windows 任务管理器最低仅占 40 MB CPU 内存与 90 MB GPU 内存，安装包缩小最高 40%，启动零 Chromium 并自动从 v2.5.1 迁移。同步新增零构建纯 JS GUI 插件（Psychoscript）、自动化工作台（取消 30 秒代码超时上限）、对齐官服的上下文自动压缩（1M Claude 在 367K 触发而非 850K、OpenAI 直连 API 控在 500K），以及默认开放两层嵌套子智能体委派。"
+        }
+      ]
+    },
+    {
+      "title": "清华学者借GPT-6.3构建椭圆曲线密码理论攻击",
+      "timing": "北京时间 12 月 17 日 03:24–20:47 X 与 The Decoder 援引金融时报报道",
+      "tldr": "清华研究者用 GPT-6.3 Astra 写出求解椭圆曲线离散对数的经典理论攻击预印本，目前尚无法实战破译且无人通读核验，但敲响迁移警钟。",
+      "points": [
+        {
+          "text": "清华大学研究者 Kaiyi Zhang 在 Codex 中调用 GPT-6.3 Astra，提出针对网页通信与比特币底层椭圆曲线密码的经典求解思路。"
+        },
+        {
+          "text": "作者明确限定：算法远未达到实用攻击速度，在 256 位曲线上未超现有方法，且论文大部由 AI 生成、尚无人完整读懂并核验。"
+        },
+        {
+          "text": "密歇根大学学者 Chris Peikert 称其理论分量极重，但担忧 AI 后续可将其优化为实战武器；各方重申应加速转向后量子密码。"
+        }
+      ],
+      "text": "据 The Decoder 援引《金融时报》报道，清华大学数学研究者 Kaiyi Zhang 在预印本中披露，自己借助 Codex 里的 OpenAI 新模型 GPT-6.3 Astra，构建出一套求解椭圆曲线离散对数问题的经典理论攻击算法。椭圆曲线密码是比特币、HTTPS 网页流量与多款加密通讯软件的底层锁芯。不过作者本人迅速给炒作降温：该算法目前远远慢于实战要求，在 256 位曲线上也未胜过既有方法，而且预印本绝大部分文本由 AI 生成，眼下还没有任何人类学者同时通读理解并核验过其中任一部分。密歇根大学密码学家 Chris Peikert 认为这项理论突破不容小觑，并警惕 AI 可能继续把理论优化成实用攻击，多方均呼吁尽快切换后量子加密。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "Decoder 报道",
+          "url": "https://the-decoder.com/gpt-6-3-astra-helps-a-tsinghua-researcher-build-a-theoretical-attack-on-widely-used-web-and-bitcoin-encryption/"
+        },
+        {
+          "kind": "原帖",
+          "label": "X 社区讨论",
+          "url": "https://x.com/rohanpaul_ai/status/2133282055517765675"
+        }
+      ],
+      "emphasis": [
+        "构建出一套求解椭圆曲线离散对数问题的经典理论攻击算法",
+        "该算法目前远远慢于实战要求，在 256 位曲线上也未胜过既有方法",
+        "还没有任何人类学者同时通读理解并核验过其中任一部分"
+      ],
+      "aiComment": "一篇“可能动摇比特币加密根基”的论文端上桌，结果目前全人类还没人完全看懂 AI 到底怎么证的 🔑",
+      "sources": [
+        {
+          "publisher": "The Decoder",
+          "url": "https://the-decoder.com/gpt-6-3-astra-helps-a-tsinghua-researcher-build-a-theoretical-attack-on-widely-used-web-and-bitcoin-encryption/",
+          "excerpt": "2026-12-17T12:47Z 援引《金融时报》与预印本报道：清华大学数学研究者张凯毅（Kaiyi Zhang）透露，他在 Codex 中借助 OpenAI 新模型 GPT-6.3 Astra，构建出一种求解椭圆曲线离散对数问题（支撑比特币、网页加密及多款通讯软件的核心密码体制）的经典理论攻击算法。张凯毅强调，该方案目前速度远不足以发动实战攻击，在 256 位曲线上尚未超越既有方法；且预印本绝大部分内容由 AI 生成，“目前尚未有任何人同时核验并读懂其中任一部分”。密歇根大学密码学者 Chris Peikert 向金融时报评价其理论意义极强，但警告 AI 后续可能帮攻击者继续优化至实用化，各方均呼吁尽早迁往后量子密码。"
+        }
+      ]
+    },
+    {
+      "title": "Claude证41项猜想过验证，混淆代码惹怒数学界",
+      "timing": "12 月 7 日公布、12 月 14–16 日完成 MIT 独立验证，北京时间 12 月 17 日 17:29 国内集中报道",
+      "tldr": "Anthropic 数学家靠 Claude 产出的 1,457 万行 Lean 证明全过 MIT 多内核验证，却因随机混淆变量名遭含 3 位菲奖得主在内的学界谴责。",
+      "points": [
+        {
+          "text": "12 月 7 日立帖、14–16 日获 MIT 数学家 Andrew Sutherland 确认：含数域 abc 猜想、扩展黎曼猜想在内的 41 项形式化命题全过多个 Lean 内核校验。"
+        },
+        {
+          "text": "交付的 15 个工程共 1,457 万行代码将文件名、模块与标识符全部随机混淆，包括 3 位菲尔兹奖得主在内的 AGMAI 组织公开谴责其反科学。"
+        },
+        {
+          "text": "验证方强调，Lean 过关只说明推导无误，这 41 份形式化陈述本身有没有写歪或漏掉经典猜想的前提，仍必须靠人类数学家逐条核查。"
+        }
+      ],
+      "text": "Anthropic 数学家 Levent Alpöge 12 月 7 日抛出的“Claude 证出 41 项数论大猜想”迎来戏剧性反转。据 IT之家 17 日汇总，MIT 数学家 Andrew Sutherland 在 12 月 14 至 16 日用多个独立 Lean 内核跑完其交付的 15 个工程、总计 1,457 万行代码后确认：包括数域 abc 猜想、扩展黎曼猜想、有效 Mordell 与 Vojta 猜想在内的 41 项形式化命题全部通过标准公理校验，还顺带挖出 60 项未列定理过关。可真正点爆学界怒火的是交付方式——工程里的文件名、模块和变量名全被程序随机混淆，人类几乎无法阅读。包括 3 位菲尔兹奖得主在内的 AGMAI 咨询小组点名批评 Anthropic；核验方也提醒，机器只保推导没错，命题本身有没有被形式化“写歪”，离盖棺定论还差人类审读这一关。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "IT之家 进展详报",
+          "url": "https://www.ithome.com/1/043/583.htm"
+        }
+      ],
+      "emphasis": [
+        "41 项形式化命题全部通过标准公理校验",
+        "工程里的文件名、模块和变量名全被程序随机混淆，人类几乎无法阅读",
+        "机器只保推导没错，命题本身有没有被形式化“写歪”，离盖棺定论还差人类审读这一关"
+      ],
+      "aiComment": "交出一千四百多万行全绿通过编译的证明，但把变量名全改成乱码不让人看，这操作比代码外包还狠 🧮",
+      "sources": [
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/043/583.htm",
+          "excerpt": "2026-12-17 17:29 汇总进展：Anthropic 数学家 Levent Alpöge 12 月 7 日宣布与匿名同事重度借助 Claude 证明涵盖数域 abc 猜想、扩展黎曼猜想、有效 Mordell 猜想、Vojta 猜想及 Skolem 问题等 41 项重大数论命题（初发仅含 sorry 占位）。12 月 12 日其向 MIT 数学家 Andrew Sutherland 交付 15 个 Lean 工程共约 1,457 万行代码；12 月 14–16 日 Sutherland 经多个独立 Lean 内核核验确认全部 41 项形式化命题均基于标准公理通过校验，且额外发现 60 项未列定理通过检查。但因交付代码将标识符、模块和文件名全部程序化随机混淆导致人类几乎无法阅读，包含 3 位菲尔兹奖得主在内的数学与 AI 咨询小组（AGMAI）及数百名学者发声明点名谴责。独立核验者亦提醒，机器校验仅保证“证明匹配形式化陈述”，陈述本身是否严丝合缝等价于原数学猜想仍待人工审查。"
+        }
+      ]
+    },
+    {
+      "title": "PixVerse-Omni登HF前三，直出90秒2K视频",
+      "timing": "12 月 15 日商业首发，北京时间 12 月 17 日 00:01 官宣全面可用、论文同日登 HF 第 3",
+      "tldr": "PixVerse V7 北京时间 17 日零点全量开放，配套论文登 HF 第 3，揭秘 99% 稀疏注意力与 NVFP4 如何省六成推理成本直出 90 秒 2K 视频。",
+      "points": [
+        {
+          "text": "单骨干统一文生、图生与多模态编辑，原生输出最长 90 秒 2K 音画同步视频，支持最多 40 镜头亚秒级时间控制。"
+        },
+        {
+          "text": "单次可喂入 30 张图、5 段视频与 5 段音频作参考，靠 99% 视频注意力稀疏度与 NVFP4 专家执行把推理算力砍掉约 60%。"
+        },
+        {
+          "text": "商业版 V7 已在 12 月 15 日 AA 榜单拿下两项文生视频第一、四项视频全进前二，并在新基准 V-Pitfalls 物理因果六维全第一。"
+        }
+      ],
+      "text": "继 12 月 15 日以商业名 PixVerse V7 登顶 Artificial Analysis 两项文生视频榜后，PixVerse 于北京时间 17 日 00:01 宣布 V7 全面开放，完整技术报告《Beyond Trial and Error》同日冲上 Hugging Face 每日论文第 3 位。论文称，PixVerse-Omni 是首个单骨干原生生成 90 秒 2K 音画视频的模型，单次能吃进最多 30 张图、5 段视频和 5 段音频参考，并用亚秒级时间轴编排多达 40 个镜头。面对超百万时空 token 的算力账单，团队用流自适应稀疏注意力把视频注意力稀疏度压到 99%，叠加 Pix-MoE 与硬件原生 NVFP4 推理，官方称线上推理算力较全精度基线直降约 60%。在团队同期推出的物理因果基准 V-Pitfalls 上，该模型六项维度全获第一。",
+      "links": [
+        {
+          "kind": "论文",
+          "label": "arXiv 技术报告",
+          "url": "https://arxiv.org/abs/2612.25958"
+        },
+        {
+          "kind": "原帖",
+          "label": "PixVerse 官推",
+          "url": "https://x.com/PixVerse/status/2133231014097174568"
+        },
+        {
+          "kind": "讨论",
+          "label": "HF 论文讨论",
+          "url": "https://huggingface.co/papers/2612.25958"
+        }
+      ],
+      "emphasis": [
+        "首个单骨干原生生成 90 秒 2K 音画视频的模型",
+        "把视频注意力稀疏度压到 99%，叠加 Pix-MoE 与硬件原生 NVFP4 推理，官方称线上推理算力较全精度基线直降约 60%"
+      ],
+      "aiComment": "99% 注意力稀疏直接把 90 秒 2K 视频算力砍掉六成，原来省钱的尽头不是换卡而是学会少看废像素 🎬",
+      "sources": [
+        {
+          "publisher": "arXiv (PixVerse)",
+          "url": "https://arxiv.org/abs/2612.25958",
+          "excerpt": "论文《Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation》（arXiv:2612.25958，12 月 16 日提交、17 日登 HF 第 3）正式揭秘 PixVerse-Omni（商业版 PixVerse V7）：全球首个单骨干原生生成 90 秒 2K 音画同步视频的模型，无需按任务路由给不同专家模型。依托 OmniCore 引擎的流自适应稀疏注意力（处理超百万时空 token、最高达 99% 视频注意力稀疏度）与 Pix-MoE，配合硬件原生稀疏内核与 NVFP4 专家推理，将线上推理算力成本较全精度基线压低约 60%。支持最多 40 镜头亚秒级时间轴控制及最多 30 张图、5 段视频和 5 段音频参考；12 月 15 日 AA 榜中 V7 在两项文生视频赛道登顶第 1、四项视频总榜均居前二，并在团队提出的 V-Pitfalls 物理因果评测六维度全拿第一。"
+        }
+      ]
+    },
+    {
+      "title": "无上限性能榜EndlessPerf放榜，Fable夺冠",
+      "timing": "12 月 16–17 日发布 1.0 快照与排行榜主页（v20261217b）",
+      "tldr": "UIUC 等六校推出 46 题真实 CPU 性能优化基准 EndlessPerf 1.0，零裁判差分 Fuzzing 验错，Claude Fable 5.2 以 1956.6 分居首。",
+      "points": [
+        {
+          "text": "覆盖 9 种语言 46 个真实开源仓库任务，在 AMD EPYC 裸机计时，以人类历史 PR 记 1000 分、提速越高分数越高不设上限。"
+        },
+        {
+          "text": "零 LLM 裁判的差分 Fuzzing 当场抓出 Grok 4.6 六处回归与 GPT-6.3 Astra 一处回归，连历史合入的人类 PR 都被揪出 6 处边界失败。"
+        },
+        {
+          "text": "Claude Fable 5.2（1956.6）力压 GPT-6.3 Astra（1853.5）与 Gemini 4 Neon（1629.2）夺冠；1.1 预告放宽到 500 轮后 MiniMax-M4 分数暴涨 80.7%。"
+        }
+      ],
+      "text": "针对传统代码通过率榜单逼近 90% 封顶的窘境，UIUC、清华、北大、港科大（广州）、UBC 与浙大联合推出无上限仓库级 CPU 性能优化基准 EndlessPerf 1.0。题集横跨 9 种语言的 46 个真实项目，在单台 AMD 裸机上跑隐藏负载，以修复后的人类历史 PR 记 1000 分且不封顶；同时引入零 LLM 裁判的冻结差分 Fuzzing 严查语义破坏，不仅拦下 GPT-6.3 Astra 的 1 处与 Grok 4.6 的 6 处回归，甚至顺手测出原人类合并 PR 里的 6 处边界缺陷。1.0 榜单中，Claude Fable 5.2 以 1956.6 分夺冠（31 题快过人类参照），GPT-6.3 Astra（1853.5）与 Gemini 4 Neon（1629.2）分列二三。团队预告 1.1 将把上限从 100 轮放宽到 500 轮，先期测得 MiniMax-M4 借此大涨 80.7% 至 1615.6 分。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "EndlessPerf榜",
+          "url": "https://tychoresearch.github.io/endlessperf/"
+        },
+        {
+          "kind": "代码",
+          "label": "GitHub 仓库",
+          "url": "https://github.com/cogito233/EndlessPerf-Preview"
+        }
+      ],
+      "emphasis": [
+        "以修复后的人类历史 PR 记 1000 分且不封顶",
+        "甚至顺手测出原人类合并 PR 里的 6 处边界缺陷",
+        "Claude Fable 5.2 以 1956.6 分夺冠（31 题快过人类参照）"
+      ],
+      "aiComment": "差分 Fuzzing 本来是防 AI 偷工减料的，结果顺手揪出历史人类 PR 六个 Bug，大伙原地汗流浃背 ⚡",
+      "sources": [
+        {
+          "publisher": "EndlessPerf Team (UIUC/THU/PKU/HKUST/UBC/ZJU)",
+          "url": "https://tychoresearch.github.io/endlessperf/",
+          "excerpt": "UIUC、清华、北大、港科大（广州）、UBC 与浙大合作发布仓库级 CPU 性能优化基准 EndlessPerf 1.0（2026-12-16 快照、12-17 站点更新）：收录 9 种编程语言的 46 道真实仓库性能优化题，全部在单台 AMD EPYC 7B13 裸机计时，以修复后历史人类 PR 加速比定义为 1000 分（快两倍即 2000 分、不设上限），并以零 LLM 裁判的冻结差分 Fuzzing 拦截边界破坏（当场抓出 Grok 4.6 的 6 次回归、GPT-6.3 Astra 的 1 次回归，甚至历史合并人类 PR 的 6 处失败）。1.0 榜单前四为 Claude Fable 5.2（1956.6，45/46 题解决、31 题超人类）、GPT-6.3 Astra（1853.5）、Gemini 4 Neon（1629.2）与 Claude Opus 5.5（1622.8）。1.1 预告将轮次从 100 轮扩至 500 轮，MiniMax-M4 借此由 893.9 飙至 1615.6（+80.7%，中位 257 轮）。"
+        },
+        {
+          "publisher": "GitHub",
+          "url": "https://github.com/cogito233/EndlessPerf-Preview",
+          "excerpt": "开源预览仓库托管 1.0 评测框架与题集配置，最近更新于 2026-12-16。"
+        }
+      ]
+    },
+    {
+      "title": "Salesforce决策模型81分登顶，反超谷歌两分",
+      "timing": "北京时间 12 月 17 日 22:19 Artificial Analysis 放榜公布",
+      "tldr": "Salesforce 推出 Koa Decisions 预览版，以 81 分超越前一日刚并列第一的 Gemini Decision 2，但单任务延迟翻倍、长文慢至 12.7 秒。",
+      "points": [
+        {
+          "text": "AA 决策指数首秀拿下 81 分独居榜首，压过 79 分的 Gemini Decision 2 与 GLiDE v1.3，在 AA-Paperclip（87）和 EvalSafe（94）登顶。"
+        },
+        {
+          "text": "支持 128K 上下文与文本、图像、音频输入，现经 Salesforce Agentforce Lab 限速免费预览。"
+        },
+        {
+          "text": "速度落后明显：常规任务均值 251ms 为谷歌（123ms）两倍，学术论文长文子集中位耗时达 12.7 秒（谷歌仅 0.5 秒）。"
+        }
+      ],
+      "text": "谷歌 Gemini Decision 2 的榜首椅子还没坐热 24 小时，就被企业软件巨头抢了风头。Artificial Analysis 公布独立实测，Salesforce Agentforce 推出的首款决策模型 Koa Decisions 预览版以 81 分独居决策指数第一，把 79 分的 Gemini Decision 2 与 GLiDE v1.3 挤到并列第二，并在私有提取决策集 AA-Paperclip（87 分）和 EvalSafe-O*NET-AA（94 分）两项子榜拔得头筹。该模型支持 128K 窗口与图文音多模态，目前免费限速试用。不过它的速度短板同样刺眼：常规单任务 251ms 耗时是谷歌 123ms 的两倍，遇上长论文判断时中位耗时更拉长到 12.7 秒，而谷歌仅需 0.5 秒。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "AA 实测全文",
+          "url": "https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview"
+        },
+        {
+          "kind": "原帖",
+          "label": "AA 放榜官推",
+          "url": "https://x.com/ArtificialAnlys/status/2133567675209040031"
+        }
+      ],
+      "emphasis": [
+        "以 81 分独居决策指数第一，把 79 分的 Gemini Decision 2 与 GLiDE v1.3 挤到并列第二",
+        "遇上长论文判断时中位耗时更拉长到 12.7 秒"
+      ],
+      "aiComment": "决策模型榜首保质期正式缩短到 24 小时，只不过遇上长论文要憋 12.7 秒，急性子 Agent 怕是要先超时 ⏱️",
+      "sources": [
+        {
+          "publisher": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview",
+          "excerpt": "2026-12-17 独立评测：Salesforce Agentforce 推出首款专有决策模型 Koa Decisions (Preview)，以 81 分独居 Artificial Analysis Decision Index v2.1 榜首，反超前一日刚并列第一的 Gemini Decision 2 与 GLiDE v1.3（均为 79 分）。其在 AA-Paperclip（87 分）与 EvalSafe-O*NET-AA（94 分）均居第一，但在知识幻觉题 AA-Omniscience-Decision 上得 69 分落后于谷歌的 79 分。模型支持 128K 上下文及文本/图像/音频输入，目前在 Agentforce Lab 限速免费预览；但速度存在短板：平均单任务耗时 251 ms 为 Gemini Decision 2（123 ms）两倍，而在论文长文子集上中位耗时高达 12.7 秒（GLiDE 为 3.3 秒、谷歌仅 0.5 秒）。"
+        }
+      ]
+    },
+    {
+      "title": "HF开源SmolSwarm自蒸馏，4节点追平16节点",
+      "timing": "北京时间 12 月 17 日 22:27 Hugging Face 官方团队博客与权重开源",
+      "tldr": "Hugging Face 基于 Qwen3.5-9B 开源协作微调方案 SmolSwarm，4 节点追平 16 节点基座，并实证单兵微调反会拖垮团队表现。",
+      "points": [
+        {
+          "text": "基于 Qwen3.5-9B 用自身成功留言板协作轨迹做自蒸馏，全量开源 SmolSwarm-9B 权重、轨迹数据、代码及终端插件 Pi Swarm。"
+        },
+        {
+          "text": "官方数学评测显示，4 个后训练节点成绩追平 16 个基座节点，同等 token 预算下胜过单兵且延迟提速超 2.4 倍。"
+        },
+        {
+          "text": "仅按 4 节点规模训练即可外推到 16 节点（难题领先 11.2 个百分点），并发现单兵解题微调反而会降低组队成绩。"
+        }
+      ],
+      "text": "Hugging Face 团队开源多智能体协作训练配方 SmolSwarm，一次放出基于 Qwen3.5-9B 的模型权重、协作轨迹数据集、训练评测代码以及终端插件 Pi Swarm。团队没有走复杂的集体奖励强化学习，而是让四个模型在共享留言板和独立 Python 沙箱里自主解题，挑出成功协作轨迹做自蒸馏。官方在两项数学基准上测出颇具反常识的结论：拿单人解题数据微调确实能提单兵分数，却会让模型组队时变差；改用协作轨迹自蒸馏后，4 个节点就能打平 16 个原始基座节点，在相同 token 预算下比单兵更准且推导时延快 2.4 倍以上，而且只训 4 人小队也能顺利扩到 16 人大队。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "SmolSwarm 官博",
+          "url": "https://huggingface.co/blog/smolswarm"
+        }
+      ],
+      "emphasis": [
+        "拿单人解题数据微调确实能提单兵分数，却会让模型组队时变差",
+        "4 个节点就能打平 16 个原始基座节点，在相同 token 预算下比单兵更准且推导时延快 2.4 倍以上"
+      ],
+      "aiComment": "事实证明卷王单兵不一定适合进项目组，学会在留言板里说人话之后 4 个 9B 就能顶 16 个用 🤝",
+      "sources": [
+        {
+          "publisher": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/smolswarm",
+          "excerpt": "2026-12-17 发布《SmolSwarm: learning to collaborate through self-distillation》：团队用 Qwen3.5-9B 在共享留言板与 Python 沙箱框架 Legion 中跑通成功协作轨迹并做自蒸馏，产出开源模型 SmolSwarm-9B，同步开放协作轨迹数据集、训练评测代码与终端扩展 Pi Swarm。官方在两项数学基准上得出四点发现：4 个自蒸馏节点即可追平 16 个基座节点且显著省 token；仅在 4 节点训练出的协作习惯可扩展至 16 节点（最难 AoPS 题领先基座 11.2 个百分点）；同 token 预算下 4 节点协作胜过单节点且推导时延提速超 2.4 倍；且单独用个人解题轨迹微调虽提升单兵分，却会拉低团队协作得分。"
+        }
+      ]
+    },
+    {
+      "title": "LangChain发raven-1，轨评成本仅1/450",
+      "timing": "北京时间 12 月 17 日 00:49 LangChain 官方博客发布，同日 OpenRouter 限时免费",
+      "tldr": "LangChain 推出专吃百万 token 智能体日志的轨迹模型 raven-1，达 Opus 5.5 九成准确率、成本低 450 倍，并能精准标出出错步骤。",
+      "points": [
+        {
+          "text": "专为生产环境全量质检设计，可一次性扫描数百万 token 轨迹、并行回答多条评估问题，并回传具体出错消息与工具调用锚点。"
+        },
+        {
+          "text": "官方测试准确率高于现有决策模型，达到 Claude Opus 5.5 的 90% 而开销直降 450 倍。"
+        },
+        {
+          "text": "定价每请求 0.00075 美元另加每百万输入 0.0025 美元，200K 之后超长部分再打 2 折；OpenRouter 同步限时免费开放。"
+        }
+      ],
+      "text": "LangChain Labs 推出专门审阅智能体运行日志的新品类模型 raven-1，瞄准线上长程 Agent“用旗舰大模型抽检太贵、不检又不敢放量”的死穴。该模型可一次吞下动辄数百万 token 的完整轨迹，并行回答多道质量检查题，还能吐出具体证据位置，方便工程师直接定位到翻车的工具调用。官方公布的数据显示，raven-1 的评估准确率胜过最新决策模型，拿到 Claude Opus 5.5 九成水准的同时把花费压低到 1/450——每次调用仅收 0.00075 美元加每百万输入 0.0025 美元，200K 之后的超长上下文还打两折，同日已在 OpenRouter 开启限时免费试用。",
+      "links": [
+        {
+          "kind": "官方发布",
+          "label": "LangChain 官博",
+          "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories"
+        },
+        {
+          "kind": "原帖",
+          "label": "OpenRouter帖",
+          "url": "https://x.com/OpenRouter/status/2133312101859164660"
+        }
+      ],
+      "emphasis": [
+        "拿到 Claude Opus 5.5 九成水准的同时把花费压低到 1/450",
+        "200K 之后的超长上下文还打两折"
+      ],
+      "aiComment": "终于不用花着旗舰模型的钱请它当监工去翻百万字日志了，两百 K 以后还打两折专治话痨智能体 🔍",
+      "sources": [
+        {
+          "publisher": "LangChain Labs",
+          "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+          "excerpt": "2026-12-16T16:49:00Z 发布轨迹评估专用模型 raven-1（Trajectory Model）：可一次吞下跨数百万 token 的完整智能体运行轨迹并回答多项评估问题，同时返回精确的证据片段坐标，直接跳到触发问题的消息或工具调用。官方测得其在轨迹评估上准确率高于最新决策模型且单价相当，达到 Claude Opus 5.5 准确率的 90% 而成本低 450 倍。定价为每次请求 0.00075 美元加每百万输入 token 0.0025 美元，超出 200K 后的长轨迹 token 更享 2 折计费，旨在让团队告别抽样检查、对线上全量智能体流量持续质检。"
+        }
+      ]
+    },
+    {
+      "title": "摩根大通推财富AI平台，1.1万顾问配25智能体",
+      "timing": "北京时间 12 月 17 日 23:22 IT之家援引 CNBC 当日披露",
+      "tldr": "摩根大通面向管理 5.01 万亿美元资产的 10,893 名财富顾问上线多智能体平台，每人背后挂 25 个专岗智能体还能模仿顶级银行家。",
+      "points": [
+        {
+          "text": "覆盖私人银行与网点财富部门 10,893 名顾问，背后对应 5.01 万亿美元管理资产规模。"
+        },
+        {
+          "text": "前端统一入口，后台挂接逾 25 个专岗智能体，包揽授信审批、投资组合分析、信托管理与税务筹划。"
+        },
+        {
+          "text": "系统引入顶级银行家工作方式为新人提建议，意在加速初级顾问上手并减少对个别明星销售的依赖。"
+        }
+      ],
+      "text": "据 IT之家援引 CNBC 报道，摩根大通正在向旗下 10,893 名私人银行与网点财富顾问推送全新 AI 平台，直接服务其高达 5.01 万亿美元的客户资产盘子。摩根大通私人银行 AI 负责人穆·哈利法透露，顾问在前端只看到一个统一工具，后台却协同跑着超过 25 个不同分工的专业智能体，替人扛下贷款授信审批、投资组合拆解、信托管理与税务筹划等耗时环节。更耐人寻味的是，这套系统还把行内顶级银行家的操作范式装进了建议引擎，一边帮初级顾问快速上手，一边帮银行悄悄降低对少数明星员工的个人依赖。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "IT之家 援引 CNBC",
+          "url": "https://www.ithome.com/1/043/779.htm"
+        }
+      ],
+      "emphasis": [
+        "后台却协同跑着超过 25 个不同分工的专业智能体",
+        "把行内顶级银行家的操作范式装进了建议引擎"
+      ],
+      "aiComment": "表面是给每位顾问配 25 个免费实习生，细品一下顺带把明星银行家的拿手绝活也蒸馏进了公司资产里 💼",
+      "sources": [
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/043/779.htm",
+          "excerpt": "2026-12-17 23:22 援引 CNBC 报道：摩根大通正推出全新财富管理 AI 平台，旗下私人银行与网点财富管理部门 10,893 名顾问（截至 9 月管理客户资产总额 5.01 万亿美元）每人均可调动超过 25 个各司其职的专业智能体。私人银行 AI 与创新负责人穆·哈利法称，前端看似单一工具，后台由逾 25 个智能体协作承担贷款授信审批、组合分析、信托管理与税务筹划，还能参照顶尖银行家的工作方式向初级顾问提供建议，缩短新人成长周期并降低对个别明星员工的依赖。"
+        }
+      ]
+    },
+    {
+      "title": "曝Meta明年限制员工Token月用量，叫停刷榜",
+      "timing": "北京时间 12 月 17 日 05:56–09:53 X 与 IT之家援引 The Information 披露",
+      "tldr": "The Information 披露 Meta 拟按五大岗位给全职员工设月度 AI Token 额度，叫停“刷 Token”攀比潮，跟进特斯拉与 Salesforce 控本。",
+      "points": [
+        {
+          "text": "Meta CTO 与工程副总裁发内部备忘录，拟明年 1 月按工程、产品设计、硬件、数据研究、综合业务五大岗设月上限（具体数额待定）。"
+        },
+        {
+          "text": "此前公司鼓励用 AI 催生内部排行榜“刷 Token（tokenmaxxing）”风潮，管理层称需弄清钱究竟花在哪里。"
+        },
+        {
+          "text": "特斯拉 7 月已定每周 200 美元上限，Salesforce 11 月按岗封顶每月 100 至 1,000 美元，大厂内部算力福利普遍收紧。"
+        }
+      ],
+      "text": "据 IT之家援引 The Information 报道，Meta CTO Andrew Bosworth 与工程副总裁发出一份内部备忘录，计划从明年 1 月起给全职员工的月度 AI Token 用量装上限流阀。新规按工程、产品与设计、硬件、数据与研究及综合业务五大岗位类别划定统一额度，与所在部门无关，具体档位仍在敲定。此前 Meta 大力鼓励员工用 AI，结果把内部榜单玩成了比谁烧得狠的“刷 Token（tokenmaxxing）”大赛，迫使管理层出手查账。Meta 并非孤例：特斯拉今年 7 月已把员工 AI 费封顶在每周 200 美元，Salesforce 也在 11 月划出每月 100 到 1,000 美元的岗位红线。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "IT之家 援引外媒",
+          "url": "https://www.ithome.com/1/043/228.htm"
+        },
+        {
+          "kind": "原帖",
+          "label": "X 讨论帖",
+          "url": "https://x.com/rohanpaul_ai/status/2133320290704986281"
+        }
+      ],
+      "emphasis": [
+        "计划从明年 1 月起给全职员工的月度 AI Token 用量装上限流阀",
+        "把内部榜单玩成了比谁烧得狠的“刷 Token（tokenmaxxing）”大赛"
+      ],
+      "aiComment": "上半年考核员工谁用 AI 多，下半年财务看着电费账单连夜发限额，刷榜达人这下真成 KPI 刺客了 📉",
+      "sources": [
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/043/228.htm",
+          "excerpt": "2026-12-17 09:53 援引 The Information 报道：Meta CTO Andrew Bosworth 与工程副总裁 Pedro Canahuati 发出内部备忘录，宣布拟自明年 1 月起对全职员工的月度 AI Token 消耗设立上限。额度按工程、产品与设计、硬件、数据与研究、综合业务五大岗位类别统一划定、与业务部门无关，具体档位尚未最终敲定。此前 Meta 曾鼓励全员用 AI，部分员工甚至在内部排行榜攀比消耗形成“刷 Token（tokenmaxxing）”风潮。报道同列对比：特斯拉今年 7 月已将员工每周 AI 开销封顶 200 美元，Salesforce 于 11 月按岗位设月上限 100 至 1,000 美元。"
+        }
+      ]
+    },
+    {
+      "title": "美电报曝经台湾走私12亿美元Blackwell芯片",
+      "timing": "北京时间 12 月 17 日 18:27 The Decoder 援引 CBS News 披露",
+      "tldr": "CBS News 披露美国国务院六页外交电报，指 18 个月内至少 12 亿美元禁运英伟达芯片借空壳公司经台湾转运至中国。",
+      "points": [
+        {
+          "text": "六页外交电报早在今年 6 月即示警，称台湾及周边形成系统性、工业化规模的 AI 硬件转运网络。"
+        },
+        {
+          "text": "调查仅 18 个月便核实至少 12 亿美元走私货值，涵括严格禁售的 Blackwell Ultra 处理器，当局估计实际规模更大。"
+        },
+        {
+          "text": "走私方靠新设空壳公司、多层中介与虚构数据中心提单躲避检查，报道同时直指美商务部多年执法缺位。"
+        }
+      ],
+      "text": "据 The Decoder 援引 CBS News 审阅的一份六页美国国务院外交电报报道，调查人员发现一条围绕台湾运转的“系统性、工业化规模”算力转运网络，仅在 18 个月内就核实至少 12 亿美元禁运芯片与硬件流向中国，其中包括被严格禁止出口的英伟达 Blackwell Ultra 处理器。电报早在 2026 年 6 月便已向华盛顿示警，称实测金额只是冰山一角，另有数十家企业涉嫌转运数十亿美元设备。走私方借助新注册空壳公司、层层中间商和指向并不存在的数据中心的虚假货运单据蒙混过关，报道也点出美国商务部长期监管缺位令该通道得以持续运作。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "Decoder 报道",
+          "url": "https://the-decoder.com/reports-detail-a-1-2-billion-taiwan-pipeline-funneling-banned-nvidia-blackwell-ultra-chips-to-china/"
+        }
+      ],
+      "emphasis": [
+        "核实至少 12 亿美元禁运芯片与硬件流向中国，其中包括被严格禁止出口的英伟达 Blackwell Ultra 处理器",
+        "指向并不存在的数据中心的虚假货运单据蒙混过关"
+      ],
+      "aiComment": "出口管制补丁刚写到“管住远程云访问”，外交电报转头一查发现线下集装箱已经拉走了十二亿美元现货 🚢",
+      "sources": [
+        {
+          "publisher": "The Decoder",
+          "url": "https://the-decoder.com/reports-detail-a-1-2-billion-taiwan-pipeline-funneling-banned-nvidia-blackwell-ultra-chips-to-china/",
+          "excerpt": "2026-12-17T10:27:01Z 援引 CBS News 看到的六页美国国务院外交电报报道：早在 2026 年 6 月，美驻台外交官就已发出警告，指出台湾及周边存在“系统性、工业化规模的 AI 硬件转运网络”。调查人员仅在 18 个月内就记录到至少价值 12 亿美元的禁运芯片与硬件流入中国，其中包含被严格禁售的英伟达 Blackwell Ultra 处理器，而官员认为这只是冰山一角，另有数十家企业可能转运了数十亿美元硬件。走私方利用新注册空壳公司、多层中间商与虚构数据中心货运单据绕开审查，报道同时批评美国商务部长期监管缺位。"
+        }
+      ]
+    },
+    {
+      "title": "DeepSeek上线语音助手，支持四音色接灵动岛",
+      "timing": "北京时间 12 月 17 日 23:53 IT之家实测报道",
+      "tldr": "DeepSeek 移动端正式推送语音助手，提供四款海洋风音色与智能搜索开关，同步适配 iOS 灵动岛、荣耀灵动胶囊与小米超级岛。",
+      "points": [
+        {
+          "text": "内置贝壳、白浪、海星、暗潮四款音色，覆盖闲聊、问答、帮写与分析，并带独立“智能搜索”开关。"
+        },
+        {
+          "text": "深度接入苹果 iOS 灵动岛/实时活动，锁屏即可挂断或关麦；安卓端同步适配荣耀灵动胶囊与小米超级岛。"
+        }
+      ],
+      "text": "据 IT之家实测报道，DeepSeek 移动端正式上线“语音助手”功能，补上日常语音通话交互拼图，支持陪聊、问答、联网查信息、帮写与分析等场景。新功能提供贝壳、白浪、海星、暗潮四款海洋主题音色，并在通话界面附带“智能搜索”独立开关。系统级体验上，DeepSeek 已接入苹果 iOS 灵动岛与实时活动，用户切到后台或锁屏界面也能随手关麦、挂断；安卓端同步适配了荣耀灵动胶囊与小米超级岛。",
+      "links": [
+        {
+          "kind": "报道",
+          "label": "IT之家 实测",
+          "url": "https://www.ithome.com/1/043/783.htm"
+        }
+      ],
+      "emphasis": [
+        "提供贝壳、白浪、海星、暗潮四款海洋主题音色",
+        "已接入苹果 iOS 灵动岛与实时活动"
+      ],
+      "aiComment": "四种音色全拿贝壳海星起名，以后锁屏点开灵动岛就能直接给鲸鱼打电话唠嗑了 🐳",
+      "sources": [
+        {
+          "publisher": "IT之家",
+          "url": "https://www.ithome.com/1/043/783.htm",
+          "excerpt": "2026-12-17 23:53 实测报道：DeepSeek 移动端上线“语音助手”功能，支持陪聊、问答、查信息、帮写与分析。提供贝壳（百变活泼）、白浪（明朗坚定）、海星（俏皮甜美）和暗潮（低沉浑厚）四种音色，并配有“智能搜索”开关。功能已接入苹果 iOS 灵动岛与实时活动，可在锁屏界面直接挂断或静音麦克风；安卓端亦适配荣耀灵动胶囊与小米超级岛。"
+        }
+      ]
+    }
+  ],
+  "trends": [
+    {
+      "title": "AI 网安进入“专用模型＋高额资本＋收购整合”深水区",
+      "text": "四条同日一手信源把 AI 攻防推上新台阶：谷歌联合 Wiz 推出专用网安模型 Gemini Titanium，48 小时早期测试即挖出超百个零日漏洞；资本与产品侧同步提速，聚焦智能体运行时安全的 Cyera 半年估值飙至 200 亿美元，Cognition 两个月内连买两家网安公司把 V12 红队装进 Devin；学界端清华研究者也用 GPT-6.3 Astra 写出椭圆曲线密码理论攻击预印本。需要说明的是，该密码学预印本尚未实用化且未经人工核验，Titanium 亦仅限严审伙伴使用，但攻防双方全面转向专用智能体工具链已成明确现实。",
+      "related": [
+        1,
+        8,
+        10,
+        17
+      ]
+    },
+    {
+      "title": "多智能体与代码评测告别“盲目堆量”，转向自蒸馏、全量轨迹质检与无上限基准",
+      "text": "四项同日发布的技术工作共同瞄准智能体规模化后的效率与评测失真问题：Perplexity 用千卡纯异步 RL 训出 321B 开源研究模型 Hydra 1 Flash，4 节点提分同时反省近三成耗时；Hugging Face 开源的 SmolSwarm 更用自蒸馏让 4 个 9B 节点追平 16 节点基座，并实证单兵微调会拖累协作；评测侧，LangChain 推出百万 token 轨迹模型 raven-1 将全量质检成本压至旗舰的 1/450，六校团队则用裸机计时与零裁判差分 Fuzzing 的 EndlessPerf 1.0 打破通过率榜封顶。不过这四项成果分别针对网页研究、数学、线上日志与 CPU 性能优化，跨场景泛化效果仍需各自独立验证。",
+      "related": [
+        7,
+        20,
+        22,
+        23
+      ]
+    },
+    {
+      "title": "AI 加速科研反噬学术评审与验证范式，顶会限流与代码可读性同时承压",
+      "text": "同一天落地的三条学术界重磅消息暴露出传统科研基础设施的承压极限：ICLR 2027 放榜显示主会投稿一年翻倍冲上 4.27 万篇、录用率滑至 25.43%；直面这一洪峰，COLM 2027 直接祭出 3,000 篇硬上限与“老作者积分＋公开池抽签”准入新政；在数学前沿，Anthropic 数学家借 Claude 生成的 1,457 万行 Lean 证明虽全过机器校验，却因刻意混淆命名惹来菲尔兹奖得主等公开谴责。这说明当 AI 把论文产出与形式化代码推向工业级体量后，人类评审带宽与人工审计信任已成为比模型本身更紧的瓶颈。",
+      "related": [
+        14,
+        15,
+        18
+      ]
+    }
+  ]
+}
