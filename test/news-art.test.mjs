@@ -82,6 +82,11 @@ test('expanded event scenes honor explicit scene keys, literal numbers, and stri
   assert.doesNotMatch(draw('普通测试成功率 85%'),/data-illustration="humanoid-wb"/);
   assert.match(draw('PixVerse V7开放45秒直出，登顶AA文生视频榜'),/>45s</);
   assert.match(draw('海光发深算四号DCU-4G，曙光推单柜192卡超节点'),/>192卡</);
+  assert.match(draw('ICML 2027 收 35 美元投稿费'),/>\$35</);
+  assert.doesNotMatch(draw('ICML 投稿收费'),/>\$20</);
+  assert.match(draw('英伟达开源Nemotron决策模型，8B参数75毫秒'),/>75ms</);
+  assert.match(draw('LangChain发raven-1，轨评成本仅1/300'),/>1\/300</);
+  assert.match(draw('腾讯混元发Hy Image 3.5，2K图0.5元'),/>¥0\.5</);
   assert.match(storyArt({title:'任意标题',illustration:'jepa-reverse'}),/data-illustration="jepa-reverse"/);
   // Explicit parameterized scene key without matching number falls back cleanly without undefined.
   const noParam=storyArt({title:'普通文章标题',illustration:'draft-price'});
